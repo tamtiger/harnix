@@ -115,6 +115,14 @@ function resolveSkill(name: string, projectSkills?: readonly SkillTemplate[]) {
   return { skill, alias: alias === undefined ? undefined : { from: name, note: alias.note } };
 }
 
+/** Last line of `--raw` output: its absence means the text was cut (for example by `head`) and its tail was lost. */
+export const SKILL_END_MARKER = "-- end of skill --";
+
+/** The text `harnix skill --raw` prints: the content, then the marker. The JSON form and installed files omit it. */
+export function rawSkillText(content: string): string {
+  return `${content}\n${SKILL_END_MARKER}\n`;
+}
+
 /**
  * Returns one skill byte-identical to what platform setup installs,
  * so an agent without a configured platform reads the same instructions. A name

@@ -1,0 +1,111 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261130-104029-skill-truncation-guard",
+  "title": "Chống cắt cụt skill khi nạp",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Chống cắt cụt skill khi nạp",
+  "nonGoals": [],
+  "epicId": "20261130-104028-skill-loading-optimization",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix skill <name> --raw (workflow, technique, project) kết thúc bằng một dòng cố định -- end of skill --, và reference in ra cũng có dòng đó, để nhận ra bản bị cắt",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Mỗi SKILL.md workflow (plan, implement, verify, debug, review, research) có bản đồ nạp 4-6 dòng tình huống → lệnh ở đầu, mọi con trỏ skill/reference từng nằm ở đuôi vẫn còn, và mọi trần token trong token-budgets.json không tăng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Dòng token economy trong activation.ts nêu rõ harnix skill --raw và --reference không bị head hay tail; hash template và platform rules đồng bộ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Contract test skill, ngân sách token và footer end-of-skill",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-11-30T10:51:59.237+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "939dcbc355ee71d65be13b847daf1b2fee296a4f36229b27638b6790f7070da9",
+      "durationMs": 9301
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T10:54:08.951+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0e7e7082e9f8905d56e261d805aa390b85981873e07e6ccf0ed0b4492b6ab459",
+      "durationMs": 106223
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-11-30T10:40:29.728+07:00",
+  "updatedAt": "2026-11-30T10:54:13.983+07:00",
+  "completedAt": "2026-11-30T10:54:13.983+07:00"
+}

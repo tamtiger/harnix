@@ -1,7 +1,7 @@
 {
   "extractorVersion": 2,
   "generator": "harnix",
-  "inventoryFingerprint": "15d3367a2a24bca2eac6ea74067e156441ae578c1662a5cde28b33e9e2eda00c",
+  "inventoryFingerprint": "b0fbc15f78a72b3afce063502c2ebb34804719634bdeb3378996220b79bac2c3",
   "records": [
     {
       "byteLength": 351,
@@ -20,7 +20,7 @@
       "path": ".gitattributes"
     },
     {
-      "byteLength": 119,
+      "byteLength": 128,
       "contentHash": "e239c568f6359f4bd40cfaf35f50ba07b46fd08903ce6c3113440a286fbf099b",
       "extension": "",
       "headings": [],
@@ -31,7 +31,7 @@
       "path": ".gitignore"
     },
     {
-      "byteLength": 964,
+      "byteLength": 933,
       "contentHash": "f0d7116d961d8dfba430fdb98275bb79338b0cfd1725c74b016cf63b059e9e0c",
       "extension": "mjs",
       "headings": [],
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "byteLength": 84,
+      "byteLength": 76,
       "contentHash": "c8796409ecfb9849ba817956e4ca3be66e43f9780c75baec06a58a70036a8d09",
       "extension": "",
       "headings": [],
@@ -77,8 +77,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 60501,
-      "contentHash": "47802df1c25d11a6b0a197384bfa4014b3aaa7c8a34acba6a00231ac3467f4cd",
+      "byteLength": 61047,
+      "contentHash": "922498b000895a7765e94873234adc62419454df9c030a5a6cc426bdc63d3ce1",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -120,16 +120,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 113298,
-      "contentHash": "e2dfd55cf8877b0fd6dd07a722b2839b245dffb3f3a0d4ebe25b2c677d2eec34",
+      "byteLength": 114466,
+      "contentHash": "200f1f64eb5c919d791f45719ceceecc9b249e359e757db63c681e2c9331bcf9",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.35.0] - 2026-11-16",
-        "[2.35.1] - 2026-11-16",
         "[2.36.0] - 2026-11-16",
         "[2.36.1] - 2026-11-17",
         "[2.36.2] - 2026-11-17",
@@ -139,7 +137,9 @@
         "[2.38.2] - 2026-11-24",
         "[2.38.3] - 2026-11-24",
         "[2.39.0] - 2026-11-24",
-        "[2.40.0] - 2026-11-25"
+        "[2.40.0] - 2026-11-25",
+        "[2.40.1] - 2026-11-30",
+        "[2.41.0] - 2026-11-30"
       ],
       "identifiers": [
         "b",
@@ -157,7 +157,7 @@
       "path": "CHANGELOG.md"
     },
     {
-      "byteLength": 35184,
+      "byteLength": 34523,
       "contentHash": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
       "extension": "",
       "headings": [],
@@ -192,8 +192,8 @@
       "path": "NOTICE"
     },
     {
-      "byteLength": 55884,
-      "contentHash": "7d0096a2b39eac6cdcc74762309c9e47735b9decde85c6fc7029bd7a5af8e51f",
+      "byteLength": 55890,
+      "contentHash": "03c97cbdfb33851fe29aab78b456af370f57d93dea33882a8bd9206a15581393",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -222,7 +222,7 @@
       "path": "README.md"
     },
     {
-      "byteLength": 39450,
+      "byteLength": 39014,
       "contentHash": "0f9d1b5c9cacafce0c6cfe4f4bc2d912e85e1b74f7f884cf232807f9be20f384",
       "extension": "md",
       "headings": [
@@ -256,7 +256,7 @@
       "path": "docs/GLOBAL_SETUP_REFACTOR_PLAN.md"
     },
     {
-      "byteLength": 45675,
+      "byteLength": 44672,
       "contentHash": "9ef7cc0565024fb42d711ae38195ae7dc7ff952541ffed30fcf1049dc5bed59c",
       "extension": "json",
       "headings": [],
@@ -299,8 +299,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 113237,
-      "contentHash": "39d088335374af65955f85fa377a0d8c4b3ab948b927c186d84ef45e9d748dae",
+      "byteLength": 115868,
+      "contentHash": "2282b0eda8bea6a7004f59b012e6de911410d2a1bada30e1db0b392759c46363",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -345,8 +345,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 91028,
-      "contentHash": "04be593f00806232169ba545a5cc68f9cd6c8443c9116ee5883da7aedd36041c",
+      "byteLength": 91828,
+      "contentHash": "b4f6fac0aac032fc98b96bf6c8c9f05fe18f755a1731056aea3db193f2c7d719",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -502,7 +502,7 @@
       "path": "docs/OVERHAUL_DECISIONS.md"
     },
     {
-      "byteLength": 11687,
+      "byteLength": 11576,
       "contentHash": "b1ed5f0f75e388424bd218482e3171bbd86912037805843b5c7d891146da5692",
       "extension": "md",
       "headings": [
@@ -602,7 +602,7 @@
       "path": "docs/UPSTREAM_MAPPING.md"
     },
     {
-      "byteLength": 23372,
+      "byteLength": 22989,
       "contentHash": "600c0b6a9723d662d27a8e660076a586ad1916827bde70e17224299a6ec2d0c6",
       "extension": "md",
       "headings": [
@@ -789,7 +789,7 @@
       "path": "docs/prompts/review-refactor-claude-setup.md"
     },
     {
-      "byteLength": 11385,
+      "byteLength": 11510,
       "contentHash": "6ca43f9984ab4c6ffe97e07b5d7d94b4d3713a24a1d215969ed7142233f10212",
       "extension": "md",
       "headings": [
@@ -900,6 +900,7 @@
         "alias",
         "are",
         "bin",
+        "call",
         "capped",
         "decision",
         "empty",
@@ -926,8 +927,8 @@
       ]
     },
     {
-      "byteLength": 3343,
-      "contentHash": "9eb609037735e28e96a703276f7f628538ca9ac0c1a0849fb24cfea5ad4f8c65",
+      "byteLength": 3384,
+      "contentHash": "f15f17d24fc64607ef78c7a33553ac294a1f5dc776607fb97721c51051937b09",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -939,7 +940,7 @@
       "path": "package.json"
     },
     {
-      "byteLength": 102624,
+      "byteLength": 99527,
       "contentHash": "2a251b776a5e248d9f487fbaa591cac24dcd45f59e59700fa12332603543df61",
       "extension": "yaml",
       "headings": [],
@@ -971,6 +972,123 @@
         "measurement",
         "pnpm",
         "step"
+      ]
+    },
+    {
+      "byteLength": 9385,
+      "contentHash": "7c78e506464dd6903cdbd12efc421957af8e216fd28f49fd029a4035fd8cfe0d",
+      "extension": "mjs",
+      "headings": [],
+      "identifiers": [
+        "AGENTS",
+        "CUT_AFTER_SKILL",
+        "KIRO_EDIT_TOOLS",
+        "MAX_FILES_PER_AGENT",
+        "PATCH_FILE",
+        "PREFLIGHT",
+        "REFERENCE_FLAG",
+        "SKILL_COMMAND",
+        "Set",
+        "UNSUPPORTED",
+        "agents",
+        "antigravityEvents",
+        "argv",
+        "at",
+        "auditAgent",
+        "auditHome",
+        "block",
+        "bump",
+        "call",
+        "claudeEvents",
+        "codexCommand",
+        "codexEvents",
+        "command",
+        "content",
+        "directory",
+        "edit",
+        "entry",
+        "event",
+        "events",
+        "expand",
+        "explicitHome",
+        "file",
+        "found",
+        "input",
+        "isProductFile",
+        "kiroEvents",
+        "level",
+        "limit",
+        "line",
+        "loaded",
+        "main",
+        "match",
+        "name",
+        "names",
+        "newest",
+        "next",
+        "normalize",
+        "parsed",
+        "payload",
+        "reference",
+        "report",
+        "segment",
+        "skill",
+        "summarize",
+        "summary",
+        "unknown",
+        "values"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "scripts/audit-skill-usage.mjs",
+      "language": "javascript",
+      "references": [
+        "Array",
+        "args",
+        "audit",
+        "bin",
+        "claude",
+        "cmd",
+        "codex",
+        "cursor",
+        "env",
+        "exitCode",
+        "format",
+        "head",
+        "kind",
+        "kiro",
+        "layout",
+        "left",
+        "live",
+        "messages",
+        "more",
+        "native",
+        "needs",
+        "opencode",
+        "options",
+        "partial",
+        "preflight",
+        "process",
+        "push",
+        "resolve",
+        "scripts",
+        "skills",
+        "skipped",
+        "slice",
+        "split",
+        "stdout",
+        "tail",
+        "toolName",
+        "url",
+        "usage",
+        "used",
+        "write"
       ]
     },
     {
@@ -1027,7 +1145,7 @@
       ]
     },
     {
-      "byteLength": 4503,
+      "byteLength": 4394,
       "contentHash": "fab21a151ea86170fae433ef30fee952ede3e4a60238935e1762d4c04141fe3f",
       "extension": "py",
       "headings": [],
@@ -1079,7 +1197,6 @@
         "term",
         "tokenize",
         "val",
-        "values",
         "where",
         "words"
       ]
@@ -1318,6 +1435,7 @@
         "confidence",
         "context",
         "developer",
+        "edit",
         "evidenceIds",
         "exitCode",
         "fresh",
@@ -1415,6 +1533,7 @@
         "cache",
         "cached",
         "clean",
+        "edit",
         "eol",
         "exact",
         "exercise",
@@ -1687,6 +1806,7 @@
         "named",
         "pair",
         "process",
+        "reference",
         "resolve",
         "skills",
         "skillsDirectory",
@@ -2002,6 +2122,8 @@
       "path": "scripts/measure-footprint.mjs",
       "language": "javascript",
       "references": [
+        "AGENTS",
+        "agents",
         "all",
         "args",
         "assertBuilt",
@@ -2167,6 +2289,7 @@
       "path": "scripts/measure-tokens.mjs",
       "language": "javascript",
       "references": [
+        "AGENTS",
         "Array",
         "are",
         "argv",
@@ -2193,15 +2316,14 @@
         "measureBudgetUsage",
         "measurement",
         "met",
-        "must",
         "none",
         "note",
-        "pending",
         "pnpm",
         "preflight",
         "process",
         "push",
         "reads",
+        "reference",
         "resolve",
         "runs",
         "seed",
@@ -2468,11 +2590,11 @@
       "path": "scripts/scan-release-assertions.mjs",
       "language": "javascript",
       "references": [
+        "AGENTS",
         "Array",
-        "action",
+        "agents",
         "allowed",
         "are",
-        "args",
         "cannot",
         "claude",
         "contains",
@@ -2673,6 +2795,7 @@
         "live",
         "plus",
         "push",
+        "reference",
         "separator",
         "sources",
         "surface"
@@ -2820,8 +2943,10 @@
       "path": "scripts/smoke-tarball.mjs",
       "language": "javascript",
       "references": [
+        "AGENTS",
         "Array",
         "actionable",
+        "agents",
         "all",
         "args",
         "bin",
@@ -2981,6 +3106,7 @@
         "process",
         "read",
         "reads",
+        "reference",
         "slice",
         "stdout",
         "surface",
@@ -3369,6 +3495,7 @@
         "presentGuides",
         "presentLanguages",
         "presentTechnologies",
+        "reference",
         "segment",
         "size",
         "split",
@@ -3376,8 +3503,7 @@
         "technologies",
         "topics",
         "unique",
-        "unsafe",
-        "values"
+        "unsafe"
       ]
     },
     {
@@ -3610,8 +3736,8 @@
         "context",
         "doctor",
         "errors",
-        "events",
         "exact",
+        "extra",
         "fixed",
         "folders",
         "format",
@@ -3621,12 +3747,12 @@
         "hook",
         "installed",
         "integer",
+        "kiro",
         "managed",
         "normalizeRepositoryPath",
         "note",
         "option",
         "partial",
-        "payload",
         "per",
         "platformRecords",
         "process",
@@ -3896,8 +4022,8 @@
       ]
     },
     {
-      "byteLength": 15903,
-      "contentHash": "1d208a29866ae035a411b945d7b0bafe37f897f53a132afb3cd33193540685e3",
+      "byteLength": 15935,
+      "contentHash": "574963d081dc3900024d8b7bb5ddb4a1b3aba0dd0382b8a0345e23e37f59a90f",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -3997,10 +4123,10 @@
         "program",
         "prune",
         "query",
+        "rawSkillText",
         "readBoundedInput",
         "readiness",
-        "rebuild",
-        "refresh"
+        "rebuild"
       ]
     },
     {
@@ -4703,7 +4829,6 @@
         "unchanged",
         "updateProject",
         "updated",
-        "values",
         "writeConfig",
         "writeManifest"
       ]
@@ -4732,6 +4857,7 @@
       "path": "src/commands/internal-context-cli.ts",
       "language": "typescript",
       "references": [
+        "call",
         "canonical",
         "claude",
         "context",
@@ -4844,6 +4970,7 @@
         "bounded",
         "buildEffectiveContext",
         "cache",
+        "call",
         "cannot",
         "chunk",
         "codex",
@@ -4852,7 +4979,6 @@
         "details",
         "doctor",
         "effective",
-        "events",
         "fallbackCwd",
         "filesystem",
         "getPlatform",
@@ -5080,7 +5206,9 @@
       "path": "src/commands/legacy-project-surfaces.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "after",
+        "agents",
         "all",
         "are",
         "cannot",
@@ -5090,6 +5218,7 @@
         "confirmationRequired",
         "contents",
         "context",
+        "expand",
         "generated",
         "generatedHash",
         "hash",
@@ -5115,7 +5244,6 @@
         "template",
         "unchanged",
         "unsafe",
-        "values",
         "writeManifest"
       ]
     },
@@ -5271,6 +5399,7 @@
         "Array",
         "alias",
         "blocks",
+        "call",
         "characters",
         "context",
         "document",
@@ -5642,7 +5771,6 @@
         "does",
         "kind",
         "max",
-        "normalize",
         "options",
         "order",
         "push",
@@ -5656,12 +5784,13 @@
       ]
     },
     {
-      "byteLength": 5308,
-      "contentHash": "72cbfd5397258ea33fba77bf7e43ae747a437e0c0df27b13d1e8f314e6e4accb",
+      "byteLength": 5704,
+      "contentHash": "e774b52b354115f84c2760ee8bae407b5333642a42358e1bbff26a92faca6502",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Error",
+        "SKILL_END_MARKER",
         "SkillCatalogItemV1",
         "SkillCatalogOptions",
         "SkillCatalogResultV1",
@@ -5673,6 +5802,7 @@
         "alias",
         "content",
         "items",
+        "rawSkillText",
         "reportSkill",
         "reportSkillCatalog",
         "reportSkillReference",
@@ -5699,14 +5829,19 @@
         "catalog",
         "configured",
         "discovered",
+        "form",
+        "head",
+        "installed",
         "kind",
         "legacySkillAliases",
+        "marker",
         "note",
         "options",
         "owners",
         "packageVersion",
         "projectSkills",
         "reads",
+        "reference",
         "renderSkill",
         "replacement",
         "requested",
@@ -5716,6 +5851,7 @@
         "spec",
         "stage",
         "suggestSkills",
+        "tail",
         "techniqueSkills",
         "topic",
         "unknownIdError",
@@ -5843,6 +5979,7 @@
         "auditProjectTask",
         "baselineAssessment",
         "bounded",
+        "bytes",
         "cause",
         "completed",
         "createActiveStatus",
@@ -5850,6 +5987,7 @@
         "detailPublicEpic",
         "doctor",
         "duration",
+        "findInitializedProject",
         "findNextEpic",
         "finish",
         "focused",
@@ -5864,7 +6002,6 @@
         "needs",
         "nextTask",
         "optional",
-        "payload",
         "readConfig",
         "readGitContext",
         "readWorkspaceGitStatus",
@@ -5880,7 +6017,6 @@
         "suite",
         "suiteGateProblem",
         "summarizeStatus",
-        "surface",
         "taskContextDrift",
         "unavailable",
         "waived",
@@ -6011,11 +6147,12 @@
       "path": "src/commands/update.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "HARNIX_GITATTRIBUTES_PATH",
         "HARNIX_GITIGNORE_PATH",
         "PROJECT_FACTS_PATH",
         "absent",
-        "after",
+        "agents",
         "catalog",
         "codex",
         "compareCodeUnits",
@@ -6053,7 +6190,6 @@
         "selectGuideSources",
         "selection",
         "sha256",
-        "skipped",
         "template",
         "unchanged",
         "workflowTemplate",
@@ -6252,7 +6388,6 @@
         "inspect",
         "legal",
         "legalCheckpoints",
-        "level",
         "lite",
         "met",
         "mitigation",
@@ -6261,7 +6396,6 @@
         "note",
         "option",
         "passed",
-        "payload",
         "per",
         "pnpm",
         "pointer",
@@ -6278,7 +6412,9 @@
         "resolveProjectRoot",
         "retryOnTaskConflict",
         "selectActions",
-        "set"
+        "set",
+        "severity",
+        "specs"
       ]
     },
     {
@@ -6649,6 +6785,7 @@
         "briefWorkflowEnvelopeSchema",
         "cancelWorkflow",
         "cancellation",
+        "edit",
         "finish",
         "finishWorkflowReport",
         "finishing",
@@ -6681,8 +6818,7 @@
         "set",
         "setCheckWorkflow",
         "setCriterionWorkflow",
-        "setGoalWorkflow",
-        "setPathsWorkflow"
+        "setGoalWorkflow"
       ]
     },
     {
@@ -6795,6 +6931,7 @@
       "path": "src/configurators/antigravity.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "DesiredGlobalManagedFile",
         "HARNIX_GLOBAL_ACTIVATION_DOCUMENT",
         "accepts",
@@ -6851,6 +6988,7 @@
       "path": "src/configurators/claude.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "DesiredGlobalManagedFile",
         "GlobalJsonMemberMatcher",
@@ -6927,6 +7065,7 @@
       "path": "src/configurators/codex.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "Command",
         "DesiredGlobalManagedFile",
@@ -6935,6 +7074,7 @@
         "JsonValue",
         "MarkerSelector",
         "added",
+        "agents",
         "array",
         "block",
         "codex",
@@ -7055,8 +7195,10 @@
       "path": "src/configurators/opencode.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "DesiredGlobalManagedFile",
         "MarkerSelector",
+        "agents",
         "block",
         "claude",
         "fallback",
@@ -7245,7 +7387,6 @@
         "time",
         "timezone",
         "unique",
-        "values",
         "version"
       ]
     },
@@ -7390,7 +7531,6 @@
         "removed",
         "slice",
         "top",
-        "values",
         "writeConfig"
       ]
     },
@@ -7559,7 +7699,6 @@
         "taskId",
         "technologies",
         "unsafe",
-        "values",
         "write"
       ]
     },
@@ -7645,7 +7784,6 @@
         "compareCodeUnits",
         "context",
         "createSourcePathsLoader",
-        "descriptor",
         "does",
         "getPlatform",
         "goal",
@@ -7664,6 +7802,7 @@
         "planning",
         "prefixes",
         "query",
+        "reference",
         "refs",
         "registry",
         "renderLearningBlock",
@@ -7780,7 +7919,6 @@
         "technologies",
         "unavailable",
         "validateContextManifest",
-        "values",
         "version",
         "write"
       ]
@@ -8000,6 +8138,7 @@
         "display",
         "doctor",
         "drifted",
+        "edit",
         "finding",
         "getPlatform",
         "inspect",
@@ -8066,6 +8205,7 @@
         "info",
         "out",
         "push",
+        "reference",
         "runbook",
         "running",
         "severity",
@@ -8217,6 +8357,7 @@
         "catalog",
         "codes",
         "doctor",
+        "edit",
         "finding",
         "invalid",
         "none",
@@ -8326,6 +8467,7 @@
       "path": "src/core/doctor/global-inspect.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "GlobalDoctorPlatform",
         "GlobalTarget",
         "all",
@@ -8372,7 +8514,6 @@
         "subject",
         "surface",
         "template",
-        "updated",
         "used"
       ]
     },
@@ -8723,6 +8864,8 @@
       "path": "src/core/doctor/project-legacy.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "are",
         "codex",
         "context",
@@ -8984,7 +9127,7 @@
       "path": "src/core/doctor/project.ts",
       "language": "typescript",
       "references": [
-        "IDs",
+        "AGENTS",
         "REDACTED",
         "absent",
         "conflict",
@@ -9232,7 +9375,6 @@
         "action",
         "actions",
         "after",
-        "all",
         "allowed",
         "are",
         "bare",
@@ -9242,6 +9384,7 @@
         "cannot",
         "compareCodeUnits",
         "does",
+        "edit",
         "ends",
         "env",
         "form",
@@ -9355,7 +9498,6 @@
         "taskDisplayPath",
         "taskFilePath",
         "title",
-        "values",
         "warning",
         "work"
       ]
@@ -9845,8 +9987,7 @@
         "skills",
         "split",
         "targetStates",
-        "unit",
-        "values"
+        "unit"
       ]
     },
     {
@@ -10164,12 +10305,12 @@
         "GlobalManagedRemover",
         "GlobalManagedSelector",
         "GlobalManagedTransactionError",
-        "JsonValue",
         "applies",
         "applyPlans",
         "applyTransaction",
         "atomicWriteFile",
         "buildPlans",
+        "call",
         "compareCodeUnits",
         "contains",
         "defaultJsonMemberMatcher",
@@ -10271,8 +10412,7 @@
         "pointer",
         "selector",
         "slice",
-        "split",
-        "values"
+        "split"
       ]
     },
     {
@@ -10434,7 +10574,6 @@
         "set",
         "size",
         "unique",
-        "values",
         "write"
       ]
     },
@@ -10497,6 +10636,7 @@
         "defaultJsonMemberMatcher",
         "does",
         "duplicate",
+        "edit",
         "entryLabel",
         "findExistingJsonArray",
         "findOrCreateJsonArray",
@@ -10605,7 +10745,6 @@
         "unchanged",
         "unit",
         "updated",
-        "values",
         "withEol"
       ]
     },
@@ -10899,8 +11038,7 @@
         "pushUnique",
         "readOptionalText",
         "reconciliation",
-        "removed",
-        "values"
+        "removed"
       ]
     },
     {
@@ -11137,8 +11275,7 @@
         "restoreDeleted",
         "slice",
         "split",
-        "stopped",
-        "values"
+        "stopped"
       ]
     },
     {
@@ -11257,7 +11394,6 @@
         "left",
         "log",
         "max",
-        "normalize",
         "order",
         "push",
         "query",
@@ -11761,6 +11897,7 @@
         "action",
         "archived",
         "bounded",
+        "call",
         "capped",
         "capture",
         "compareCodeUnits",
@@ -11780,8 +11917,7 @@
         "statement",
         "stopped",
         "store",
-        "untouched",
-        "values"
+        "untouched"
       ]
     },
     {
@@ -11986,7 +12122,6 @@
         "kind",
         "lower",
         "must",
-        "normalize",
         "order",
         "override",
         "per",
@@ -12059,7 +12194,6 @@
         "left",
         "live",
         "newest",
-        "normalize",
         "normalizeObservation",
         "notes",
         "observation",
@@ -12076,8 +12210,7 @@
         "statement",
         "store",
         "stored",
-        "threshold",
-        "values"
+        "threshold"
       ]
     },
     {
@@ -12304,7 +12437,6 @@
         "form",
         "invalid",
         "learning",
-        "normalize",
         "observation",
         "order",
         "promoted",
@@ -12367,8 +12499,7 @@
         "order",
         "oversized",
         "specPath",
-        "statement",
-        "values"
+        "statement"
       ]
     },
     {
@@ -12490,7 +12621,6 @@
         "sha256",
         "unchanged",
         "updated",
-        "values",
         "write"
       ]
     },
@@ -12514,6 +12644,7 @@
       "path": "src/core/platform/facts.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "actions",
         "are",
         "block",
@@ -12576,6 +12707,7 @@
       "path": "src/core/platform/records.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "ANTIGRAVITY_FACTS",
         "CLAUDE_FACTS",
         "CODEX_FACTS",
@@ -12584,6 +12716,7 @@
         "OPENCODE_FACTS",
         "PlatformRecord",
         "additional",
+        "agents",
         "are",
         "block",
         "branch",
@@ -12618,7 +12751,6 @@
         "rootKey",
         "rules",
         "runs",
-        "skills",
         "steps",
         "subject",
         "surface",
@@ -12669,6 +12801,7 @@
       "path": "src/core/platform/registry.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "PLATFORM_RECORDS",
         "PlatformFact",
         "additional",
@@ -12677,7 +12810,6 @@
         "codex",
         "configured",
         "context",
-        "cursor",
         "diagnostics",
         "duplicate",
         "facts",
@@ -12994,6 +13126,7 @@
         "query",
         "reasons",
         "ref",
+        "reference",
         "refs",
         "rest",
         "score",
@@ -13302,8 +13435,7 @@
         "skip",
         "topic",
         "unit",
-        "unsafe",
-        "values"
+        "unsafe"
       ]
     },
     {
@@ -13381,6 +13513,7 @@
         "packagePath",
         "packageRoots",
         "pnpm",
+        "reference",
         "repoMapRecordLimits",
         "selectNames",
         "sha256",
@@ -13595,12 +13728,11 @@
         "left",
         "limits",
         "must",
-        "normalize",
         "normalizeRepositoryPath",
         "order",
         "posix",
-        "slice",
-        "values"
+        "reference",
+        "slice"
       ]
     },
     {
@@ -14047,6 +14179,7 @@
       "path": "src/core/repo-map/outline.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "assertOutlineOptions",
         "attachSymbolBodies",
         "bin",
@@ -14353,6 +14486,7 @@
         "read",
         "reads",
         "ready",
+        "reference",
         "refused",
         "repoMapRefreshHint",
         "resolve",
@@ -14405,7 +14539,6 @@
         "split",
         "texts",
         "unit",
-        "values",
         "word",
         "words"
       ]
@@ -14506,13 +14639,13 @@
         "push",
         "query",
         "queryWords",
+        "reference",
         "set",
         "slice",
         "symbol",
         "technologies",
         "term",
         "terms",
-        "values",
         "word"
       ]
     },
@@ -14593,7 +14726,6 @@
       "path": "src/core/repo-map/service.ts",
       "language": "typescript",
       "references": [
-        "all",
         "are",
         "attachReferences",
         "cache",
@@ -14629,6 +14761,7 @@
         "readRepoMap",
         "ready",
         "reasons",
+        "reference",
         "refs",
         "refuseBody",
         "resolveTypeTarget",
@@ -15217,6 +15350,7 @@
         "RepoMapQueryResult",
         "RepoMapQuerySignals",
         "WORKSPACE_ROOT_NOT_INITIALIZED",
+        "agents",
         "children",
         "claude",
         "codex",
@@ -15335,6 +15469,7 @@
         "commands",
         "commit",
         "detected",
+        "edit",
         "facts",
         "format",
         "hasTests",
@@ -15355,7 +15490,6 @@
         "technologies",
         "unchanged",
         "updated",
-        "values",
         "warning",
         "write"
       ]
@@ -15424,6 +15558,7 @@
         "order",
         "push",
         "read",
+        "reference",
         "resolveSafeHarnixPath",
         "resolvesInside",
         "safe",
@@ -15513,8 +15648,7 @@
         "safe",
         "slice",
         "stackCatalog",
-        "technologies",
-        "values"
+        "technologies"
       ]
     },
     {
@@ -15636,8 +15770,7 @@
         "selectedLanguages",
         "selection",
         "shared",
-        "technologies",
-        "values"
+        "technologies"
       ]
     },
     {
@@ -15774,6 +15907,7 @@
       "path": "src/core/stack/ignored-directories.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "bin",
         "cache",
         "claude",
@@ -15824,8 +15958,7 @@
         "dropped",
         "language",
         "order",
-        "own",
-        "values"
+        "own"
       ]
     },
     {
@@ -15866,7 +15999,6 @@
         "isDotnetProjectFile",
         "isSolutionFile",
         "mod",
-        "normalize",
         "order",
         "posix",
         "pyproject",
@@ -15906,8 +16038,7 @@
         "compareCodeUnits",
         "dotnet",
         "order",
-        "technologies",
-        "values"
+        "technologies"
       ]
     },
     {
@@ -17718,8 +17849,7 @@
         "quoted",
         "size",
         "slice",
-        "unsafe",
-        "values"
+        "unsafe"
       ]
     },
     {
@@ -17813,8 +17943,8 @@
         "none",
         "own",
         "recordedAt",
+        "reference",
         "retired",
-        "segment",
         "set",
         "shape",
         "split",
@@ -17955,7 +18085,6 @@
         "are",
         "assertBlocker",
         "assertCancellation",
-        "assertExactKeys",
         "assertStatusCheckpointAndCompletion",
         "assertValidationCheckExtras",
         "checkScopes",
@@ -17979,6 +18108,7 @@
         "met",
         "per",
         "push",
+        "reference",
         "replan",
         "runs",
         "severity",
@@ -18055,7 +18185,6 @@
         "selectLatestEvidence",
         "setActiveTask",
         "stable",
-        "surface",
         "taskModes",
         "taskRecordFieldManifest",
         "transition",
@@ -18063,7 +18192,8 @@
         "transitions",
         "unknownFieldsMessage",
         "updateTaskCheckpoint",
-        "validate"
+        "validate",
+        "validateTaskArtifacts"
       ]
     },
     {
@@ -18094,6 +18224,7 @@
         "ahead",
         "behind",
         "completed",
+        "edit",
         "finish",
         "finishing",
         "flag",
@@ -18174,6 +18305,7 @@
         "common",
         "compareCodeUnits",
         "contract",
+        "edit",
         "form",
         "gate",
         "instead",
@@ -18484,6 +18616,7 @@
         "checkId",
         "compareCodeUnits",
         "digest",
+        "edit",
         "hash",
         "kind",
         "order",
@@ -18632,6 +18765,7 @@
         "all",
         "are",
         "brief",
+        "call",
         "cannot",
         "finish",
         "flag",
@@ -18680,6 +18814,7 @@
       "path": "src/core/workflow/artifact-templates.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Check",
         "Command",
         "acceptanceCriteria",
@@ -18836,6 +18971,7 @@
         "contract",
         "currentInstant",
         "digest",
+        "edit",
         "empty",
         "fail",
         "flag",
@@ -18847,8 +18983,7 @@
         "replan",
         "saveWorkflow",
         "unknownIdError",
-        "updatedAt",
-        "values"
+        "updatedAt"
       ]
     },
     {
@@ -18915,6 +19050,7 @@
         "pending",
         "push",
         "rationale",
+        "reference",
         "reported",
         "residualRisks",
         "resolve",
@@ -18922,8 +19058,7 @@
         "risks",
         "severity",
         "specs",
-        "validate",
-        "values"
+        "validate"
       ]
     },
     {
@@ -19026,6 +19161,7 @@
         "assertBatchReferences",
         "currentInstant",
         "decisions",
+        "edit",
         "laterTimestamp",
         "noActiveTaskError",
         "planning",
@@ -19072,6 +19208,7 @@
         "actionFlagName",
         "actions",
         "behind",
+        "call",
         "clock",
         "compareCodeUnits",
         "evidenceId",
@@ -19203,6 +19340,7 @@
         "contract",
         "definition",
         "described",
+        "edit",
         "included",
         "inputDigest",
         "locked",
@@ -19271,9 +19409,11 @@
       "language": "typescript",
       "references": [
         "CheckEdit",
+        "call",
         "cmd",
         "complete",
         "criterionIds",
+        "edit",
         "focused",
         "glob",
         "instead",
@@ -19381,7 +19521,6 @@
         "slice",
         "terminal",
         "truncated",
-        "values",
         "write"
       ]
     },
@@ -19934,8 +20073,7 @@
         "top",
         "unknownFieldsMessage",
         "validateContextManifest",
-        "validateTask",
-        "values"
+        "validateTask"
       ]
     },
     {
@@ -20006,6 +20144,7 @@
       "language": "typescript",
       "references": [
         "are",
+        "call",
         "goal",
         "isMissingPathError",
         "loadTask",
@@ -20101,6 +20240,7 @@
       "references": [
         "WorkflowSaveEnvelope",
         "after",
+        "edit",
         "epicMembers",
         "epics",
         "goal",
@@ -20379,8 +20519,8 @@
       ]
     },
     {
-      "byteLength": 2915,
-      "contentHash": "f15c2398211e34bd041cb7210f1020f624cacca52134779759233fb1d2386cba",
+      "byteLength": 3303,
+      "contentHash": "f69e997c48911f6b05ede3a9e4750f3fee1ee272082f89fe565868abfa13c2d8",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -20392,10 +20532,12 @@
         "exerciseAdvisories",
         "exerciseChecks",
         "fold",
+        "hasExerciseCheck",
         "idSegments",
         "isExerciseCheck",
         "isObservableCriterion",
         "surface",
+        "surfacePaths",
         "uncovered"
       ],
       "importTargets": [
@@ -20419,10 +20561,10 @@
         "field",
         "folded",
         "lower",
-        "normalize",
         "page",
         "proven",
         "push",
+        "relevant",
         "running",
         "runs",
         "segment",
@@ -20508,6 +20650,7 @@
         "commit",
         "commits",
         "coveredFiles",
+        "edit",
         "finish",
         "ignored",
         "none",
@@ -20661,6 +20804,7 @@
       "references": [
         "all",
         "are",
+        "call",
         "issue",
         "own",
         "problem",
@@ -20717,6 +20861,7 @@
         "defaultGitRunner",
         "dirty",
         "does",
+        "edit",
         "expandBraces",
         "format",
         "formatted",
@@ -20730,6 +20875,7 @@
         "optional",
         "planning",
         "ready",
+        "reference",
         "relevant",
         "relevantPatterns",
         "scan",
@@ -20836,7 +20982,7 @@
         "cancelWorkflowTask",
         "contextSelectionInput",
         "continueWorkflowTask",
-        "evidenceSupportsScope"
+        "edit"
       ]
     },
     {
@@ -20943,6 +21089,7 @@
         "compareCodeUnits",
         "dependency",
         "does",
+        "edit",
         "isDirectory",
         "layout",
         "lock",
@@ -21021,6 +21168,7 @@
         "absent",
         "all",
         "asciiFold",
+        "call",
         "clock",
         "currentInstant",
         "dry",
@@ -21080,7 +21228,6 @@
         "included",
         "issue",
         "must",
-        "normalize",
         "plain",
         "slice",
         "slug",
@@ -21406,6 +21553,7 @@
       "language": "typescript",
       "references": [
         "ContextDrift",
+        "agents",
         "context",
         "contextDrift",
         "instead",
@@ -21560,6 +21708,7 @@
         "applies",
         "array",
         "assertExactFields",
+        "call",
         "cancelled",
         "compareCodeUnits",
         "completed",
@@ -21577,8 +21726,7 @@
         "resolveSafeHarnixPath",
         "rule",
         "saveWorkflow",
-        "set",
-        "values"
+        "set"
       ]
     },
     {
@@ -21641,8 +21789,7 @@
         "semanticJsonEqual",
         "slice",
         "unchanged",
-        "updatedAt",
-        "values"
+        "updatedAt"
       ]
     },
     {
@@ -21750,6 +21897,7 @@
         "compareCodeUnits",
         "contract",
         "criterionId",
+        "edit",
         "fail",
         "instead",
         "left",
@@ -21770,7 +21918,6 @@
         "replaced",
         "replacement",
         "replan",
-        "revised",
         "risks",
         "runs",
         "semanticJsonEqual",
@@ -21843,7 +21990,6 @@
         "split",
         "truncated",
         "unquoted",
-        "values",
         "where",
         "word"
       ]
@@ -21874,6 +22020,7 @@
       "language": "typescript",
       "references": [
         "does",
+        "edit",
         "gate",
         "location",
         "missingCriteriaInPlan",
@@ -21978,7 +22125,6 @@
       "path": "src/core/workflow/plan-edit.ts",
       "language": "typescript",
       "references": [
-        "after",
         "applies",
         "are",
         "assertBreakerNotBypassed",
@@ -21987,6 +22133,7 @@
         "compareCodeUnits",
         "contract",
         "currentInstant",
+        "edit",
         "emptyInputs",
         "flagIssueError",
         "focused",
@@ -22073,6 +22220,7 @@
         "currentInstant",
         "decision",
         "does",
+        "edit",
         "laterTimestamp",
         "left",
         "note",
@@ -22274,6 +22422,7 @@
       "references": [
         "FACTS_HINT",
         "TECHNIQUE_HINT",
+        "agents",
         "baselineHint",
         "branch",
         "cannot",
@@ -22318,8 +22467,7 @@
         "suggested",
         "suite",
         "taskContextDrift",
-        "template",
-        "time"
+        "template"
       ]
     },
     {
@@ -22456,7 +22604,6 @@
         "focused",
         "mitigation",
         "none",
-        "normalize",
         "prd",
         "problem",
         "prose",
@@ -22514,6 +22661,7 @@
         "prd",
         "preserved",
         "ready",
+        "reference",
         "runs",
         "slice",
         "slug",
@@ -22746,6 +22894,7 @@
         "criterionIds",
         "currentInstant",
         "duplicate",
+        "edit",
         "needs",
         "options",
         "other",
@@ -22813,6 +22962,7 @@
         "compareCodeUnits",
         "criterionIds",
         "currentInstant",
+        "edit",
         "equivalentCommand",
         "left",
         "must",
@@ -23005,8 +23155,8 @@
       ]
     },
     {
-      "byteLength": 9061,
-      "contentHash": "6c2833fdc2c76ec39c4c5904bccf1a292969c6973fe49f1b902b1bd667ce2bc7",
+      "byteLength": 9196,
+      "contentHash": "ecc78492ce1520690ccf9d148ae34eff4001cce48bcb431da3413cdedceefddb",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -23049,6 +23199,7 @@
         "./evidence-flags.js",
         "./output-redaction.js",
         "./retry-guard.js",
+        "./skill-hints.js",
         "src/core/tasks/check-cwd.js",
         "src/core/tasks/read-tracker.js",
         "src/core/tasks/task.js",
@@ -23065,6 +23216,7 @@
       "language": "typescript",
       "references": [
         "Check",
+        "FAILED_CHECK_HINT",
         "appendEvidenceFlagsWorkflow",
         "argv",
         "assertRetryAllowed",
@@ -23075,11 +23227,10 @@
         "computeInputDigest",
         "dependencies",
         "describeCommand",
-        "digest",
         "duration",
-        "evidenceId",
         "fail",
         "finish",
+        "hints",
         "ignored",
         "launcherFailure",
         "log",
@@ -23463,8 +23614,10 @@
         "applies",
         "are",
         "artifact",
+        "call",
         "currentInstant",
         "document",
+        "edit",
         "empty",
         "laterTimestamp",
         "location",
@@ -23525,10 +23678,10 @@
         "advice",
         "bare",
         "baselineHint",
-        "block",
         "blockerKeys",
         "briefFlagNames",
         "built",
+        "call",
         "cancellation",
         "cannot",
         "captured",
@@ -23755,6 +23908,7 @@
         "contract",
         "currentInstant",
         "does",
+        "edit",
         "empty",
         "evidenceIds",
         "laterTimestamp",
@@ -23845,6 +23999,53 @@
         "threshold",
         "title",
         "work"
+      ]
+    },
+    {
+      "byteLength": 1782,
+      "contentHash": "89d639d139ab097ee3f2d97d90ac5965e7cfb4b582ed279210e5b9aba7ab3bc6",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "FAILED_CHECK_HINT",
+        "finishingSkillHints",
+        "implementingSkillHints",
+        "readySkillHints",
+        "surface"
+      ],
+      "importTargets": [
+        "./exercise-advisory.js",
+        "src/core/tasks/task.js",
+        "type"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/workflow/skill-hints.ts",
+      "language": "typescript",
+      "references": [
+        "after",
+        "are",
+        "decision",
+        "edit",
+        "exercise",
+        "finish",
+        "finishing",
+        "fixed",
+        "hasExerciseCheck",
+        "instead",
+        "load",
+        "mode",
+        "printed",
+        "proven",
+        "read",
+        "ready",
+        "reference",
+        "running",
+        "slice",
+        "surfacePaths",
+        "time",
+        "touch",
+        "where"
       ]
     },
     {
@@ -24113,6 +24314,7 @@
       "path": "src/core/workflow/support.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "blocks",
         "bounded",
         "cancelWorkflowTask",
@@ -24186,6 +24388,7 @@
         "cannot",
         "cause",
         "completed",
+        "edit",
         "inside",
         "instead",
         "isMissingPathError",
@@ -24295,13 +24498,12 @@
         "replan",
         "set",
         "slice",
-        "values",
         "word"
       ]
     },
     {
-      "byteLength": 1225,
-      "contentHash": "7c9aa7ba7c2a6b6f473168558545eb8b3ada882785b0f0c232e8028fc80f5cce",
+      "byteLength": 1462,
+      "contentHash": "76c095f8d54abe06d4539eefdbb4d6aef0aa65e169a0b8d817b9942efcf04e73",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -24311,6 +24513,7 @@
         "./evidence-mode-advisory.js",
         "./git-advisories.js",
         "./secret-scan-changes.js",
+        "./skill-hints.js",
         "src/core/tasks/task.js",
         "type"
       ],
@@ -24324,10 +24527,14 @@
         "earlyEditAdvisories",
         "evidenceModeAdvisories",
         "finishing",
+        "finishingSkillHints",
+        "hints",
+        "implementingSkillHints",
         "mode",
         "notice",
         "partial",
         "ready",
+        "readySkillHints",
         "risk",
         "scan",
         "staleDraftAdvisories",
@@ -24482,6 +24689,7 @@
       "language": "typescript",
       "references": [
         "acquireHarnixFileLock",
+        "call",
         "cannot",
         "finish",
         "ignored",
@@ -24663,7 +24871,6 @@
         "topic",
         "topics",
         "validateStackCatalog",
-        "values",
         "visited",
         "visiting"
       ]
@@ -25457,7 +25664,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "cb557b022fb3c69db4d7fff7e88706605a2d347c413c754b4b670032cef948d6",
+      "contentHash": "e771e007a355be87e05479950fe02d6c1a1b42c2f8ff582e766862e44ddaa8b2",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -25528,7 +25735,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "07cec73b40cc96ecbff2305f85fb209dea5bd235647ebe96b9d99b8444633485",
+      "contentHash": "05e2a057741c9b0af62fef47017bbb58f58f6fd39bf18be6c0edecd8aa005029",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -25566,18 +25773,18 @@
       "path": "src/skills/harnix-bugfix-preserve/references/invariant-debugging.md"
     },
     {
-      "byteLength": 4825,
-      "contentHash": "40f64e391558ec04e02bfa7efbfbb7dfa2690ff75aba465f6ad5f8b22caaa863",
+      "byteLength": 4792,
+      "contentHash": "be03d7dec57cee5ce538d284b37148b7d958af67c3127012c6ade0f736950160",
       "extension": "md",
       "headings": [
         "Capture",
         "Contained recovery",
         "Debug with evidence",
         "Find the root cause",
+        "Load map",
         "Persist and exit",
         "Scope gate",
-        "Start",
-        "Technique skills"
+        "Start"
       ],
       "identifiers": [
         "authority",
@@ -25628,7 +25835,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "66451b6b37180747a8b05b4ce4abcdfd471dd87640b5714600268837ac58e3ae",
+      "contentHash": "d6b0869ec94ac19280f6fb6911c1201f7e9d71dc693aeb8e22d1d5afc0dc5465",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -25783,7 +25990,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "f34439902ec98e3ad09cbef3e0ce15ac61867b4c6b0147398e0625f7ef819363",
+      "contentHash": "66f0388e4ccdcc90aa4270504e6dd979301d932e906e2443d8c8a1a7ad6c5f1d",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -25827,23 +26034,24 @@
       "path": "src/skills/harnix-flaky-test/references/concurrency-isolation.md"
     },
     {
-      "byteLength": 7424,
-      "contentHash": "eb10d355d8a5711e240ff73e12ccbdb672974580059dc05c2c1ad155568ba4bc",
+      "byteLength": 7443,
+      "contentHash": "23d332ce3e56f1a5364d5b98fbd256b0e4186699f13d2735dcf56ee1895a728d",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
         "Exit",
         "Feedback and stop conditions",
         "Implement with evidence",
+        "Load map",
         "RED, GREEN, REFACTOR per behavior",
         "Release preparation",
         "Review the plan",
         "Start",
-        "Technique skills & Active triggers",
         "Track progress"
       ],
       "identifiers": [
         "exists",
+        "finding",
         "product",
         "why"
       ],
@@ -25853,8 +26061,8 @@
       "path": "src/skills/harnix-implement/SKILL.md"
     },
     {
-      "byteLength": 1672,
-      "contentHash": "c4eba8081157014508e0aef9d89b82a795dfc5eb1d9642e767b64a7d4fff06a1",
+      "byteLength": 2079,
+      "contentHash": "c62786e40d23e7674f7646a4869633741483ebb450d9fa7871dc4b9278a849d4",
       "extension": "md",
       "headings": [
         "1. Respect local conventions",
@@ -25951,7 +26159,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "b1d1bab63e1c61cf695f295b4e461b67c805578ff335184be629994ad02c1694",
+      "contentHash": "84d8b38a205c0753866791cd5b15cba6d80df4e5b93bab1ad0f1ff3ed982857a",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -25993,13 +26201,14 @@
       "path": "src/skills/harnix-migration-safety/references/zero-downtime-evolution.md"
     },
     {
-      "byteLength": 6375,
-      "contentHash": "69d466286d8826c2c527ab85a1c6d75044ba42efe0a247de6204590c92105d6d",
+      "byteLength": 6401,
+      "contentHash": "db537c5ac821daa24d924650e77c108eb162bc8eaf2177a316ccb94fc3b68d94",
       "extension": "md",
       "headings": [
         "Build the task",
         "Choose Lite or Full",
         "Explore before asking",
+        "Load map",
         "Plan a Harnix task",
         "Ready",
         "Start"
@@ -26188,7 +26397,7 @@
     },
     {
       "byteLength": 4089,
-      "contentHash": "3dda9941f8f41b4e69848134ed1f6acd9bd0c28cf69cdc3105f52b74905c3f42",
+      "contentHash": "afb3a505c970d62ed60ed9b96ffa2b9f68a638d44fcca12849578e392b78773a",
       "extension": "md",
       "headings": [
         "Decide",
@@ -26243,19 +26452,19 @@
       "path": "src/skills/harnix-research/references/source-verification.md"
     },
     {
-      "byteLength": 4525,
-      "contentHash": "101e54366a8cf686a207fc8f2fe7084edb4e296c13c2780130532d4d8dc57294",
+      "byteLength": 4492,
+      "contentHash": "60acc007dab2dbf7d7825208283bc7125e7bddf2ec165677a0188c2fb539bb08",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
         "2. Standards axis (Patterns and baseline health)",
         "Exit",
         "Feedback on a review",
+        "Load map",
         "Report",
         "Review",
         "Review code (read-only)",
-        "Scope",
-        "Technique skills"
+        "Scope"
       ],
       "identifiers": [
         "behavior"
@@ -26300,17 +26509,19 @@
       "path": "src/skills/harnix-review/references/finding-triage.md"
     },
     {
-      "byteLength": 2953,
-      "contentHash": "3c3fe953c7796fa133db320b57665fa68775b25602d74c4e5efc56673a926ff4",
+      "byteLength": 3501,
+      "contentHash": "0e4809b58d64620d5381f0d6edc15de56a15b7be4d64684d90a34f1b289f415a",
       "extension": "md",
       "headings": [
         "After the reports",
         "Brief template",
+        "Cost",
         "Lens blocks",
         "Multi-lens review"
       ],
       "identifiers": [
         "behavior",
+        "round",
         "semantics"
       ],
       "importTargets": [],
@@ -26320,7 +26531,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "76ea3444a069486d783a3ba6d8edc26105d8eef473209d15b9da0abced389336",
+      "contentHash": "553832bc8f8c73564da8555aee4594230985e961c250d1542233be212ad88e62",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -26362,7 +26573,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "4f9b79839fea282bb5198c5798511f99de3fcb1a4e56ec1d217c98534fc236bb",
+      "contentHash": "3fd096dabb934ebbc8362cb714fa4d497f32f2c30301b1c1b539260ad2cdb7bd",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -26400,7 +26611,7 @@
     },
     {
       "byteLength": 3791,
-      "contentHash": "eb32ccc92dca2c743deafcae0fe383423439f4ebbc3e4814f527a245dfaa76df",
+      "contentHash": "9d90aa3e66a76c610aacc6ee4fb7b7e56143ca696099824af9ed8c7bc7463cb9",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -26434,16 +26645,16 @@
       "path": "src/skills/harnix-verification-gap/references/verification-blindspots.md"
     },
     {
-      "byteLength": 6975,
-      "contentHash": "aebd0da39c1494ee1da019ba6d9c79ab95e456f63d5f46c82b4fa486885c39b3",
+      "byteLength": 7097,
+      "contentHash": "321838bed04004a487e48973e4bfcc370ef445aa9f55cd0837f276b14c03d3b4",
       "extension": "md",
       "headings": [
         "Finish",
+        "Load map",
         "Record",
         "Stage 1: compliance",
         "Stage 2: quality and security",
         "Start",
-        "Technique skills",
         "Verify and finish Harnix work",
         "Workflow detail"
       ],
@@ -26699,6 +26910,7 @@
         "invalid",
         "must",
         "preserve",
+        "reference",
         "runbook",
         "skills",
         "spec",
@@ -26709,8 +26921,8 @@
       ]
     },
     {
-      "byteLength": 6163,
-      "contentHash": "ca0408372b64f509e83aa33cf8c8cc8183a8d89a1ae55bd03425b860062bcc49",
+      "byteLength": 6264,
+      "contentHash": "02333013ac623220f283e187ee47bb512961c1a5e9c63989bec3ae3eca64c483",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -26731,11 +26943,11 @@
         "branch",
         "brief",
         "budgets",
-        "clock",
         "cmd",
-        "commit",
         "comparison",
         "contract",
+        "edit",
+        "ends",
         "exact",
         "finish",
         "form",
@@ -26756,6 +26968,7 @@
         "prune",
         "push",
         "query",
+        "reference",
         "refs",
         "rules",
         "runs",
@@ -26764,7 +26977,6 @@
         "spans",
         "stage",
         "suite",
-        "surface",
         "tail",
         "transition",
         "unchanged",
@@ -26854,6 +27066,7 @@
         "are",
         "bare",
         "cache",
+        "edit",
         "eol",
         "epics",
         "folder",
@@ -26943,6 +27156,7 @@
         "own",
         "plus",
         "read",
+        "reference",
         "scripts",
         "skills",
         "surface",
@@ -26996,6 +27210,7 @@
         "catalog",
         "gate",
         "legacySkillAliases",
+        "reference",
         "renderSkill",
         "skills",
         "techniqueSkills",
@@ -27210,10 +27425,10 @@
         "bare",
         "built",
         "byte",
+        "call",
         "cannot",
         "children",
         "chunk",
-        "chunks",
         "close",
         "cmd",
         "completed",
@@ -27307,7 +27522,6 @@
         "persisted",
         "time",
         "timezone",
-        "values",
         "variable"
       ]
     },
@@ -27614,6 +27828,7 @@
       "path": "src/utils/fs-access.ts",
       "language": "typescript",
       "references": [
+        "call",
         "filesystem",
         "modules",
         "reads"
@@ -27663,6 +27878,7 @@
         "bare",
         "bounded",
         "cached",
+        "call",
         "context",
         "could",
         "count",
@@ -27957,7 +28173,6 @@
         "set",
         "size",
         "unavailable",
-        "values",
         "workspacePaths"
       ]
     },
@@ -28226,8 +28441,8 @@
       ]
     },
     {
-      "byteLength": 11039,
-      "contentHash": "a5d8652ba368b88bb3e4e612b4ffe9409eb558a16c8bc89e8a28a14d3f00fed1",
+      "byteLength": 11776,
+      "contentHash": "ed6642a599ed68649ec1147f0bc4fa310b435a1966729a03e14d5dcbe25fa33b",
       "extension": "md",
       "headings": [
         "Imports and coverage",
@@ -28292,6 +28507,7 @@
         "bad",
         "bucket",
         "buildEpic",
+        "call",
         "commands",
         "days",
         "developer",
@@ -28377,6 +28593,7 @@
         "audit",
         "buildEvidence",
         "buildGatedTask",
+        "call",
         "checkId",
         "commands",
         "computeInputDigest",
@@ -28560,12 +28777,12 @@
       "language": "typescript",
       "references": [
         "Array",
-        "activeTask",
         "after",
         "all",
         "argv",
         "bounded",
         "buildGatedTask",
+        "call",
         "changesTruncated",
         "codex",
         "contentHash",
@@ -28591,6 +28808,7 @@
         "push",
         "reasonCodes",
         "reasons",
+        "reference",
         "saveContextManifest",
         "saveTask",
         "selectedTruncated",
@@ -28602,7 +28820,6 @@
         "stdout",
         "taskId",
         "taskMonth",
-        "title",
         "unavailable",
         "visible",
         "walk",
@@ -28659,6 +28876,7 @@
       "path": "test/integration/commands/doctor.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "IDs",
         "LEGACY_TIMESTAMP",
         "REDACTED",
@@ -28668,7 +28886,6 @@
         "cancelTask",
         "cancelled",
         "categories",
-        "checkId",
         "completed",
         "confidence",
         "conflict",
@@ -28763,6 +28980,7 @@
         "brief",
         "buildEpic",
         "buildTaskV3",
+        "call",
         "commands",
         "dependent",
         "details",
@@ -28832,6 +29050,8 @@
       "path": "test/integration/commands/global-doctor.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "all",
         "claude",
         "codex",
@@ -28902,6 +29122,7 @@
       "path": "test/integration/commands/init.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Core",
         "Detected",
         "added",
@@ -29017,6 +29238,7 @@
         "buildTaskV3",
         "built",
         "bulk",
+        "call",
         "cannot",
         "characters",
         "clock",
@@ -29029,7 +29251,6 @@
         "effective",
         "exitCode",
         "initializeProject",
-        "invalid",
         "listing",
         "out",
         "outside",
@@ -29165,6 +29386,7 @@
         "action",
         "app",
         "buildGatedTask",
+        "call",
         "commands",
         "developer",
         "digest",
@@ -29266,6 +29488,7 @@
         "app",
         "argv",
         "cache",
+        "call",
         "createProgram",
         "declaration",
         "dep",
@@ -29284,12 +29507,12 @@
         "isDirectory",
         "isFile",
         "language",
-        "order",
         "process",
         "program",
         "push",
         "query",
         "ready",
+        "reference",
         "refresh",
         "refreshed",
         "refs",
@@ -29302,7 +29525,6 @@
         "store",
         "symbols",
         "tests",
-        "truncated",
         "unit",
         "via",
         "walk",
@@ -29416,6 +29638,7 @@
         "app",
         "buildEpic",
         "buildGatedTask",
+        "call",
         "cannot",
         "captured",
         "completed",
@@ -29457,13 +29680,12 @@
         "updatedAt",
         "upsertEpic",
         "waived",
-        "walk",
         "write"
       ]
     },
     {
-      "byteLength": 9336,
-      "contentHash": "59022e58fdf6ca13bce40f8e3addd63ab6a53472ad315b127eb9b58a8167d623",
+      "byteLength": 10318,
+      "contentHash": "6df1ecbd29ee539cfe6b080f9f7cb34a0b67458fa43cd60970726e40de7fdc42",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -29509,20 +29731,26 @@
       "path": "test/integration/commands/skills.test.ts",
       "language": "typescript",
       "references": [
+        "SKILL_END_MARKER",
         "WorkflowStageOwner",
         "all",
+        "call",
+        "canonical",
         "catalog",
         "commands",
         "commit",
         "decision",
         "disclosure",
         "dotnet",
+        "ends",
         "exercise",
         "extra",
         "finding",
         "finish",
         "flag",
+        "form",
         "kind",
+        "marker",
         "note",
         "notes",
         "out",
@@ -29534,6 +29762,7 @@
         "projectSkills",
         "read",
         "ready",
+        "reference",
         "renderSkill",
         "replan",
         "reportSkill",
@@ -29620,6 +29849,7 @@
         "buildLegacyEvidence",
         "buildLegacyV2GatedTask",
         "buildTaskV1",
+        "call",
         "cannot",
         "child",
         "complete",
@@ -29632,7 +29862,6 @@
         "focused",
         "gate",
         "generated",
-        "goal",
         "initializeProject",
         "lite",
         "met",
@@ -29715,6 +29944,7 @@
         "attention",
         "bad",
         "buildLegacyGatedTask",
+        "call",
         "commands",
         "developer",
         "errors",
@@ -29780,6 +30010,8 @@
       "path": "test/integration/commands/uninstall.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "commands",
         "confirmationRequired",
         "developer",
@@ -29947,6 +30179,7 @@
       "language": "typescript",
       "references": [
         "brief",
+        "call",
         "cmd",
         "commands",
         "commit",
@@ -30157,8 +30390,8 @@
         "nextStage",
         "optional",
         "out",
+        "overrides",
         "passed",
-        "payload",
         "pnpm",
         "preflight",
         "process",
@@ -30295,7 +30528,6 @@
         "BOM",
         "TextDecoder",
         "accepts",
-        "argv",
         "assertCommandShape",
         "assertFlagGroups",
         "buildCheck",
@@ -30304,6 +30536,7 @@
         "captured",
         "common",
         "completed",
+        "edit",
         "finish",
         "finishing",
         "focused",
@@ -30413,6 +30646,7 @@
         "cannot",
         "completed",
         "does",
+        "edit",
         "fail",
         "finish",
         "finishing",
@@ -30427,7 +30661,6 @@
         "logPath",
         "note",
         "out",
-        "payload",
         "per",
         "pnpm",
         "pointer",
@@ -30557,6 +30790,7 @@
         "args",
         "attempted",
         "brief",
+        "call",
         "codes",
         "codex",
         "commands",
@@ -30633,9 +30867,11 @@
       "path": "test/integration/scenarios/cli-lifecycle.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "accepts",
         "available",
+        "call",
         "claude",
         "codex",
         "commands",
@@ -30705,6 +30941,7 @@
         "argv",
         "bad",
         "brief",
+        "call",
         "cannot",
         "captured",
         "checkId",
@@ -30776,6 +31013,7 @@
       "references": [
         "activeTask",
         "buildGatedTask",
+        "call",
         "cancelled",
         "clock",
         "codex",
@@ -30936,6 +31174,7 @@
       "references": [
         "Array",
         "are",
+        "call",
         "clean",
         "codex",
         "commands",
@@ -31074,6 +31313,8 @@
       "path": "test/integration/scenarios/doctor-legacy-surfaces.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "are",
         "begin",
         "codex",
@@ -31148,6 +31389,7 @@
         "brief",
         "buildEpic",
         "buildTaskV3",
+        "call",
         "cannot",
         "capture",
         "commands",
@@ -31252,11 +31494,13 @@
       "path": "test/integration/scenarios/global-lifecycle.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "CODEX_GLOBAL_HOOK_SELECTOR",
         "KIRO_GLOBAL_CONTEXT_HOOK",
         "action",
         "after",
+        "agents",
         "begin",
         "behind",
         "canonicalJson",
@@ -31265,17 +31509,16 @@
         "codexGlobalContextHookGroup",
         "commands",
         "compareCodeUnits",
-        "configPath",
         "context",
         "discovered",
         "drifted",
+        "edit",
         "generated",
         "generatedHash",
         "hook",
         "hooks",
         "inside",
         "installed",
-        "kind",
         "kiro",
         "left",
         "legacy",
@@ -31291,7 +31534,6 @@
         "resolveUserPlatformRoots",
         "restoreDeleted",
         "restored",
-        "rule",
         "rules",
         "selector",
         "setup",
@@ -31392,6 +31634,7 @@
       "path": "test/integration/scenarios/global-uninstall-residue.test.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "behind",
         "claude",
         "codex",
@@ -31439,6 +31682,8 @@
       "path": "test/integration/scenarios/project-state-safety.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "codex",
         "commands",
         "createConfig",
@@ -31777,6 +32022,7 @@
       "language": "typescript",
       "references": [
         "args",
+        "call",
         "commands",
         "developer",
         "does",
@@ -31831,6 +32077,7 @@
       "references": [
         "Array",
         "args",
+        "call",
         "commands",
         "developer",
         "initializeProject",
@@ -31872,6 +32119,7 @@
       "references": [
         "Array",
         "cache",
+        "call",
         "commands",
         "developer",
         "initializeProject",
@@ -32035,6 +32283,7 @@
         "activeTask",
         "args",
         "buildTaskV3",
+        "call",
         "commands",
         "developer",
         "exitCode",
@@ -32094,6 +32343,7 @@
         "args",
         "behind",
         "branch",
+        "call",
         "clean",
         "clone",
         "commit",
@@ -32151,6 +32401,7 @@
       "references": [
         "added",
         "args",
+        "call",
         "commands",
         "configPath",
         "developer",
@@ -32629,8 +32880,10 @@
       "path": "test/platform/codex-global.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "CODEX_GLOBAL_AGENTS_SELECTOR",
         "CODEX_GLOBAL_HOOK_SELECTOR",
+        "agents",
         "begin",
         "block",
         "byte",
@@ -32699,6 +32952,7 @@
       "path": "test/platform/cursor-global.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "after",
         "are",
         "bytes",
@@ -32771,6 +33025,7 @@
       "path": "test/platform/global-adapters.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "ANTIGRAVITY_GLOBAL_CONTEXT_HOOK",
         "ANTIGRAVITY_GLOBAL_CONTEXT_HOOK_COMMAND",
         "ANTIGRAVITY_GLOBAL_PLUGIN_MANIFEST",
@@ -32848,7 +33103,9 @@
       "path": "test/platform/global-managed-merge.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
+        "agents",
         "array",
         "begin",
         "block",
@@ -32966,7 +33223,9 @@
       "path": "test/platform/global-managed-transactions.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "GlobalManagedTransactionError",
+        "agents",
         "all",
         "atomicWriteFile",
         "begin",
@@ -33053,6 +33312,7 @@
         "own",
         "preserved",
         "reconcileGlobalManagedFiles",
+        "reference",
         "release",
         "releaseGlobalLocks",
         "removes",
@@ -33107,7 +33367,9 @@
       "path": "test/platform/opencode-global.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "after",
+        "agents",
         "begin",
         "block",
         "bytes",
@@ -33325,6 +33587,8 @@
       "path": "test/platform/setup-lifecycle.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "all",
         "begin",
         "claude",
@@ -33387,6 +33651,7 @@
       "language": "typescript",
       "references": [
         "after",
+        "agents",
         "all",
         "begin",
         "boundary",
@@ -33621,6 +33886,7 @@
         "after",
         "byte",
         "bytes",
+        "call",
         "child",
         "children",
         "chunks",
@@ -33675,8 +33941,10 @@
       "path": "test/safety/release-scanner-platforms.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "accepts",
+        "agents",
         "all",
         "assertExpectedGlobalSurfaces",
         "assertSetupExitContract",
@@ -33784,6 +34052,7 @@
         "max",
         "p95",
         "pnpm",
+        "reference",
         "registry",
         "release",
         "resolution",
@@ -33797,7 +34066,6 @@
         "split",
         "stdout",
         "style",
-        "surface",
         "unexpected",
         "unsafe",
         "url",
@@ -33831,6 +34099,7 @@
       "path": "test/safety/user-global-paths.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "UnsafeUserPathError",
         "claude",
         "contains",
@@ -34157,6 +34426,7 @@
         "buildTaskV1",
         "buildTaskV2",
         "buildTaskV3",
+        "call",
         "codex",
         "completed",
         "contract",
@@ -34185,7 +34455,6 @@
         "push",
         "reads",
         "recordedAt",
-        "reported",
         "retired",
         "stdout",
         "untouched",
@@ -34466,6 +34735,7 @@
         "process",
         "program",
         "reads",
+        "reference",
         "skills",
         "spec",
         "split",
@@ -34760,7 +35030,6 @@
       "language": "typescript",
       "references": [
         "plus",
-        "values",
         "workflowSkills",
         "workflowTemplate"
       ]
@@ -34828,6 +35097,7 @@
         "predicate",
         "provenance",
         "push",
+        "reference",
         "rule",
         "stackCatalog",
         "technologies",
@@ -34890,8 +35160,7 @@
         "technologies",
         "unique",
         "unit",
-        "validateStackCatalog",
-        "values"
+        "validateStackCatalog"
       ]
     },
     {
@@ -34958,6 +35227,7 @@
         "contains",
         "days",
         "defaultDeveloperId",
+        "developer",
         "dotnet",
         "events",
         "exact",
@@ -34990,7 +35260,6 @@
         "refresh",
         "refs",
         "runs",
-        "segment",
         "set",
         "tests",
         "validateRepoMapOptions",
@@ -35204,9 +35473,11 @@
       "path": "test/unit/commands/global-uninstall.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "UserPlatformRoots",
         "acquired",
         "after",
+        "agents",
         "antigravityCli",
         "antigravityDesktop",
         "begin",
@@ -35282,6 +35553,7 @@
       "references": [
         "absent",
         "cache",
+        "call",
         "claude",
         "codex",
         "commands",
@@ -35348,6 +35620,7 @@
         "acceptanceCriteria",
         "buildTaskV1",
         "cache",
+        "call",
         "codex",
         "commands",
         "context",
@@ -35408,6 +35681,8 @@
       "path": "test/unit/commands/legacy-project-surfaces.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "canonical",
         "cleanupLegacyProjectSurfaces",
         "codex",
@@ -35828,6 +36103,7 @@
         "decisions",
         "done",
         "duplicate",
+        "edit",
         "handlers",
         "initializeUtcProject",
         "loadPersistedTask",
@@ -36240,7 +36516,6 @@
         "timezone",
         "unchanged",
         "validateConfig",
-        "values",
         "write",
         "writeConfig",
         "written"
@@ -36388,6 +36663,7 @@
       "path": "test/unit/core/context/context.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "ContextSelectionInput",
         "IGNORE",
@@ -36418,10 +36694,9 @@
         "linked",
         "loadContextManifest",
         "loadContextSelectionSnapshot",
-        "nested",
-        "other",
         "oversized",
         "rankContext",
+        "reference",
         "resolvePath",
         "safe",
         "saveContextManifest",
@@ -36526,12 +36801,12 @@
         "pointer",
         "printed",
         "promoted",
+        "reference",
         "refs",
         "renderLearnedBlock",
         "rules",
         "seed",
         "stage",
-        "updatedAt",
         "workspace",
         "writeJournalFile"
       ]
@@ -36814,6 +37089,7 @@
         "inspectExerciseRunbook",
         "level",
         "packageJson",
+        "reference",
         "runbook",
         "scripts",
         "severity",
@@ -37011,12 +37287,15 @@
       "path": "test/unit/core/doctor/global-inspect.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "DoctorTarget",
         "acquireHarnixFileLock",
+        "agents",
         "claude",
         "codex",
         "doctor",
         "drifted",
+        "edit",
         "empty",
         "finding",
         "globalTargets",
@@ -37114,6 +37393,7 @@
       "references": [
         "GlobalDoctorPlatform",
         "PlatformInspection",
+        "agents",
         "are",
         "claude",
         "codex",
@@ -37244,6 +37524,7 @@
       "path": "test/unit/core/doctor/project-legacy.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "codex",
         "context",
         "diagnostics",
@@ -37311,7 +37592,6 @@
         "seen",
         "severity",
         "tracked",
-        "values",
         "warning"
       ]
     },
@@ -37417,6 +37697,7 @@
       "path": "test/unit/core/doctor/project.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "commands",
         "developer",
         "diagnoseProjectSection",
@@ -37622,6 +37903,7 @@
         "ran",
         "read",
         "reads",
+        "reference",
         "rule",
         "rules",
         "scanSkillContent",
@@ -37632,7 +37914,6 @@
         "store",
         "tests",
         "url",
-        "values",
         "write"
       ]
     },
@@ -38019,6 +38300,7 @@
       "path": "test/unit/core/global/desired.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "begin",
         "block",
         "boundary",
@@ -38279,6 +38561,8 @@
       "path": "test/unit/core/global/managed-files.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "array",
         "begin",
         "block",
@@ -38317,8 +38601,7 @@
         "unit",
         "unsafe",
         "useTemporaryGlobalRoots",
-        "validateGlobalManagedManifest",
-        "values"
+        "validateGlobalManagedManifest"
       ]
     },
     {
@@ -38437,6 +38720,7 @@
       "references": [
         "absolutePath",
         "defaultJsonMemberMatcher",
+        "edit",
         "emptyResult",
         "kind",
         "kiro",
@@ -38483,6 +38767,7 @@
       "references": [
         "absolutePath",
         "does",
+        "edit",
         "emptyResult",
         "expected",
         "generatedHash",
@@ -38501,8 +38786,7 @@
         "sha256",
         "unchanged",
         "unique",
-        "updated",
-        "values"
+        "updated"
       ]
     },
     {
@@ -38592,6 +38876,7 @@
       "path": "test/unit/core/global/targets.test.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "claude",
         "codex",
         "createVerifiedUserRoot",
@@ -39122,6 +39407,7 @@
       "path": "test/unit/core/journal/learned-spec.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "MAX_LOADED_BLOCKS",
         "MAX_LOADED_CHARACTERS",
@@ -39560,8 +39846,7 @@
         "time",
         "transition",
         "unit",
-        "url",
-        "values"
+        "url"
       ]
     },
     {
@@ -39792,7 +40077,6 @@
         "left",
         "live",
         "lock",
-        "lookup",
         "newer",
         "noActive",
         "none",
@@ -39812,6 +40096,7 @@
         "split",
         "stored",
         "suites",
+        "summarize",
         "summarizeLearning",
         "url",
         "writeJournalFile"
@@ -39905,6 +40190,7 @@
         "decideObsoleteFile",
         "decideWholeFile",
         "decision",
+        "edit",
         "hash",
         "managed",
         "obsolete",
@@ -39991,6 +40277,7 @@
       "path": "test/unit/core/platform/facts.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "claude",
         "cursor",
         "dated",
@@ -40026,11 +40313,13 @@
       "path": "test/unit/core/platform/registry.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "PLATFORM_IDS",
         "PLATFORM_RECORDS",
         "PlatformRecord",
         "accepts",
         "additional",
+        "agents",
         "claude",
         "codex",
         "context",
@@ -40132,6 +40421,7 @@
         "UnsafeUserPathError",
         "absent",
         "accepts",
+        "agents",
         "all",
         "antigravityCli",
         "antigravityDesktop",
@@ -40156,8 +40446,7 @@
         "shared",
         "skills",
         "unsafe",
-        "useTemporaryUserHomes",
-        "values"
+        "useTemporaryUserHomes"
       ]
     },
     {
@@ -40268,7 +40557,6 @@
         "dependent",
         "dependents",
         "direct",
-        "distance",
         "endLine",
         "errors",
         "format",
@@ -40287,6 +40575,7 @@
         "ready",
         "reasons",
         "reduction",
+        "reference",
         "refs",
         "repoMapRelativePath",
         "shape",
@@ -40523,7 +40812,6 @@
         "topic",
         "topics",
         "validateRepoMapOptions",
-        "values",
         "worker",
         "workspace",
         "wrappers"
@@ -40562,6 +40850,7 @@
         "optional",
         "orders",
         "reads",
+        "reference",
         "replaced",
         "separator"
       ]
@@ -40603,7 +40892,6 @@
         "set",
         "symbols",
         "unit",
-        "values",
         "waiver"
       ]
     },
@@ -40772,6 +41060,7 @@
         "cache",
         "count",
         "does",
+        "edit",
         "fresh",
         "more",
         "old",
@@ -40865,6 +41154,7 @@
         "out",
         "per",
         "query",
+        "reference",
         "refreshRepoMap",
         "refreshed",
         "runs",
@@ -41475,6 +41765,7 @@
         "all",
         "app",
         "bad",
+        "call",
         "createUnavailableRepoMapRefs",
         "declaration",
         "errors",
@@ -41494,6 +41785,7 @@
         "partial",
         "quoted",
         "ready",
+        "reference",
         "refresh",
         "refreshRepoMap",
         "refs",
@@ -41587,6 +41879,7 @@
         "query",
         "queryCorpus",
         "reasons",
+        "reference",
         "searchRepoMap",
         "store",
         "symbol",
@@ -41685,13 +41978,13 @@
         "none",
         "notes",
         "offset",
-        "other",
         "out",
         "outlineRepoMap",
         "packagePath",
         "prose",
         "query",
         "queryRepoMap",
+        "reference",
         "refreshRepoMap",
         "refs",
         "refsRepoMap",
@@ -41956,7 +42249,6 @@
         "modules",
         "more",
         "named",
-        "order",
         "orders",
         "overrides",
         "own",
@@ -41964,6 +42256,7 @@
         "pairs",
         "ready",
         "reasons",
+        "reference",
         "refreshRepoMap",
         "refreshed",
         "sha256",
@@ -42321,11 +42614,11 @@
       "references": [
         "Array",
         "Core",
+        "agents",
         "app",
         "bin",
         "cache",
         "canonical",
-        "commands",
         "composer",
         "confidence",
         "context",
@@ -43275,6 +43568,7 @@
         "NOW",
         "TaskIndexSource",
         "TaskRecordV1",
+        "TaskStatus",
         "WorkflowCheckpoint",
         "activeTaskId",
         "archived",
@@ -43301,7 +43595,6 @@
         "malformed",
         "max",
         "more",
-        "newest",
         "none",
         "old",
         "parentId",
@@ -43911,8 +44204,7 @@
         "other",
         "unit",
         "unsafe",
-        "validate",
-        "values"
+        "validate"
       ]
     },
     {
@@ -44040,7 +44332,6 @@
         "inputDigest",
         "integer",
         "invalid",
-        "kind",
         "legacy",
         "met",
         "must",
@@ -44051,6 +44342,7 @@
         "pending",
         "planning",
         "recordedAt",
+        "reference",
         "safe",
         "set",
         "severity",
@@ -44247,6 +44539,7 @@
       "references": [
         "after",
         "completed",
+        "edit",
         "finish",
         "legal",
         "planning",
@@ -44514,7 +44807,6 @@
         "rationale",
         "residualRisks",
         "runs",
-        "segment",
         "severity",
         "sha256",
         "split",
@@ -44522,6 +44814,7 @@
         "taskFixture",
         "tests",
         "unchanged",
+        "updatedAt",
         "workspace"
       ]
     },
@@ -44868,6 +45161,7 @@
       "path": "test/unit/core/workflow/artifact-templates.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "acceptanceCriteria",
         "artifact",
         "buildCheck",
@@ -45172,7 +45466,6 @@
         "specs",
         "taskV3",
         "unique",
-        "values",
         "waived"
       ]
     },
@@ -45273,6 +45566,7 @@
         "pnpm",
         "rationale",
         "ready",
+        "reference",
         "replan",
         "residualRisks",
         "resolveActiveTask",
@@ -45288,7 +45582,6 @@
         "updated",
         "updatedAt",
         "validateWorkflowBatchEnvelope",
-        "values",
         "waived",
         "writeProjectSource"
       ]
@@ -45322,6 +45615,7 @@
         "briefTask",
         "buildTaskV3",
         "clock",
+        "edit",
         "evidenceId",
         "fields",
         "finish",
@@ -45459,6 +45753,7 @@
         "buildEvidence",
         "buildTaskV3",
         "checkId",
+        "edit",
         "exitCode",
         "fail",
         "passed",
@@ -45526,12 +45821,12 @@
         "complete",
         "criterionIds",
         "does",
+        "edit",
         "flag",
         "focused",
         "must",
         "optional",
-        "pnpm",
-        "values"
+        "pnpm"
       ]
     },
     {
@@ -45562,6 +45857,7 @@
         "assertValidCheckInputs",
         "bad",
         "declaration",
+        "edit",
         "empty",
         "emptyInputs",
         "focused",
@@ -45621,7 +45917,6 @@
         "tail",
         "truncated",
         "unquoted",
-        "values",
         "waiver",
         "writeCheckLog"
       ]
@@ -46007,6 +46302,7 @@
         "criterionIds",
         "digest",
         "done",
+        "edit",
         "evidenceIds",
         "exitCode",
         "fail",
@@ -46319,6 +46615,7 @@
       "references": [
         "after",
         "buildEpic",
+        "call",
         "epicMembers",
         "epics",
         "initializeUtcProject",
@@ -46790,6 +47087,7 @@
         "computeInputDigest",
         "confidence",
         "diagnostics",
+        "edit",
         "eligible",
         "fail",
         "finish",
@@ -46825,8 +47123,7 @@
         "snapshotWorkflow",
         "split",
         "supporting",
-        "taskMonth",
-        "taskV3"
+        "taskMonth"
       ]
     },
     {
@@ -47199,7 +47496,6 @@
         "issue",
         "malformed",
         "must",
-        "normalize",
         "plain",
         "removes",
         "slug",
@@ -47615,6 +47911,7 @@
         "buildEvidence",
         "buildTaskV1",
         "buildTaskV2",
+        "call",
         "checkId",
         "completed",
         "contract",
@@ -47817,7 +48114,7 @@
         "cannot",
         "contract",
         "definition",
-        "done",
+        "edit",
         "fail",
         "finish",
         "finishWorkflow",
@@ -47935,7 +48232,9 @@
         "acceptanceCriteria",
         "addCriterionWorkflow",
         "added",
+        "call",
         "does",
+        "edit",
         "ignores",
         "initTaskWorkflow",
         "initializeUtcProject",
@@ -48029,6 +48328,7 @@
         "contract",
         "corrupted",
         "duplicate",
+        "edit",
         "focused",
         "guides",
         "hash",
@@ -48063,8 +48363,7 @@
         "transition",
         "transitionWorkflow",
         "unit",
-        "unsafe",
-        "write"
+        "unsafe"
       ]
     },
     {
@@ -48111,6 +48410,7 @@
         "decision",
         "decisions",
         "done",
+        "edit",
         "exitCode",
         "fail",
         "focused",
@@ -48282,7 +48582,9 @@
       "path": "test/unit/core/workflow/preflight.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "acceptance",
+        "agents",
         "buildEpic",
         "buildLearningEntry",
         "built",
@@ -48327,9 +48629,7 @@
         "taskV3",
         "template",
         "versions",
-        "via",
-        "workspace",
-        "writeJournalFile"
+        "via"
       ]
     },
     {
@@ -48437,6 +48737,7 @@
         "buildCheck",
         "buildCriterion",
         "buildTaskV3",
+        "call",
         "clean",
         "count",
         "criteriaWithoutFocusedCheck",
@@ -48779,6 +49080,7 @@
         "buildCriterion",
         "criterionIds",
         "done",
+        "edit",
         "ends",
         "exitCode",
         "extra",
@@ -48835,6 +49137,7 @@
         "criterionIds",
         "digest",
         "does",
+        "edit",
         "exitCode",
         "fail",
         "focused",
@@ -48975,7 +49278,6 @@
       "references": [
         "acceptanceCriteria",
         "action",
-        "activeTask",
         "after",
         "artifact",
         "cancelled",
@@ -48986,6 +49288,7 @@
         "contract",
         "decision",
         "dependency",
+        "edit",
         "fail",
         "finishing",
         "forced",
@@ -49024,14 +49327,16 @@
       ]
     },
     {
-      "byteLength": 14351,
-      "contentHash": "f3bcf331adf80b052a3ba05053e2eca9e91022420aecd78ddf1bd51bfcf0f565",
+      "byteLength": 15214,
+      "contentHash": "9b03b2ddb167f8befe5823da419cb97ad7e2028452ecb555e37a6f5fd1095dc0",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "CheckRunner",
         "NOW",
         "a",
+        "afterFail",
+        "afterPass",
         "argv",
         "calls",
         "cwd",
@@ -49081,8 +49386,10 @@
         "accepts",
         "argv",
         "available",
+        "call",
         "commandlessImplementingTaskV3",
         "digest",
+        "edit",
         "escapes",
         "evidenceId",
         "exact",
@@ -49097,15 +49404,13 @@
         "linked",
         "lint",
         "none",
+        "notice",
         "other",
         "override",
         "passed",
-        "planning",
         "pnpm",
         "process",
         "push",
-        "ran",
-        "recordedAt",
         "replan",
         "resolveActiveTask",
         "runCheckWorkflow",
@@ -49456,6 +49761,7 @@
         "acceptanceCriteria",
         "addCriterionWorkflow",
         "document",
+        "edit",
         "fixture",
         "given",
         "goal",
@@ -49512,6 +49818,7 @@
         "blockerKeys",
         "brief",
         "briefFlagNames",
+        "call",
         "checkScopes",
         "constants",
         "criterionStatuses",
@@ -49546,7 +49853,6 @@
         "severity",
         "shape",
         "skipped",
-        "sourceTaskIds",
         "specs",
         "taskModes",
         "taskRecordFieldManifest",
@@ -49789,6 +50095,7 @@
       "references": [
         "TASK_SIMILARITY_THRESHOLD",
         "best",
+        "call",
         "cancelled",
         "clearActiveTask",
         "completed",
@@ -49819,6 +50126,43 @@
         "threshold",
         "title",
         "write"
+      ]
+    },
+    {
+      "byteLength": 2050,
+      "contentHash": "3d4c50a3485979764c9fed5dc24b8f8b32e596766cdc25f84bcd8594b5b7505a",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "hints"
+      ],
+      "importTargets": [
+        "src/core/workflow/skill-hints.js",
+        "test/support/builders.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/workflow/skill-hints.test.ts",
+      "language": "typescript",
+      "references": [
+        "FAILED_CHECK_HINT",
+        "buildCheck",
+        "buildTaskV3",
+        "commands",
+        "exercise",
+        "finishingSkillHints",
+        "hints",
+        "implementingSkillHints",
+        "lite",
+        "mode",
+        "read",
+        "ready",
+        "readySkillHints",
+        "reference",
+        "skills",
+        "surface",
+        "touch"
       ]
     },
     {
@@ -49981,12 +50325,14 @@
         "digest",
         "dotnet",
         "duplicates",
+        "exitCode",
         "extra",
         "finish",
         "finishing",
         "focused",
         "fresh",
         "gate",
+        "hasTests",
         "inputDigest",
         "knownTestCommands",
         "level",
@@ -49997,7 +50343,6 @@
         "named",
         "nested",
         "newer",
-        "newest",
         "old",
         "part",
         "pnpm",
@@ -50005,7 +50350,6 @@
         "recordedAt",
         "runs",
         "scripts",
-        "segment",
         "split",
         "suite",
         "suiteCheck",
@@ -50121,6 +50465,7 @@
         "cancelled",
         "does",
         "done",
+        "edit",
         "extra",
         "finish",
         "focused",
@@ -50128,7 +50473,6 @@
         "loadTask",
         "malformed",
         "other",
-        "persisted",
         "planning",
         "pnpm",
         "pointer",
@@ -50257,19 +50601,23 @@
       ]
     },
     {
-      "byteLength": 3430,
-      "contentHash": "3a88f332d67b416051cd65d86f6c8120987d71d2eecd478561aa48ee512273da",
+      "byteLength": 4485,
+      "contentHash": "498bdd259fcc36e99ed85079c540eb427d604dfeed72a365672718388bbe0f5f",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Date",
+        "finishing",
         "found",
+        "full",
         "later",
         "modified",
+        "none",
         "project",
         "root",
         "runner",
         "status",
+        "surface",
         "task",
         "temporaryRepository"
       ],
@@ -50293,17 +50641,26 @@
         "buildEvidence",
         "buildTaskV3",
         "checkId",
+        "commands",
         "criterionIds",
+        "edit",
         "empty",
+        "exercise",
         "finishing",
+        "hints",
         "log",
         "met",
         "mode",
+        "none",
         "other",
+        "own",
         "page",
         "planning",
+        "pointer",
         "ready",
+        "reference",
         "runner",
+        "surface",
         "total",
         "transition",
         "transitionAdvisories"
@@ -50646,7 +51003,7 @@
       ]
     },
     {
-      "byteLength": 3300,
+      "byteLength": 3240,
       "contentHash": "30a0133aa69973fccfd581f5d82902654d20383582028460e5d1586a5464168a",
       "extension": "ts",
       "headings": [],
@@ -50675,6 +51032,8 @@
       "path": "test/unit/docs/supported-platforms.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
+        "agents",
         "all",
         "boundary",
         "claude",
@@ -50692,8 +51051,7 @@
         "setup",
         "skills",
         "split",
-        "url",
-        "values"
+        "url"
       ]
     },
     {
@@ -50817,6 +51175,7 @@
         "notes",
         "per",
         "ready",
+        "reference",
         "renderSkill",
         "replan",
         "risk",
@@ -50824,7 +51183,6 @@
         "texts",
         "topic",
         "unchanged",
-        "values",
         "version",
         "workflowSkills"
       ]
@@ -50951,6 +51309,7 @@
       "path": "test/unit/templates/harnix/agents.test.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "discovered",
         "facts",
         "guides",
@@ -51036,6 +51395,7 @@
         "order",
         "position",
         "ref",
+        "reference",
         "renderHarnixRules",
         "renderSkill",
         "rule",
@@ -51076,6 +51436,7 @@
         "measure",
         "per",
         "reads",
+        "reference",
         "skillBudget",
         "url"
       ]
@@ -51158,6 +51519,7 @@
         "are",
         "boundary",
         "built",
+        "call",
         "cancellation",
         "cmd",
         "contract",
@@ -51198,7 +51560,6 @@
         "starts",
         "suite",
         "suites",
-        "tests",
         "unit",
         "validate",
         "write"
@@ -51308,8 +51669,7 @@
         "runner",
         "signature",
         "title",
-        "unchanged",
-        "values"
+        "unchanged"
       ]
     },
     {
@@ -51368,8 +51728,8 @@
         "bad",
         "bare",
         "built",
+        "call",
         "cannot",
-        "child",
         "close",
         "cmd",
         "comparison",
@@ -51503,8 +51863,7 @@
         "are",
         "hasErrorCode",
         "isMissingPathError",
-        "requested",
-        "values"
+        "requested"
       ]
     },
     {
@@ -51713,6 +52072,7 @@
       "references": [
         "allowed",
         "are",
+        "call",
         "commands",
         "isFile",
         "note",
@@ -51765,6 +52125,7 @@
       "references": [
         "bare",
         "branch",
+        "call",
         "clean",
         "cmd",
         "commit",
@@ -51774,6 +52135,7 @@
         "direct",
         "dirty",
         "does",
+        "edit",
         "empty",
         "env",
         "execFileAsync",
@@ -52278,6 +52640,7 @@
       "path": "test/workflow/action-checklist.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "action",
         "actions",
         "added",
@@ -52351,6 +52714,7 @@
         "KIRO_GLOBAL_STEERING",
         "action",
         "actual",
+        "agents",
         "are",
         "claude",
         "claudeGlobalMemoryContent",
@@ -52379,7 +52743,6 @@
         "observed",
         "other",
         "quoted",
-        "read",
         "renderAgentsTemplate",
         "renderHarnixRules",
         "resolve",
@@ -52421,6 +52784,7 @@
         "absent",
         "commit",
         "does",
+        "edit",
         "evaluate",
         "exercise",
         "expected",
@@ -52528,6 +52892,84 @@
         "split",
         "terminal",
         "walk"
+      ]
+    },
+    {
+      "byteLength": 8087,
+      "contentHash": "335fd7e32d091babe5d4c903d5516cb1c16e5d7455cfc3ea4cd29a7e49802ef9",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "AgentReport",
+        "Event",
+        "Report",
+        "Summary",
+        "URL",
+        "antigravityTool",
+        "claudeTool",
+        "codexPatch",
+        "codexShell",
+        "directories",
+        "directory",
+        "events",
+        "fakeHome",
+        "home",
+        "jsonl",
+        "kiroTool",
+        "out",
+        "put",
+        "report",
+        "summary"
+      ],
+      "importTargets": [
+        "../../scripts/audit-skill-usage.mjs",
+        "node:fs",
+        "node:os",
+        "node:path",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/audit-skill-usage.test.ts",
+      "language": "typescript",
+      "references": [
+        "AGENTS",
+        "agents",
+        "args",
+        "argv",
+        "audit",
+        "auditHome",
+        "cannot",
+        "claude",
+        "codex",
+        "cursor",
+        "edit",
+        "events",
+        "head",
+        "kind",
+        "kiro",
+        "limits",
+        "messages",
+        "opencode",
+        "options",
+        "out",
+        "own",
+        "payload",
+        "per",
+        "preflight",
+        "push",
+        "read",
+        "reads",
+        "reference",
+        "scripts",
+        "skills",
+        "splice",
+        "split",
+        "summarize",
+        "toolName",
+        "url",
+        "usage",
+        "write"
       ]
     },
     {
@@ -52769,6 +53211,7 @@
         "cannot",
         "checkId",
         "does",
+        "edit",
         "exitCode",
         "fail",
         "implementingTaskV3",
@@ -52814,6 +53257,7 @@
       "language": "typescript",
       "references": [
         "appendEvidenceFlagsWorkflow",
+        "edit",
         "ends",
         "exitCode",
         "extra",
@@ -52868,6 +53312,7 @@
         "archived",
         "bare",
         "brief",
+        "call",
         "codex",
         "context",
         "contract",
@@ -52875,7 +53320,6 @@
         "digest",
         "doctor",
         "dry",
-        "events",
         "extra",
         "facts",
         "fail",
@@ -53055,6 +53499,7 @@
       "path": "test/workflow/crlf-guidance.test.ts",
       "language": "typescript",
       "references": [
+        "agents",
         "eol",
         "ignore",
         "skills"
@@ -53163,22 +53608,22 @@
       "path": "test/workflow/docs-task-contract.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "COMPLEX_SOURCE_FILES",
         "DOCTOR_FINDING_CODES",
         "IDs",
         "OVERSIZED_SOURCE_FILES",
         "RELEASE_SCRIPT_EXEMPTIONS",
+        "agents",
         "allowed",
-        "are",
-        "audit",
-        "block",
-        "bounded",
+        "bump",
         "changelog",
         "contract",
         "definition",
         "doctor",
         "does",
+        "edit",
         "focused",
         "followUpOf",
         "format",
@@ -53192,6 +53637,7 @@
         "older",
         "pnpm",
         "preflight",
+        "reference",
         "release",
         "renderHarnixRules",
         "replan",
@@ -53203,7 +53649,6 @@
         "sources",
         "split",
         "stable",
-        "surface",
         "taskContractHash",
         "template",
         "touch",
@@ -53478,6 +53923,7 @@
       "path": "test/workflow/epic-naming.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "all",
         "commands",
         "contract",
@@ -53669,13 +54115,13 @@
         "pointer",
         "posix",
         "process",
+        "reference",
         "risk",
         "skills",
         "split",
         "stdout",
         "techniqueSkills",
-        "topic",
-        "values"
+        "topic"
       ]
     },
     {
@@ -53710,6 +54156,7 @@
         "inputDigest",
         "must",
         "needle",
+        "reference",
         "replan",
         "set",
         "skills",
@@ -53738,6 +54185,7 @@
         "CHECK_NAMES",
         "cache",
         "doctor",
+        "edit",
         "exact",
         "exercise",
         "folders",
@@ -53845,6 +54293,7 @@
       "path": "test/workflow/git-safety-guidance.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "branch",
         "commit",
         "needs",
@@ -54015,6 +54464,7 @@
       "language": "typescript",
       "references": [
         "complete",
+        "edit",
         "ends",
         "head",
         "resolve",
@@ -54108,8 +54558,10 @@
       "path": "test/workflow/instruction-budget.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "HARNIX_GLOBAL_ACTIVATION_DOCUMENT",
         "TOKEN_BUDGETS",
+        "agents",
         "approximateTokens",
         "block",
         "budgets",
@@ -54126,6 +54578,7 @@
         "none",
         "per",
         "plus",
+        "reference",
         "renderAgentsTemplate",
         "renderSkill",
         "skillBudget",
@@ -54299,6 +54752,7 @@
         "bounded",
         "buildContext",
         "buildTaskV1",
+        "call",
         "claude",
         "codex",
         "common",
@@ -54308,7 +54762,6 @@
         "developer",
         "duplicate",
         "empty",
-        "event",
         "fallbackCwd",
         "fresh",
         "given",
@@ -54910,9 +55363,9 @@
         "pairs",
         "per",
         "planning",
-        "plus",
         "preflight",
         "reads",
+        "reference",
         "runs",
         "seedLearningLines",
         "sessionLiteTokens",
@@ -54924,6 +55377,44 @@
         "url",
         "usage",
         "used"
+      ]
+    },
+    {
+      "byteLength": 1443,
+      "contentHash": "49b653991a92e49db302ef9323ae23e611f46721f5c373fc11107e89b97daf9a",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "MUST_LOAD",
+        "contentOf",
+        "sentence",
+        "sentences",
+        "sentencesPointingTo"
+      ],
+      "importTargets": [
+        "src/templates/harnix/workflow.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/must-load-triggers.test.ts",
+      "language": "typescript",
+      "references": [
+        "does",
+        "dotnet",
+        "load",
+        "must",
+        "optional",
+        "pointer",
+        "ready",
+        "reference",
+        "risk",
+        "seen",
+        "sentence",
+        "split",
+        "topic",
+        "triggers",
+        "workflowSkills"
       ]
     },
     {
@@ -55125,10 +55616,10 @@
         "codex",
         "codexGlobalAgentsContent",
         "contains",
-        "context",
         "contract",
         "createProgram",
         "does",
+        "edit",
         "exact",
         "finish",
         "idPrefix",
@@ -55144,6 +55635,7 @@
         "preflight",
         "program",
         "push",
+        "reference",
         "renderHarnixRules",
         "replan",
         "rules",
@@ -55151,7 +55643,6 @@
         "slice",
         "sources",
         "split",
-        "surface",
         "tail",
         "template",
         "transition",
@@ -55382,7 +55873,6 @@
         "stage",
         "tests",
         "url",
-        "values",
         "version",
         "work"
       ]
@@ -55422,6 +55912,7 @@
         "pointer",
         "quoted",
         "ready",
+        "reference",
         "replan",
         "risk",
         "rules",
@@ -55472,6 +55963,7 @@
         "dated",
         "digest",
         "dropped",
+        "edit",
         "expected",
         "fail",
         "finding",
@@ -55489,6 +55981,7 @@
         "process",
         "reads",
         "ready",
+        "reference",
         "replan",
         "risk",
         "rule",
@@ -55601,6 +56094,7 @@
         "phrase",
         "pointer",
         "quoted",
+        "reference",
         "replan",
         "resolve",
         "rules",
@@ -55650,6 +56144,7 @@
       "path": "test/workflow/rule-ownership.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "branch",
         "budgets",
         "canonical",
@@ -55666,6 +56161,7 @@
         "pnpm",
         "process",
         "ready",
+        "reference",
         "rest",
         "row",
         "rows",
@@ -55812,7 +56308,6 @@
         "step",
         "taskV3",
         "unchanged",
-        "values",
         "waiver",
         "writeProjectSource"
       ]
@@ -55961,6 +56456,7 @@
       "path": "test/workflow/selfhost-sync.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Array",
         "TEMPLATE",
         "does",
@@ -56200,6 +56696,7 @@
         "note",
         "program",
         "reads",
+        "reference",
         "separator",
         "skills",
         "spec",
@@ -56236,6 +56733,7 @@
         "folder",
         "isDirectory",
         "process",
+        "reference",
         "skills",
         "skillsDirectory",
         "slice",
@@ -56829,9 +57327,10 @@
       "path": "test/workflow/templates.test.ts",
       "language": "typescript",
       "references": [
+        "AGENTS",
         "Detected",
         "HARNIX_RULES",
-        "block",
+        "agents",
         "branch",
         "buffer",
         "bulk",
@@ -56839,6 +57338,7 @@
         "canonical",
         "diagnostics",
         "doctor",
+        "edit",
         "exact",
         "finish",
         "generated",
@@ -56874,9 +57374,7 @@
         "unchanged",
         "updateProject",
         "workflowGuidance",
-        "workflowSkills",
-        "workflowTemplate",
-        "write"
+        "workflowSkills"
       ]
     },
     {
@@ -57005,8 +57503,9 @@
       "references": [
         "Array",
         "accepts",
-        "all",
         "auto",
+        "bump",
+        "call",
         "canonical",
         "changelog",
         "common",
@@ -57044,7 +57543,6 @@
         "summaries",
         "syncVersion",
         "template",
-        "tests",
         "untouched",
         "url",
         "used",
@@ -57054,7 +57552,7 @@
       ]
     },
     {
-      "byteLength": 645,
+      "byteLength": 622,
       "contentHash": "2b7f220d871a6b96004eef51c83cd5c46760da080b66bd978160e47024dc705a",
       "extension": "json",
       "headings": [],

@@ -310,6 +310,23 @@ describe("workflow --run-check", () => {
     expect(updatedPlan).toContain("- [x] [check] Run the focused check");
   });
 
+  it("prints one debug-skill notice for a failing run and none for a passing run", async () => {
+    const root = await temporaryRepository();
+    await implementingTaskV3(root);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+    try {
+      await runCheckWorkflow(root, "check", ["pnpm", "run", "test"], { runner: fakeRunner(0).runner, now: NOW });
+      const afterPass = stderr.mock.calls.filter(([text]) => String(text).includes("harnix-debug"));
+      await runCheckWorkflow(root, "check", ["pnpm", "run", "test"], { runner: fakeRunner(1).runner, now: NOW });
+      const afterFail = stderr.mock.calls.filter(([text]) => String(text).includes("harnix skill harnix-debug --raw"));
+
+      expect(afterPass).toHaveLength(0);
+      expect(afterFail).toHaveLength(1);
+    } finally {
+      stderr.mockRestore();
+    }
+  });
+
   it("warns once that a run while planning freezes the obligations, and not after evidence exists", async () => {
     const root = await temporaryRepository();
     await initializeUtcProject(root);

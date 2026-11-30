@@ -12,6 +12,7 @@ import { describeCommand, sameCommand, splitCommand } from "./command-match.js";
 import { redactCheckOutput } from "./output-redaction.js";
 import { appendEvidenceFlagsWorkflow } from "./evidence-flags.js";
 import { assertRetryAllowed } from "./retry-guard.js";
+import { FAILED_CHECK_HINT } from "./skill-hints.js";
 import { noActiveTaskError } from "src/core/workflow/no-active-task.js";
 
 export type { CheckRunner } from "src/utils/check-runner.js";
@@ -176,6 +177,7 @@ export async function runCheckWorkflow(
     ),
   );
   const logPath = await keepLog(harnixRoot, checkId, result, run.output);
+  if (result === "fail") process.stderr.write(`notice: ${FAILED_CHECK_HINT}\n`);
   return {
     task: appended.task,
     evidenceId: appended.evidenceId,

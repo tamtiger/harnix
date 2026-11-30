@@ -2,7 +2,7 @@
 name: harnix-implement
 description: Use when an authorized Harnix task is ready or in progress, or a small direct change needs test-first implementation, refactoring, release preparation or technical-feedback handling.
 metadata:
-  version: "2.40.1"
+  version: "2.41.0"
 ---
 
 # Implement with evidence
@@ -15,9 +15,17 @@ The guard and state rules are in the always-loaded Harnix block. For a tracked t
 
 A blocked task: read its blocker, resolve it or report the exact condition, then continue at its resume status. Route every reproducible failure to `harnix-debug`. A transition can carry advisories (`notice:` on stderr, `advisories` in `--dry-run`): product files changed before `in_progress`, drafts older than the code, a `code-only` run with no risk; they never block, so read and act on them.
 
+## Load map
+
+- **Active Trigger (.NET / C# Microservices):** When implementing .NET microservices, DDD layering, Kafka event publishing/consumption or NSubstitute mocks, MUST load `harnix skill harnix-implement --reference dotnet-microservices`.
+- Complex bugfix preserving behavior: `harnix skill harnix-bugfix-preserve` builds test specifications to protect working contracts.
+- Schema/contract evolution: `harnix skill harnix-migration-safety` guards data and compatibility.
+- Behavior a caller observes (API, CLI, page): `harnix skill harnix-exercise` proves it by running it and records the evidence (read the repo runbook first when `verify-plan` reports `runbook`); a defect the user reported gets a regression test through that real path, not only a model-level test.
+- Review timing: a standalone task gets `harnix-review` right after implementation, before finish; an epic once, after its last member (`harnix skill harnix-verify --reference workflow-routing`).
+
 ## Review the plan
 
-Read the task artifacts, the matching `.harnix/spec/guides/`, confirmed commands in `.harnix/spec/project-facts.md`, custom project skills in `.harnix/spec/skills/` (or `harnix skill --all`), the affected code and tests, and the current diff. Confirm no material decision is open, every named file or interface exists or is created, each slice has a RED and a focused GREEN command, and the checklist is ordered and unchecked. New findings during implementation go to one of four tiers (`harnix skill harnix-implement --reference discoveries`). A critical gap is not coded around: set checkpoint `replan` (a flag edit with `--reason`) and hand back to `harnix-plan`. Before `grep -r` for a symbol or a second `sed -n` on one file, run `harnix repo-map --refs <symbol> [--path <path>]` (call sites) or `--outline <path> --symbol <name> --body` (that symbol's own lines, secrets hidden; add `--format compact` for a short list); `--query <text>`, `--impact <path>` and `--tests <path>` find files and the tests to run. They are navigation hints: verify the source yourself. When modifying existing codebases, maintain local conventions and isolate changes: `harnix skill harnix-implement --reference brownfield`.
+Read the task artifacts, the matching `.harnix/spec/guides/`, confirmed commands in `.harnix/spec/project-facts.md`, custom project skills in `.harnix/spec/skills/` (or `harnix skill --all`), the affected code and tests, and the current diff. Confirm no material decision is open, every named file or interface exists or is created, each slice has a RED and a focused GREEN command, and the checklist is ordered and unchecked. A new finding during implementation MUST be sorted into one of four tiers first (`harnix skill harnix-implement --reference discoveries`). A critical gap is not coded around: set checkpoint `replan` (a flag edit with `--reason`) and hand back to `harnix-plan`. Before `grep -r` for a symbol or a second `sed -n` on one file, run `harnix repo-map --refs <symbol> [--path <path>]` (call sites) or `--outline <path> --symbol <name> --body` (that symbol's own lines, secrets hidden; add `--format compact` for a short list); `--query <text>`, `--impact <path>` and `--tests <path>` find files and the tests to run. They are navigation hints: verify the source yourself. Before editing an existing file you MUST load `harnix skill harnix-implement --reference brownfield` (local conventions, isolated changes).
 
 ## RED, GREEN, REFACTOR per behavior
 
@@ -43,20 +51,12 @@ Release-visible changes follow the version policy: a standalone task bumps the p
 
 ## Feedback and stop conditions
 
-Reviewer or user feedback is a hypothesis: read all of it, verify it against the code and contract, apply one item at a time, push back with evidence (`harnix skill harnix-implement --reference feedback`). Stop and route on a new product or compatibility decision, a plan that contradicts evidence, a missing dependency or authority, a repeated unexplained failure, or a change that would overwrite user-owned content.
-
-## Technique skills & Active triggers
-
-- **Active Trigger (.NET / C# Microservices):** When implementing .NET microservices, DDD layering, Kafka event publishing/consumption or NSubstitute mocks, MUST load `harnix skill harnix-implement --reference dotnet-microservices`.
-- Complex bugfix preserving behavior: `harnix skill harnix-bugfix-preserve` builds test specifications to protect working contracts.
-- Schema/contract evolution: `harnix skill harnix-migration-safety` guards data and compatibility.
-- Behavior a caller observes (API, CLI, page): `harnix skill harnix-exercise` proves it by running it and records the evidence (read the repo runbook first when `verify-plan` reports `runbook`); a defect the user reported gets a regression test through that real path, not only a model-level test.
+Reviewer or user feedback is a hypothesis: read all of it, verify it against the code and contract, apply one item at a time, push back with evidence; when feedback arrives you MUST load `harnix skill harnix-implement --reference feedback`. Stop and route on a new product or compatibility decision, a plan that contradicts evidence, a missing dependency or authority, a repeated unexplained failure, or a change that would overwrite user-owned content.
 
 ## Exit
 
 - Resumable partial work: stay `in_progress` and report the checkpoint.
 - Confirmed defect: `harnix-debug`. Requirement gap: replan via `harnix-plan`.
 - Implementation and focused checks done: `--transition verifying/verifying`, hand to `harnix-verify`.
-- Review timing: a standalone task gets `harnix-review` right after implementation, before finish; an epic is reviewed once, after its last member (`harnix skill harnix-verify --reference workflow-routing`).
 
 Before showing proposed commits, review diffs and structure messages: `harnix skill harnix-implement --reference commit-hygiene`. Never branch, commit, push or open a PR on your own; before a commit run `git branch --show-current`, never pipe `git checkout`, show the diff and message and wait for approval.

@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { runCli } from "src/cli-program.js";
-import { reportSkill, reportSkillCatalog, reportSkillReference, suggestSkills } from "src/commands/skills.js";
+import {
+  reportSkill,
+  reportSkillCatalog,
+  reportSkillReference,
+  SKILL_END_MARKER,
+  suggestSkills,
+} from "src/commands/skills.js";
 import type { WorkflowStageOwner } from "src/core/workflow/routing.js";
 import { renderSkill, workflowSkills } from "src/templates/harnix/workflow.js";
 import { packageVersion } from "src/version.js";
@@ -195,14 +201,34 @@ describe("harnix skill", () => {
       const json = await read([]);
       const raw = await read(["--raw"]);
 
-      expect(raw).toBe(`${reportSkill(name).content}
-`);
+      expect(raw).toBe(`${reportSkill(name).content}\n${SKILL_END_MARKER}\n`);
       expect(json).toBe(`${JSON.stringify(reportSkill(name))}
 `);
       expect(raw.length).toBeLessThan(json.length);
       stdout.mockRestore();
     },
   );
+
+  it("ends a --raw reference with the end-of-skill marker and leaves the JSON form without it", async () => {
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+    const read = async (extra: string[]): Promise<string> => {
+      stdout.mockClear();
+      expect(await runCli(["node", "harnix", "skill", "harnix-plan", "--reference", "replan", ...extra])).toBe(0);
+      return stdout.mock.calls.map((c) => String(c[0])).join("");
+    };
+
+    const raw = await read(["--raw"]);
+    const json = await read([]);
+
+    expect(raw.endsWith(`\n${SKILL_END_MARKER}\n`)).toBe(true);
+    expect(json).not.toContain(SKILL_END_MARKER);
+    stdout.mockRestore();
+  });
+
+  it("keeps the end-of-skill marker out of the canonical skill content", () => {
+    expect(reportSkill("harnix-plan").content).not.toContain(SKILL_END_MARKER);
+  });
 
   it("suggests skills by keywords and references", () => {
     const flaky = suggestSkills("flaky test race condition");

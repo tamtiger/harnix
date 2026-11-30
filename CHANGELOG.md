@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.0] - 2026-11-30
+
+### Changed
+
+- Chống cắt cụt skill: --raw kết thúc bằng -- end of skill --, mục Load map ở đầu skill workflow, dòng token economy cấm head/tail cho harnix skill
+- Điều kiện MUST kèm kích hoạt cho reference ready-review, pre-ready-risk, discoveries, brownfield, feedback, evidence; test must-load-triggers
+
+### Added
+
+- Gợi ý skill đúng lúc: advisory một dòng nêu ready-review, harnix-exercise, harnix-review ở các transition và notice harnix-debug khi --run-check thất bại
+- Script audit-skill-usage.mjs đo việc agent nạp skill và reference từ transcript cục bộ của Claude Code, Antigravity CLI, Kiro và Codex (mỗi agent một adapter; Codex chưa kiểm trên phiên thật; OpenCode và Cursor liệt kê là chưa hỗ trợ)
+
 ## [2.40.1] - 2026-11-30
 
 ### Changed

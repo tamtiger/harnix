@@ -23,6 +23,16 @@ function isExerciseCheck(check: TaskRecord["validationPlan"][number]): boolean {
   return idSegments.includes("exercise") || /^exercise\b/u.test(fold(check.description ?? "").trim());
 }
 
+/** True when the task declares a required exercise check. */
+export function hasExerciseCheck(task: Pick<TaskRecord, "validationPlan">): boolean {
+  return task.validationPlan.some(isExerciseCheck);
+}
+
+/** The task's relevant paths that sit on the CLI or skill surface. */
+export function surfacePaths(task: Pick<TaskRecord, "relevantPaths">): string[] {
+  return task.relevantPaths.filter((path) => SURFACE_PATHS.some((pattern) => pattern.test(path)));
+}
+
 /**
  * Ready dry-run advisories (never a blocker). A criterion that describes behavior a caller can observe but is covered
  * by no required exercise check is probably only proven by unit tests; a task whose `relevantPaths` touch the CLI or
@@ -42,7 +52,7 @@ export function exerciseAdvisories(task: TaskRecord): string[] {
       `Criterion ${uncovered.join(", ")} describe observable behavior but no required check with an 'exercise' id segment or an 'exercise' description runs it for real; see 'harnix skill harnix-exercise'.`,
     );
   }
-  const surface = task.relevantPaths.filter((path) => SURFACE_PATHS.some((pattern) => pattern.test(path)));
+  const surface = surfacePaths(task);
   if (surface.length > 0 && exerciseChecks.length === 0) {
     advisories.push(
       `relevantPaths touch the CLI or skill surface (${surface.slice(0, 3).join(", ")}) but no required exercise check runs the built command or skill for real; see 'harnix skill harnix-exercise'.`,

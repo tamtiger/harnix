@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261130-104028-skill-loading-optimization",
+  "title": "Tối ưu việc agent nạp skill và reference",
+  "goal": "Giảm tình trạng agent bỏ qua skill và reference: chống cắt cụt skill, gợi ý đúng lúc từ output CLI, điều kiện MUST cho reference giá trị cao, và script audit cục bộ",
+  "createdAt": "2026-11-30T10:40:28.728+07:00",
+  "updatedAt": "2026-11-30T10:40:28.728+07:00"
+}

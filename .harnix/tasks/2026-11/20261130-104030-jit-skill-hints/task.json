@@ -1,0 +1,104 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261130-104030-jit-skill-hints",
+  "title": "Gợi ý skill đúng lúc trong output CLI",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Gợi ý skill đúng lúc trong output CLI",
+  "nonGoals": [],
+  "epicId": "20261130-104028-skill-loading-optimization",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Chuyển sang ready/ready cho task Full, in_progress/implementing khi relevantPaths chạm bề mặt CLI hoặc skill mà không có check exercise, và verifying/finishing cho task không thuộc epic, mỗi nơi có thêm một advisory một dòng nêu lệnh nạp skill (ready-review, harnix-exercise, harnix-review); advisory không đổi valid, exit code hay TaskRecord",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hints-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Một lần chạy --run-check thất bại in một notice một dòng gợi ý harnix skill harnix-debug --raw trên stderr, không thêm trường vào kết quả JSON; lần pass không in gì",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hints-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-hints",
+      "description": "Test đơn vị skill-hints, transition-advisories, run-check",
+      "command": "pnpm vitest run test/unit/core/workflow/skill-hints.test.ts test/unit/core/workflow/transition-advisories.test.ts test/unit/core/workflow/run-check.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-hints-1",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-11-30T10:59:05.362+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/skill-hints.test.ts test/unit/core/workflow/transition-advisories.test.ts test/unit/core/workflow/run-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8aa1376ef077238da0c1aa9e312e85fb78c4657b7a54d64be37db19b38556ee5",
+      "durationMs": 9178
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T11:02:10.887+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6af75b3c187bfe1f709a9ba153445e5f1ec696db68850e9a21c6d38dc454da8f",
+      "durationMs": 125983
+    }
+  ],
+  "relevantPaths": [
+    "src/core/workflow/run-check.ts",
+    "src/core/workflow/skill-hints.ts",
+    "src/core/workflow/transition-advisories.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-11-30T10:40:30.728+07:00",
+  "updatedAt": "2026-11-30T11:02:14.972+07:00",
+  "completedAt": "2026-11-30T11:02:14.972+07:00"
+}

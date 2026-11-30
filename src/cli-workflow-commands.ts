@@ -2,7 +2,13 @@ import { type Command } from "commander";
 
 import { resolveProjectRoot } from "./utils/paths.js";
 import { runInternalContextCommand } from "./commands/internal-context-cli.js";
-import { reportSkill, reportSkillCatalog, reportSkillReference, suggestSkills } from "./commands/skills.js";
+import {
+  rawSkillText,
+  reportSkill,
+  reportSkillCatalog,
+  reportSkillReference,
+  suggestSkills,
+} from "./commands/skills.js";
 import { discoverProjectSkills, type SkillTemplate } from "./core/spec/project-skills.js";
 import { runLearning, type LearningCommandOptions } from "./commands/learning.js";
 import { searchMemory } from "./commands/mem.js";
@@ -215,7 +221,7 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
               ? reportSkill(name, projectSkills)
               : reportSkillReference(name, options.reference, projectSkills);
         process.stdout.write(
-          options.raw === true && "content" in result ? `${result.content}\n` : `${JSON.stringify(result)}\n`,
+          options.raw === true && "content" in result ? rawSkillText(result.content) : `${JSON.stringify(result)}\n`,
         );
       },
     );

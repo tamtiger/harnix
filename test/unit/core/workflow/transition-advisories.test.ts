@@ -24,6 +24,26 @@ async function project(): Promise<string> {
 
 const later = new Date(Date.parse(at(0)) + 10 * 86_400_000).toISOString();
 
+describe("transitionAdvisories skill hints", () => {
+  it("adds the ready-review, exercise and review pointers on their own targets", async () => {
+    const root = await project();
+    const none = runner("");
+    const full = buildTaskV3({ mode: "full", status: "planning", createdAt: at(0) });
+    const surface = buildTaskV3({ status: "ready", checkpoint: "ready", relevantPaths: ["src/commands/a.ts"] });
+    const finishing = buildTaskV3({ status: "verifying", checkpoint: "verifying" });
+
+    expect((await transitionAdvisories(root, full, "ready", "ready", at(0), none)).join("\n")).toContain(
+      "--reference ready-review",
+    );
+    expect(
+      (await transitionAdvisories(root, surface, "in_progress", "implementing", at(0), none)).join("\n"),
+    ).toContain("harnix skill harnix-exercise");
+    expect((await transitionAdvisories(root, finishing, "verifying", "finishing", at(0), none)).join("\n")).toContain(
+      "harnix skill harnix-review",
+    );
+  });
+});
+
 describe("transitionAdvisories", () => {
   it("combines the early-edit and stale-draft advisories for the ready target", async () => {
     const root = await project();
@@ -53,7 +73,7 @@ describe("transitionAdvisories", () => {
     expect(found[0]).toContain("src/a.ts");
   });
 
-  it("gives the evidence-mode advisory for the verifying/finishing target and nothing from Git", async () => {
+  it("gives the evidence-mode advisory and the review pointer for the verifying/finishing target and nothing from Git", async () => {
     const root = await project();
     const task = buildTaskV3({
       status: "verifying",
@@ -73,8 +93,9 @@ describe("transitionAdvisories", () => {
       runner(status(modified("src/a.ts"))),
     );
 
-    expect(found).toHaveLength(1);
+    expect(found).toHaveLength(2);
     expect(found[0]).toContain("code-only");
+    expect(found[1]).toContain("harnix-review");
   });
 
   it("is empty for every other target", async () => {

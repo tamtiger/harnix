@@ -3,6 +3,7 @@ import type { TaskRecord } from "src/core/tasks/task.js";
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
+import { finishingSkillHints, implementingSkillHints, readySkillHints } from "./skill-hints.js";
 
 /**
  * The advisories a transition target carries: ready/ready (early edits, stale draft), in_progress/implementing (early
@@ -18,9 +19,15 @@ export async function transitionAdvisories(
   git?: SecretScanGitRunner,
 ): Promise<string[]> {
   if (status === "ready" && checkpoint === "ready") {
-    return [...(await earlyEditAdvisories(root, task, git)), ...(await staleDraftAdvisories(root, task, now, git))];
+    return [
+      ...(await earlyEditAdvisories(root, task, git)),
+      ...(await staleDraftAdvisories(root, task, now, git)),
+      ...readySkillHints(task),
+    ];
   }
-  if (status === "in_progress" && checkpoint === "implementing") return earlyEditAdvisories(root, task, git);
-  if (status === "verifying" && checkpoint === "finishing") return evidenceModeAdvisories(task);
+  if (status === "in_progress" && checkpoint === "implementing")
+    return [...(await earlyEditAdvisories(root, task, git)), ...implementingSkillHints(task)];
+  if (status === "verifying" && checkpoint === "finishing")
+    return [...evidenceModeAdvisories(task), ...finishingSkillHints(task)];
   return [];
 }

@@ -1,0 +1,156 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261130-104032-skill-usage-audit-script",
+  "title": "Script audit việc dùng skill từ transcript",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Script audit việc dùng skill từ transcript",
+  "nonGoals": [],
+  "epicId": "20261130-104028-skill-loading-optimization",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "scripts/audit-skill-usage.mjs [--agent <tên>] [--limit N] [--home <dir>] đọc transcript cục bộ của Claude Code, Antigravity CLI, Kiro và Codex (mỗi agent một adapter, có test với transcript giả) và in đúng một dòng JSON, mỗi agent một khối gồm số session, số lần nạp từng skill và reference, số lần nạp bị head/tail cắt, số session sửa code sản phẩm không có preflight và số session không nạp skill nào; liệt kê OpenCode và Cursor là chưa hỗ trợ kèm lý do, và đánh dấu Codex là chưa kiểm trên phiên thật",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-audit-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Script chỉ đọc, không mạng, không ghi file, không in đường dẫn tuyệt đối, bỏ qua dòng hỏng, trả exit 2 khi thư mục không đọc được",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-audit-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-audit",
+      "description": "Test audit-skill-usage với transcript giả trong thư mục tạm",
+      "command": "pnpm vitest run test/workflow/audit-skill-usage.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-audit-1",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-11-30T11:09:59.688+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit-skill-usage.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9c60efc05b07139d52c372ef5dc1d229968593fd9aa91153ab502f54cdc22240",
+      "durationMs": 1669
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T11:12:24.887+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "27eafe0739f65bbb03d042353632527e5fd516a3d8d9131fb6de12efa960ed24",
+      "durationMs": 111651
+    },
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-11-30T11:15:47.646+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Mở rộng phạm vi từ Claude Code sang các agent khác theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20261130-104032-skill-usage-audit-script/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-audit-2",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-11-30T11:16:18.603+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit-skill-usage.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "28664eb06bb427b4c95c940990eb904dc754cb6cce06ceed842390e36b35b261",
+      "durationMs": 1698
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T11:19:36.766+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "b3c235f50063e93bf3a66feea82448195364b3e96636375458092cb8dba8d3ea",
+      "durationMs": 159416
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T11:22:04.385+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b3c235f50063e93bf3a66feea82448195364b3e96636375458092cb8dba8d3ea",
+      "durationMs": 119652
+    },
+    {
+      "id": "ev-chk-audit-3",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-11-30T11:23:02.027+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit-skill-usage.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "203c2528d0c3e21cbc1c85c401b63f205ce88695cbe90bf8822d23f9b53e22bd",
+      "durationMs": 1884
+    }
+  ],
+  "relevantPaths": [
+    "scripts/audit-skill-usage.mjs",
+    "test/workflow/audit-skill-usage.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-11-30T10:40:32.728+07:00",
+  "updatedAt": "2026-11-30T11:23:06.941+07:00",
+  "completedAt": "2026-11-30T11:23:06.941+07:00"
+}

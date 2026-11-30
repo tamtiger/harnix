@@ -1,0 +1,105 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261130-104031-must-load-reference-triggers",
+  "title": "Điều kiện MUST cho reference giá trị cao",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Điều kiện MUST cho reference giá trị cao",
+  "nonGoals": [],
+  "epicId": "20261130-104028-skill-loading-optimization",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Câu trỏ tới ready-review, pre-ready-risk (harnix-plan), discoveries, brownfield, feedback (harnix-implement) và evidence (harnix-verify) đều chứa MUST kèm điều kiện kích hoạt, trong ngân sách token hiện có (không nâng trần), và test must-load-triggers giữ điều đó",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-must-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-must",
+      "description": "Test must-load-triggers và ngân sách token skill",
+      "command": "pnpm vitest run test/workflow/must-load-triggers.test.ts test/workflow/instruction-budget.test.ts test/workflow/skill-reference-audit.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-must-1",
+      "checkId": "chk-must",
+      "recordedAt": "2026-11-30T11:03:54.672+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/must-load-triggers.test.ts test/workflow/instruction-budget.test.ts test/workflow/skill-reference-audit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "efbd6d854c9d00ef83379ef6b84611b78c81a0c306d09a41cff8ca99a044842c",
+      "durationMs": 4465
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T11:06:01.786+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "92dc43c9ce815592eacf330226adb106deb3e7cfb7d2c8cd7a29e787877fe55f",
+      "durationMs": 103645
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T11:07:57.483+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "92dc43c9ce815592eacf330226adb106deb3e7cfb7d2c8cd7a29e787877fe55f",
+      "durationMs": 107433
+    }
+  ],
+  "relevantPaths": [
+    "src/skills/harnix-implement/SKILL.md",
+    "src/skills/harnix-plan/SKILL.md",
+    "src/skills/harnix-verify/SKILL.md",
+    "test/workflow/must-load-triggers.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-11-30T10:40:31.728+07:00",
+  "updatedAt": "2026-11-30T11:08:23.007+07:00",
+  "completedAt": "2026-11-30T11:08:23.007+07:00"
+}
