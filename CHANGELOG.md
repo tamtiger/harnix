@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.40.1] - 2026-11-30
+
+### Changed
+
+- Skill: mục chi phí subagent trong harnix-review multi-lens (không spawn cho diff nhỏ, chọn lens, ghim model rẻ, vòng mới chỉ khi diff đổi) và mục file mẫu trong harnix-implement brownfield (đọc file mẫu do người dùng nêu trong guide hoặc learned.md thay vì đọc mò)
+
 ## [2.40.0] - 2026-11-25
 
 ### Added

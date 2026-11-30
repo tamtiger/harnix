@@ -2,6 +2,10 @@
 
 Optional: split one large or risky review into independent lenses, each read-only. Use it for a wide diff, a security or boundary change, or a release. A small diff needs one pass. Subagents are never required: where the platform has none, run the lenses one after another yourself, using the same briefs.
 
+## Cost
+
+Each subagent starts cold (it re-reads the diff and the rules, roughly 15-25k tokens) and an inherited expensive model multiplies that several times. So: never spawn a lens for a small or localized diff; pick only the lenses the change can break (a docs-only change needs the Docs lens alone); pin a cheaper model for a lens that only reads and runs one focused test, when the platform lets you choose; run a new round only when the diff changed since the last one, and give it a fresh brief instead of re-messaging the earlier reviewer.
+
 ## Brief template
 
 Fill the angle brackets and send one brief per lens. Do not add your own conclusion or hypothesis: an agent given one tends to confirm it.

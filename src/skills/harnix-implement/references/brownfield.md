@@ -6,6 +6,8 @@ Discipline for modifying existing codebases safely and predictably.
 
 When editing an existing file or module, conform to the existing syntax, naming conventions, formatting, and structural idioms in that file, even if they differ from your personal preference or global style guides. Do not convert working code styles gratuitously.
 
+Prefer a few user-approved exemplars to reading many files: when a matching guide in `.harnix/spec/guides/` or a rule in `.harnix/spec/learned.md` names a sample file (a canonical component, service or test), read that file and match its structure, naming and test rigor. Never pick a sample on your own authority; with none named, use the nearest file `harnix repo-map --query <text>` returns and say so.
+
 ## 2. Minimal surgical change
 
 Confine modifications strictly to the lines and functions required to fulfill the frozen task obligation. Avoid opportunistic refactoring, sweeping renames, or unrelated cleanups that clutter git diffs and increase regression risk.
