@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.2] - 2026-11-30
+
+### Changed
+
+- Danh sách id của --criteria, --criterion, --evidence-ids, --check và --epic-order nhận dấu cộng như đặc tả --with-check (trước đó trả 'contains invalid criterion ID format' không nêu lý do); mô tả cờ, workflow.md, --schema (constraints.idLists) và tài liệu nêu cùng quy ước; docs/AGENT_USAGE_AUDIT.md ghi các cải tiến đã chốt và đã bác từ lần chạy audit đầu
+
 ## [2.41.1] - 2026-11-30
 
 ### Added

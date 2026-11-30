@@ -4,35 +4,48 @@
   "id": "20261130-141734-audit-driven-improvements",
   "title": "Cải tiến Harnix từ số liệu audit agent",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Biến số liệu của lần chạy audit đầu thành các cải tiến nhỏ, có kiểm chứng: hint cho tổ hợp cờ hay sai, nhắc hướng dẫn agent lỗi thời, và điều chỉnh hướng dẫn điều hướng mã.",
   "nonGoals": [],
   "followUpOf": "20261130-141723-agent-usage-audit",
   "acceptanceCriteria": [
     {
       "id": "ac-1",
-      "text": "Danh sách cải tiến được chốt từ lần chạy audit đầu theo bảng quy tắc ở docs/AGENT_USAGE_AUDIT.md; mỗi mục ghi số liệu nguồn (số đếm, không đường dẫn) và loại cần duyệt.",
-      "status": "pending",
-      "evidenceIds": []
+      "text": "docs/AGENT_USAGE_AUDIT.md có mục 'Cải tiến chốt từ lần chạy đầu' nêu từng cải tiến được chọn và từng đề xuất bị bác, mỗi mục kèm số liệu nguồn (số đếm, không đường dẫn) và loại cần duyệt; đề xuất doctor 'hướng dẫn lỗi thời' bị bác vì không có lệnh lỗi thời nào trong 21 session Kiro từ 2026-10-01 và doctor đã có global-managed-outdated, obsolete, deleted.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-improve-gates-1"
+      ]
     },
     {
       "id": "ac-2",
-      "text": "Mỗi tổ hợp cờ gây lỗi lặp từ ba lần trở lên (ví dụ --brief với --tick, --body với --format compact) có hint nêu cách dùng đúng hoặc được cho phép nếu hợp lý, kèm test hồi quy.",
-      "status": "pending",
-      "evidenceIds": []
+      "text": "Các cờ nhận danh sách id (--criteria, --criterion, --evidence-ids, --check, --epic-order) chấp nhận dấu + làm dấu phân tách bên cạnh dấu phẩy và khoảng trắng, như đặc tả của --with-check: 'harnix workflow --set-check <id> --criteria ac-1+ac-2' ra cùng kết quả với 'ac-1,ac-2' thay vì lỗi 'contains invalid criterion ID format'; có test hồi quy cho splitList và một test tích hợp qua handler.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-id-list-1",
+        "ev-chk-improve-focused-1"
+      ]
     },
     {
       "id": "ac-3",
-      "text": "harnix doctor có finding mới mức warning khi một agent mang hướng dẫn hoặc skill lỗi thời so với CLI hiện tại, có mã trong DOCTOR_FINDING_CODES và một fixture sinh ra nó.",
-      "status": "pending",
-      "evidenceIds": []
+      "text": "Mô tả cờ --criteria trong 'harnix workflow --help', template workflow.md, docs/HARNIX_WORKFLOW.md và --schema nêu các dấu phân tách được chấp nhận (phẩy, cộng, khoảng trắng) và khớp nhau; test cli-contract xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-improve-focused-1"
+      ]
     },
     {
       "id": "ac-4",
-      "text": "Tài liệu, AGENTS.md, README và CHANGELOG đồng bộ; phiên bản gói 2.41.2; trần token không được nâng.",
-      "status": "pending",
-      "evidenceIds": []
+      "text": "AGENTS.md, README.md, docs/HARNIX_PRD.md và CHANGELOG đồng bộ; phiên bản gói 2.41.2; trần token không được nâng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-improve-gates-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -62,17 +75,19 @@
     },
     {
       "id": "chk-improve-focused",
-      "description": "hint và finding doctor",
+      "description": "dấu + trong danh sách id và hợp đồng CLI",
+      "command": "pnpm vitest run test/unit/commands/workflow-handler-utils.test.ts test/integration/commands/workflow-flags.test.ts test/workflow/cli-contract.test.ts",
       "scope": "focused",
       "required": true,
-      "command": "pnpm vitest run test/unit/core/doctor test/integration/commands",
       "criterionIds": [
         "ac-2",
         "ac-3"
       ],
       "inputs": [
-        "src/**",
-        "test/**"
+        "src/commands/**",
+        "test/integration/commands/**",
+        "test/unit/commands/**",
+        "test/workflow/**"
       ]
     },
     {
@@ -93,11 +108,127 @@
         "package.json",
         "test/**"
       ]
+    },
+    {
+      "id": "chk-exercise-id-list",
+      "description": "exercise: chạy CLI đã build trong dự án tạm, --criteria ac-1+ac-2 thành công và cho cùng kết quả với dấu phẩy",
+      "command": "node scripts/exercise-id-list-separators.mjs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/exercise-id-list-separators.mjs",
+        "src/commands/**"
+      ]
     }
   ],
-  "evidence": [],
-  "relevantPaths": [],
+  "evidence": [
+    {
+      "id": "ev-chk-improve-focused-1",
+      "checkId": "chk-improve-focused",
+      "recordedAt": "2026-11-30T15:07:11.683+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/commands/workflow-handler-utils.test.ts test/integration/commands/workflow-flags.test.ts test/workflow/cli-contract.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f1dd0309971caf7cf0d9d9e5e95debc5be98804c3d5fd6afd1306770499bd637",
+      "durationMs": 10860
+    },
+    {
+      "id": "ev-chk-improve-gates-1",
+      "checkId": "chk-improve-gates",
+      "recordedAt": "2026-11-30T15:07:24.848+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d42458052fae957904510ba24b18b4d07213d7b917cffcf3ad5475d3da41acd3",
+      "durationMs": 12688
+    },
+    {
+      "id": "ev-chk-exercise-id-list-1",
+      "checkId": "chk-exercise-id-list",
+      "recordedAt": "2026-11-30T15:07:27.659+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-id-list-separators.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6c9f3e2aa32e05527f8dbd54138e955e24f612d1ea63243c22692f68b9c539bb",
+      "durationMs": 2344
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T15:10:41.813+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3ef754d009d4739b86c0720d0b45be0a38fe64e2fbf3c82188e7927933109938",
+      "durationMs": 193409
+    }
+  ],
+  "relevantPaths": [
+    ".harnix/workflow.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/AGENT_USAGE_AUDIT.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "package.json",
+    "scripts/exercise-id-list-separators.mjs",
+    "src/commands/workflow-command.ts",
+    "src/commands/workflow-handler-utils.ts",
+    "src/core/workflow/schema.ts",
+    "src/templates/harnix/workflow.md",
+    "test/integration/commands/workflow-flags.test.ts",
+    "test/unit/commands/workflow-handler-utils.test.ts",
+    "test/workflow/cli-contract.test.ts"
+  ],
   "relevantSpecs": [],
   "createdAt": "2026-11-30T14:17:34.604+07:00",
-  "updatedAt": "2026-11-30T14:17:34.604+07:00"
+  "updatedAt": "2026-11-30T15:10:50.611+07:00",
+  "decisions": [
+    {
+      "id": "d-reject-stale-doctor",
+      "text": "Không thêm finding doctor về hướng dẫn lỗi thời: 0 lệnh lỗi thời trong 21 session Kiro từ 2026-10-01 (số 16 đến từ session cũ) và doctor đã có global-managed-outdated, obsolete, deleted.",
+      "rationale": "Số liệu tách theo ngày bác giả thuyết ban đầu; thêm finding là chi phí không có bằng chứng."
+    },
+    {
+      "id": "d-plus-separator",
+      "text": "Chấp nhận dấu + trong danh sách id thay vì in hint: --with-check đã dùng + nên hai quy ước cùng tồn tại, và id không bao giờ chứa +.",
+      "rationale": "Sửa nguyên nhân rẻ hơn giải thích lỗi; chỉ nới đầu vào nên không phá hợp đồng."
+    },
+    {
+      "id": "d-kiro-repomap-deferred",
+      "text": "Hoãn việc tăng dùng repo-map cho Kiro: hướng dẫn đã nằm trong khối luôn nạp, trần token không được nâng, hook PreToolUse của Kiro chưa kiểm chứng, và Kiro không có session nào từ 2026-11-20.",
+      "rationale": "Không có đòn bẩy trong phạm vi; cần research riêng và số liệu mới."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: sửa một hàm tách chuỗi, vài mô tả và tài liệu; một lần revert khôi phục toàn bộ. Task Full vì đụng hợp đồng CLI và template workflow.md.",
+      "rationale": "Pass 1 của pre-ready-risk."
+    },
+    {
+      "id": "d-prettier-md-slip",
+      "text": "Chạy 'prettier --write src test' trực tiếp đã định dạng lại bảng trong workflow.md và 23 reference md; đã revert bằng git checkout các file đó rồi dùng pnpm format (chỉ ts/js) từ đó.",
+      "rationale": "Prettier trong repo này chỉ áp dụng cho ts/js; md trong src/ là nội dung bị đo trần token nên không được định dạng lại."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-plus-in-list",
+      "text": "Một nơi dùng splitList cho giá trị có thể chứa dấu +, bị cắt sai. Tripwire: test tích hợp hoặc test hiện có của --input/--check đỏ. Stop: nếu có nơi như vậy thì tách hàm riêng cho id và giữ splitList cũ. (Mitigation: đã kiểm các nơi dùng; splitGlobList tách riêng cho glob)",
+      "severity": "low"
+    },
+    {
+      "id": "r-help-golden",
+      "text": "Đổi chuỗi mô tả cờ làm behavior-snapshot.golden.json hoặc test help đổi. Tripwire: test:gates đỏ ở golden. Stop: chỉ chạy HARNIX_UPDATE_GOLDEN=1 cho đúng dòng mô tả và đọc diff, không để làm refactor khác qua. (Mitigation: đọc diff golden trước khi giữ)",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-11-30T15:10:50.611+07:00"
 }

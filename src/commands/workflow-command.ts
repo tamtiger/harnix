@@ -93,11 +93,15 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
     .option("--learn", "Record one eligible project-local learning candidate")
     .option("--transition <status/checkpoint>", "Move the active task to one legal status/checkpoint")
     .option("--evidence", "Append exactly one evidence item from stdin or from flags")
-    .option("--criterion <ids>", "Criterion IDs to mark met, comma-separated or repeated (requires --met)", joinList)
+    .option(
+      "--criterion <ids>",
+      "Criterion IDs to mark met, separated by comma, plus or space, or repeated (requires --met)",
+      joinList,
+    )
     .option("--met", "Mark the --criterion IDs met from fresh passing evidence")
     .option(
       "--evidence-ids <ids>",
-      "Explicit passing evidence IDs for --criterion (comma-separated or repeated)",
+      "Explicit passing evidence IDs for --criterion (separated by comma, plus or space, or repeated)",
       joinList,
     )
     .option("--migrate", "Migrate the active legacy task to schema v3")
@@ -139,7 +143,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
     .option("--schema", "Describe the save envelope schema")
     .option(
       "--check <id>",
-      "Check ID for --snapshot or --evidence; check IDs covering the criterion for --add-criterion (comma-separated or repeated)",
+      "Check ID for --snapshot or --evidence; check IDs covering the criterion for --add-criterion (separated by comma, plus or space, or repeated)",
       joinList,
     )
     .option("--result <result>", "Evidence result: pass, fail, or skipped")
@@ -152,7 +156,11 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
     .option("--scope <scope>", "Check scope for --set-check: focused or full")
     .option("--required", "Mark the --set-check check required")
     .option("--no-required", "Mark the --set-check check not required")
-    .option("--criteria <ids>", "Criterion IDs a check covers, comma-separated or repeated", joinList)
+    .option(
+      "--criteria <ids>",
+      "Criterion IDs a check covers, separated by comma, plus or space, or repeated",
+      joinList,
+    )
     .option("--input <glob>", "Repository input glob of a --set-check check (repeatable)", collect, [])
     .option("--reason <text>", "Why obligations change after planning (10-1000 characters)")
     .option("--note <text>", "Optional note or rationale for workflow transition")

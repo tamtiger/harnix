@@ -60,7 +60,7 @@ Ngưỡng là điểm khởi đầu, chỉnh sau hai lần đo. Một cải ti�
 | `triggers.<id>` loaded dưới 70% (mẫu từ 10) | | viết lại điều kiện hoặc thêm advisory đúng lúc | Advisory: không; đổi skill: có |
 | `preflightBeforeEdit` | dưới 90% | siết câu route hoặc hook context | Có |
 
-Ba ví dụ từ lần chạy đầu (xem dưới): Kiro mang hướng dẫn cũ (`staleCommands` 16, `unknownSkills` 3); `--brief` đi cùng `--tick` thất bại ở Claude (loại `flag-combination`); Kiro gọi `--inspect` 74 lần so với 4 lần ở Antigravity. Các cải tiến này nằm ở task riêng `audit-driven-improvements`.
+Ví dụ từ lần chạy đầu và kết cục của chúng nằm ở mục "Cải tiến chốt từ lần chạy đầu" cuối tài liệu. Quy tắc rút ra: tách số liệu theo ngày (`--since`) trước khi quyết định, vì session cũ làm lệch số đếm về lỗi thời và về lỗi đã sửa.
 
 ## Lần chạy đầu (2026-11-30, `--repo-only --limit 40`)
 
@@ -77,3 +77,16 @@ Một máy, các số là số đếm. Antigravity 21 session Harnix (còn lại
 | `advisoryFollowed` | 15/151 | 1/38 | 1/25 |
 
 Đọc kết quả: tỷ lệ nạp reference MUST đúng lúc thấp ở cả ba agent (cần kiểm lại sau khi lọc brownfield khỏi file mới); tỷ lệ lỗi của Kiro cao nhất (một phần là lỗi cổng nội dung `contract-revision`, `ready-gate`, `task-state` và `shell`); Kiro hầu như không dùng `repo-map`.
+
+## Cải tiến chốt từ lần chạy đầu
+
+Chốt ở task `audit-driven-improvements` (2.41.2) sau khi tách số liệu theo ngày session (`--since`). Số đếm, không đường dẫn.
+
+| Đề xuất | Số liệu | Quyết định | Cần duyệt |
+| --- | --- | --- | --- |
+| Danh sách id nhận dấu `+` (`--criteria`, `--criterion`, `--evidence-ids`, `--check`, `--epic-order`) | `--with-check` dùng `criteria=ac-1+ac-2` còn các cờ kia chỉ nhận phẩy hoặc khoảng trắng; `--criteria "ac-1+ac-4"` trả `contains invalid criterion ID format` không nêu lý do; từ 2026-11-25 có 4 lỗi loại này ở Claude, nhiều nhất trong các lỗi còn lại | Làm: `splitList` nhận thêm `+`, mô tả cờ, `workflow.md`, `--schema` (`constraints.idLists`) và tài liệu nêu cùng quy ước; id không chứa `+` nên không đầu vào hợp lệ nào đổi nghĩa; danh sách glob (`--input`) không đổi | Không (nới đầu vào) |
+| Finding `doctor` cho agent mang hướng dẫn lỗi thời | `staleCommands` 0 trong 21 session Kiro từ 2026-10-01; con số 16 của lần chạy đầu đến từ session cũ hơn; `doctor --global` đã có `global-managed-outdated`, `obsolete`, `deleted` và báo Kiro `installed` không finding | Bác | Có, nếu làm lại |
+| `--brief` đi với `--tick` | `harnix workflow --tick all --brief` chạy được ở bản hiện tại; các lỗi là của session trước 2.40 | Bác, đã sửa từ trước | Không |
+| Tăng dùng `repo-map` cho Kiro | 2/448 lệnh ở các session Kiro từ 2026-11-10, dù hướng dẫn đã nằm trong khối luôn nạp từ 2026-11-09; không có session Kiro nào từ 2026-11-20; Kiro chưa có hook PreToolUse đã kiểm chứng | Hoãn: không có đòn bẩy trong phạm vi (trần token của khối luôn nạp không được nâng); cần research hook của Kiro và số liệu mới | Có |
+
+Đo lại: `node scripts/audit-agent-usage.mjs --repo-only --since <ngày phát hành> --compare <báo cáo cũ>` sau vài tuần; chỉ chốt cải tiến từ chỉ số có `confidence` cao hoặc trung bình.

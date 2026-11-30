@@ -49,6 +49,7 @@ export interface WorkflowEnvelopeSchemaV1 {
     newCriterion: string;
     requiredCheck: string;
     envelope: string;
+    idLists: string;
     brief: string[];
     /** Per action flag: whether `--reason` is required, optional (also after planning) or not accepted. */
     reason: Record<string, string>;
@@ -142,6 +143,8 @@ export function workflowEnvelopeSchema(): WorkflowEnvelopeSchemaV1 {
         "a required check needs non-empty criterionIds and inputs; every non-waived criterion is covered by one",
       envelope:
         "{ task, artifacts?, contractRevision?, epic?, epicMembers? }; the TaskRecord goes under task, never bare",
+      idLists:
+        "--criteria, --criterion, --evidence-ids and --check take ids separated by comma, plus or space (or repeat the flag)",
       brief: briefFlagNames(),
       reason: reasonConstraints(),
     },

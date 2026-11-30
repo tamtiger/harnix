@@ -928,6 +928,7 @@
           "newCriterion": "status \"pending\" with evidenceIds: [] on every criterion; criteria text is free-form",
           "requiredCheck": "a required check needs non-empty criterionIds and inputs; every non-waived criterion is covered by one",
           "envelope": "{ task, artifacts?, contractRevision?, epic?, epicMembers? }; the TaskRecord goes under task, never bare",
+          "idLists": "--criteria, --criterion, --evidence-ids and --check take ids separated by comma, plus or space (or repeat the flag)",
           "brief": [
             "--add-criterion",
             "--add-decision",

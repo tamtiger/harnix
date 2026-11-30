@@ -48,7 +48,7 @@ Hidden `harnix workflow` is the only persistence transport and always prints one
 
 ## Command cookbook
 
-Run from the repository root; read `harnix workflow --schema` once per session. Accented (Vietnamese) text goes through `--file <path>` or bash / `pwsh` 7.4+, never a Windows PowerShell 5.1 pipe; shell recipes: `cookbook-notes`.
+Run from the repository root; read `harnix workflow --schema` once per session. An id list (`--criteria`, `--criterion`) takes comma, plus or space between ids. Accented (Vietnamese) text goes through `--file <path>` or bash / `pwsh` 7.4+, never a Windows PowerShell 5.1 pipe; shell recipes: `cookbook-notes`.
 
 ```text
 harnix status --summary | --criteria | --checks | --explain [--task <id>]   # no positional argument; --task reads another task

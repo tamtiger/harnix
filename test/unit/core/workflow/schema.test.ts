@@ -68,6 +68,10 @@ describe("workflow schema", () => {
     expect((schema.exampleEnvelope.task as Record<string, unknown>).schemaVersion).toBe(3);
   });
 
+  it("names the separators an id-list flag accepts", () => {
+    expect(workflowEnvelopeSchema().constraints.idLists).toMatch(/comma, plus or space/u);
+  });
+
   it("lists the constraints validateTask enforces so an agent need not read prose to build an envelope", () => {
     const { constraints } = workflowEnvelopeSchema();
 

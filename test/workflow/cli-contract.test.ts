@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createProgram, runCli } from "src/cli-program.js";
@@ -32,6 +35,18 @@ describe("CLI command contract", () => {
       "verify-plan",
       "archive",
     ]);
+  });
+
+  it("tells every id-list option, and the workflow cheat sheet, that commas, plus signs or spaces separate ids", () => {
+    const workflow = createProgram().commands.find((command) => command.name() === "workflow");
+
+    for (const flag of ["--criterion", "--evidence-ids", "--check", "--criteria"])
+      expect(workflow?.options.find((option) => option.long === flag)?.description, flag).toMatch(
+        /comma, plus or space/u,
+      );
+    expect(
+      readFileSync(join(import.meta.dirname, "..", "..", "src", "templates", "harnix", "workflow.md"), "utf8"),
+    ).toMatch(/ids? lists?[^.\n]*comma[^.\n]*plus/iu);
   });
 
   it("registers single-command action flags without nested command trees", () => {

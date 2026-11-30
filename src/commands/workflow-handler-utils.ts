@@ -85,9 +85,10 @@ export const splitGlobList = (value: string): string[] => {
   return items.map((item) => item.trim()).filter((item) => item !== "");
 };
 
+/** An id list: commas, whitespace or a plus sign (the `--with-check` spec writes `criteria=ac-1+ac-2`) separate ids. */
 export const splitList = (value: string): string[] =>
   value
-    .split(/[\s,]+/u)
+    .split(/[\s,+]+/u)
     .map((item) => item.trim())
     .filter((item) => item !== "");
 

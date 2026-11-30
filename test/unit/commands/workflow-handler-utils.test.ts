@@ -17,6 +17,12 @@ describe("workflow handler utilities", () => {
     expect(splitGlobList("src/**/*.{ts,tsx}, My Dir/**,")).toEqual(["src/**/*.{ts,tsx}", "My Dir/**"]);
   });
 
+  it("also splits id lists on a plus sign, as the --with-check spec does, and leaves globs alone", () => {
+    expect(splitList("ac-1+ac-2, ac-3")).toEqual(["ac-1", "ac-2", "ac-3"]);
+    expect(splitList("ac-1+ac-2")).toEqual(splitList("ac-1,ac-2"));
+    expect(splitGlobList("src/c++/**, test/**")).toEqual(["src/c++/**", "test/**"]);
+  });
+
   it("presents brief status by default or with --brief, and whole task with --full", () => {
     const task = buildTaskV3();
 
