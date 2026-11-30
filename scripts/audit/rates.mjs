@@ -1,0 +1,54 @@
+// Turns summed counters into rates. Every rate carries its numerator, its denominator and how far to trust it.
+
+/** `high` from 30 observations, `medium` from 10, `low` below. */
+export const confidenceOf = (denominator) => (denominator >= 30 ? "high" : denominator >= 10 ? "medium" : "low");
+
+function rate(n, d, forceLow = false) {
+  return {
+    n,
+    d,
+    rate: d === 0 ? null : Math.round((n / d) * 1000) / 1000,
+    confidence: forceLow ? "low" : confidenceOf(d),
+  };
+}
+
+const sum = (map = {}) => Object.values(map).reduce((total, value) => total + value, 0);
+const at = (counters, key) => counters[key] ?? 0;
+
+/** Compliance: what a session did around its first product edit and its finish. */
+function processRates(c) {
+  return {
+    preflightBeforeEdit: rate(at(c, "editingWithPreflight"), at(c, "sessionsEditing")),
+    taskForEdit: rate(at(c, "editingWithTask"), at(c, "sessionsEditing")),
+    reviewBeforeFinish: rate(at(c, "finishedWithReview"), at(c, "sessionsFinished")),
+    editedBeforeAnySkill: rate(at(c, "editedBeforeAnySkill"), at(c, "sessionsEditing")),
+  };
+}
+
+/** Command-line use. A rate read from results is `low` when fewer than half the `harnix` calls had a readable result. */
+function cliRates(c) {
+  const calls = at(c, "harnixCalls");
+  const readable = calls > 0 && at(c, "harnixResults") * 2 >= calls;
+  return {
+    briefWrites: rate(at(c, "briefWrites"), at(c, "workflowWrites")),
+    inspectShare: rate(at(c, "inspectCalls"), calls),
+    resultCoverage: rate(at(c, "harnixResults"), calls),
+    failures: rate(at(c, "harnixFailures"), at(c, "harnixResults"), !readable),
+  };
+}
+
+/** Navigation, skills and advisory; the read and advisory rates are heuristics and always `low`. */
+function habitRates(c) {
+  const loads = sum(c.skillLoads) + sum(c.referenceLoads);
+  const triggers = {};
+  for (const [id, value] of Object.entries(c.triggers ?? {})) triggers[id] = rate(value.loadedBefore, value.triggered);
+  return {
+    repoMapShare: rate(at(c, "repoMapCalls"), at(c, "repoMapCalls") + at(c, "searchCalls")),
+    repeatedReads: rate(at(c, "repeatedReads"), at(c, "reads"), true),
+    truncatedLoads: rate(at(c, "truncatedLoads"), loads),
+    advisoryFollowed: rate(at(c, "advisoryFollowed"), at(c, "advisorySeen"), true),
+    triggers,
+  };
+}
+
+export const ratesOf = (counters) => ({ ...processRates(counters), ...cliRates(counters), ...habitRates(counters) });

@@ -1,0 +1,524 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261130-141723-agent-usage-audit",
+  "title": "Audit đo cách agent dùng Harnix (v2.41.1)",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Mở rộng script audit chỉ đọc, cục bộ, để đo cách các agent thực sự dùng mọi tính năng Harnix, có mẫu số đúng, tổng hợp được theo thời gian và không lộ đường dẫn hay nội dung.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Mỗi agent (claude, antigravity, kiro, codex) có adapter riêng trong scripts/audit/adapters, cùng dạng sự kiện gồm lệnh, sửa file, kết quả công cụ và thứ tự; script đổi tên thành scripts/audit-agent-usage.mjs, tên cũ còn như lời chuyển tiếp; đầu ra một dòng JSON có schemaVersion, sampleSize và confidence.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Danh mục tính năng scripts/audit/catalog.mjs phủ mọi action của WORKFLOW_ACTIONS, mọi skill, reference và lệnh công khai kèm mức đo Đ/R/M/K; một test lỗi khi thêm cờ, skill hay reference mà quên danh mục.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-catalog-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Chỉ số tuân thủ và dùng CLI: lọc phiên theo repo có .harnix/config.yaml, tỷ lệ sửa code có preflight, có task, có review, tỷ lệ lệnh harnix lỗi theo loại lỗi từ danh sách đóng, lệnh/skill/cờ lỗi thời, dùng --brief và --inspect.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-metrics-3",
+        "ev-chk-exercise-audit-run-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Chỉ số điều hướng và skill: repo-map so với grep kiểu symbol, đọc lại cùng file, nạp reference MUST đúng điều kiện kích hoạt, nạp skill trước hay sau khi sửa, token từ kết quả công cụ, theo dõi advisory ghi rõ là heuristic.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-metrics-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Tổng hợp: --since, --repo-only, --compare <file> (chỉ đọc, script không ghi file), --format json|markdown; mọi tỷ lệ kèm mẫu số.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-report-3"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Riêng tư: đầu ra không chứa đường dẫn, cwd, nội dung lệnh hay thông điệp thô; thông điệp lỗi ánh xạ về mã loại lỗi, không khớp là other; test đầu vào có secret giả khẳng định đầu ra sạch.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-privacy-3",
+        "ev-chk-exercise-audit-run-3"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Tài liệu docs/AGENT_USAGE_AUDIT.md với quy tắc từ số liệu đến cải tiến, AGENTS.md, README.md, test/README.md đồng bộ; phiên bản gói 2.41.1 và CHANGELOG.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-audit-adapters",
+      "description": "adapter và hợp đồng đầu ra",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit/adapters.test.ts",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "scripts/audit-agent-usage.mjs",
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-audit-catalog",
+      "description": "danh mục chống lệch",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit/catalog-drift.test.ts",
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "src/core/workflow/actions.ts",
+        "src/skills/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-audit-metrics",
+      "description": "các chỉ số",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit/metrics.test.ts",
+      "criterionIds": [
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-audit-report",
+      "description": "tổng hợp và so sánh",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit/report.test.ts",
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-audit-privacy",
+      "description": "riêng tư của đầu ra",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit/privacy.test.ts",
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-audit-gates",
+      "description": "cổng hợp đồng và tài liệu",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "test/**",
+        "test/README.md"
+      ]
+    },
+    {
+      "id": "chk-exercise-audit-run",
+      "description": "exercise: chạy thật script audit trên máy này, thoát 0 và in đúng một dòng",
+      "command": "node scripts/audit-agent-usage.mjs --repo-only --limit 5",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3",
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/audit-agent-usage.mjs",
+        "scripts/audit/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-audit-adapters-1",
+      "checkId": "chk-audit-adapters",
+      "recordedAt": "2026-11-30T14:29:23.521+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/adapters.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2617294f4fd95f31f8581fa37a9a723524fb7a33abe62d07e54a14b2e689af13",
+      "durationMs": 1846
+    },
+    {
+      "id": "ev-chk-audit-catalog-1",
+      "checkId": "chk-audit-catalog",
+      "recordedAt": "2026-11-30T14:30:56.920+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/catalog-drift.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5d27c4878c3b0d316ca6855026ed221ef82a0f6b621dd8e3eafa3cd4ecc987d6",
+      "durationMs": 1909
+    },
+    {
+      "id": "ev-chk-audit-metrics-1",
+      "checkId": "chk-audit-metrics",
+      "recordedAt": "2026-11-30T14:34:20.624+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/metrics.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7aa4c0cd7397c8b838eefad09b16db6ac57a9d7187d7f1e75b49e69b3d6ff616",
+      "durationMs": 1799
+    },
+    {
+      "id": "ev-chk-audit-report-1",
+      "checkId": "chk-audit-report",
+      "recordedAt": "2026-11-30T14:34:23.064+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/report.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "69d8b3865ef982892548e6338edb233592a0dc00dec3220ec45b1d01e155ed3a",
+      "durationMs": 1952
+    },
+    {
+      "id": "ev-chk-audit-privacy-1",
+      "checkId": "chk-audit-privacy",
+      "recordedAt": "2026-11-30T14:34:43.585+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/privacy.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a408ee98a470b2b9c65eb2e6f4697fba0cb6c37391cb5f897a180db7d9f9f1df",
+      "durationMs": 1914
+    },
+    {
+      "id": "ev-chk-exercise-audit-run-1",
+      "checkId": "chk-exercise-audit-run",
+      "recordedAt": "2026-11-30T14:34:56.725+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/audit-agent-usage.mjs --repo-only --limit 5 — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ebc9ae88033ad99d456b1fefbd400b2047ea7eb08a64ff7020007833b488cc0f",
+      "durationMs": 434
+    },
+    {
+      "id": "ev-chk-audit-adapters-2",
+      "checkId": "chk-audit-adapters",
+      "recordedAt": "2026-11-30T14:41:25.194+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/adapters.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7de525643d3196406b0f0c52cf750e0d771a3fb44207e3482414d1e45ffbb24a",
+      "durationMs": 3330
+    },
+    {
+      "id": "ev-chk-audit-catalog-2",
+      "checkId": "chk-audit-catalog",
+      "recordedAt": "2026-11-30T14:41:28.770+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/catalog-drift.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "522fb1bfd657fd370fa5b554a56b622564edf961e10b4a1980d12b4a191dde6c",
+      "durationMs": 2521
+    },
+    {
+      "id": "ev-chk-audit-metrics-2",
+      "checkId": "chk-audit-metrics",
+      "recordedAt": "2026-11-30T14:41:31.011+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/metrics.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3c86c4f6ead59d841107482e3d9b0e7761127c0564fbae0c591af7874aeb54fc",
+      "durationMs": 1993
+    },
+    {
+      "id": "ev-chk-audit-report-2",
+      "checkId": "chk-audit-report",
+      "recordedAt": "2026-11-30T14:41:33.110+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/report.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a820f1b55ac3a425b91953549ed8bdf441cb558376329373d759d72631a81c5b",
+      "durationMs": 1895
+    },
+    {
+      "id": "ev-chk-audit-privacy-2",
+      "checkId": "chk-audit-privacy",
+      "recordedAt": "2026-11-30T14:41:35.193+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/privacy.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0d73a51b3d1a484eb3c281127e82344b0267775f1ab9d73e4d9645b2a083472a",
+      "durationMs": 1890
+    },
+    {
+      "id": "ev-chk-audit-gates-1",
+      "checkId": "chk-audit-gates",
+      "recordedAt": "2026-11-30T14:41:46.476+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a2c30600661537239e3b9317dc0a21e7db689015d147032967fdd2374024365e",
+      "durationMs": 10886
+    },
+    {
+      "id": "ev-chk-exercise-audit-run-2",
+      "checkId": "chk-exercise-audit-run",
+      "recordedAt": "2026-11-30T14:41:47.580+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/audit-agent-usage.mjs --repo-only --limit 5 — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "18c4b1a2e713e44bf45254a5440f2db85fa79b33e6c592cd33146ed6871bae3c",
+      "durationMs": 793
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T14:44:17.672+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0a4880c6017da78ab54f922b46ad6c95368337ca0cdacd554085f9edda87db24",
+      "durationMs": 149559
+    },
+    {
+      "id": "ev-chk-exercise-audit-run-3",
+      "checkId": "chk-exercise-audit-run",
+      "recordedAt": "2026-11-30T14:45:43.910+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/audit-agent-usage.mjs --repo-only --limit 5 — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3b6886b9f94a89f5483efdcafb6efa34ceb10bf6ef85d116340498f28fe34c1c",
+      "durationMs": 702
+    },
+    {
+      "id": "ev-chk-audit-privacy-3",
+      "checkId": "chk-audit-privacy",
+      "recordedAt": "2026-11-30T14:45:46.012+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/privacy.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7bce8d3d6929e5a74f7e4e8b154bbb3093e9da32aa92998b0214adf6ebd1551e",
+      "durationMs": 1887
+    },
+    {
+      "id": "ev-chk-audit-report-3",
+      "checkId": "chk-audit-report",
+      "recordedAt": "2026-11-30T14:45:47.988+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/report.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1b6750b41ae944c6a4a76461a48e5af0a3465e7840d87bb73aca26b09cac6924",
+      "durationMs": 1784
+    },
+    {
+      "id": "ev-chk-audit-metrics-3",
+      "checkId": "chk-audit-metrics",
+      "recordedAt": "2026-11-30T14:45:49.938+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/metrics.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "59daac8bfacfacb58bf6f82f5d44b411fc4f20b818c3f926b3dcb5c7d7a205b4",
+      "durationMs": 1760
+    },
+    {
+      "id": "ev-chk-audit-catalog-3",
+      "checkId": "chk-audit-catalog",
+      "recordedAt": "2026-11-30T14:45:51.908+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/catalog-drift.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "197a50d51d158edb556f1145fb40ba9c45920cf49851b920077255e763f76ca2",
+      "durationMs": 1739
+    },
+    {
+      "id": "ev-chk-audit-adapters-3",
+      "checkId": "chk-audit-adapters",
+      "recordedAt": "2026-11-30T14:45:53.944+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit/adapters.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1cfa20ec6a320d681cf497a6943a23a73e69b67371d3ae7c8cea3e35ac7978ef",
+      "durationMs": 1803
+    },
+    {
+      "id": "ev-chk-audit-gates-2",
+      "checkId": "chk-audit-gates",
+      "recordedAt": "2026-11-30T14:46:04.921+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c8f385ea98d0cf2b393b40a3f0347984f9890cc26d11e39af664c4d821a62d00",
+      "durationMs": 10596
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-11-30T14:48:08.320+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9355f5fc126a61c752c1f86ee4a7582ae0a1e4e87a448275e300374b7da2f823",
+      "durationMs": 122782
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/AGENT_USAGE_AUDIT.md",
+    "package.json",
+    "scripts/audit-agent-usage.mjs",
+    "scripts/audit-skill-usage.mjs",
+    "scripts/audit/**",
+    "test/README.md",
+    "test/workflow/audit/**"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-11-30T14:17:23.832+07:00",
+  "updatedAt": "2026-11-30T14:48:10.489+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: chỉ đụng scripts, test và tài liệu, một lần revert khôi phục toàn bộ; chọn Full vì có yêu cầu riêng tư và nhiều mô-đun.",
+      "rationale": "Kết quả pass 1 của pre-ready-risk"
+    },
+    {
+      "id": "d-script-not-command",
+      "text": "Giữ là script trong scripts/, không thêm lệnh harnix; đổi tên thành audit-agent-usage.mjs; một task thay cho epic; bump 2.41.1.",
+      "rationale": "Người dùng quyết định ngày 2026-11-30; transcript là dữ liệu riêng của agent khác nên không đưa vào bề mặt công khai."
+    },
+    {
+      "id": "d-read-cwd-and-results",
+      "text": "Cho đọc cwd và kết quả công cụ để phân loại tại chỗ; không bao giờ in hay giữ chuỗi thô.",
+      "rationale": "Người dùng cho phép ngày 2026-11-30; mẫu số đúng và tỷ lệ lỗi cần hai nguồn này."
+    },
+    {
+      "id": "d-review-privacy-fixes",
+      "text": "Review tự rà soát tìm hai chỗ lộ dữ liệu: khóa referenceLoads lấy chủ đề từ lệnh không lọc theo danh mục, và --compare in lại giá trị tùy ý của file cũ. Đã viết test đỏ trong privacy.test.ts rồi sửa: chỉ đếm theo tên khi chủ đề nằm trong danh mục, và giá trị từ file so sánh chỉ nhận số hữu hạn.",
+      "rationale": "Mọi chuỗi đưa vào đầu ra phải đi qua danh mục hoặc danh sách đóng; test bắt cả hai chiều rò rỉ."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-format-drift",
+      "text": "Định dạng transcript của agent đổi hoặc kết quả công cụ khó ghép (Antigravity), làm chỉ số sai. Tripwire: unparsedLines vượt 5% số dòng hoặc không ghép được kết quả. Stop: nếu không ghép được kết quả ở hai trong ba agent thì giới hạn chỉ số loại R vào Claude và Kiro và replan. (Mitigation: adapter bỏ qua dòng lạ, báo unparsedLines, hạ confidence)",
+      "severity": "medium"
+    },
+    {
+      "id": "r-privacy-leak",
+      "text": "Đầu ra lộ đường dẫn, secret hoặc thông điệp thô từ kết quả công cụ. Tripwire: privacy.test.ts đỏ hoặc lần chạy thật in chuỗi tuyệt đối. Stop: không phát hành cho tới khi test xanh và quét đầu ra lần chạy thật sạch. (Mitigation: ánh xạ về danh sách đóng, test secret giả, quét đầu ra thật)",
+      "severity": "high"
+    },
+    {
+      "id": "r-misleading-metrics",
+      "text": "Chỉ số heuristic (theo dõi advisory, đọc lại file) bị hiểu là nhân quả. Tripwire: một ngưỡng quyết định dựa vào chỉ số confidence low. Stop: cải tiến chỉ được chốt từ chỉ số confidence cao hoặc trung bình. (Mitigation: ghi confidence và mẫu số cạnh mọi tỷ lệ; tài liệu nói rõ giới hạn)",
+      "severity": "medium"
+    },
+    {
+      "id": "r-catalog-drift",
+      "text": "Danh mục tính năng lệch khi thêm cờ hoặc skill mới. Tripwire: catalog-drift.test.ts đỏ. Stop: thêm mục trước khi merge. (Mitigation: test chống lệch)",
+      "severity": "low"
+    },
+    {
+      "id": "r-brownfield-trigger-coarse",
+      "text": "Chỉ số triggers.brownfield tính ở mọi lần sửa file sản phẩm đầu tiên kể cả tạo file mới nên thấp hơn thực tế; lần chạy đầu cho 0/27, 0/17, 0/32. Chưa nên chốt cải tiến từ chỉ số này trước khi tách sửa file có sẵn khỏi tạo file mới. (Mitigation: ghi giới hạn này ở docs/AGENT_USAGE_AUDIT.md; task audit-driven-improvements chỉ dùng chỉ số confidence cao hoặc trung bình)",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-11-30T14:48:10.489+07:00"
+}

@@ -1,0 +1,103 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261130-141734-audit-driven-improvements",
+  "title": "Cải tiến Harnix từ số liệu audit agent",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Biến số liệu của lần chạy audit đầu thành các cải tiến nhỏ, có kiểm chứng: hint cho tổ hợp cờ hay sai, nhắc hướng dẫn agent lỗi thời, và điều chỉnh hướng dẫn điều hướng mã.",
+  "nonGoals": [],
+  "followUpOf": "20261130-141723-agent-usage-audit",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Danh sách cải tiến được chốt từ lần chạy audit đầu theo bảng quy tắc ở docs/AGENT_USAGE_AUDIT.md; mỗi mục ghi số liệu nguồn (số đếm, không đường dẫn) và loại cần duyệt.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Mỗi tổ hợp cờ gây lỗi lặp từ ba lần trở lên (ví dụ --brief với --tick, --body với --format compact) có hint nêu cách dùng đúng hoặc được cho phép nếu hợp lý, kèm test hồi quy.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix doctor có finding mới mức warning khi một agent mang hướng dẫn hoặc skill lỗi thời so với CLI hiện tại, có mã trong DOCTOR_FINDING_CODES và một fixture sinh ra nó.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Tài liệu, AGENTS.md, README và CHANGELOG đồng bộ; phiên bản gói 2.41.2; trần token không được nâng.",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-improve-focused",
+      "description": "hint và finding doctor",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/unit/core/doctor test/integration/commands",
+      "criterionIds": [
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-improve-gates",
+      "description": "cổng hợp đồng và tài liệu",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-11-30T14:17:34.604+07:00",
+  "updatedAt": "2026-11-30T14:17:34.604+07:00"
+}

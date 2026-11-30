@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `2.41.0`
+**Version:** `2.41.1`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -317,6 +317,7 @@ git diff --check
 - [Kế hoạch setup global](docs/GLOBAL_SETUP_REFACTOR_PLAN.md) — Phase 6, đường dẫn và ownership user-global
 - [Quyết định overhaul](docs/OVERHAUL_DECISIONS.md)
 - [Bảng quy tắc và nơi sở hữu](docs/RULE_OWNERSHIP.md) — mỗi quy tắc nằm ở đâu, nơi nào được lặp một dòng
+- [Audit cách agent dùng Harnix](docs/AGENT_USAGE_AUDIT.md) — script chạy tay, chỉ đọc transcript cục bộ, đo agent dùng tính năng nào và cải tiến từ số liệu
 - [Quyết định nghiên cứu harness](docs/HARNESS_RESEARCH.md)
 - [Ánh xạ upstream](docs/UPSTREAM_MAPPING.md)
 - [Baseline upstream cố định](docs/UPSTREAM_BASELINE.md)

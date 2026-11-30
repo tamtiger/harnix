@@ -1,0 +1,97 @@
+// How a session used the `harnix` command line: write style, failures by kind, stale instructions. Counts only.
+// The catalog (`scripts/audit/catalog.mjs`) is passed in because a metric imports nothing from its parent directory.
+
+const HARNIX_CALL = /\bharnix\s+[a-z]/u;
+const WORKFLOW_CALL = /\bharnix\s+workflow\b/u;
+const NOT_A_WRITE = /--(?:preflight|schema|snapshot|inspect|explain)\b/u;
+const SKILL_CALL = /harnix\s+skill\s+(harnix-[a-z-]+)([^|&;\n]*)/u;
+const REFERENCE_FLAG = /--reference\s+([a-z-]+)/u;
+
+/** The closed list of failure kinds: a message is mapped to one of these and is never kept. */
+const ERROR_KINDS = [
+  ["lock-timeout", /timed out waiting for harnix lock/iu],
+  ["plan-checklist", /plan\.md checklist/iu],
+  ["check-command", /command differs/iu],
+  ["criterion-coverage", /criterion coverage|criteria without|no required .{0,20}check|no fresh passing evidence/iu],
+  ["check-inputs", /verification input|inputs for check|input pattern/iu],
+  ["ready-gate", /workflow ready|cannot enter|suite check command/iu],
+  ["contract-revision", /contractRevision|cannot remove, reorder|retire|replan/iu],
+  ["init-arguments", /--slug|no project test command|does not accept operands|bounded json/iu],
+  [
+    "flag-combination",
+    /cannot be combined|is not supported for|only together|requires --|requires repo-map|requires exactly one of|unknown option|không thuộc|works with|is required|takes an id|requires an executable/iu,
+  ],
+  [
+    "task-state",
+    /illegal task transition|task requires|tasks require|no focused required check|valid identifier|requires an initialized|path is unsafe/iu,
+  ],
+  ["not-found", /not found|not declared|no such|unknown (?:task|epic|check|id)/iu],
+  ["validation", /validation/iu],
+  ["workflow-other", /\bworkflow [a-z]/iu],
+  ["timeout", /timed out/iu],
+  ["shell", /^exit code \d|fatal error|invoke-expression|is not recognized|command not found|parse ?error/imu],
+];
+
+export function classifyError(text) {
+  for (const [kind, pattern] of ERROR_KINDS) if (pattern.test(text)) return kind;
+  return "other";
+}
+
+const failed = (result) => result.failed || /"ok"\s*:\s*false/u.test(result.text);
+
+function staleOf(command, { SKILLS, REMOVED_COMMANDS }) {
+  const counts = { staleCommands: 0, unknownSkills: 0, unknownReferences: 0 };
+  const words = command.split(/\s+/u);
+  if (words.some((word, at) => words[at - 1] === "harnix" && REMOVED_COMMANDS.includes(word)))
+    counts.staleCommands += 1;
+  else if (words.some((word) => REMOVED_COMMANDS.includes(word) && word.startsWith("--"))) counts.staleCommands += 1;
+  const skill = SKILL_CALL.exec(command);
+  if (skill === null) return counts;
+  const topics = SKILLS[skill[1]];
+  if (topics === undefined) counts.unknownSkills += 1;
+  else {
+    const reference = REFERENCE_FLAG.exec(skill[2]);
+    if (reference !== null && !topics.includes(reference[1])) counts.unknownReferences += 1;
+  }
+  return counts;
+}
+
+export function cli(events, catalog) {
+  const counters = {
+    harnixCalls: 0,
+    harnixResults: 0,
+    harnixFailures: 0,
+    errorKinds: {},
+    workflowWrites: 0,
+    briefWrites: 0,
+    inspectCalls: 0,
+    staleCommands: 0,
+    unknownSkills: 0,
+    unknownReferences: 0,
+  };
+  const calls = new Map();
+  for (const event of events) {
+    if (event.kind === "command" && HARNIX_CALL.test(event.command)) {
+      counters.harnixCalls += 1;
+      if (event.callId !== undefined) calls.set(event.callId, event.command);
+      const stale = staleOf(event.command, catalog);
+      for (const key of Object.keys(stale)) counters[key] += stale[key];
+      if (WORKFLOW_CALL.test(event.command)) {
+        if (/--(?:inspect|full)\b/u.test(event.command)) counters.inspectCalls += 1;
+        if (!NOT_A_WRITE.test(event.command)) {
+          counters.workflowWrites += 1;
+          if (/--brief\b/u.test(event.command)) counters.briefWrites += 1;
+        }
+      }
+    } else if (event.kind === "result" && event.callId !== undefined && calls.has(event.callId)) {
+      counters.harnixResults += 1;
+      calls.delete(event.callId);
+      if (failed(event)) {
+        counters.harnixFailures += 1;
+        const kind = classifyError(event.text);
+        counters.errorKinds[kind] = (counters.errorKinds[kind] ?? 0) + 1;
+      }
+    }
+  }
+  return counters;
+}

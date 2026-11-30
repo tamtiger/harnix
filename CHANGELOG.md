@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.1] - 2026-11-30
+
+### Added
+
+- Audit đo cách agent dùng Harnix: adapter riêng cho Claude Code, Antigravity, Kiro và Codex, danh mục tính năng có test chống lệch, chỉ số tuân thủ, lệnh lỗi, lệnh lỗi thời, điều hướng, nạp MUST, token và advisory trên session thuộc repo Harnix, --since --repo-only --compare --format markdown, đầu ra không chứa đường dẫn hay nội dung; script đổi tên thành audit-agent-usage.mjs
+
 ## [2.41.0] - 2026-11-30
 
 ### Changed
