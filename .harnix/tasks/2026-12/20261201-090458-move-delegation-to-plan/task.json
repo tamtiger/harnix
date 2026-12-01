@@ -1,0 +1,93 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261201-090458-move-delegation-to-plan",
+  "title": "Chuyển reference delegation sang harnix-plan",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Chuyển reference delegation từ harnix-implement sang harnix-plan (nơi đọc code nhiều nhất) và thêm dòng trỏ ở implement và verify, không nâng trần token",
+  "nonGoals": [],
+  "followUpOf": "20261201-085034-subagent-delegation-reference",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Reference delegation nằm ở harnix-plan, được trỏ từ mục Explore before asking của plan, và từ harnix-implement và harnix-verify bằng một dòng; harnix-implement không còn reference delegation; catalog, test danh mục, audit catalog và README khớp; trần token không đổi",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test gates hợp đồng",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-01T09:07:55.884+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a9e41d60c1c54787e7bc16053d0709458705a6313b64b9d057b15c78fd6f93ff",
+      "durationMs": 11815
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-01T09:10:03.831+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "afb58feb3c9b41bcb1b617c669c42d6e6528ecaa956db68cc3449ae9277d9ded",
+      "durationMs": 127310
+    }
+  ],
+  "relevantPaths": [
+    "README.md",
+    "scripts/audit/catalog.mjs",
+    "src/skills"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-01T09:04:58.880+07:00",
+  "updatedAt": "2026-12-01T09:10:08.279+07:00",
+  "completedAt": "2026-12-01T09:10:08.279+07:00"
+}

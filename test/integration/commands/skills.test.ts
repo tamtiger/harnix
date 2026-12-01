@@ -38,6 +38,7 @@ describe("harnix skill", () => {
       "decision-discipline",
       "plan-critique",
       "pre-ready-risk",
+      "delegation",
     ]);
     expect(skills.get("harnix-implement")).toEqual([
       "feedback",

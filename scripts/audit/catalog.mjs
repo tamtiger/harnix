@@ -77,6 +77,7 @@ export const SKILLS = {
   "harnix-migration-safety": ["zero-downtime-evolution"],
   "harnix-plan": [
     "decision-discipline",
+    "delegation",
     "epic",
     "epic-git",
     "grilling",

@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.4] - 2026-12-01
+
+### Changed
+
+- Chuyển reference delegation từ harnix-implement sang harnix-plan và trỏ tới từ plan, implement, verify
+
+## [2.41.3] - 2026-12-01
+
+### Added
+
+- Thêm reference tùy chọn harnix-implement --reference delegation: ủy quyền việc đọc/tìm/tóm tắt cho subagent rẻ hơn, trung lập model, agent chính tự kiểm chứng kết luận
+
 ## [2.41.2] - 2026-11-30
 
 ### Changed

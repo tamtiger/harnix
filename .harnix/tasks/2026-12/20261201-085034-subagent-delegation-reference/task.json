@@ -1,0 +1,120 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261201-085034-subagent-delegation-reference",
+  "title": "Reference ủy quyền subagent tiết kiệm token",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Thêm reference tùy chọn, trung lập model về việc ủy quyền việc đọc/tìm/tóm tắt cho subagent rẻ hơn để tiết kiệm token, vào harnix-implement",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Skill harnix-implement có reference delegation (trong trần token), mô tả ủy quyền tùy chọn trung lập model: việc đọc/tìm/tóm tắt cho model rẻ, việc kiến trúc/bảo mật/debug phức tạp do agent chính làm, brief gồm mục tiêu/phạm vi/định dạng/read-only, agent chính tự kiểm chứng kết luận quan trọng, không thêm schema hay cơ chế memory",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test gates hợp đồng (budget, reference audit, docs)",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-01T08:55:30.685+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dc9974af78ff5ad3bfeae7ee25194ac655c85d2fba4b11cb3a22a7477271055f",
+      "durationMs": 13601
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-01T08:58:11.267+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "95cec2a1c64e00a5af357e12abcad9040a3747194970e3168e313da926a924b5",
+      "durationMs": 159943
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-01T08:58:50.674+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "185f3aef5a56e1c7d66cef37a38caebe8144912b35702cfb5968abd18c5df21d",
+      "durationMs": 10495
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-01T09:00:59.968+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ccd1c3a6349dbec48f04767d6c12551a24ba212c78e3edf5835cb884d4260f14",
+      "durationMs": 128646
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "src/skills/harnix-implement"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-01T08:50:34.564+07:00",
+  "updatedAt": "2026-12-01T09:01:04.988+07:00",
+  "decisions": [
+    {
+      "id": "delegation-neutral",
+      "text": "Reference delegation tùy chọn, không gắn tên model, không bắt buộc subagent, không thêm memory mới",
+      "rationale": "PRD và workflow quy định single-agent capable, cấm mandatory subagent, cấm global memory; policy gốc gắn cứng model và Kiro Memory nên bị bỏ phần đó"
+    }
+  ],
+  "completedAt": "2026-12-01T09:01:04.988+07:00"
+}

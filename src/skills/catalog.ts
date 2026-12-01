@@ -8,6 +8,7 @@ import dotnetMicroservicesReference from "./harnix-implement/references/dotnet-m
 import discoveriesReference from "./harnix-implement/references/discoveries.md";
 import feedbackReference from "./harnix-implement/references/feedback.md";
 import decisionDisciplineReference from "./harnix-plan/references/decision-discipline.md";
+import delegationReference from "./harnix-plan/references/delegation.md";
 import epicReference from "./harnix-plan/references/epic.md";
 import epicGitReference from "./harnix-plan/references/epic-git.md";
 import grillingReference from "./harnix-plan/references/grilling.md";
@@ -58,6 +59,7 @@ const canonicalSources: readonly [string, Record<string, string>][] = [
       "decision-discipline": decisionDisciplineReference,
       "plan-critique": planCritiqueReference,
       "pre-ready-risk": preReadyRiskReference,
+      delegation: delegationReference,
     },
   ],
   [

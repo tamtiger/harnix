@@ -2,7 +2,7 @@
 name: harnix-verify
 description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation with an evidence-based handoff.
 metadata:
-  version: "2.41.2"
+  version: "2.41.4"
 ---
 
 # Verify and finish Harnix work
@@ -21,6 +21,7 @@ Load on demand with `harnix skill <name>`:
 - Security and boundary review: `harnix skill harnix-security-lens` checks injection, path traversal and secret leakage.
 - Database and schema safety: `harnix skill harnix-migration-safety` ensures rollback and data integrity.
 - Runtime behavior of an API, CLI or page: `harnix skill harnix-exercise` runs it for real before its evidence is recorded (read the repo runbook first when `verify-plan` reports `runbook`); state `mode: full|partial|code-only` in the summary and add a residual risk when an observable criterion reached only `code-only`.
+- Optional subagent for reading diffs or running one focused check: `harnix skill harnix-plan --reference delegation`.
 - Finish and cancel: `harnix skill harnix-verify --reference finish-cancel`; before finishing a standalone task also run `harnix-review`.
 
 ## Stage 1: compliance

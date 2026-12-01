@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `2.41.2`
+**Version:** `2.41.4`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -161,6 +161,7 @@ Ngoài 6 skill quy trình trên, Harnix đóng gói sẵn **8 technique-skills �
 - `harnix-arch-review`: Đánh giá kiến trúc hệ thống doanh nghiệp, phân rã WBS và bóc tách Backend Core vs BFF (`--reference domain-briefs`, `domain-briefs-operations`, `wbs-consolidation`).
 - `harnix-exercise`: Tự sinh kịch bản từ tiêu chí chấp nhận rồi chạy thật (gọi API, chạy CLI hoặc thư viện, mở browser) và ghi bằng chứng; đọc `.harnix/spec/exercise.md` nếu có, ghi `mode: full|partial|code-only` vào evidence và `ready --dry-run` cảnh báo khi tiêu chí hành vi quan sát được thiếu check `exercise`; công cụ ngoài chỉ là tùy chọn, thiếu thì hạ bậc `full`/`partial`/`code-only` (`--reference detection`, `evidence`, `api`, `cli`, `web`, `safety`).
 - Kèm cẩm nang kiến trúc .NET Microservices trong `harnix-implement` (`--reference dotnet-microservices`).
+- Kèm reference tùy chọn `harnix-plan --reference delegation`: ủy quyền việc đọc/tìm/tóm tắt cho subagent rẻ hơn để tiết kiệm token, trung lập model, agent chính tự kiểm chứng kết luận.
 
 **Extension Point cho dự án:** Bạn có thể tự thêm skill riêng tại `.harnix/spec/skills/<skill-name>/SKILL.md`. Harnix tự động phát hiện qua `harnix skill --all` và đồng bộ vào platform agent.
 

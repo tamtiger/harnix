@@ -5,6 +5,7 @@ import { legacySkillAliases, renderSkill, workflowSkills } from "src/skills/cata
 const expectedReferences: Record<string, string[]> = {
   "harnix-plan": [
     "decision-discipline",
+    "delegation",
     "epic",
     "epic-git",
     "grilling",
