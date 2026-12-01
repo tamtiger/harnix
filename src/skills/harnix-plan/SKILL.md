@@ -2,7 +2,7 @@
 name: harnix-plan
 description: Use when a Harnix request needs triage, requirements, planning, a trustworthy ready gate, a replan, a legacy-task migration or an epic before implementation.
 metadata:
-  version: "2.41.5"
+  version: "2.41.6"
 ---
 
 # Plan a Harnix task
@@ -26,7 +26,7 @@ A blocked task: read its blocker, resolve or report the exact condition, then re
 ## Explore before asking
 
 - Probe assumptions interactively (never in Bypass or automation, no intent files outside prd.md/plan.md): `harnix skill harnix-plan --reference grilling`.
-- Optional subagent for bulk reading/search (cheaper model, you verify its claims): `harnix skill harnix-plan --reference delegation`.
+- Bulk reading, search or long check runs when the platform has a subagent tool: MUST read `harnix skill harnix-plan --reference delegation` and delegate to the cheapest model (without one, do it yourself).
 - Preserve verified and user decisions, model real threats, scout first, and keep code clean: `harnix skill harnix-plan --reference decision-discipline`.
 
 Inspect instructions, code, tests, config, docs, diff and task history (use `harnix repo-map --query <text>`, `--refs <symbol>` or `--outline <path> --symbol <name> --body` before `grep -r` or repeated `sed -n`; they are hints, verify the source). Never ask the user for a fact the repository answers. Keep an inventory of repository facts, user-owned decisions, unknowns and non-goals; split a broad request into testable deliverables.

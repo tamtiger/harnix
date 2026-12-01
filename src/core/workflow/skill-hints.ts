@@ -39,5 +39,7 @@ export function brownfieldSkillHints(existingPaths: readonly string[]): string[]
 /** A standalone task gets a read-only review before finish; an epic member is reviewed once with its epic. */
 export function finishingSkillHints(task: TaskRecord): string[] {
   if (task.epicId !== undefined) return [];
-  return ["Before finishing a standalone task, review the diff read-only with `harnix skill harnix-review`."];
+  return [
+    "Before finishing a standalone task, review the diff read-only with `harnix skill harnix-review` (a cheap subagent collects candidate findings, you confirm and decide).",
+  ];
 }

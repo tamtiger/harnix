@@ -44,7 +44,7 @@ Harnix được phát triển từ baseline kỹ thuật [mindfold-ai/Trellis](h
 - **Progressive context:** load theo relevance/budget; full context là explicit override.
 - **Safe by default:** preview migration/purge và fail closed khi path/hash/schema không chắc chắn.
 - **YAGNI:** không thêm platform, orchestration, service hoặc generic skill ngoài nhu cầu.
-- **Single-agent capable:** subagent có thể hữu ích nhưng không phải dependency.
+- **Single-agent capable:** nền tảng có công cụ subagent thì việc thu thập khối lượng lớn BẮT BUỘC giao subagent model rẻ nhất (quyết định người dùng 2026-12-01); model chính tổng hợp, đánh giá, quyết định và là bên duy nhất ghi state hay commit. Nền tảng không có subagent thì model chính tự làm cùng việc đó, nên Harnix vẫn chạy được với một agent.
 - **Offline lifecycle:** init/setup/update/uninstall/mem/status/tasks/resume/pause/context-report/checks/audit/repo-map/doctor không silent network.
 
 ## 5. Scope

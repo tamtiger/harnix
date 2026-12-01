@@ -22,6 +22,7 @@ function processRates(c) {
     taskForEdit: rate(at(c, "editingWithTask"), at(c, "sessionsEditing")),
     reviewBeforeFinish: rate(at(c, "finishedWithReview"), at(c, "sessionsFinished")),
     editedBeforeAnySkill: rate(at(c, "editedBeforeAnySkill"), at(c, "sessionsEditing")),
+    replanSavesPerFinish: rate(at(c, "replanSaves"), at(c, "sessionsFinished")),
   };
 }
 

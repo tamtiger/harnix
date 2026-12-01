@@ -29,7 +29,7 @@ When requirements conflict, follow PRD product behavior, then the canonical work
 - Runtime code stays in the installed package. Never copy runtime scripts into consumer repositories.
 - No telemetry, daemon, hosted service, marketplace, default MCP, global memory, or silent runtime network.
 - User-global setup is limited to the documented Kiro, Antigravity, Codex, Claude Code, OpenCode, and Cursor files. Never create `~/.harnix`, mutate real user homes in tests, or infer global ownership from a project manifest.
-- No channel/forum/worker network, workflow-template switching, mandatory subagents, or automatic Git integration.
+- No channel/forum/worker network, workflow-template switching, or automatic Git integration. Subagents (user decision, 2026-12-01): where the platform has a subagent tool, bulk collection (reading, searching, long check runs, the collection pass of a review) MUST go to the cheapest-model subagent; the main model synthesizes, grades, decides and alone writes workflow state and commits; a platform without subagents runs the same work in the main model (`harnix skill harnix-plan --reference delegation`).
 - Never auto-commit, branch, create a worktree, merge, push, publish, or create a PR.
 - Repository cá nhân của người dùng: quy tắc RAI `enforce-rai-flow` (ticket Jira, `execute_flow`, MR, FPT Chat) KHÔNG áp dụng cho repo này; chỉ dùng quy trình Harnix (người dùng xác nhận 2026-11-13).
 - Before any commit, run `git branch --show-current` to verify the target branch, never pipe `git checkout` (which obscures exit codes), show the proposed changes and commit message, then wait for explicit user approval. A request to commit does not authorize skipping this review.

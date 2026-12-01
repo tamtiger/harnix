@@ -1,14 +1,14 @@
 # Delegating to a subagent
 
-Optional token saver. Where the platform has no subagent, or the work is small, do it yourself; never pretend a subagent ran.
+When the platform has a subagent tool, bulk collection MUST go to a subagent on the cheapest model the platform allows. Where it has none, or the collection is tiny (briefing costs more than doing it), do it yourself; never pretend a subagent ran.
 
-## What to delegate
+## What goes to the subagent
 
-Reading, searching, tracing calls, summarizing files or config, a light first-pass review, a small isolated edit with a clear acceptance check. Use a cheaper model for it when the platform lets you choose. Do not delegate when briefing costs more than doing it.
+Reading many files, searching, tracing calls, summarizing files or config, long check runs with a short summary, the collection pass of a review (candidate findings with `file:line`), a small isolated edit with a clear acceptance check. Tell it to try `harnix repo-map` (`--query`, `--refs`, `--outline <path> --symbol <name> --body`) before reading whole files.
 
 ## What stays with you
 
-Architecture and trade-offs, ambiguous business rules, security-sensitive code, cross-module changes, root-cause debugging, concurrency and data design, and every final decision.
+Architecture and trade-offs, ambiguous business rules, security-sensitive code, cross-module changes, root-cause debugging, concurrency and data design, grading and every final decision. Only you run `harnix workflow` writes, record evidence and commit; a subagent never does.
 
 ## Brief
 

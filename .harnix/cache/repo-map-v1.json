@@ -1,7 +1,7 @@
 {
   "extractorVersion": 2,
   "generator": "harnix",
-  "inventoryFingerprint": "68bf8455467764f88c13b01d5e06d52ad0e04e20f9d337399cc9b8df039c4408",
+  "inventoryFingerprint": "5bf6529c86a841dda9631075f67755d54062abc623a124dd3c78279c8f509fdc",
   "records": [
     {
       "byteLength": 351,
@@ -77,8 +77,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 62365,
-      "contentHash": "9be67f40277d0651c4ac98c4fd631362c3db7ff0d666edd83a8a39a8dd7102a6",
+      "byteLength": 62799,
+      "contentHash": "5c4b01b71b674e7c0ef4e01485cc3060b3d79bf611f881cb03f63c83dc4c555f",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -120,17 +120,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 115409,
-      "contentHash": "15f580d21a6326149d85963abbd078f925098cefe14a9b14768f934b04312fe0",
+      "byteLength": 116150,
+      "contentHash": "70d0dfe613e852557aed9abeb3eaf75638a90f29979bcb308188d0067a0aee81",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.36.2] - 2026-11-17",
-        "[2.37.0] - 2026-11-19",
-        "[2.38.0] - 2026-11-24",
         "[2.38.1] - 2026-11-24",
         "[2.38.2] - 2026-11-24",
         "[2.38.3] - 2026-11-24",
@@ -139,7 +136,10 @@
         "[2.40.1] - 2026-11-30",
         "[2.41.0] - 2026-11-30",
         "[2.41.1] - 2026-11-30",
-        "[2.41.2] - 2026-11-30"
+        "[2.41.2] - 2026-11-30",
+        "[2.41.3] - 2026-12-01",
+        "[2.41.4] - 2026-12-01",
+        "[2.41.5] - 2026-12-01"
       ],
       "identifiers": [
         "b",
@@ -192,8 +192,8 @@
       "path": "NOTICE"
     },
     {
-      "byteLength": 56078,
-      "contentHash": "817835f0bef1f04c4d4ae48f9b1ab377315383a5358a5db52534807f92e6552f",
+      "byteLength": 56304,
+      "contentHash": "11acaca5c3a0df6a9acc0dda2e24da39657e28999976037a9eb7ffd1c025944b",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -365,8 +365,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 92095,
-      "contentHash": "4d458fb617bdb2465d09ae6c97df496fa29e37bc747c0d0f42815c767e9ffcdd",
+      "byteLength": 92438,
+      "contentHash": "8ebc0e7060064b625588cb4b70ee45416d1f3af540a1c42487802a4888333317",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -947,7 +947,7 @@
     },
     {
       "byteLength": 3384,
-      "contentHash": "ace2628ada5de3c9fb6620612cb49f717a66f4a5196a0475d8ce5f6d9364615e",
+      "contentHash": "780ee48e233639d320beaa92398b1c53e598b086ef174c424d4e48b9fb36482f",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -1299,8 +1299,8 @@
       ]
     },
     {
-      "byteLength": 5198,
-      "contentHash": "40aa5283332a364f9caaf6684ab00055a040aa1e02625cb38f5b4649d4033280",
+      "byteLength": 5216,
+      "contentHash": "191e38bb1ec122d22dda490f400ded674ea40a6a0c37f93cae05ff2a1155d661",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -7626,8 +7626,8 @@
       ]
     },
     {
-      "byteLength": 5912,
-      "contentHash": "8bf4d0bf1d57e10a1cf1d51dc8f7f09b3a5d146a2eee03632c2190c1b81a3213",
+      "byteLength": 6043,
+      "contentHash": "4858df255863d6074d83e26556f243351bd1908b2be448f2492c54171e32dc8f",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -7637,6 +7637,7 @@
         "a",
         "filePayload",
         "item",
+        "line",
         "loadInitFilePayload",
         "optionalFile",
         "rawList",
@@ -7670,6 +7671,7 @@
         "array",
         "commands",
         "context",
+        "epicSizeAdvisories",
         "expected",
         "field",
         "flat",
@@ -20957,6 +20959,32 @@
       ]
     },
     {
+      "byteLength": 768,
+      "contentHash": "fb68296f1a88a1e515baf65d61d143d5a8df0ef5ed880ed4da38d45c2ff19205",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "EPIC_MEMBER_SOFT_LIMIT",
+        "epicSizeAdvisories"
+      ],
+      "importTargets": [],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/workflow/epic-size-advisory.ts",
+      "language": "typescript",
+      "references": [
+        "are",
+        "dry",
+        "focused",
+        "merged",
+        "more",
+        "notice",
+        "printed",
+        "reference",
+        "split"
+      ]
+    },
+    {
       "byteLength": 2071,
       "contentHash": "d0b858846f8ffca5b38295b87e672a596a5885517d1624bf2a8bdb31542cc19a",
       "extension": "ts",
@@ -21588,8 +21616,8 @@
       ]
     },
     {
-      "byteLength": 4204,
-      "contentHash": "4e313a2f611ed5d831925cd0f9b88bb3614866a6ca84289658aa48b274292438",
+      "byteLength": 4266,
+      "contentHash": "ba9c71687768cf881c72d547b6f0f2894b354a7fb0f37786f3aef1f97f22260e",
       "extension": "ts",
       "headings": [],
       "identifiers": [],
@@ -21604,6 +21632,7 @@
         "./criterion.js",
         "./envelope.js",
         "./epic-order.js",
+        "./epic-size-advisory.js",
         "./evidence-flags.js",
         "./evidence.js",
         "./finish.js",
@@ -21617,7 +21646,6 @@
         "./preflight.js",
         "./remove-check.js",
         "./replace-check.js",
-        "./reset-breaker.js",
         "./routing.js",
         "./run-check.js",
         "./run-checks.js",
@@ -21668,6 +21696,7 @@
         "addCriterionWorkflow",
         "addDecisionWorkflow",
         "addRiskWorkflow",
+        "advisory",
         "appendEvidenceFlagsWorkflow",
         "appendEvidenceWorkflow",
         "assertValidCheckInputs",
@@ -21678,8 +21707,7 @@
         "cancelWorkflow",
         "cancelWorkflowTask",
         "contextSelectionInput",
-        "continueWorkflowTask",
-        "edit"
+        "continueWorkflowTask"
       ]
     },
     {
@@ -24689,12 +24717,13 @@
       ]
     },
     {
-      "byteLength": 1782,
-      "contentHash": "89d639d139ab097ee3f2d97d90ac5965e7cfb4b582ed279210e5b9aba7ab3bc6",
+      "byteLength": 2205,
+      "contentHash": "9db2e1881538e98c7005bbb3af71b80a5fd4861cf15e39efeb064ab530d5ebc5",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "FAILED_CHECK_HINT",
+        "brownfieldSkillHints",
         "finishingSkillHints",
         "implementingSkillHints",
         "readySkillHints",
@@ -24715,6 +24744,7 @@
         "are",
         "decision",
         "edit",
+        "editing",
         "exercise",
         "finish",
         "finishing",
@@ -25189,11 +25219,15 @@
       ]
     },
     {
-      "byteLength": 1462,
-      "contentHash": "76c095f8d54abe06d4539eefdbb4d6aef0aa65e169a0b8d817b9942efcf04e73",
+      "byteLength": 2271,
+      "contentHash": "c18f6b991960a2132b937244694cec486b4721991bf0b59fa6915d74488a12c4",
       "extension": "ts",
       "headings": [],
       "identifiers": [
+        "base",
+        "existingRelevantPaths",
+        "found",
+        "path",
         "transitionAdvisories"
       ],
       "importTargets": [
@@ -25201,6 +25235,8 @@
         "./git-advisories.js",
         "./secret-scan-changes.js",
         "./skill-hints.js",
+        "node:fs/promises",
+        "node:path",
         "src/core/tasks/task.js",
         "type"
       ],
@@ -25211,6 +25247,7 @@
       "references": [
         "SecretScanGitRunner",
         "advisory",
+        "brownfieldSkillHints",
         "dry",
         "earlyEditAdvisories",
         "evidenceModeAdvisories",
@@ -25218,15 +25255,19 @@
         "finishingSkillHints",
         "hints",
         "implementingSkillHints",
+        "inside",
         "mode",
         "notice",
+        "outside",
         "partial",
         "ready",
         "readySkillHints",
         "risk",
         "scan",
+        "split",
         "stale",
         "staleDraftAdvisories",
+        "stat",
         "transition"
       ]
     },
@@ -26264,8 +26305,8 @@
       ]
     },
     {
-      "byteLength": 6147,
-      "contentHash": "cf07a76d6dfb069891533e278fdf8a034998652426774a53118b458c775b790d",
+      "byteLength": 6260,
+      "contentHash": "c3b917e161e9b98fae067811aa468f73a36a6ba5657e002e5eba2410d43b6d72",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -26292,6 +26333,7 @@
         "./harnix-implement/references/feedback.md",
         "./harnix-plan/SKILL.md",
         "./harnix-plan/references/decision-discipline.md",
+        "./harnix-plan/references/delegation.md",
         "./harnix-plan/references/epic-git.md",
         "./harnix-plan/references/epic.md",
         "./harnix-plan/references/grilling.md",
@@ -26306,7 +26348,6 @@
         "./harnix-research/references/source-verification.md",
         "./harnix-review/references/disclosure.md",
         "./harnix-review/references/finding-triage.md",
-        "./harnix-review/references/multi-lens.md",
         "./harnix-verify/references/agent-transport.md",
         "./harnix-verify/references/cookbook-commands.md",
         "./harnix-verify/references/cookbook-notes.md",
@@ -26349,7 +26390,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "75d2f4f54fe52018b927e5fe36a8c22628bcace1fa93b2594b85fe3081485553",
+      "contentHash": "93ad3b5e1f873a424e2ce5481efb6c665c2ed11e359b6c8393de1992ee9c6bf0",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -26420,7 +26461,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "972879f021e3178a617f58160ffc4fb54f6e94ace2cdf6a8a0dbc99191083831",
+      "contentHash": "703a0ef64b1321e8a436932564f4219c387158b2e9805b6ef7fe78821a54a1e3",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -26459,7 +26500,7 @@
     },
     {
       "byteLength": 4792,
-      "contentHash": "b87151a3567e3ac34e2d86af56f89f326ab1b7be40ca1c4ebddd0cebcd462cd0",
+      "contentHash": "c7b6af8a7feefd06849e3d4734804c4b871c3e959d8e657a1339e402e09a9c89",
       "extension": "md",
       "headings": [
         "Capture",
@@ -26520,7 +26561,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "78bfe03c0c4156e1984eb803fc5e739a1f8412d5bd3a1570effd9043cbf25328",
+      "contentHash": "de77870a339d97d385a0a5673b091a28e7ecc7374ac94a5df8104fdbbc9ae1b1",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -26675,7 +26716,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "aac1ba1a0c0ceecfac3a6d3e1a18641a5bad1d2289395ab412ce324c95a623bf",
+      "contentHash": "46300eed61aaaf69b1fa84e42167e137961fdfdb675b1370d6e20f409d57cf21",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -26719,8 +26760,8 @@
       "path": "src/skills/harnix-flaky-test/references/concurrency-isolation.md"
     },
     {
-      "byteLength": 7443,
-      "contentHash": "ac2ac584e83fb3ce159d4892865bbdcd8f8386e9e8ce3af54c678813964a42c7",
+      "byteLength": 7578,
+      "contentHash": "9d7c8a7f4a5848879aea3e6f3dd985a79cfbc02963883714b4eaab32cbb5a280",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -26844,7 +26885,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "9d3c6019a79236cc24ee6b7bcf6f66a173d72e8ede0253f45baaac660ecff115",
+      "contentHash": "fe1cd32065a314fbb12e9aa782c699185b3e14023ed4806fcbc949d93532b880",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -26886,8 +26927,8 @@
       "path": "src/skills/harnix-migration-safety/references/zero-downtime-evolution.md"
     },
     {
-      "byteLength": 6401,
-      "contentHash": "725ed10828e2fb9a9c071d51eb776909e6134d749fad7d62fe4fb8a2a3f47825",
+      "byteLength": 6664,
+      "contentHash": "28fc494495d4c7b13c576e63c44d33cbab61034fceee0d2610f5817db7892adb",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -26929,6 +26970,26 @@
       "path": "src/skills/harnix-plan/references/decision-discipline.md"
     },
     {
+      "byteLength": 1552,
+      "contentHash": "6b4051364c03c5838a290db184c64282a997e85a5a4eeb43abb554271757c92f",
+      "extension": "md",
+      "headings": [
+        "Brief",
+        "Delegating to a subagent",
+        "Specialized protocols",
+        "Verify before you use it",
+        "What stays with you",
+        "What to delegate"
+      ],
+      "identifiers": [
+        "an"
+      ],
+      "importTargets": [],
+      "kind": "documentation",
+      "packagePath": "",
+      "path": "src/skills/harnix-plan/references/delegation.md"
+    },
+    {
       "byteLength": 2291,
       "contentHash": "4c037d4c25cf9df04ec5747140c09a3eeca47ab2289d3854d941d17fb12cfc72",
       "extension": "md",
@@ -26944,8 +27005,8 @@
       "path": "src/skills/harnix-plan/references/epic-git.md"
     },
     {
-      "byteLength": 4797,
-      "contentHash": "dbc7c3a49713bc180736e41dbfb73c18b09b26d9f70de8d4cb8425f63cede8bd",
+      "byteLength": 4773,
+      "contentHash": "82e43da17ba0e6adca2c2816e51c936a4a14a1fc481badc3aefb6a69299cc529",
       "extension": "md",
       "headings": [
         "Epics",
@@ -27082,7 +27143,7 @@
     },
     {
       "byteLength": 4089,
-      "contentHash": "c91bc1330905bff0be6fcb9b1ca1a535cb04e6147320a6f7612d722f7ccbc167",
+      "contentHash": "1c6a7b00c98ad0cf82300b468794a35cc268d7cd1aaec124a82cb84ac93caa38",
       "extension": "md",
       "headings": [
         "Decide",
@@ -27138,7 +27199,7 @@
     },
     {
       "byteLength": 4492,
-      "contentHash": "f7c682b34b91db55b2ffdebf3d8f87ed16db8e85c5959e6abfcddeafb2c0e6f3",
+      "contentHash": "660f1d2b3f828c488a2b0b12676a4050b6b8a9796589230d88bb98452d11fc9f",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -27216,7 +27277,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "f473a5006c69d2c81cf1a055f330022c6b02005925fdd175103c473039ff7921",
+      "contentHash": "e9e8c4be084cbcf066f041166a5e306370a4c41c7290661fa66ef2d5fd6a6c5a",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -27258,7 +27319,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "5b2768997421ff13eb258ec157bc5855459e96cd8d347b6e0e22e0210ea819a9",
+      "contentHash": "55c33c47134e79c51805136d850db4dba545cafc5301eb548c42ca047b15dfe6",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -27296,7 +27357,7 @@
     },
     {
       "byteLength": 3791,
-      "contentHash": "02091ba52f388f6b0d96dcbc203a1ef08514b4314138cb5feb7ab89415822b34",
+      "contentHash": "b0cc712911b4095cea41bdf0ae3311202a31be317ea075984eaf9700eb5cabf2",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -27330,8 +27391,8 @@
       "path": "src/skills/harnix-verification-gap/references/verification-blindspots.md"
     },
     {
-      "byteLength": 7097,
-      "contentHash": "061d49e18c42678ab684338c208198462e86d7e4df8c192c26278c4f2e454a37",
+      "byteLength": 7216,
+      "contentHash": "85c3f8a8c92a13d9412f380c5d05edb23c0f043b8abb0dad3bed963f680662c6",
       "extension": "md",
       "headings": [
         "Finish",
@@ -30357,8 +30418,8 @@
       ]
     },
     {
-      "byteLength": 10318,
-      "contentHash": "6df1ecbd29ee539cfe6b080f9f7cb34a0b67458fa43cd60970726e40de7fdc42",
+      "byteLength": 10338,
+      "contentHash": "3b088fa13a5872dde677831b738369d6213a8197642c0dbaf703cebcdf63a733",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -33581,7 +33642,7 @@
     },
     {
       "byteLength": 8693,
-      "contentHash": "86c265dc1e86482b73d80a0e494f784a699496b497532454333005f9a5db9ecd",
+      "contentHash": "2cd831158f027adf5ed6b8b3cb935bc110c289f2e5d2d9c74e08156e16ea78a0",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -47954,8 +48015,8 @@
       ]
     },
     {
-      "byteLength": 2161,
-      "contentHash": "e60d9bdd64b03492035b00f1ad71da3589ef7fb88feb66236ba00fe795e3a92a",
+      "byteLength": 2189,
+      "contentHash": "e22a2c6c43b9eebe7a6c093a845f0e6a84c4a774e12523eef3c24ddce0d3de55",
       "extension": "ts",
       "headings": [],
       "identifiers": [],
@@ -47982,6 +48043,7 @@
         "cancelWorkflowTask",
         "contextSelectionInput",
         "continueWorkflowTask",
+        "epicSizeAdvisories",
         "evidenceSupportsScope",
         "finishWorkflow",
         "finishWorkflowReport",
@@ -48014,8 +48076,7 @@
         "setBaselineWorkflow",
         "setCheckWorkflow",
         "setCriterionWorkflow",
-        "setEpicOrderWorkflow",
-        "setGoalWorkflow"
+        "setEpicOrderWorkflow"
       ]
     },
     {
@@ -48145,13 +48206,14 @@
       ]
     },
     {
-      "byteLength": 4099,
-      "contentHash": "9da630917881b156f8e861b9a5d9d3a323a0b67726519c220cb53f4d2e03172b",
+      "byteLength": 4511,
+      "contentHash": "84b2d0489352ea70c31084863607ca628fbe8d672f7d2af01a0356794b873fe5",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "MEMBERS",
         "NOW",
+        "advice",
         "detail",
         "epic",
         "failure",
@@ -48166,6 +48228,7 @@
         "src/commands/epic.js",
         "src/core/epics/epic.js",
         "src/core/tasks/task.js",
+        "src/core/workflow/epic-size-advisory.js",
         "src/core/workflow/init-epic.js",
         "test/support/temporary-repository.js",
         "test/support/workflow-fixtures.js",
@@ -48177,9 +48240,12 @@
       "language": "typescript",
       "references": [
         "NOW",
+        "advice",
+        "advisory",
         "bad",
         "commands",
         "detailPublicEpic",
+        "epicSizeAdvisories",
         "epics",
         "gate",
         "goal",
@@ -48187,16 +48253,19 @@
         "initEpicWorkflow",
         "initializeUtcProject",
         "loadEpicRecord",
+        "more",
         "must",
         "plain",
         "planned",
         "planning",
         "problem",
         "problems",
+        "reference",
         "release",
         "resolveActiveTask",
         "scripts",
         "since",
+        "size",
         "slug",
         "title",
         "used"
@@ -50861,8 +50930,8 @@
       ]
     },
     {
-      "byteLength": 2050,
-      "contentHash": "3d4c50a3485979764c9fed5dc24b8f8b32e596766cdc25f84bcd8594b5b7505a",
+      "byteLength": 2532,
+      "contentHash": "db174c084b27df1fa503a1a01a681ea7dc56225c8440212e2f9d447f5cd9c19a",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -50879,6 +50948,7 @@
       "language": "typescript",
       "references": [
         "FAILED_CHECK_HINT",
+        "brownfieldSkillHints",
         "buildCheck",
         "buildTaskV3",
         "commands",
@@ -51333,18 +51403,21 @@
       ]
     },
     {
-      "byteLength": 4485,
-      "contentHash": "498bdd259fcc36e99ed85079c540eb427d604dfeed72a365672718388bbe0f5f",
+      "byteLength": 5481,
+      "contentHash": "feb3f43d2a4fcd0152140ab86e551a4d4f98d11da1f691f50989afb24cbd2256",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Date",
+        "advise",
         "finishing",
         "found",
         "full",
         "later",
+        "mixed",
         "modified",
         "none",
+        "or",
         "project",
         "root",
         "runner",
@@ -51379,12 +51452,14 @@
         "empty",
         "exercise",
         "finishing",
+        "glob",
         "hints",
         "log",
         "met",
         "mode",
         "none",
         "other",
+        "outside",
         "own",
         "page",
         "planning",
@@ -51858,8 +51933,8 @@
       ]
     },
     {
-      "byteLength": 3466,
-      "contentHash": "be0754f057b17a83b650ef671dca15efa26075aaac815422e12300dc1c78d6ae",
+      "byteLength": 3484,
+      "contentHash": "2e5bd7d7cb2411ae1a0d6dd1a0eff45277834e629e5ff48e2014901126ed50bc",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -56443,12 +56518,13 @@
       ]
     },
     {
-      "byteLength": 1443,
-      "contentHash": "49b653991a92e49db302ef9323ae23e611f46721f5c373fc11107e89b97daf9a",
+      "byteLength": 1566,
+      "contentHash": "a495e9f6114346bf9202d034c73f486bb1b1da47f6652a68da8dabc064744b92",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "MUST_LOAD",
+        "RegExp",
         "contentOf",
         "sentence",
         "sentences",

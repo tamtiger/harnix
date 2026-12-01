@@ -75,6 +75,17 @@ describe("compliance counters", () => {
     });
   });
 
+  it("counts replan saves (obligation edits with --reason) and not plain obligation edits", () => {
+    const counters = metrics.measureSession([
+      cmd('harnix workflow --set-criterion ac-1 --text "x" --reason "why" --brief'),
+      cmd('harnix workflow --replace-check chk-a chk-b --reason "failed"'),
+      cmd('harnix workflow --add-criterion ac-2 --text "x" --check chk-a'),
+      cmd("harnix workflow --set-title t --reason r | cat"),
+    ]);
+
+    expect(counters).toMatchObject({ replanSaves: 2 });
+  });
+
   it("does not count an edit of Harnix task files as a product edit", () => {
     const counters = metrics.measureSession([edit("/r/.harnix/tasks/x/plan.md")]);
 

@@ -10,6 +10,7 @@ const MUST_LOAD = [
   { skill: "harnix-plan", topic: "ready-review" },
   { skill: "harnix-plan", topic: "pre-ready-risk" },
   { skill: "harnix-plan", topic: "epic" },
+  { skill: "harnix-plan", topic: "delegation" },
   { skill: "harnix-implement", topic: "discoveries" },
   { skill: "harnix-implement", topic: "brownfield" },
   { skill: "harnix-implement", topic: "feedback" },

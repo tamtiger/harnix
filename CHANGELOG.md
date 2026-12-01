@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.6] - 2026-12-01
+
+### Changed
+
+- Nền tảng có subagent thì việc thu thập khối lượng lớn bắt buộc giao subagent model rẻ nhất, model chính quyết định và ghi state; review hai tầng; audit đếm replan
+
 ## [2.41.5] - 2026-12-01
 
 ### Changed

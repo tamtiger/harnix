@@ -1,0 +1,190 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261201-144352-mandate-cheap-subagent-collection",
+  "title": "Bắt buộc giao subagent model rẻ cho việc thu thập, model chính quyết định",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Khi nền tảng có subagent thì việc thu thập khối lượng lớn phải giao subagent model rẻ nhất, model chính tổng hợp, quyết định và ghi trạng thái; nền tảng không có subagent thì model chính tự làm",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "AGENTS.md và docs/HARNIX_PRD.md bỏ ràng buộc không bắt buộc subagent và nêu quy tắc mới kèm fallback",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "delegation.md đổi từ tùy chọn sang bắt buộc khi nền tảng có subagent: việc giao đi, việc giữ lại ở model chính, fallback tự làm, subagent không ghi trạng thái, không commit, kết quả phải được kiểm chứng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix-review nêu cách chạy hai tầng tùy chọn: subagent model rẻ thu thập chỗ nghi ngờ, model chính xác nhận từng điểm và đưa ra kết luận",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "notice ở verifying/finishing của task đơn lẻ nêu harnix-review kèm cách chạy hai tầng (subagent thu thập, model chính kết luận), không đổi exit code hay TaskRecord",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-finish-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "harnix-plan và harnix-implement trỏ tới delegation bằng câu có MUST kèm điều kiện kích hoạt, và must-load-triggers kiểm câu đó",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "audit-agent-usage in thêm số lần replan (contractRevision) trung bình mỗi task, chỉ là số đếm; tỷ lệ finish có review đã có sẵn ở finishedWithReview",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-finish-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test cổng hợp đồng: skill, trần token, MUST, docs",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-5"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "docs/**",
+        "src/skills/**",
+        "test/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-finish",
+      "description": "Advisory finish và chỉ số audit",
+      "command": "pnpm vitest run test/unit/core/workflow test/workflow/audit",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**",
+        "test/workflow/audit/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-01T14:49:21.379+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: finishingSkillHints đã có sẵn nhắc review; nội dung cần đổi theo quy tắc subagent mới, không cần cơ chế phát hiện mới",
+      "artifactPaths": [
+        ".harnix/tasks/20261201-144352-mandate-cheap-subagent-collection/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-01T14:49:22.067+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: finishedWithReview đã tồn tại trong scripts/audit/metrics/compliance.mjs, chỉ thiếu số replan",
+      "artifactPaths": [
+        ".harnix/tasks/20261201-144352-mandate-cheap-subagent-collection/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-01T14:51:40.175+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4885fd73895cc9e8ace78f243c55ee9a0005914c640ac378b42ca1e91b0797e5",
+      "durationMs": 11339
+    },
+    {
+      "id": "ev-chk-finish-1",
+      "checkId": "chk-finish",
+      "recordedAt": "2026-12-01T14:52:27.946+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ec3370e793a8aae2817106c8ad57577fd36c4e0d68421142a638ed20936b41cb",
+      "durationMs": 47421
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-01T14:55:11.924+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b776cfddb1ba50b9f9d6fbbd8fecdded3fd215f0f1e47c662f1e555a1c7d4952",
+      "durationMs": 163383
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "scripts/audit-agent-usage.mjs",
+    "src/core/workflow/finish-advice.ts",
+    "src/skills/harnix-implement/SKILL.md",
+    "src/skills/harnix-plan/SKILL.md",
+    "src/skills/harnix-plan/references/delegation.md",
+    "src/skills/harnix-review/SKILL.md",
+    "test/workflow/must-load-triggers.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-01T14:43:52.022+07:00",
+  "updatedAt": "2026-12-01T14:55:22.032+07:00",
+  "completedAt": "2026-12-01T14:55:22.032+07:00"
+}

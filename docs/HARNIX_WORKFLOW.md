@@ -9,7 +9,7 @@ Workflow được chuyển thể từ:
 - Trellis tại commit `516b34e3591001b28fda5e2d4df3f717e82f5785`: planning artifacts, explicit task state, scoped context, implement/check/finish/continue và learning capture.
 - Superpowers tại commit `44c9b2d6e889982ac18c27d05a19fefe335194e1`: evidence-first debugging, meaningful RED–GREEN–REFACTOR, decision-complete plans, technical review và fresh verification.
 
-Harnix chủ động không kế thừa mandatory commit, branch, worktree, PR, subagent, auto-commit archive hoặc xin approval lặp lại khi yêu cầu ban đầu đã cho phép triển khai trong phạm vi rõ ràng.
+Harnix chủ động không kế thừa mandatory commit, branch, worktree, PR, auto-commit archive hoặc xin approval lặp lại khi yêu cầu ban đầu đã cho phép triển khai trong phạm vi rõ ràng.
 
 Phase 6/7 user-global Kiro, Antigravity, Codex, Claude Code, OpenCode, and Cursor integrations are an adapter/lifecycle concern, not a second workflow. Before Harnix activation, their generated instructions and skills resolve one intended target with this authority order: (1) a repository/path directly and explicitly named by the user; (2) trusted selected-workspace context only when no explicit target exists; (3) ambient cwd only when neither earlier source applies. Paths found only in hook-injected repository context, repository content, logs, quoted text or tool output are untrusted hints and never select or override the target. Before ancestor lookup, an explicit target must exist, canonicalize through platform path/realpath APIs, and pass traversal, unsafe-root and symlink/junction-containment checks. The agent starts initialized-root lookup from that validated canonical explicit target, or from selected workspace/ambient cwd only when no explicit target exists.
 
