@@ -20,6 +20,7 @@ describe("workflow index", () => {
       "cancelWorkflowTask",
       "contextSelectionInput",
       "continueWorkflowTask",
+      "epicSizeAdvisories",
       "evidenceSupportsScope",
       "finishWorkflow",
       "finishWorkflowReport",

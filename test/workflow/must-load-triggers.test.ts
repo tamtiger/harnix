@@ -9,6 +9,7 @@ import { workflowSkills } from "src/templates/harnix/workflow.js";
 const MUST_LOAD = [
   { skill: "harnix-plan", topic: "ready-review" },
   { skill: "harnix-plan", topic: "pre-ready-risk" },
+  { skill: "harnix-plan", topic: "epic" },
   { skill: "harnix-implement", topic: "discoveries" },
   { skill: "harnix-implement", topic: "brownfield" },
   { skill: "harnix-implement", topic: "feedback" },
@@ -22,7 +23,9 @@ function sentencesPointingTo(content: string, pointer: string): string[] {
   return content
     .split("\n")
     .flatMap((line) => line.split(/(?<=[.:;])\s+(?=[A-Z*`])/u))
-    .filter((sentence) => sentence.includes(pointer));
+    .filter((sentence) =>
+      new RegExp(`${pointer.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![-\\w])`, "u").test(sentence),
+    );
 }
 
 describe("must-load reference triggers", () => {

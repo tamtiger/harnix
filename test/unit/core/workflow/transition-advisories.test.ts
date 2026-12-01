@@ -44,6 +44,31 @@ describe("transitionAdvisories skill hints", () => {
   });
 });
 
+describe("transitionAdvisories brownfield pointer", () => {
+  it("names brownfield for relevantPaths that exist, also by glob, and stays silent for new or outside paths", async () => {
+    const root = await project();
+    const none = runner("");
+    const advise = async (relevantPaths: string[]) =>
+      (
+        await transitionAdvisories(
+          root,
+          buildTaskV3({ status: "ready", checkpoint: "ready", relevantPaths }),
+          "in_progress",
+          "implementing",
+          at(0),
+          none,
+        )
+      ).join("\n");
+
+    const mixed = await advise(["src/a.ts", "src/new.ts"]);
+    expect(mixed).toContain("--reference brownfield");
+    expect(mixed).toContain("src/a.ts");
+    expect(mixed).not.toContain("src/new.ts");
+    expect(await advise(["src/**"])).toContain("--reference brownfield");
+    expect(await advise(["src/new.ts", "../outside.ts", "**"])).not.toContain("brownfield");
+  });
+});
+
 describe("transitionAdvisories", () => {
   it("combines the early-edit and stale-draft advisories for the ready target", async () => {
     const root = await project();
@@ -69,8 +94,9 @@ describe("transitionAdvisories", () => {
       runner(status(modified("src/a.ts"))),
     );
 
-    expect(found).toHaveLength(1);
+    expect(found).toHaveLength(2);
     expect(found[0]).toContain("src/a.ts");
+    expect(found[1]).toContain("--reference brownfield");
   });
 
   it("gives the evidence-mode advisory and the review pointer for the verifying/finishing target and nothing from Git", async () => {

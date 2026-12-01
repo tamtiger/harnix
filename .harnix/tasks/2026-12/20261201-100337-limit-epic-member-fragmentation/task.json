@@ -1,0 +1,251 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261201-100337-limit-epic-member-fragmentation",
+  "title": "Hạn chế epic chia quá nhiều member nhỏ",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Ngăn agent tạo epic với nhiều member Lite nhỏ cùng loại: biến quy tắc gộp thành điều kiện MUST kèm trần mặc định, và thêm advisory khi init-epic có quá nhiều member",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix-plan SKILL có điều kiện MUST nạp reference epic và gộp member cùng module, cùng loại, cùng một check trước khi tạo epic; reference epic nêu mặc định 2 đến 4 member và chỉ vượt 4 khi nêu lý do (hợp đồng, rủi ro hoặc thứ tự khác nhau); không nâng trần token",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix workflow --init-epic với hơn 4 member (kể cả --dry-run) in một notice trên stderr gợi ý gộp member cùng loại vào một task có nhiều tiêu chí; không đổi exit code, JSON hay TaskRecord",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-advisory-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Quy tắc epic: từ 3 task liên quan trở lên bắt buộc tạo epic; 2 task liên quan dùng --follow-up và không tạo epic, trừ hai ngoại lệ tạo epic cho cả 2 task: người dùng yêu cầu liên kết vào sáng kiến lớn hơn, hoặc hai task phải ra cùng một bản phát hành và một lượt review; trước khi tạo epic phải thử gộp member cùng module, cùng loại, cùng một check; reference epic, harnix-plan SKILL, AGENTS.md, README, PRD và workflow nêu cùng ngưỡng; --init-epic vẫn nhận tối thiểu 2 member về mặt kỹ thuật",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Khi chuyển ready/ready sang in_progress/implementing mà relevantPaths trỏ tới file đã tồn tại trong repo, hệ thống in một notice trên stderr nhắc nạp harnix skill harnix-implement --reference brownfield (và advisories của --dry-run); chỉ mang tính thông tin, không đổi exit code, JSON hay TaskRecord, im lặng khi relevantPaths rỗng hoặc chỉ gồm file mới; và dòng nhắc review trước finish được giữ nguyên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-2",
+        "ev-chk-hints-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-advisory",
+      "description": "Test advisory init-epic",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/workflow/init-epic.test.ts",
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/workflow/**",
+        "test/unit/core/workflow/init-epic.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test gates hợp đồng và ngân sách token",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-hints",
+      "description": "Test skill-hints brownfield",
+      "command": "pnpm exec vitest run test/unit/core/workflow/skill-hints.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/workflow/**",
+        "test/unit/core/workflow/skill-hints.test.ts"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-01T10:05:03.845+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng quyết định ngưỡng epic là 3 task, 2 task dùng follow-up",
+      "artifactPaths": [
+        ".harnix/tasks/20261201-100337-limit-epic-member-fragmentation/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-01T10:09:47.131+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng chốt ngưỡng 3 task kèm hai ngoại lệ",
+      "artifactPaths": [
+        ".harnix/tasks/20261201-100337-limit-epic-member-fragmentation/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2026-12-01T10:31:00.984+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng yêu cầu nhắc nạp brownfield đúng lúc vì audit cho thấy 0/3 trigger được nạp trước",
+      "artifactPaths": [
+        ".harnix/tasks/20261201-100337-limit-epic-member-fragmentation/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-04",
+      "recordedAt": "2026-12-01T10:31:01.317+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Thêm check cho ac-4",
+      "artifactPaths": [
+        ".harnix/tasks/20261201-100337-limit-epic-member-fragmentation/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-advisory-1",
+      "checkId": "chk-advisory",
+      "recordedAt": "2026-12-01T10:55:12.592+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/init-epic.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "fec626ee2d6715577e55e63849d687a1cdf9a5312818a82a3cee1bca4ef77ac6",
+      "durationMs": 5780
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-01T10:55:29.399+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "843d72d5e15c1e5da553baa125f96116ea01682608e7266d4fdd202d17f21601",
+      "durationMs": 15436
+    },
+    {
+      "id": "ev-chk-hints-1",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-01T10:55:33.789+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/skill-hints.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8e536ec9799a6b5f6c0ebe71b4fba761d042845ecf810a1fe1dc9ae050e54fa0",
+      "durationMs": 3917
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-01T10:57:55.727+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5c17af6a0c67fe244a18e83d14f39815dbb039dad6ca8ba6fa49f6dd4606dc0d",
+      "durationMs": 141359
+    },
+    {
+      "id": "ev-chk-hints-2",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-01T10:59:40.790+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/skill-hints.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "833b7443fb76f75b29d6d6574831076bd3a2a208e8b376d896463e6892199ae4",
+      "durationMs": 3290
+    },
+    {
+      "id": "ev-chk-advisory-2",
+      "checkId": "chk-advisory",
+      "recordedAt": "2026-12-01T10:59:45.381+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/init-epic.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f0ef666d84e9875d6fc72859337b1d252b725ddabbacf7b6780c771f1d11f119",
+      "durationMs": 4296
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-01T10:59:57.370+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "de806e7a6700257d1d0b095edb17f4e65910ad8418ce9deec454104563bcec45",
+      "durationMs": 11484
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-01T11:02:41.006+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8969d57d60e87b9a82903f3b0b2a8de83e1f3edd9ab5e5cd84c53de74f464d3d",
+      "durationMs": 162890
+    }
+  ],
+  "relevantPaths": [
+    "src/core/workflow",
+    "src/skills/harnix-plan",
+    "test/unit/core/workflow"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-01T10:03:37.009+07:00",
+  "updatedAt": "2026-12-01T11:02:49.213+07:00",
+  "completedAt": "2026-12-01T11:02:49.213+07:00"
+}

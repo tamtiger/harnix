@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.5] - 2026-12-01
+
+### Changed
+
+- Hạn chế epic chia quá nhiều member: ngưỡng epic là 3 task liên quan (2 task dùng --follow-up, trừ ngoại lệ cùng bản phát hành), điều kiện MUST nạp reference epic, notice khi --init-epic có hơn 4 member, nhắc nạp brownfield khi vào implementing với file đã có
+
 ## [2.41.4] - 2026-12-01
 
 ### Changed

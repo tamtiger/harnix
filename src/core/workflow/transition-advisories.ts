@@ -1,9 +1,30 @@
+import { stat } from "node:fs/promises";
+import { isAbsolute, join } from "node:path";
+
 import type { TaskRecord } from "src/core/tasks/task.js";
 
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
-import { finishingSkillHints, implementingSkillHints, readySkillHints } from "./skill-hints.js";
+import { brownfieldSkillHints, finishingSkillHints, implementingSkillHints, readySkillHints } from "./skill-hints.js";
+
+/** The task's `relevantPaths` that already exist under the repository (a path inside it, never outside). */
+async function existingRelevantPaths(root: string, task: TaskRecord): Promise<string[]> {
+  const found: string[] = [];
+  for (const path of task.relevantPaths ?? []) {
+    if (isAbsolute(path) || path.split(/[\\/]/u).includes("..")) continue;
+    const base = (path.split(/[*?[{]/u)[0] ?? "").replace(/\/+$/u, "");
+    if (base === "") continue;
+    if (
+      await stat(join(root, base)).then(
+        () => true,
+        () => false,
+      )
+    )
+      found.push(path);
+  }
+  return found;
+}
 
 /**
  * The advisories a transition target carries: ready/ready (early edits, stale draft), in_progress/implementing (early
@@ -26,7 +47,11 @@ export async function transitionAdvisories(
     ];
   }
   if (status === "in_progress" && checkpoint === "implementing")
-    return [...(await earlyEditAdvisories(root, task, git)), ...implementingSkillHints(task)];
+    return [
+      ...(await earlyEditAdvisories(root, task, git)),
+      ...implementingSkillHints(task),
+      ...brownfieldSkillHints(await existingRelevantPaths(root, task)),
+    ];
   if (status === "verifying" && checkpoint === "finishing")
     return [...evidenceModeAdvisories(task), ...finishingSkillHints(task)];
   return [];

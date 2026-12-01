@@ -41,6 +41,7 @@ export type { FinishLearningReport, FinishReport, WorkflowFinishDependencies } f
 export { inspectWorkflow } from "./inspect.js";
 export { scaffoldDocsWorkflow } from "./scaffold-docs.js";
 export type { ScaffoldDocsOptions, ScaffoldDocsResult } from "./scaffold-docs.js";
+export { epicSizeAdvisories } from "./epic-size-advisory.js";
 export { initEpicWorkflow } from "./init-epic.js";
 export type { InitEpicOptions, InitEpicResult } from "./init-epic.js";
 export { initTaskWorkflow } from "./init-task.js";

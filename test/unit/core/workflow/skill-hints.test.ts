@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   FAILED_CHECK_HINT,
+  brownfieldSkillHints,
   finishingSkillHints,
   implementingSkillHints,
   readySkillHints,
@@ -36,6 +37,17 @@ describe("implementingSkillHints", () => {
         }),
       ),
     ).toEqual([]);
+  });
+});
+
+describe("brownfieldSkillHints", () => {
+  it("names the brownfield reference when relevantPaths already exist and stays silent otherwise", () => {
+    const hints = brownfieldSkillHints(["src/core/a.ts", "src/core/b.ts"]);
+
+    expect(hints).toHaveLength(1);
+    expect(hints[0]).toContain("harnix skill harnix-implement --reference brownfield");
+    expect(hints[0]).toContain("src/core/a.ts");
+    expect(brownfieldSkillHints([])).toEqual([]);
   });
 });
 

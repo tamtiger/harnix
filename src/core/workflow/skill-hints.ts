@@ -28,6 +28,14 @@ export function implementingSkillHints(task: TaskRecord): string[] {
   ];
 }
 
+/** Editing files that already exist is where local conventions matter, so name the brownfield reference early. */
+export function brownfieldSkillHints(existingPaths: readonly string[]): string[] {
+  if (existingPaths.length === 0) return [];
+  return [
+    `relevantPaths already exist (${existingPaths.slice(0, 3).join(", ")}): load \`harnix skill harnix-implement --reference brownfield\` before editing them.`,
+  ];
+}
+
 /** A standalone task gets a read-only review before finish; an epic member is reviewed once with its epic. */
 export function finishingSkillHints(task: TaskRecord): string[] {
   if (task.epicId !== undefined) return [];

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { detailPublicEpic } from "src/commands/epic.js";
 import { loadEpicRecord } from "src/core/epics/epic.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
+import { epicSizeAdvisories } from "src/core/workflow/epic-size-advisory.js";
 import { initEpicWorkflow } from "src/core/workflow/init-epic.js";
 import { initializeUtcProject } from "test/support/workflow-fixtures.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -84,6 +85,15 @@ describe("initEpicWorkflow", () => {
     await expect(failure).rejects.toThrow(/"Chỉ tiêu đề" must be/u);
     await expect(failure).rejects.toThrow(/slug same is used twice/u);
     await expect(failure).rejects.toThrow(/Gợi ý: lệnh mẫu: harnix workflow --init-epic/u);
+  });
+
+  it("advises merging only when an epic has more than four members", () => {
+    expect(epicSizeAdvisories(4)).toEqual([]);
+    const advice = epicSizeAdvisories(6);
+
+    expect(advice).toHaveLength(1);
+    expect(advice[0]).toContain("6 members");
+    expect(advice[0]).toContain("harnix skill harnix-plan --reference epic");
   });
 
   it("refuses one member, since an epic groups at least two tasks", async () => {
