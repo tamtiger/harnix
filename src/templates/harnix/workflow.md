@@ -44,7 +44,7 @@ Plan-only requests stop at `ready`. Full tasks and Epics stop at `ready`/`await`
 
 ## Agent transport
 
-Hidden `harnix workflow` is the only persistence transport and always prints one JSON document. `--preflight` is read-only (`baselineHint`: ask the user to authorize `--set-baseline`; `versionSkew`: the `harnix` on PATH is older than the project; rebuild only if the user allows). `--save` takes one envelope (`--schema` lists it) and is only for new tasks, task text and research; use the flags below for the rest; `--task <id>` edits another unfinished task without moving the pointer. `--finish --brief` also reports `learning` and, on a sign of a secret, `secretAdvisory`: tell the user, never print or commit it.
+Hidden `harnix workflow` is the only persistence transport and always prints one JSON document. `--preflight` is read-only (`baselineHint`: ask the user to authorize `--set-baseline`; `delegationHint`: delegate bulk collection to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; `versionSkew`: the `harnix` on PATH is older than the project; rebuild only if the user allows). `--save` takes one envelope (`--schema` lists it) and is only for new tasks, task text and research; use the flags below for the rest; `--task <id>` edits another unfinished task without moving the pointer. `--finish --brief` also reports `learning` and, on a sign of a secret, `secretAdvisory`: tell the user, never print or commit it.
 
 ## Command cookbook
 

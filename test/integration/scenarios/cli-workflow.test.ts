@@ -118,6 +118,7 @@ describe.sequential("CLI doctor, context and hidden workflow", () => {
       requiredChecks: { passed: [], failed: [], stale: [], pending: [] },
       retryLimitReached: [],
       nextStage: "plan",
+      delegationHint: expect.stringContaining("--reference delegation"),
     });
   });
   it("should_recognize_the_hidden_learning_action_and_require_an_active_finishing_task", async () => {

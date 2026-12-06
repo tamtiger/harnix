@@ -22,6 +22,22 @@ function commandsWithOption(program: Command, flag: string): string[] {
 /** Commands that moved or never existed, mapped to what to run instead. */
 const RENAMED_COMMANDS: Readonly<Record<string, string>> = { facts: "harnix update" };
 
+/**
+ * An option a command is often given by mistake, mapped to the flag or command that does the job. These beat the
+ * generic "that option belongs to another command" hint, which lists owners that are not the right answer.
+ */
+const SPECIFIC_OPTION_HINTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  pause: {
+    "--brief": "harnix pause không nhận --brief; xem trạng thái ngắn bằng harnix status --summary.",
+  },
+  "repo-map": {
+    "--brief": "harnix repo-map không nhận --brief; dùng --format compact để in gọn.",
+  },
+  status: {
+    "--inspect": "harnix status không nhận --inspect; dùng harnix workflow --inspect hoặc harnix status --explain.",
+  },
+};
+
 /** Hints for an unknown command (the nearest real one) and for surplus arguments (the command takes none). */
 function argumentHints(program: Command, message: string): string[] {
   const unknown = /unknown command '([^']+)'/u.exec(message);
@@ -53,12 +69,18 @@ export function commandHints(program: Command, argv: readonly string[], message:
   const invoked = program.commands.some((command) => command.name() === argv[2]) ? argv[2] : undefined;
   let ownerFound = false;
   if (unknown !== null) {
-    const owners = commandsWithOption(program, unknown[1]!).filter((name) => name !== invoked);
-    if (owners.length > 0 && invoked !== undefined) {
+    const specific = invoked === undefined ? undefined : SPECIFIC_OPTION_HINTS[invoked]?.[unknown[1]!];
+    if (specific !== undefined) {
       ownerFound = true;
-      hints.push(
-        `${unknown[1]} không thuộc harnix ${invoked}; nó dùng với ${owners.map((name) => `harnix ${name}`).join(", ")}.`,
-      );
+      hints.push(specific);
+    } else {
+      const owners = commandsWithOption(program, unknown[1]!).filter((name) => name !== invoked);
+      if (owners.length > 0 && invoked !== undefined) {
+        ownerFound = true;
+        hints.push(
+          `${unknown[1]} không thuộc harnix ${invoked}; nó dùng với ${owners.map((name) => `harnix ${name}`).join(", ")}.`,
+        );
+      }
     }
     if (invoked === "workflow" && argv.includes("--run-check") && !argv.includes("--"))
       hints.push("Đặt lệnh cần chạy sau dấu --: harnix workflow --run-check <check-id> -- <exe> [args...].");

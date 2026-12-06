@@ -4,7 +4,12 @@
  * so a wrong guess costs one short line of context and nothing else.
  */
 
+import { DELEGATION_PREAMBLE } from "src/core/workflow/delegation-hint.js";
+
 export const PRETOOL_EVENT_NAME = "PreToolUse";
+
+/** Claude Code surfaces its subagent tool as `Task` (and some builds as `Agent`); both get the same preamble. */
+const SUBAGENT_TOOLS = new Set(["Task", "Agent"]);
 
 /** One identifier of at least three characters; anything with spaces, regex syntax or accents is a text search. */
 const SYMBOL = /^[A-Za-z_][A-Za-z0-9_]{2,79}$/u;
@@ -19,6 +24,14 @@ export function isPreToolUseEvent(value: unknown): boolean {
 export function pretoolHintFor(event: unknown): string | undefined {
   if (!isPreToolUseEvent(event)) return undefined;
   const record = event as Record<string, unknown>;
+  if (typeof record.tool_name === "string" && SUBAGENT_TOOLS.has(record.tool_name)) {
+    return JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: PRETOOL_EVENT_NAME,
+        additionalContext: `Harnix: paste this preamble into the subagent prompt:\n${DELEGATION_PREAMBLE}`,
+      },
+    });
+  }
   const input = record.tool_input;
   if (!isRecord(input)) return undefined;
   const symbol =

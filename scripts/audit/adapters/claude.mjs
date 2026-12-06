@@ -1,5 +1,7 @@
 import { join } from "node:path";
 
+const REPO_MAP = /repo-map/u;
+
 const flatten = (content) =>
   Array.isArray(content)
     ? content.map((block) => (typeof block?.text === "string" ? block.text : "")).join("\n")
@@ -12,6 +14,8 @@ function toolEvent(h, block) {
   if (block.name === "Edit" || block.name === "Write") return h.edit(input.file_path);
   if (block.name === "NotebookEdit") return h.edit(input.notebook_path);
   if (block.name === "Read") return h.read(input.file_path);
+  if (block.name === "Task" || block.name === "Agent")
+    return h.subagent(REPO_MAP.test(String(input.prompt ?? "")), block.id);
   if (block.name === "Skill" && String(input.skill ?? "").startsWith("harnix-"))
     return h.command(`harnix skill ${input.skill}`, undefined);
   return undefined;

@@ -51,6 +51,16 @@ describe("cli hints", () => {
     expect(message).not.toContain("Did you mean");
   });
 
+  it("names the right flag or command for a --brief or --inspect used on the wrong command", () => {
+    const run = (name: string, flag: string) =>
+      commandHints(createProgram(), ["node", "harnix", name, flag], `error: unknown option '${flag}'`);
+
+    expect(run("pause", "--brief")).toContain("harnix status --summary");
+    expect(run("repo-map", "--brief")).toContain("--format compact");
+    expect(run("status", "--inspect")).toContain("harnix workflow --inspect");
+    expect(run("status", "--inspect")).toContain("harnix status --explain");
+  });
+
   it("leaves a message without a known hint unchanged", () => {
     expect(commandHints(createProgram(), ["node", "harnix", "status"], "Other.")).toBe("Other.");
   });

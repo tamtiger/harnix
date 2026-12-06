@@ -1,0 +1,138 @@
+import { createRequire } from "node:module";
+import { join } from "node:path";
+
+const require = createRequire(import.meta.url);
+
+const MAX_SESSIONS = 50;
+const MAX_PARTS_PER_SESSION = 2000;
+const REPO_MAP = /repo-map/u;
+const HARNIX_SKILL = /^harnix-/u;
+
+/** `node:sqlite` exists from Node 22.5; on an older runtime the adapter reports itself unsupported instead of crashing. */
+function loadDatabaseSync() {
+  try {
+    return require("node:sqlite").DatabaseSync;
+  } catch {
+    return undefined;
+  }
+}
+
+const DATABASE_SYNC = loadDatabaseSync();
+
+const empty = (h) => h.parsed([], [], { lines: 0, unparsed: 0 });
+
+function flattenOutput(value) {
+  if (typeof value === "string") return value;
+  if (value === undefined || value === null) return "";
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return "";
+  }
+}
+
+function toolPath(input) {
+  return input.filePath ?? input.file_path ?? input.path;
+}
+
+/** The events one tool part leaves behind; an unknown tool contributes nothing. */
+function toolEvents(h, tool, input, callId, options) {
+  if (tool === "bash") return [h.command(input.command, callId, options)];
+  if (tool === "read") return [h.read(toolPath(input), options)];
+  if (tool === "edit" || tool === "write") return [h.edit(toolPath(input))];
+  if (tool === "grep" || tool === "glob") return [h.search(callId, options)];
+  if (tool === "skill") {
+    const name = String(input.name ?? input.skill ?? "");
+    return HARNIX_SKILL.test(name) ? [h.command(`harnix skill ${name}`, callId, options)] : [];
+  }
+  if (tool === "task") return [h.subagent(REPO_MAP.test(String(input.prompt ?? "")), callId, options)];
+  return [];
+}
+
+/** One stored part: the tool call it represents plus its settled result; only a boolean of a prompt survives. */
+function partEvents(h, part, fallbackId, child) {
+  if (part?.type !== "tool") return [];
+  const callId = typeof part.callID === "string" ? part.callID : fallbackId;
+  const state = part.state ?? {};
+  const options = child ? { child: true } : undefined;
+  const events = toolEvents(h, String(part.tool ?? ""), state.input ?? {}, callId, options);
+  if (state.status === "completed" || state.status === "error")
+    events.push(h.result(callId, flattenOutput(state.error ?? state.output), state.status === "error"));
+  return events;
+}
+
+function closeQuietly(db) {
+  try {
+    db.close();
+  } catch {
+    // A close failure changes nothing that was already read.
+  }
+}
+
+/** The newest sessions, optionally only those written since `--since` (milliseconds); the DB file holds them all. */
+function selectSessions(db, since) {
+  const select = "SELECT id, directory, parent_id FROM session";
+  if (since === undefined || since <= 0)
+    return db.prepare(`${select} ORDER BY time_updated DESC LIMIT ?`).all(MAX_SESSIONS);
+  return db.prepare(`${select} WHERE time_updated >= ? ORDER BY time_updated DESC LIMIT ?`).all(since, MAX_SESSIONS);
+}
+
+/** `h` holds the shared helpers of `scripts/audit/common.mjs`; they are passed in because an adapter imports nothing from its parent directory. */
+export const createOpenCode = (h) => ({
+  root: (home, env) =>
+    env.XDG_DATA_HOME === undefined ? join(home, ".local", "share", "opencode") : join(env.XDG_DATA_HOME, "opencode"),
+  find: (root) => h.expand(root, ["opencode.db"]),
+  binary: true,
+  ...(DATABASE_SYNC === undefined
+    ? {
+        unavailable: () => "node:sqlite is missing (Node 22.5+), so the SQLite session store cannot be read read-only",
+      }
+    : {}),
+  /**
+   * Reads the SQLite session store without writing. Only sessions inside a Harnix repository are kept; a `parent_id`
+   * marks a child (subagent) session. A subagent prompt becomes one boolean, never text.
+   */
+  parseFile(path, since) {
+    if (DATABASE_SYNC === undefined) return empty(h);
+    let db;
+    try {
+      db = new DATABASE_SYNC(path, { readOnly: true });
+    } catch {
+      return empty(h);
+    }
+    try {
+      const events = [];
+      const workdirs = [];
+      const stats = { lines: 0, unparsed: 0 };
+      const sessions = selectSessions(db, since);
+      // The query keeps the newest sessions; emit them oldest-first so one session's events stay in time order.
+      for (const session of [...sessions].reverse()) {
+        const directory = typeof session.directory === "string" ? session.directory : "";
+        if (directory.length === 0 || !h.inHarnixRepo(directory)) continue;
+        const child = session.parent_id !== null && session.parent_id !== undefined;
+        workdirs.push(directory);
+        const parts = db
+          .prepare("SELECT data FROM part WHERE session_id = ? ORDER BY time_created ASC, id ASC LIMIT ?")
+          .all(session.id, MAX_PARTS_PER_SESSION);
+        let counter = 0;
+        for (const row of parts) {
+          stats.lines += 1;
+          counter += 1;
+          let part;
+          try {
+            part = JSON.parse(String(row.data));
+          } catch {
+            stats.unparsed += 1;
+            continue;
+          }
+          events.push(...partEvents(h, part, `oc-${session.id}-${counter}`, child));
+        }
+      }
+      return h.parsed(events, workdirs, stats);
+    } catch {
+      return empty(h);
+    } finally {
+      closeQuietly(db);
+    }
+  },
+});

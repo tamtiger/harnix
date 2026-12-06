@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { saveTask } from "src/core/tasks/task.js";
 import { transitionAdvisories } from "src/core/workflow/transition-advisories.js";
 import { at, buildCheck, buildCriterion, buildEvidence, buildTaskV3 } from "test/support/builders.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -18,6 +19,7 @@ const runner =
 async function project(): Promise<string> {
   const root = await temporaryRepository();
   await mkdir(join(root, "src"), { recursive: true });
+  await mkdir(join(root, ".harnix"), { recursive: true });
   await writeFile(join(root, "src/a.ts"), "x\n");
   return root;
 }
@@ -66,6 +68,47 @@ describe("transitionAdvisories brownfield pointer", () => {
     expect(mixed).not.toContain("src/new.ts");
     expect(await advise(["src/**"])).toContain("--reference brownfield");
     expect(await advise(["src/new.ts", "../outside.ts", "**"])).not.toContain("brownfield");
+  });
+});
+
+describe("transitionAdvisories epic merge", () => {
+  const epicId = "20261001-100000-shared-work";
+  const twoCriteria = [buildCriterion({ id: "ac-one" }), buildCriterion({ id: "ac-two", text: "Two" })];
+
+  const seedMember = async (root: string, id: string, command = "pnpm test", criteria = twoCriteria): Promise<void> =>
+    saveTask(
+      join(root, ".harnix"),
+      buildTaskV3({
+        id,
+        epicId,
+        acceptanceCriteria: criteria,
+        validationPlan: [buildCheck({ criterionIds: criteria.map(({ id: criterionId }) => criterionId), command })],
+      }),
+    );
+
+  it("advises merging ready epic members that declare the same required check", async () => {
+    const root = await project();
+    await seedMember(root, "20261001-100000-a");
+    await seedMember(root, "20261001-100001-b");
+    await seedMember(root, "20261001-100002-c");
+    const entering = buildTaskV3({ id: "20261001-100003-d", epicId, status: "ready", checkpoint: "ready" });
+
+    const found = await transitionAdvisories(root, entering, "ready", "ready", at(0), runner(""));
+
+    expect(found.join("\n")).toContain("reference epic");
+    expect(entering).toMatchObject({ status: "ready", checkpoint: "ready" });
+  });
+
+  it("stays silent when the members differ in command and each has more than one criterion", async () => {
+    const root = await project();
+    await seedMember(root, "20261001-100000-a", "pnpm test a");
+    await seedMember(root, "20261001-100001-b", "pnpm test b");
+    await seedMember(root, "20261001-100002-c", "pnpm test c");
+    const entering = buildTaskV3({ id: "20261001-100003-d", epicId, status: "ready", checkpoint: "ready" });
+
+    expect((await transitionAdvisories(root, entering, "ready", "ready", at(0), runner(""))).join("\n")).not.toContain(
+      "reference epic",
+    );
   });
 });
 

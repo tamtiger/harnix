@@ -1,18 +1,47 @@
 // Shared helpers of the agent-usage audit. Read-only: this module only parses text and lists directories.
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 /** A tool result keeps only its two ends: enough to classify it, never the whole output. */
 const KEEP_ENDS = 1500;
+const MAX_ANCESTORS = 12;
 
 export const normalize = (path) =>
   String(path ?? "")
     .split("\\")
     .join("/");
 
-export const command = (text, callId) => ({ kind: "command", command: String(text ?? ""), callId });
+const childOf = (options) => (options?.child === true ? { child: true } : {});
+
+export const command = (text, callId, options) => ({
+  kind: "command",
+  command: String(text ?? ""),
+  callId,
+  ...childOf(options),
+});
 export const edit = (path) => ({ kind: "edit", path: normalize(path) });
-export const read = (path) => ({ kind: "read", path: normalize(path) });
+export const read = (path, options) => ({ kind: "read", path: normalize(path), ...childOf(options) });
+/** A recursive text search made by a native tool (`grep`, `glob`), which has no shell command line to read. */
+export const search = (callId, options) => ({ kind: "search", callId, ...childOf(options) });
+/** A subagent call: only whether its prompt names repo-map leaves the adapter, never the prompt. */
+export const subagent = (promptHasRepoMap, callId, options) => ({
+  kind: "subagent",
+  promptHasRepoMap: promptHasRepoMap === true,
+  callId,
+  ...childOf(options),
+});
+
+/** Whether a session directory sits inside a repository with `.harnix/config.yaml`; only the answer leaves. */
+export function inHarnixRepo(directory) {
+  let current = directory;
+  for (let level = 0; level < MAX_ANCESTORS; level += 1) {
+    if (existsSync(join(current, ".harnix", "config.yaml"))) return true;
+    const parent = dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+  return false;
+}
 
 export function result(callId, content, failed) {
   const text = String(content ?? "");

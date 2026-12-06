@@ -2,7 +2,7 @@
 name: harnix-plan
 description: Use when a Harnix request needs triage, requirements, planning, a trustworthy ready gate, a replan, a legacy-task migration or an epic before implementation.
 metadata:
-  version: "2.41.6"
+  version: "2.41.7"
 ---
 
 # Plan a Harnix task
@@ -19,7 +19,7 @@ A blocked task: read its blocker, resolve or report the exact condition, then re
 
 - Checkpoint `replan`: `harnix skill harnix-plan --reference replan`.
 - Legacy v1/v2 task: `harnix skill harnix-plan --reference migration`.
-- Grouped/related tasks: before `--init-epic` or any epic, MUST read `harnix skill harnix-plan --reference epic` (3+ related tasks make an epic, 2 use `--follow-up`; merge same-kind members first).
+- Grouped/related tasks: before `--init-epic` or any epic, MUST read `harnix skill harnix-plan --reference epic` (3+ related tasks make an epic, 2 use `--follow-up`; merge same-kind members first: split only for a different check, cwd, risk or order).
 - Git branching, dirty-tree task switch, concurrent worktrees/subagents (MUST read its Multi-Agent section first): `harnix skill harnix-plan --reference epic-git`.
 - Several repositories in one workspace: `harnix skill harnix-plan --reference multi-repo`.
 

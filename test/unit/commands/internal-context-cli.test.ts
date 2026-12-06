@@ -126,6 +126,34 @@ describe("runInternalContextCommand for PreToolUse", () => {
     expect(output.hookSpecificOutput.additionalContext).toContain("--refs holds_stock");
   });
 
+  it("prints the delegation preamble for a subagent tool in an initialized project and nothing outside", async () => {
+    const root = await temporaryRepository();
+    await initializeProject({ developer: "tam", root, yes: true });
+    const uninitialized = await temporaryRepository();
+    const stdout = captureStdout();
+
+    await runInternalContextCommand({
+      platform: "claude",
+      hookInput: JSON.stringify({
+        cwd: root,
+        hook_event_name: "PreToolUse",
+        tool_input: { description: "scan", prompt: "go" },
+        tool_name: "Task",
+      }),
+      fallbackCwd: root,
+    });
+    await runInternalContextCommand({
+      platform: "claude",
+      hookInput: JSON.stringify({ cwd: uninitialized, hook_event_name: "PreToolUse", tool_name: "Task" }),
+      fallbackCwd: uninitialized,
+    });
+
+    const writes = stdout.writes();
+    expect(writes).toHaveLength(1);
+    expect(writes[0]).toContain("harnix repo-map");
+    expect(writes[0]).toContain("file:line");
+  });
+
   it("is silent for a text search, another tool, or a non-Claude platform", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

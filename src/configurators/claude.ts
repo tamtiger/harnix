@@ -44,7 +44,7 @@ export const claudeGlobalPretoolHookGroup: JsonValue = {
       type: "command",
     },
   ],
-  matcher: "Grep|Bash|PowerShell",
+  matcher: "Grep|Bash|PowerShell|Task|Agent",
 };
 
 export const claudeGlobalMemoryContent = `## Harnix

@@ -166,6 +166,30 @@ describe("navigation, skills, tokens and advisory counters", () => {
     expect(counters).toMatchObject({ resultChars: 25005, bigResults: 1, workflowMdReads: 2 });
   });
 
+  it("counts delegation prompts, child repo-map use, main reads and epic members per command", () => {
+    const counters = metrics.measureSession([
+      { kind: "subagent", callId: "s1", promptHasRepoMap: true },
+      { kind: "subagent", callId: "s2", promptHasRepoMap: false },
+      cmd("harnix skill harnix-plan --reference delegation --raw"),
+      cmd('harnix workflow --init-epic --title t --slug e --member "A|a" --member "B|b" --member "C|c"'),
+      { kind: "command", command: "harnix repo-map --refs Bar", callId: "r1", child: true },
+      { kind: "search", callId: "g1", child: true },
+      read("/main/a.ts"),
+      { kind: "read", path: "/child/a.ts", child: true },
+    ]);
+
+    expect(counters).toMatchObject({
+      subagentPrompts: 2,
+      subagentPromptsWithRepoMap: 1,
+      childRepoMapCalls: 1,
+      childSearchCalls: 1,
+      mainBulkReads: 1,
+      delegationRefLoaded: 1,
+      initEpicCommands: 1,
+      initEpicMembers: 3,
+    });
+  });
+
   it("counts a skill named in a result as an advisory and whether it was loaded in the next five commands", () => {
     const counters = metrics.measureSession([
       cmd("harnix workflow --run-check c", "1"),

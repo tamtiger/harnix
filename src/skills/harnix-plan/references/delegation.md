@@ -1,5 +1,13 @@
 # Delegating to a subagent
 
+## Preamble to paste into the subagent prompt
+
+```
+Use `harnix repo-map --query`, `--refs <symbol>`, or `--outline <path> --symbol <name> --body` before reading whole files.
+Stay read-only unless this brief asks for an edit.
+Return verified facts as `file:line`, then inferences, then unknowns.
+```
+
 When the platform has a subagent tool, bulk collection MUST go to a subagent on the cheapest model the platform allows. Where it has none, or the collection is tiny (briefing costs more than doing it), do it yourself; never pretend a subagent ran.
 
 ## What goes to the subagent

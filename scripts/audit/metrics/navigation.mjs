@@ -9,6 +9,8 @@ export function navigation(events) {
     if (event.kind === "command") {
       if (REPO_MAP.test(event.command)) counters.repoMapCalls += 1;
       else if (SEARCH.test(event.command)) counters.searchCalls += 1;
+    } else if (event.kind === "search") {
+      counters.searchCalls += 1;
     } else if (event.kind === "read") {
       counters.reads += 1;
       if (seen.has(event.path)) counters.repeatedReads += 1;

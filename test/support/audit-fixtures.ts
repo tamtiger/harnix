@@ -1,4 +1,5 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -49,6 +50,61 @@ export const codexPatch = (path: string) => ({
     input: `*** Begin Patch\n*** Update File: ${path}\n@@\n-a\n+b\n*** End Patch`,
   },
 });
+
+interface SqliteDatabase {
+  exec(sql: string): void;
+  prepare(sql: string): { run(...params: unknown[]): unknown };
+  close(): void;
+}
+type SqliteConstructor = new (path: string) => SqliteDatabase;
+
+const require = createRequire(import.meta.url);
+/** `node:sqlite` from Node 22.5; undefined on an older runtime, where the OpenCode fixture test is skipped. */
+export const OPENCODE_SQLITE: SqliteConstructor | undefined = (() => {
+  try {
+    return (require("node:sqlite") as { DatabaseSync: SqliteConstructor }).DatabaseSync;
+  } catch {
+    return undefined;
+  }
+})();
+
+export interface OpenCodeSessionFixture {
+  id: string;
+  directory: string;
+  parentId?: string | null;
+  updatedAt?: number;
+  parts: unknown[];
+}
+
+/** A minimal OpenCode `opencode.db` shape: only the `session` and `part` columns the adapter reads. */
+export function writeOpenCodeDatabase(path: string, sessions: OpenCodeSessionFixture[]): void {
+  if (OPENCODE_SQLITE === undefined) throw new Error("node:sqlite is not available");
+  mkdirSync(dirname(path), { recursive: true });
+  const db = new OPENCODE_SQLITE(path);
+  try {
+    db.exec(
+      "CREATE TABLE session (id TEXT PRIMARY KEY, directory TEXT NOT NULL, parent_id TEXT, time_created INTEGER NOT NULL, time_updated INTEGER NOT NULL)",
+    );
+    db.exec(
+      "CREATE TABLE part (id TEXT PRIMARY KEY, session_id TEXT NOT NULL, message_id TEXT, time_created INTEGER NOT NULL, data TEXT NOT NULL)",
+    );
+    const insertSession = db.prepare(
+      "INSERT INTO session (id, directory, parent_id, time_created, time_updated) VALUES (?, ?, ?, ?, ?)",
+    );
+    const insertPart = db.prepare(
+      "INSERT INTO part (id, session_id, message_id, time_created, data) VALUES (?, ?, ?, ?, ?)",
+    );
+    sessions.forEach((session, sessionIndex) => {
+      const updated = session.updatedAt ?? 1000 + sessionIndex;
+      insertSession.run(session.id, session.directory, session.parentId ?? null, updated, updated);
+      session.parts.forEach((part, partIndex) =>
+        insertPart.run(`${session.id}-p${partIndex}`, session.id, `${session.id}-m`, partIndex, JSON.stringify(part)),
+      );
+    });
+  } finally {
+    db.close();
+  }
+}
 
 /** A disposable home with the given transcripts; returns its path (the caller removes it). */
 export function makeHome(files: Record<string, string>): string {

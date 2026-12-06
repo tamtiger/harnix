@@ -3,6 +3,7 @@ import * as catalog from "./catalog.mjs";
 import { advisory } from "./metrics/advisory.mjs";
 import { classifyError, cli } from "./metrics/cli.mjs";
 import { compliance } from "./metrics/compliance.mjs";
+import { delegation } from "./metrics/delegation.mjs";
 import { navigation } from "./metrics/navigation.mjs";
 import { isHarnixRepo } from "./metrics/repo.mjs";
 import { skills } from "./metrics/skills.mjs";
@@ -17,6 +18,7 @@ const MEASURES = [
   (events) => skills(events, catalog),
   tokens,
   advisory,
+  delegation,
 ];
 
 /** Adds `source` into `target`: numbers add, maps recurse. */

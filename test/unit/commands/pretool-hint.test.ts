@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { PRETOOL_EVENT_NAME, isPreToolUseEvent, pretoolHintFor } from "src/commands/pretool-hint.js";
+import { DELEGATION_PREAMBLE } from "src/core/workflow/delegation-hint.js";
 
 function grep(pattern: unknown, extra: Record<string, unknown> = {}): unknown {
   return { hook_event_name: "PreToolUse", tool_name: "Grep", tool_input: { pattern, ...extra } };
@@ -63,6 +64,30 @@ describe("pretoolHintFor: reminds on a symbol search", () => {
     const text = parsed(pretoolHintFor(grep("holds_stock"))).hookSpecificOutput.additionalContext;
     expect(text.length).toBeLessThan(260);
     expect(text).not.toContain("\n");
+  });
+});
+
+describe("pretoolHintFor: subagent delegation preamble", () => {
+  it.each(["Task", "Agent"])("prints the three-line preamble for %s", (tool) => {
+    const out = parsed(
+      pretoolHintFor({
+        hook_event_name: "PreToolUse",
+        tool_name: tool,
+        tool_input: { description: "scan", prompt: "go" },
+      }),
+    );
+    expect(out.hookSpecificOutput.hookEventName).toBe("PreToolUse");
+    for (const line of DELEGATION_PREAMBLE.split("\n")) {
+      expect(out.hookSpecificOutput.additionalContext).toContain(line);
+    }
+  });
+
+  it("needs no tool_input and leaves symbol searches and other tools unchanged", () => {
+    expect(
+      parsed(pretoolHintFor({ hook_event_name: "PreToolUse", tool_name: "Task" })).hookSpecificOutput.additionalContext,
+    ).toContain("harnix repo-map");
+    expect(parsed(pretoolHintFor(grep("holds_stock"))).hookSpecificOutput.additionalContext).toContain("--refs");
+    expect(pretoolHintFor({ hook_event_name: "PreToolUse", tool_name: "Read", tool_input: {} })).toBeUndefined();
   });
 });
 

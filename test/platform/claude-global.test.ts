@@ -67,7 +67,7 @@ describe("claude user-global desired surface", () => {
     expect(claudeGlobalMemoryContent).not.toContain("C:\\");
   });
 
-  it("should_own_one_pre_tool_use_reminder_member_with_a_grep_bash_matcher", () => {
+  it("should_own_one_pre_tool_use_reminder_member_with_a_search_and_subagent_matcher", () => {
     const hooks = claudeGlobalDesiredFiles().filter((file) => file.path === "settings.json");
     const pretool = hooks.find((file) => file.sourceId === "claude-global-pretool-hook");
 
@@ -80,7 +80,7 @@ describe("claude user-global desired surface", () => {
       memberId: "harnix-repo-map-hint",
     });
     expect(claudeGlobalPretoolHookGroup).toEqual({
-      matcher: "Grep|Bash|PowerShell",
+      matcher: "Grep|Bash|PowerShell|Task|Agent",
       hooks: [{ command: CLAUDE_GLOBAL_CONTEXT_COMMAND, timeout: 5, type: "command" }],
     });
   });

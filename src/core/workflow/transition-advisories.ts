@@ -1,8 +1,11 @@
 import { stat } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
 
+import { collectEpicMembers } from "src/core/epics/members.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
+import { resolveSafeHarnixPath } from "src/utils/paths.js";
 
+import { epicMergeAdvisories } from "./epic-merge-advisory.js";
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
@@ -26,6 +29,13 @@ async function existingRelevantPaths(root: string, task: TaskRecord): Promise<st
   return found;
 }
 
+/** The merge advisory for an epic member entering ready/ready, or nothing for a task outside an epic. */
+async function epicMergeTransitionAdvisories(root: string, task: TaskRecord): Promise<string[]> {
+  if (task.epicId === undefined) return [];
+  const harnixRoot = await resolveSafeHarnixPath(root);
+  return epicMergeAdvisories(await collectEpicMembers(harnixRoot, task.epicId));
+}
+
 /**
  * The advisories a transition target carries: ready/ready (early edits, stale draft), in_progress/implementing (early
  * edits) and verifying/finishing (a code-only or partial run without a risk). A dry run lists them in `advisories`; a
@@ -43,6 +53,7 @@ export async function transitionAdvisories(
     return [
       ...(await earlyEditAdvisories(root, task, git)),
       ...(await staleDraftAdvisories(root, task, now, git)),
+      ...(await epicMergeTransitionAdvisories(root, task)),
       ...readySkillHints(task),
     ];
   }

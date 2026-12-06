@@ -16,6 +16,7 @@ import type { InitCheckSpec } from "./init-spec.js";
 import { saveWorkflow } from "./save.js";
 import { loadSimilarTasks, similarTaskNotice } from "./similar-tasks.js";
 import { currentInstant } from "./support.js";
+import { loadTaskCluster, taskClusterNotice } from "./task-cluster-advisory.js";
 
 export interface InitTaskOptions {
   title: string;
@@ -238,6 +239,7 @@ export async function initTaskWorkflow(root: string, options: InitTaskOptions): 
   const { candidate, artifacts, autoId } = await prepareInitTask(root, options);
   const { title, goal } = candidate;
   const similar = await loadSimilarTasks(root, { title, goal });
+  const cluster = await loadTaskCluster(root, title, candidate.createdAt);
   const saved = (await saveWorkflow(
     root,
     { task: candidate, ...(artifacts ? { artifacts } : {}) },
@@ -245,6 +247,8 @@ export async function initTaskWorkflow(root: string, options: InitTaskOptions): 
   )) as TaskRecordV3;
   const notice = similarTaskNotice(similar);
   if (notice !== undefined) process.stderr.write(notice);
+  const clusterNotice = taskClusterNotice(cluster);
+  if (clusterNotice !== undefined) process.stderr.write(clusterNotice);
   process.stderr.write(checksNotice(candidate.validationPlan, autoId));
   return saved;
 }

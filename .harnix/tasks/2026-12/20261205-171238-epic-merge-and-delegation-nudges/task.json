@@ -1,0 +1,383 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261205-171238-epic-merge-and-delegation-nudges",
+  "title": "Nhắc gộp epic thành task Full và nhắc subagent dùng repo-map",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Giảm epic chia quá nhiều member Lite cùng lệnh check và việc agent không giao thu thập cho subagent dùng repo-map, bằng advisory chỉ thông tin, hint preflight/hook, và số đo audit OpenCode",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Khi một member epic vào ready/ready và epic có từ 3 member chưa hủy mà mọi member khai cùng một lệnh required check (hoặc mỗi member chỉ có tối đa 1 tiêu chí), transition in notice khuyên gộp thành một task Full nhiều tiêu chí; advisory chỉ thông tin, không đổi valid, exit code hay TaskRecord",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-advisories-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "workflow --init in notice khi đã có từ 2 task khác chưa kết thúc, không thuộc epic, tạo trong 24 giờ và trùng tiêu đề từ 2 từ khóa trở lên, nhắc dùng một Full task hoặc epic; chỉ thông tin",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-advisories-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix-plan SKILL.md và reference epic nêu phép thử một câu: epic chỉ khi member khác lệnh check, cwd, rủi ro hoặc thứ tự, còn cùng lệnh thì một Full nhiều tiêu chí; token-budgets.json không bị nâng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-gates-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "workflow --preflight in thêm một dòng cố định delegationHint nhắc giao việc thu thập hàng loạt cho subagent model rẻ kèm harnix skill harnix-plan --reference delegation; schema và golden đổi đúng chuỗi mới",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-advisories-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Reference delegation mở đầu bằng khối preamble ba dòng để dán vào prompt subagent (dùng harnix repo-map trước khi đọc file, chỉ đọc, trả file:line), và một test ghim khối đó",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-gates-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Lỗi --brief trên harnix pause và repo-map, status --inspect, và --refs với giá trị không phải identifier mỗi lỗi có hint nêu lệnh hoặc cờ đúng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-advisories-1"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "scripts/audit-agent-usage.mjs có adapter OpenCode đọc SQLite chỉ-đọc qua node:sqlite và các chỉ số subagentPromptHasRepoMap, childRepoMapShare, mainBulkReads, delegationRefLoaded, epicMembersPerCommand; đầu ra chỉ số đếm, catalog và test riêng tư vẫn xanh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-1"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "README, AGENTS.md, docs workflow/PRD/AGENT_USAGE_AUDIT, template workflow.md (selfhost:sync), CHANGELOG và version bump patch 2.41.7 đồng bộ với thay đổi",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-gates-2"
+      ]
+    },
+    {
+      "id": "ac-9",
+      "text": "Hook PreToolUse của Claude có thêm matcher cho công cụ subagent và in một nhắc preamble tĩnh qua additionalContext; không chặn, không giữ trạng thái, im lặng ngoài dự án đã khởi tạo",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-hook-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-advisories",
+      "description": "advisory epic, notice init, delegationHint và hint lỗi",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/workflow test/unit/commands test/unit/cli-hints.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-4",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/cli*",
+        "src/commands/**",
+        "src/core/workflow/**",
+        "test/unit/cli-hints.test.ts",
+        "test/unit/commands/**",
+        "test/unit/core/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-hook",
+      "description": "hook PreToolUse subagent và khối preamble",
+      "command": "pnpm exec vitest run test/platform/claude-global.test.ts test/unit/commands",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-9"
+      ],
+      "inputs": [
+        "src/commands/context*",
+        "src/configurators/**",
+        "src/skills/harnix-plan/**",
+        "test/platform/claude-global.test.ts",
+        "test/unit/commands/**"
+      ]
+    },
+    {
+      "id": "chk-skill-gates",
+      "description": "test:gates: ngân sách token, routing, docs, golden",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-3",
+        "ac-5",
+        "ac-8"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-audit",
+      "description": "adapter OpenCode và chỉ số audit",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/workflow/audit",
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "docs/AGENT_USAGE_AUDIT.md",
+        "scripts/**",
+        "test/workflow/audit/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-advisories-1",
+      "checkId": "chk-advisories",
+      "recordedAt": "2026-12-06T22:42:04.609+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow test/unit/commands test/unit/cli-hints.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4876adfe5fc354af38643cd39296ef98adbdc239c91a071897ba85c30d70d933",
+      "durationMs": 50268
+    },
+    {
+      "id": "ev-chk-hook-1",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-06T22:42:30.757+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/platform/claude-global.test.ts test/unit/commands — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "66f0312139b6b0647a7507a7a52796183e9d9be8f591505b8a9e87225d1e2553",
+      "durationMs": 12942
+    },
+    {
+      "id": "ev-chk-audit-1",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-06T22:42:46.188+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "481f029789dd8cc1caf39fa935ecfd8b8c9f208ef8117a5427a35e2d1ccd5205",
+      "durationMs": 2679
+    },
+    {
+      "id": "ev-chk-skill-gates-1",
+      "checkId": "chk-skill-gates",
+      "recordedAt": "2026-12-06T22:43:10.163+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "39d95849214a5c7fb581455124621c67dbffe273bdd7c619d80fefdebdac64fc",
+      "durationMs": 10635
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-06T22:46:03.468+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "d56d181409ddc4dd7df6a9bbd0b4a1238f5fec4d0a6914a8c8d80b9f9b2799a3",
+      "durationMs": 140853
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-06T22:49:44.051+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b9c1845f6af943709283a4305626ceb51b593df6098aad62ab7ddeab1966b89d",
+      "durationMs": 130570
+    },
+    {
+      "id": "ev-chk-skill-gates-2",
+      "checkId": "chk-skill-gates",
+      "recordedAt": "2026-12-06T22:56:15.739+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0cb335ddb009027741a569df4bc2a1d87cd61600ad728e76732e243705e3b2fb",
+      "durationMs": 10793
+    },
+    {
+      "id": "ev-chk-audit-2",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-06T23:31:25.148+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "32d534a4ac28d615592f00fad01d6f44427393a89b8003138933ead0044d25d2",
+      "durationMs": 2835
+    },
+    {
+      "id": "ev-chk-skill-gates-3",
+      "checkId": "chk-skill-gates",
+      "recordedAt": "2026-12-06T23:31:36.812+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "df7564da29103191b070f512073ddde84a0575e61f272afda75362836f37ba11",
+      "durationMs": 10746
+    },
+    {
+      "id": "ev-chk-advisories-2",
+      "checkId": "chk-advisories",
+      "recordedAt": "2026-12-06T23:32:27.877+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow test/unit/commands test/unit/cli-hints.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4876adfe5fc354af38643cd39296ef98adbdc239c91a071897ba85c30d70d933",
+      "durationMs": 50007
+    },
+    {
+      "id": "ev-chk-hook-2",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-06T23:32:44.104+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/platform/claude-global.test.ts test/unit/commands — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "66f0312139b6b0647a7507a7a52796183e9d9be8f591505b8a9e87225d1e2553",
+      "durationMs": 15210
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-06T23:35:09.229+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "918a2a858847dd9dd8f3d3966b7af38d665ba8fbe55ff3c150a2ac85b6ed6300",
+      "durationMs": 133375
+    }
+  ],
+  "relevantPaths": [
+    "docs",
+    "scripts/audit",
+    "src/configurators/claude.ts",
+    "src/core/workflow/epic-size-advisory.ts",
+    "src/core/workflow/preflight.ts",
+    "src/core/workflow/schema.ts",
+    "src/core/workflow/transition-advisories.ts",
+    "src/skills/harnix-plan"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-05T17:12:38.928+07:00",
+  "updatedAt": "2026-12-06T23:35:23.249+07:00",
+  "residualRisks": [
+    {
+      "id": "risk-reset-breaker",
+      "text": "Agent OpenCode đã chạy --reset-breaker hai lần mà không thấy câu cấp quyền của người dùng trong transcript; chưa xác minh, nằm ngoài phạm vi task",
+      "severity": "low"
+    },
+    {
+      "id": "risk-version-skew",
+      "text": "Phát hiện từ session có thể bị lệch vì harnix trên PATH cũ hơn 2.41.6; bước 0 của plan kiểm tra trước khi tin các tỷ lệ",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-advisory-noise",
+      "text": "Advisory gộp epic báo nhầm epic chính đáng (member khác nhau nhưng cùng lệnh test gốc). Tripwire: notice xuất hiện ở epic có member khác cwd hoặc khác rủi ro. Mitigation: chỉ tính lệnh required focused giống hệt và bỏ qua member khác cwd. Stop: nếu test với epic retails v2-preact-portal báo nhầm thì thu hẹp quy tắc",
+      "severity": "low"
+    },
+    {
+      "id": "risk-opencode-v2-schema",
+      "text": "Adapter OpenCode chỉ đọc bảng session/part cũ; session chỉ có trong session_v2/session_message có thể bị bỏ sót.",
+      "severity": "low"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Hai cửa: mọi thay đổi là advisory/hint/script, một lần revert khôi phục toàn bộ; không có dữ liệu hay contract công khai bị đổi",
+      "rationale": "Notice stderr và một dòng preflight thêm vào; không đổi TaskRecord nên không phải cửa một chiều"
+    },
+    {
+      "id": "dec-notice-only",
+      "text": "Epic cùng lệnh check chỉ nhận notice, không từ chối; không nâng trần token; adapter OpenCode dùng node:sqlite chỉ-đọc",
+      "rationale": "Người dùng bảo tạo task mà không chọn khác; các mặc định này là đề xuất đã nêu trước đó"
+    },
+    {
+      "id": "step-0-cli-version",
+      "text": "Bước 0 không kiểm được bryo/retails trong phiên này (không có repo); harnix trên PATH là 2.41.6, thấp hơn project 2.41.7 nên cần build và cài lại CLI để dùng hành vi mới, không tự cài khi chưa có phép.",
+      "rationale": "Plan yêu cầu kiểm tra repo ngoài; không có nên ghi nhận là chưa xác minh. Version skew không chặn task vì preflight/hook nằm trong package."
+    }
+  ],
+  "completedAt": "2026-12-06T23:35:23.249+07:00"
+}

@@ -2,6 +2,12 @@ import { monthBucket, listTaskIds, taskFilePath } from "src/core/tasks/task-loca
 import { loadTask, type TaskRecord } from "src/core/tasks/task.js";
 import { mapWithLimit } from "src/utils/concurrency.js";
 
+/** One required check a member declares: the command and the package directory it runs in. */
+export interface EpicMemberRequiredCheck {
+  command: string;
+  cwd?: string;
+}
+
 export interface EpicMember {
   id: string;
   status: string;
@@ -9,6 +15,16 @@ export interface EpicMember {
   title: string;
   goal: string;
   acceptanceCriteriaCount: number;
+  requiredChecks: EpicMemberRequiredCheck[];
+}
+
+function requiredChecksOf(task: TaskRecord): EpicMemberRequiredCheck[] {
+  const checks: EpicMemberRequiredCheck[] = [];
+  for (const check of task.validationPlan) {
+    if (!check.required || check.command === undefined) continue;
+    checks.push({ command: check.command, ...(check.cwd === undefined ? {} : { cwd: check.cwd }) });
+  }
+  return checks;
 }
 
 export interface EpicMemberOptions {
@@ -48,6 +64,7 @@ export async function collectEpicMembersByEpic(
         title: task.title,
         goal: task.goal,
         acceptanceCriteriaCount: task.acceptanceCriteria.length,
+        requiredChecks: requiredChecksOf(task),
       };
       return { epicId: task.epicId, member };
     } catch {

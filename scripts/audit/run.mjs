@@ -16,7 +16,9 @@ function newestSessions(agent, root, since) {
     .flatMap((path) => {
       try {
         const stat = statSync(path);
-        return stat.size > MAX_BYTES_PER_FILE || stat.mtimeMs < since ? [] : [{ path, modified: stat.mtimeMs }];
+        // A SQLite store is read lazily and can exceed the text cap; the mtime still bounds it.
+        const tooBig = agent.binary !== true && stat.size > MAX_BYTES_PER_FILE;
+        return tooBig || stat.mtimeMs < since ? [] : [{ path, modified: stat.mtimeMs }];
       } catch {
         return [];
       }
@@ -28,8 +30,8 @@ function newestSessions(agent, root, since) {
  * Every metric is summed over Harnix sessions only (a session in a repository without `.harnix/config.yaml` is skipped
  * and counted). `limit` counts examined sessions, or only Harnix sessions with `repoOnly`.
  */
-function auditAgent(agent, root, options) {
-  const report = {
+function emptyReport() {
+  return {
     sessions: 0,
     harnixSessions: 0,
     sampleSize: 0,
@@ -44,11 +46,19 @@ function auditAgent(agent, root, options) {
     counters: {},
     rates: {},
   };
+}
+
+function auditAgent(agent, root, options) {
+  const report = emptyReport();
+  if (agent.unavailable?.() !== undefined) return report;
   if (existsSync(root)) {
     const total = {};
     for (const file of newestSessions(agent, root, options.since)) {
       if ((options.repoOnly ? report.harnixSessions : report.sessions) >= options.limit) break;
-      const parsed = agent.parse(readFileSync(file.path, "utf8"));
+      const parsed =
+        agent.binary === true
+          ? agent.parseFile(file.path, options.since)
+          : agent.parse(readFileSync(file.path, "utf8"));
       if (!isHarnixRepo(parsed.workdirs, parsed.events)) {
         report.skippedNotHarnix += 1;
         if (!options.repoOnly) report.sessions += 1;
@@ -84,8 +94,12 @@ export function auditHome(home, options = {}, env = {}) {
     since: options.since ?? 0,
   };
   const agents = {};
+  const unsupported = [...UNSUPPORTED];
   for (const name of names) {
-    agents[name] = auditAgent(AGENTS[name], AGENTS[name].root(home, env), settings);
+    const agent = AGENTS[name];
+    const reason = agent.unavailable?.();
+    if (reason !== undefined) unsupported.push({ agent: name, reason });
+    agents[name] = auditAgent(agent, agent.root(home, env), settings);
     const earlier = options.previous?.agents?.[name]?.rates;
     if (earlier !== undefined) agents[name].compare = compareRates(agents[name].rates, earlier);
   }
@@ -93,7 +107,7 @@ export function auditHome(home, options = {}, env = {}) {
   return {
     schemaVersion: SCHEMA_VERSION,
     agents,
-    unsupported: UNSUPPORTED,
+    unsupported,
     ...(unverified.length > 0 ? { unverified } : {}),
   };
 }

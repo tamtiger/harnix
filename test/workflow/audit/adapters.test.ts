@@ -38,6 +38,7 @@ describe("claude adapter", () => {
         claudeTool("Edit", { file_path: "C:\\repo\\src\\a.ts" }),
         claudeTool("Read", { file_path: "/r/src/b.ts" }),
         claudeTool("Skill", { skill: "harnix-plan" }),
+        claudeTool("Task", { description: "scan", prompt: "use repo-map first" }, "t3"),
       ),
     );
 
@@ -47,9 +48,10 @@ describe("claude adapter", () => {
       { kind: "edit", path: "C:/repo/src/a.ts" },
       { kind: "read", path: "/r/src/b.ts" },
       { kind: "command", command: "harnix skill harnix-plan", callId: undefined },
+      { kind: "subagent", promptHasRepoMap: true, callId: "t3" },
     ]);
     expect(parsed.unparsedLines).toBe(1);
-    expect(parsed.lines).toBe(6);
+    expect(parsed.lines).toBe(7);
     expect(parsed.workdirs).toEqual(["/work/repo"]);
   });
 
@@ -130,8 +132,8 @@ describe("codex adapter", () => {
 
 describe("agent table and entry point", () => {
   it("names the agents it reads and the ones it cannot", () => {
-    expect(Object.keys(AGENTS)).toEqual(["claude", "antigravity", "kiro", "codex"]);
-    expect(UNSUPPORTED.map((entry) => entry.agent)).toEqual(["opencode", "cursor"]);
+    expect(Object.keys(AGENTS)).toEqual(["claude", "antigravity", "kiro", "codex", "opencode"]);
+    expect(UNSUPPORTED.map((entry) => entry.agent)).toEqual(["cursor"]);
   });
 
   it("prints one JSON line with schemaVersion, sampleSize and confidence, and honours --agent", () => {

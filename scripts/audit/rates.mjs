@@ -48,6 +48,9 @@ function habitRates(c) {
     repeatedReads: rate(at(c, "repeatedReads"), at(c, "reads"), true),
     truncatedLoads: rate(at(c, "truncatedLoads"), loads),
     advisoryFollowed: rate(at(c, "advisoryFollowed"), at(c, "advisorySeen"), true),
+    subagentPromptHasRepoMap: rate(at(c, "subagentPromptsWithRepoMap"), at(c, "subagentPrompts"), true),
+    childRepoMapShare: rate(at(c, "childRepoMapCalls"), at(c, "childRepoMapCalls") + at(c, "childSearchCalls")),
+    epicMembersPerCommand: rate(at(c, "initEpicMembers"), at(c, "initEpicCommands")),
     triggers,
   };
 }

@@ -10,6 +10,7 @@ import { detectVersionSkew, skewMessage, type VersionSkew } from "src/core/versi
 import { findEpicContext } from "./epic-context.js";
 import { checkFactsStale, FACTS_HINT } from "./facts-hint.js";
 import { baselineHint } from "./baseline-hint.js";
+import { DELEGATION_HINT } from "./delegation-hint.js";
 import { needsSequentialThinking, TECHNIQUE_HINT } from "./technique-hint.js";
 import { verificationRetryDisposition } from "./completion.js";
 import { stageOwnerFor } from "./routing.js";
@@ -30,6 +31,8 @@ export interface WorkflowPreflightResultV1 {
   suggestedTechniques?: string[];
   /** One fixed line on how to load a suggested skill; present exactly when `suggestedTechniques` is. */
   techniqueHint?: string;
+  /** One fixed line asking the main model to delegate bulk collection to the cheapest-model subagent. */
+  delegationHint: string;
   /** Present and true when project-facts.md was extracted at an older git commit than HEAD. */
   projectFactsStale?: boolean;
   /** Guidance command when projectFactsStale is true. */
@@ -135,6 +138,7 @@ async function routePreflight(root: string, now: number): Promise<WorkflowPrefli
     contextDrift: "not-recorded" as const,
     requiredChecks: emptyRequiredChecks(),
     retryLimitReached: [] as string[],
+    delegationHint: DELEGATION_HINT,
   };
   if (task === undefined) {
     const epicContext = await findEpicContext(root, harnixRoot);

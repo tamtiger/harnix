@@ -1,8 +1,10 @@
 /** Typed view of the audit scripts (plain .mjs) for the audit tests. */
 export type Event =
-  | { kind: "command"; command: string; callId: string | undefined }
+  | { kind: "command"; command: string; callId: string | undefined; child?: boolean }
   | { kind: "edit"; path: string }
-  | { kind: "read"; path: string }
+  | { kind: "read"; path: string; child?: boolean }
+  | { kind: "search"; callId: string | undefined; child?: boolean }
+  | { kind: "subagent"; callId: string | undefined; promptHasRepoMap: boolean; child?: boolean }
   | { kind: "result"; callId: string | undefined; length: number; text: string; failed: boolean };
 
 export interface Parsed {
@@ -13,7 +15,15 @@ export interface Parsed {
 }
 
 export interface AuditModule {
-  AGENTS: Record<string, { parse(text: string): Parsed }>;
+  AGENTS: Record<
+    string,
+    {
+      parse(text: string): Parsed;
+      parseFile?(path: string, since?: number): Parsed;
+      binary?: boolean;
+      unavailable?(): string | undefined;
+    }
+  >;
   UNSUPPORTED: { agent: string; reason: string }[];
   main(argv: string[], write: (text: string) => void): number;
 }

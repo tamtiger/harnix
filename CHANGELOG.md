@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.7] - 2026-12-06
+
+### Added
+
+- Gộp epic thành task Full và nhắc subagent dùng repo-map: advisory epic cùng lệnh check, notice chuỗi task rời, delegationHint ở preflight, preamble uỷ thác qua hook và reference, hint --brief/--inspect, adapter OpenCode và chỉ số uỷ thác trong audit
+
 ## [2.41.6] - 2026-12-01
 
 ### Changed

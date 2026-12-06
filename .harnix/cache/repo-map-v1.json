@@ -1,7 +1,7 @@
 {
   "extractorVersion": 2,
   "generator": "harnix",
-  "inventoryFingerprint": "5bf6529c86a841dda9631075f67755d54062abc623a124dd3c78279c8f509fdc",
+  "inventoryFingerprint": "4b256f0a1922485d2bffd8d4cfb5febb1a309d3b58d859f0966ed73c36fcffd4",
   "records": [
     {
       "byteLength": 351,
@@ -20,7 +20,7 @@
       "path": ".gitattributes"
     },
     {
-      "byteLength": 128,
+      "byteLength": 119,
       "contentHash": "e239c568f6359f4bd40cfaf35f50ba07b46fd08903ce6c3113440a286fbf099b",
       "extension": "",
       "headings": [],
@@ -31,7 +31,7 @@
       "path": ".gitignore"
     },
     {
-      "byteLength": 933,
+      "byteLength": 964,
       "contentHash": "f0d7116d961d8dfba430fdb98275bb79338b0cfd1725c74b016cf63b059e9e0c",
       "extension": "mjs",
       "headings": [],
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "byteLength": 76,
+      "byteLength": 84,
       "contentHash": "c8796409ecfb9849ba817956e4ca3be66e43f9780c75baec06a58a70036a8d09",
       "extension": "",
       "headings": [],
@@ -77,8 +77,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 62799,
-      "contentHash": "5c4b01b71b674e7c0ef4e01485cc3060b3d79bf611f881cb03f63c83dc4c555f",
+      "byteLength": 63192,
+      "contentHash": "70afed0c54f93edd3b67474ca386adeaa811b66b1671602227cc939146e6fda3",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -120,15 +120,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 116150,
-      "contentHash": "70d0dfe613e852557aed9abeb3eaf75638a90f29979bcb308188d0067a0aee81",
+      "byteLength": 116392,
+      "contentHash": "193702a586261d63d40c8747481449384b2f67dabbdbc30f593b95e40de55c09",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.38.1] - 2026-11-24",
         "[2.38.2] - 2026-11-24",
         "[2.38.3] - 2026-11-24",
         "[2.39.0] - 2026-11-24",
@@ -139,7 +138,8 @@
         "[2.41.2] - 2026-11-30",
         "[2.41.3] - 2026-12-01",
         "[2.41.4] - 2026-12-01",
-        "[2.41.5] - 2026-12-01"
+        "[2.41.5] - 2026-12-01",
+        "[2.41.6] - 2026-12-01"
       ],
       "identifiers": [
         "b",
@@ -157,7 +157,7 @@
       "path": "CHANGELOG.md"
     },
     {
-      "byteLength": 34523,
+      "byteLength": 35184,
       "contentHash": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
       "extension": "",
       "headings": [],
@@ -192,8 +192,8 @@
       "path": "NOTICE"
     },
     {
-      "byteLength": 56304,
-      "contentHash": "11acaca5c3a0df6a9acc0dda2e24da39657e28999976037a9eb7ffd1c025944b",
+      "byteLength": 56448,
+      "contentHash": "8f4515e8727b543a368efdb70a4cdd63dfeebc6bb674a2a439b0f4b1e4456730",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -242,7 +242,7 @@
       "path": "docs/AGENT_USAGE_AUDIT.md"
     },
     {
-      "byteLength": 39014,
+      "byteLength": 39450,
       "contentHash": "0f9d1b5c9cacafce0c6cfe4f4bc2d912e85e1b74f7f884cf232807f9be20f384",
       "extension": "md",
       "headings": [
@@ -276,7 +276,7 @@
       "path": "docs/GLOBAL_SETUP_REFACTOR_PLAN.md"
     },
     {
-      "byteLength": 44672,
+      "byteLength": 45675,
       "contentHash": "9ef7cc0565024fb42d711ae38195ae7dc7ff952541ffed30fcf1049dc5bed59c",
       "extension": "json",
       "headings": [],
@@ -319,8 +319,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 116799,
-      "contentHash": "26c32b905c54e6d5740e9dfcdc3d3fba29407e8a9f3668d885ff773a32169822",
+      "byteLength": 117143,
+      "contentHash": "bb106354201ae1a9c50ee5c044ff3ce8e377b6c46d02b11d8bdd87f62ecde8e6",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -365,8 +365,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 92438,
-      "contentHash": "8ebc0e7060064b625588cb4b70ee45416d1f3af540a1c42487802a4888333317",
+      "byteLength": 92428,
+      "contentHash": "6d95833fe4b47ae55fbf31b937a1bfb8e6ba47e076bc58e139d374c1359eeb92",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -522,7 +522,7 @@
       "path": "docs/OVERHAUL_DECISIONS.md"
     },
     {
-      "byteLength": 11576,
+      "byteLength": 11687,
       "contentHash": "b1ed5f0f75e388424bd218482e3171bbd86912037805843b5c7d891146da5692",
       "extension": "md",
       "headings": [
@@ -622,7 +622,7 @@
       "path": "docs/UPSTREAM_MAPPING.md"
     },
     {
-      "byteLength": 22989,
+      "byteLength": 23372,
       "contentHash": "600c0b6a9723d662d27a8e660076a586ad1916827bde70e17224299a6ec2d0c6",
       "extension": "md",
       "headings": [
@@ -809,7 +809,7 @@
       "path": "docs/prompts/review-refactor-claude-setup.md"
     },
     {
-      "byteLength": 11510,
+      "byteLength": 11385,
       "contentHash": "6ca43f9984ab4c6ffe97e07b5d7d94b4d3713a24a1d215969ed7142233f10212",
       "extension": "md",
       "headings": [
@@ -947,7 +947,7 @@
     },
     {
       "byteLength": 3384,
-      "contentHash": "780ee48e233639d320beaa92398b1c53e598b086ef174c424d4e48b9fb36482f",
+      "contentHash": "a423dfed6996b00b5190fd25b03af17c6ba719796d26943abb29b1b7dfb2cb02",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -959,7 +959,7 @@
       "path": "package.json"
     },
     {
-      "byteLength": 99527,
+      "byteLength": 102624,
       "contentHash": "2a251b776a5e248d9f487fbaa591cac24dcd45f59e59700fa12332603543df61",
       "extension": "yaml",
       "headings": [],
@@ -1567,13 +1567,14 @@
       ]
     },
     {
-      "byteLength": 1508,
-      "contentHash": "5416c60ab1f694db0dda8ad3cc3c47050d0931802e9985306ddd444b7e9f4019",
+      "byteLength": 1772,
+      "contentHash": "348758a75051cc226b7668af83cff933f757bdc059650ed3d7df56b98a81af4c",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
         "FINISH",
         "PREFLIGHT",
+        "REPLAN_WRITE",
         "REVIEW_LOAD",
         "TASK_WRITE",
         "compliance",
@@ -1582,6 +1583,7 @@
         "firstFinish",
         "firstPreflight",
         "isProductFile",
+        "replanSaves",
         "review",
         "task"
       ],
@@ -1739,8 +1741,8 @@
       ]
     },
     {
-      "byteLength": 2407,
-      "contentHash": "9c67a54dd1b2a9a6109d8e6cbe2b68d1ee53fc5ae55226275af4af871d9194ac",
+      "byteLength": 2488,
+      "contentHash": "a648ca65a8ce84e3e60f3e21f6378e021751cb2d8e6067c84819185bc60cb04d",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -1772,7 +1774,8 @@
         "finish",
         "numerator",
         "observations",
-        "reads"
+        "reads",
+        "replanSaves"
       ]
     },
     {
@@ -1930,7 +1933,7 @@
       ]
     },
     {
-      "byteLength": 4394,
+      "byteLength": 4503,
       "contentHash": "fab21a151ea86170fae433ef30fee952ede3e4a60238935e1762d4c04141fe3f",
       "extension": "py",
       "headings": [],
@@ -24717,8 +24720,8 @@
       ]
     },
     {
-      "byteLength": 2205,
-      "contentHash": "9db2e1881538e98c7005bbb3af71b80a5fd4861cf15e39efeb064ab530d5ebc5",
+      "byteLength": 2285,
+      "contentHash": "57c2e0dea59c631502e408c6e4a930bdbe503e3ff5d6608dfcb9b213822a0fbb",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -26390,7 +26393,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "93ad3b5e1f873a424e2ce5481efb6c665c2ed11e359b6c8393de1992ee9c6bf0",
+      "contentHash": "7069ad4c52c2a85c34e7d8d8e594c790d8d197ed8735a44cf4983e8d5259b4d4",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -26461,7 +26464,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "703a0ef64b1321e8a436932564f4219c387158b2e9805b6ef7fe78821a54a1e3",
+      "contentHash": "6ebc698ac842430511e94a2e5bf61f136a695b9e595d1237845b857d32ce23e8",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -26500,7 +26503,7 @@
     },
     {
       "byteLength": 4792,
-      "contentHash": "c7b6af8a7feefd06849e3d4734804c4b871c3e959d8e657a1339e402e09a9c89",
+      "contentHash": "40a5f3694b43f49d4067a76fb7bfdd190aebd15fb84c82d57b824ac5014bd6a7",
       "extension": "md",
       "headings": [
         "Capture",
@@ -26561,7 +26564,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "de77870a339d97d385a0a5673b091a28e7ecc7374ac94a5df8104fdbbc9ae1b1",
+      "contentHash": "bf5687275212c6efa597d9ca469202554f3a3bf17a5368de6b5dee60aaf8c5db",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -26716,7 +26719,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "46300eed61aaaf69b1fa84e42167e137961fdfdb675b1370d6e20f409d57cf21",
+      "contentHash": "b44d0ff022e32833ddbd3af467e3d948bb7b0dda59ff275d103aadd7079ed1f3",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -26760,8 +26763,8 @@
       "path": "src/skills/harnix-flaky-test/references/concurrency-isolation.md"
     },
     {
-      "byteLength": 7578,
-      "contentHash": "9d7c8a7f4a5848879aea3e6f3dd985a79cfbc02963883714b4eaab32cbb5a280",
+      "byteLength": 7636,
+      "contentHash": "3d1da0433ba212e8ab313eb3947d7e6b47fb48db70be22dbcf0ae8c4b7993f5f",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -26885,7 +26888,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "fe1cd32065a314fbb12e9aa782c699185b3e14023ed4806fcbc949d93532b880",
+      "contentHash": "a3d27dcac15f735b247f6248243faadb105efaba397f0a613edbe3049ae4d803",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -26927,8 +26930,8 @@
       "path": "src/skills/harnix-migration-safety/references/zero-downtime-evolution.md"
     },
     {
-      "byteLength": 6664,
-      "contentHash": "28fc494495d4c7b13c576e63c44d33cbab61034fceee0d2610f5817db7892adb",
+      "byteLength": 6736,
+      "contentHash": "dce81734faac8d59e9d505f11fcfda89652697f3e8e76c12375753f3186fd352",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -26970,19 +26973,20 @@
       "path": "src/skills/harnix-plan/references/decision-discipline.md"
     },
     {
-      "byteLength": 1552,
-      "contentHash": "6b4051364c03c5838a290db184c64282a997e85a5a4eeb43abb554271757c92f",
+      "byteLength": 1882,
+      "contentHash": "787fa360c91ec9ffa7a127bdf9e84d18fe41ec8de02dc4bf10ee73f67595fc0f",
       "extension": "md",
       "headings": [
         "Brief",
         "Delegating to a subagent",
         "Specialized protocols",
         "Verify before you use it",
-        "What stays with you",
-        "What to delegate"
+        "What goes to the subagent",
+        "What stays with you"
       ],
       "identifiers": [
-        "an"
+        "an",
+        "evidence"
       ],
       "importTargets": [],
       "kind": "documentation",
@@ -27143,7 +27147,7 @@
     },
     {
       "byteLength": 4089,
-      "contentHash": "1c6a7b00c98ad0cf82300b468794a35cc268d7cd1aaec124a82cb84ac93caa38",
+      "contentHash": "3e645dfc1100f123db6bbfcc1ac476dece20935fc72cfa0e7d56ca9d68d666c4",
       "extension": "md",
       "headings": [
         "Decide",
@@ -27198,8 +27202,8 @@
       "path": "src/skills/harnix-research/references/source-verification.md"
     },
     {
-      "byteLength": 4492,
-      "contentHash": "660f1d2b3f828c488a2b0b12676a4050b6b8a9796589230d88bb98452d11fc9f",
+      "byteLength": 4773,
+      "contentHash": "cdd169bfd60e5b14082be913c2c6a1132e7425fbf079414425af1f85206567a8",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -27277,7 +27281,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "e9e8c4be084cbcf066f041166a5e306370a4c41c7290661fa66ef2d5fd6a6c5a",
+      "contentHash": "0a159514a81296eb48b907a1d546f3286f020c14ba420f7ebcde3e67cc25cd37",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -27319,7 +27323,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "55c33c47134e79c51805136d850db4dba545cafc5301eb548c42ca047b15dfe6",
+      "contentHash": "ddc0e110df6b66ea35728db0a67c39c42add0e4e258357262c8e5af9f38c1788",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -27357,7 +27361,7 @@
     },
     {
       "byteLength": 3791,
-      "contentHash": "b0cc712911b4095cea41bdf0ae3311202a31be317ea075984eaf9700eb5cabf2",
+      "contentHash": "113303a969ad8b4c19315be4d29aea345135ae06a5843509c8f10daf6648bf38",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -27392,7 +27396,7 @@
     },
     {
       "byteLength": 7216,
-      "contentHash": "85c3f8a8c92a13d9412f380c5d05edb23c0f043b8abb0dad3bed963f680662c6",
+      "contentHash": "75cd709ff07d0d9f99399cbfec4a6572e53b4e078ec08418e0ce8af5104f0f7d",
       "extension": "md",
       "headings": [
         "Finish",
@@ -51809,7 +51813,7 @@
       ]
     },
     {
-      "byteLength": 3240,
+      "byteLength": 3300,
       "contentHash": "30a0133aa69973fccfd581f5d82902654d20383582028460e5d1586a5464168a",
       "extension": "ts",
       "headings": [],
@@ -53853,8 +53857,8 @@
       ]
     },
     {
-      "byteLength": 10455,
-      "contentHash": "51a0fafc7e456a051678a2f3ab7496897aeadac4f4a039b9ac67617eb0fac8af",
+      "byteLength": 10971,
+      "contentHash": "44a79d72d3f432e7ecae1dfff83b0351b241a72f05b1b7cb3fda56e68d837c1e",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -53928,9 +53932,9 @@
         "reference",
         "refs",
         "replan",
+        "replanSaves",
         "review",
         "roadmap",
-        "scripts",
         "set",
         "size",
         "splice",
@@ -56518,8 +56522,8 @@
       ]
     },
     {
-      "byteLength": 1566,
-      "contentHash": "a495e9f6114346bf9202d034c73f486bb1b1da47f6652a68da8dabc064744b92",
+      "byteLength": 1615,
+      "contentHash": "c6569d17041160f9be83d443b5588bb655840074000e04dc62ac897139b6192e",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -58686,7 +58690,7 @@
       ]
     },
     {
-      "byteLength": 622,
+      "byteLength": 645,
       "contentHash": "2b7f220d871a6b96004eef51c83cd5c46760da080b66bd978160e47024dc705a",
       "extension": "json",
       "headings": [],

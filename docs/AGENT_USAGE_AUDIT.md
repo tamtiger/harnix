@@ -5,14 +5,14 @@ Script chạy tay, chỉ đọc, cục bộ: `node scripts/audit-agent-usage.mjs
 ## Cách chạy
 
 ```text
-node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex ...] [--limit N]
+node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|opencode ...] [--limit N]
   [--repo-only] [--since YYYY-MM-DD] [--compare <earlier-report.json>] [--format json|markdown] [--home <dir>]
 ```
 
 - Mặc định in đúng một dòng JSON có `schemaVersion`, mỗi agent một khối; `--format markdown` in bảng cho người đọc.
 - `--limit N` (mặc định 20) là số session mới nhất mỗi agent. `--repo-only` đếm N session mới nhất thuộc repo Harnix (bỏ qua session ở repo khác); không có cờ này, `sessions` gồm cả session bị bỏ qua và `skippedNotHarnix` cho biết bao nhiêu.
 - `--since` bỏ session ghi lần cuối trước ngày đó. `--compare` đọc một báo cáo JSON cũ do bạn lưu (`> before.json`) và thêm khối `compare` với `before`, `after`, `delta` của từng tỷ lệ; script không tự ghi file lịch sử.
-- Agent đọc được: Claude Code (`~/.claude/projects`, hoặc `CLAUDE_CONFIG_DIR`), Antigravity CLI (`~/.gemini/antigravity-cli/brain`), Kiro (`~/.kiro/sessions`) và Codex (`~/.codex/sessions`, hoặc `CODEX_HOME`). Ba agent đầu đã kiểm trên phiên thật; Codex theo định dạng đã công bố, báo `unverified`. OpenCode (SQLite) và Cursor (không có transcript đọc được) nằm trong `unsupported`.
+- Agent đọc được: Claude Code (`~/.claude/projects`, hoặc `CLAUDE_CONFIG_DIR`), Antigravity CLI (`~/.gemini/antigravity-cli/brain`), Kiro (`~/.kiro/sessions`), Codex (`~/.codex/sessions`, hoặc `CODEX_HOME`) và OpenCode (`~/.local/share/opencode/opencode.db`, hoặc `XDG_DATA_HOME/opencode`). Ba agent đầu đã kiểm trên phiên thật; Codex theo định dạng đã công bố, báo `unverified`; OpenCode đọc SQLite chỉ-đọc qua `node:sqlite` (Node 22.5+), nếu runtime cũ hơn thì báo `unsupported` thay vì lỗi. Cursor (không có transcript đọc được) nằm trong `unsupported`.
 
 ## Mẫu số và độ tin cậy
 
@@ -24,7 +24,7 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex ...] [
 
 ## Riêng tư
 
-Đầu ra chỉ có số đếm. Không có đường dẫn, thư mục làm việc, nội dung lệnh, giá trị cờ, thông điệp lỗi hay tên skill ngoài danh mục. Thông điệp lỗi của `harnix` được ánh xạ về một loại trong danh sách đóng (`flag-combination`, `plan-checklist`, `ready-gate`, `check-command`, `criterion-coverage`, `check-inputs`, `contract-revision`, `init-arguments`, `task-state`, `not-found`, `validation`, `lock-timeout`, `timeout`, `shell`, `workflow-other`), không khớp thì là `other`; chuỗi thô không được giữ. `test/workflow/audit/privacy.test.ts` dựng transcript có secret, đường dẫn và thông điệp lạ và khẳng định đầu ra sạch, và mã nguồn không dùng API ghi, tiến trình hay mạng.
+Đầu ra chỉ có số đếm. Không có đường dẫn, thư mục làm việc, nội dung lệnh, giá trị cờ, thông điệp lỗi, prompt subagent (adapter chỉ giữ một boolean "prompt có nhắc repo-map") hay tên skill ngoài danh mục. Với OpenCode, adapter mở `opencode.db` ở chế độ `readOnly` qua `node:sqlite` và chỉ đọc các cột cần thiết; không ghi, không chạy tiến trình, không mạng. Thông điệp lỗi của `harnix` được ánh xạ về một loại trong danh sách đóng (`flag-combination`, `plan-checklist`, `ready-gate`, `check-command`, `criterion-coverage`, `check-inputs`, `contract-revision`, `init-arguments`, `task-state`, `not-found`, `validation`, `lock-timeout`, `timeout`, `shell`, `workflow-other`), không khớp thì là `other`; chuỗi thô không được giữ. `test/workflow/audit/privacy.test.ts` dựng transcript có secret, đường dẫn và thông điệp lạ và khẳng định đầu ra sạch, và mã nguồn không dùng API ghi, tiến trình hay mạng.
 
 ## Chỉ số
 
@@ -42,10 +42,13 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex ...] [
 | `truncatedLoads` | lần nạp skill hoặc reference bị `head`/`tail` cắt | D |
 | `triggers.<id>` | reference "MUST" đã được nạp trước thời điểm kích hoạt (`ready-review`, `pre-ready-risk` ở `ready/ready --reviewed`; `brownfield` ở lần sửa file sản phẩm đầu; `evidence` ở `--evidence`) | M |
 | `advisoryFollowed` | kết quả `harnix` nêu một skill và skill đó được nạp trong 5 lệnh kế tiếp (heuristic, không phải quan hệ nhân quả) | M |
+| `subagentPromptHasRepoMap` | prompt gọi subagent (`task`/`Task`/`Agent`) có nhắc `repo-map`; adapter chỉ giữ boolean, không giữ prompt | D |
+| `childRepoMapShare` | trong session con (có `parent_id`), `harnix repo-map` so với tìm kiếm đệ quy | D |
+| `epicMembersPerCommand` | số `--member` trung bình trên mỗi lệnh `workflow --init-epic` | D |
 
-Mức đo: D thấy ngay trên dòng lệnh; R cần kết quả công cụ; M đo một phần (heuristic); K không đo được. `counters` còn có số lệnh lỗi thời (`staleCommands`: lệnh đã gỡ như `roadmap`, `--audit-ready`), `unknownSkills`, `unknownReferences`, `resultChars`, `bigResults` (kết quả trên 20.000 ký tự) và `workflowMdReads`. Danh mục đầy đủ mọi lệnh, cờ workflow, skill và reference kèm mức đo nằm ở `scripts/audit/catalog.mjs`; `test/workflow/audit/catalog-drift.test.ts` lỗi khi thêm cờ, skill, reference hay lệnh mà quên danh mục.
+Mức đo: D thấy ngay trên dòng lệnh; R cần kết quả công cụ; M đo một phần (heuristic); K không đo được. `counters` còn có số lệnh lỗi thời (`staleCommands`: lệnh đã gỡ như `roadmap`, `--audit-ready`), `unknownSkills`, `unknownReferences`, `resultChars`, `bigResults` (kết quả trên 20.000 ký tự), `workflowMdReads`, `mainBulkReads` (file đọc bởi session chính, không phải session con) và `delegationRefLoaded` (số lần nạp `harnix skill harnix-plan --reference delegation`). Danh mục đầy đủ mọi lệnh, cờ workflow, skill và reference kèm mức đo nằm ở `scripts/audit/catalog.mjs`; `test/workflow/audit/catalog-drift.test.ts` lỗi khi thêm cờ, skill, reference hay lệnh mà quên danh mục.
 
-Giới hạn đã biết: `brownfield` kích hoạt ở mọi lần sửa file sản phẩm đầu tiên, kể cả tạo file mới (skill chỉ bắt buộc khi sửa file có sẵn), nên tỷ lệ thấp hơn thực tế; `failures` tính cả lệnh shell hỏng quanh `harnix` (loại `shell`, `timeout`); một lần chạy trên 20–40 session chỉ là điểm xuất phát.
+Giới hạn đã biết: `brownfield` kích hoạt ở mọi lần sửa file sản phẩm đầu tiên, kể cả tạo file mới (skill chỉ bắt buộc khi sửa file có sẵn), nên tỷ lệ thấp hơn thực tế; `failures` tính cả lệnh shell hỏng quanh `harnix` (loại `shell`, `timeout`); một lần chạy trên 20–40 session chỉ là điểm xuất phát. Với OpenCode, cả `opencode.db` là một nguồn nên các session được cộng chung thành một `sampleSize`; `--since` lọc theo `time_updated` của từng session còn `--limit` không cắt số session bên trong DB (adapter chỉ đọc tối đa 50 session mới nhất và 2.000 part mỗi session), chỉ session nằm trong repo có `.harnix/config.yaml` mới được tính, và một DB WAL lớn mở read-only không được thì adapter trả rỗng thay vì lỗi.
 
 ## Từ số liệu đến cải tiến
 

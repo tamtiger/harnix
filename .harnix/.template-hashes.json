@@ -7,35 +7,35 @@
       "sourceId": "git-attributes",
       "scope": "project",
       "generatedHash": "f194b05052a57ba303349048f052a4c2778c81b4a8dcd61f3ee8db7ae84b5027",
-      "generatorVersion": "2.41.6"
+      "generatorVersion": "2.41.7"
     },
     {
       "path": ".harnix/.gitignore",
       "sourceId": "git-ignore",
       "scope": "project",
       "generatedHash": "ad642e5e75113cfae291fad3b5b1e9eee0c5c5507de9b1d3a7c94af6e05f9d66",
-      "generatorVersion": "2.41.6"
+      "generatorVersion": "2.41.7"
     },
     {
       "path": ".harnix/spec/guides/common.md",
       "sourceId": "guide-common-engineering",
       "scope": "project",
       "generatedHash": "2ad67aa562e0998542da9dda3c3aa230c10940152622b1366858889dfc2eab83",
-      "generatorVersion": "2.41.6"
+      "generatorVersion": "2.41.7"
     },
     {
       "path": ".harnix/spec/guides/languages/typescript.md",
       "sourceId": "guide-language-typescript",
       "scope": "project",
       "generatedHash": "4337166b036e79887d3c34b9cca5f70c661d47bcb0ceab383638a883301f4348",
-      "generatorVersion": "2.41.6"
+      "generatorVersion": "2.41.7"
     },
     {
       "path": ".harnix/workflow.md",
       "sourceId": "workflow",
       "scope": "project",
-      "generatedHash": "45318e0dea749116cd0b682c4642e1b9bc55a89b196435187e3a4d5225bddeb3",
-      "generatorVersion": "2.41.6"
+      "generatedHash": "274e3f3e573131bfaa309093bc70d6f07625a5dc4fef700f8dd7bf9f61eb0f6f",
+      "generatorVersion": "2.41.7"
     }
   ]
 }

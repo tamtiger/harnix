@@ -193,6 +193,9 @@ describe("repository map symbol references", () => {
     await expect(findRepoMapReferences(map, { limit: 10, root, symbol: "bad symbol!" })).rejects.toThrow(
       /valid identifier/i,
     );
+    await expect(findRepoMapReferences(map, { limit: 10, root, symbol: "bad symbol!" })).rejects.toThrow(
+      /harnix repo-map --query/u,
+    );
     await expect(findRepoMapReferences(map, { limit: 0, root, symbol: "app" })).rejects.toThrow(
       /integer between 1 and 20/i,
     );
