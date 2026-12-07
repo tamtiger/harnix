@@ -84,3 +84,29 @@ describe("cli hints", () => {
     expect(message).toMatch(/Gợi ý: harnix status không nhận đối số/u);
   });
 });
+
+describe("a value flag with no value", () => {
+  const hintFor = (argv: string[], message: string) => commandHints(createProgram(), argv, message);
+
+  it("names the flag and gives the full --with-check example", () => {
+    const answer = splitHint(
+      hintFor(
+        ["node", "harnix", "workflow", "--init", "--title", "T", "--with-check"],
+        "error: option '--with-check <spec>' argument missing",
+      ),
+    );
+
+    expect(answer.message).toBe("error: option '--with-check <spec>' argument missing");
+    expect(answer.hint).toMatch(
+      /--with-check cần một giá trị ngay sau cờ.*--with-check "id=chk-1;command=pnpm test;criteria=ac-1;input=src\/\*\*"/u,
+    );
+  });
+
+  it("gives the generic form for any other value flag", () => {
+    const answer = splitHint(
+      hintFor(["node", "harnix", "workflow", "--set-check"], "error: option '--set-check <id>' argument missing"),
+    );
+
+    expect(answer.hint).toMatch(/--set-check cần một giá trị ngay sau cờ \(--set-check <id>\)/u);
+  });
+});

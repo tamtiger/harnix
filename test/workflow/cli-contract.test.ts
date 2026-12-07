@@ -254,6 +254,10 @@ describe("a wrong command answers with the corrected one", () => {
     [["status", "foo"], /harnix status không nhận đối số/u],
     [["epic", "nope"], /chưa có epic nào/u],
     [["repo-map", "--format", "compact"], /--query/u],
+    [["repo-map", "--query", "a", "--impact", "b"], /harnix repo-map --query <text>/u],
+    [["workflow", "--init", "--title", "T", "--with-check"], /--with-check cần một giá trị/u],
+    [["workflow", "--criterion", "ac-1"], /harnix workflow --criterion <ids> --met/u],
+    [["workflow", "--evidence", "--check", "c", "--result", "pass"], /--summary "<tóm tắt>" --exit-code 0/u],
   ])("harnix %j", async (args, hint) => {
     const root = await temporaryRepository();
     await implementingTaskV3(root);

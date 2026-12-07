@@ -1,0 +1,224 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261207-143718-cli-error-hints",
+  "title": "Bổ sung hint có lệnh sửa chạy được cho các lỗi workflow hay gặp",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Mọi lỗi workflow và repo-map mà agent hay gặp đều trả trường hint riêng (marker Gợi ý) nêu lệnh sửa chạy được, để giảm lượt thử sai cờ ở Kiro, Antigravity và Claude; không đổi hành vi cờ và không nâng trần token.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Các lỗi cờ và khởi tạo (workflow --criterion thiếu --met, --evidence chỉ đi với --criterion, --init thiếu tiêu đề hoặc thiếu --slug cho tiêu đề có dấu, --prd-file/--plan-file cần --mode full, --epic xung đột follow-up, --cancel thiếu JSON authorizedBy, repo-map nhận tối đa một cờ truy vấn) đều có trường hint nêu lệnh đúng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hints-focused-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Các lỗi nội dung hợp đồng (contractRevision chỉ dùng khi obligation đổi lúc replan, phải persist replan trước contractRevision, thiếu tiêu chí nghiệm thu, giữ nguyên check đã fail, suite thiếu input source và test hoặc lệnh test từ verify-plan) có trường hint riêng nêu lệnh sửa như --replace-check hoặc ví dụ input, thay vì chỉ nhúng trong thông điệp.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hints-focused-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Lỗi thiếu giá trị của cờ (cờ --with-check đứng cuối lệnh, thông điệp argument missing) và lỗi --with-check rỗng đều có trường hint kèm ví dụ đúng id=...;command=...;criteria=...;input=....",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hints-focused-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Cơ chế hint nằm ở một bảng duy nhất (gộp fixedHint và reasonHint), test hợp đồng khẳng định hint cho mọi thông điệp trên, docs/HARNIX_WORKFLOW.md nêu quy ước, và golden behavior-snapshot không đổi.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hints-focused-2",
+        "ev-chk-hints-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-hints-focused",
+      "description": "Test hint lỗi workflow và repo-map",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/commands test/integration/commands test/unit/core/workflow test/workflow/cli-contract.test.ts test/unit/cli-hints.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/cli-helpers.ts",
+        "src/cli-hints.ts",
+        "src/commands/**",
+        "src/core/workflow/**",
+        "test/integration/commands/**",
+        "test/unit/commands/**",
+        "test/unit/core/workflow/**",
+        "test/workflow/cli-contract.test.ts"
+      ]
+    },
+    {
+      "id": "chk-hints-gates",
+      "description": "Test hợp đồng nhanh gồm golden và token",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-07T15:10:16.188+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Không tái hiện được TypeError spec.trim is not a function ở 2.41.8: Commander chặn cờ thiếu giá trị và chuỗi rỗng đi qua lỗi thường. Khoảng trống thật quan sát được là hai lỗi này không có trường hint.",
+      "artifactPaths": [
+        ".harnix/tasks/20261207-143718-cli-error-hints/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-hints-focused-1",
+      "checkId": "chk-hints-focused",
+      "recordedAt": "2026-12-07T15:18:17.821+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/integration/commands test/unit/core/workflow test/workflow/cli-contract.test.ts test/unit/cli-hints.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e0784fefe0479b7beadf2e8f0940b9f22b6bd97461f7b6e22c656adf94edbde5",
+      "durationMs": 54087
+    },
+    {
+      "id": "ev-chk-hints-gates-1",
+      "checkId": "chk-hints-gates",
+      "recordedAt": "2026-12-07T15:18:28.241+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "9fff8f4995bb81cc0f32e052d1776cee3e08d919010b93878d83add9de36698a",
+      "durationMs": 9919
+    },
+    {
+      "id": "ev-chk-hints-focused-2",
+      "checkId": "chk-hints-focused",
+      "recordedAt": "2026-12-07T15:20:36.540+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/integration/commands test/unit/core/workflow test/workflow/cli-contract.test.ts test/unit/cli-hints.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "81fd074fd1b123c1b6c0c48808d29c435827fbeb22b00713dd108e18ff5b0f2f",
+      "durationMs": 54283
+    },
+    {
+      "id": "ev-chk-hints-gates-2",
+      "checkId": "chk-hints-gates",
+      "recordedAt": "2026-12-07T15:20:46.822+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1283c3a0083ceabda33b039e6012bb2df8568538a888066f0b2d8bcfda240436",
+      "durationMs": 9761
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-07T15:22:27.317+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f45ec7dececd6b217ac6ec2c8a645ad0da7159da7fe1f509314989d5c90f550d",
+      "durationMs": 99887
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-07T14:37:18.273+07:00",
+  "updatedAt": "2026-12-07T15:22:55.458+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: chỉ thêm hint vào lớp lệnh, không đổi thông điệp gốc, cờ hay exit code; một lần revert khôi phục toàn bộ.",
+      "rationale": "Pass 1 của pre-ready-risk; Full vì chạm bề mặt CLI công khai và golden."
+    },
+    {
+      "id": "hint-in-command-layer",
+      "text": "Hint đặt ở src/commands/workflow-error-hints.ts, lõi src/core/workflow không chứa chuỗi hint.",
+      "rationale": "Hướng phụ thuộc trong AGENTS.md và giữ nguyên thông điệp gốc để golden không đổi."
+    },
+    {
+      "id": "no-workflow-md-edit",
+      "text": "Không sửa workflow.md và không nâng trần token; lời khuyên đi theo lỗi.",
+      "rationale": "workflow.md còn khoảng 77 token dưới trần 2500 và trần chỉ được giữ hoặc hạ; skillListing đã vượt trần 546/520 từ trước, ngoài phạm vi."
+    },
+    {
+      "id": "version-bump-2419",
+      "text": "Bump patch 2.41.9 và CHANGELOG khi hoàn tất; một commit riêng cho task này.",
+      "rationale": "Người dùng yêu cầu 2026-12-07: mỗi task một commit không cần chờ xác nhận, có bump version."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-hint-noise",
+      "text": "Hint thêm khiến thông điệp dài hoặc lặp với phần đã nhúng trong thông điệp. Tripwire: một thông điệp có hai dòng Gợi ý hoặc hint dài quá 300 ký tự. Mitigation: bảng chỉ nối khi chưa có marker, test khẳng định một marker. Stop condition: nếu golden hoặc test hiện có đổi ngoài mục tiêu thì dừng và replan.",
+      "severity": "low"
+    },
+    {
+      "id": "r-no-effect",
+      "text": "Hint không làm giảm lượt thử sai vì agent không đọc trường hint. Tripwire: sau 2 tuần audit thấy failures hoặc flag-combination không giảm. Mitigation: đo lại bằng audit đã sửa của task audit-instrument-accuracy với --since ngày phát hành. Stop condition: không giảm sau hai lần đo thì xem lại hướng (cheat-sheet hoặc đổi hành vi cờ, cần duyệt).",
+      "severity": "medium"
+    },
+    {
+      "id": "r-trim-unreproduced",
+      "text": "spec.trim is not a function (một lần ở Antigravity) không tái hiện được ở 2.41.8. Tripwire: audit sau này vẫn thấy lỗi TypeError dạng này. Mitigation: đo lại bằng audit với --since ngày phát hành bản 2.41.9; nếu còn thì tái hiện bằng đúng argv từ session đó. Stop condition: thấy lại lỗi thì mở task riêng, không sửa phỏng đoán.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-07T15:22:55.458+07:00"
+}

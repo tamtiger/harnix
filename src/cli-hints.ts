@@ -52,6 +52,13 @@ function argumentHints(program: Command, message: string): string[] {
     );
     return nearest === undefined ? [] : [`Có phải ý bạn là harnix ${nearest}?`];
   }
+  const missing = /option '(-{1,2}[\w-]+) (<[^>]+>)' argument missing/u.exec(message);
+  if (missing !== null) {
+    const flag = missing[1]!;
+    const example =
+      flag === "--with-check" ? ' Ví dụ: --with-check "id=chk-1;command=pnpm test;criteria=ac-1;input=src/**".' : "";
+    return [`${flag} cần một giá trị ngay sau cờ (${flag} ${missing[2]!}).${example}`];
+  }
   const surplus = /too many arguments for '([\w-]+)'\. Expected (\d+) arguments? but got/u.exec(message);
   if (surplus === null) return [];
   const accepts = surplus[2] === "0" ? "không nhận đối số" : `nhận tối đa ${surplus[2]} đối số`;

@@ -271,7 +271,7 @@ export function validateRepoMapOptions(options: RepoMapCliOptions): void {
   ].filter((v) => v !== undefined);
   if (actions.length > 1)
     throw new Error(
-      "repo-map requires at most one of --query, --impact, --tests, --outline, --refs, --events, or --refresh.",
+      "repo-map requires at most one of --query, --impact, --tests, --outline, --refs, --events, or --refresh.\nGợi ý: chỉ một thao tác mỗi lần: harnix repo-map --query <text> | --impact <path> | --tests <path> | --outline <path> | --refs <symbol> | --events.",
     );
   validateOutlineFlags(options);
   if (
