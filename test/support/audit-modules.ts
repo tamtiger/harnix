@@ -2,9 +2,16 @@
 export type Event =
   | { kind: "command"; command: string; callId: string | undefined; child?: boolean }
   | { kind: "edit"; path: string }
-  | { kind: "read"; path: string; child?: boolean }
+  | { kind: "read"; path: string; range?: string; child?: boolean }
   | { kind: "search"; callId: string | undefined; child?: boolean }
-  | { kind: "subagent"; callId: string | undefined; promptHasRepoMap: boolean; child?: boolean }
+  | { kind: "steering" }
+  | {
+      kind: "subagent";
+      callId: string | undefined;
+      promptHasRepoMap: boolean;
+      isReviewer?: boolean;
+      child?: boolean;
+    }
   | { kind: "result"; callId: string | undefined; length: number; text: string; failed: boolean };
 
 export interface Parsed {
@@ -18,6 +25,7 @@ export interface AuditModule {
   AGENTS: Record<
     string,
     {
+      find?(root: string): string[];
       parse(text: string): Parsed;
       parseFile?(path: string, since?: number): Parsed;
       binary?: boolean;

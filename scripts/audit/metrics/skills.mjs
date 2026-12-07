@@ -8,6 +8,18 @@ const CUT_AFTER_SKILL = /harnix\s+skill\s+[^|\n]*\|\s*(?:head|tail|Select-Object
 const READY_REVIEWED = (command) =>
   /--transition\s+ready\/ready\b/u.test(command) && /--reviewed\b/u.test(command) && !/--dry-run\b/u.test(command);
 
+const SKILL_FILE = /(?:^|\/)skills\/(harnix-[a-z-]+)\/SKILL\.md$/u;
+
+/** A skill loaded by `harnix skill <name> ...` or by reading its `SKILL.md`; undefined for any other event. */
+function skillLoadOf(event) {
+  if (event.kind === "command") {
+    const loaded = SKILL_COMMAND.exec(event.command);
+    return loaded === null ? undefined : { skill: loaded[1], rest: loaded[2] };
+  }
+  const file = event.kind === "read" ? SKILL_FILE.exec(event.path) : null;
+  return file === null || file === undefined ? undefined : { skill: file[1], rest: "" };
+}
+
 /** One entry per reference a skill says MUST be loaded when `at` happens. */
 const TRIGGERS = [
   {
@@ -43,18 +55,19 @@ export function skills(events, { SKILLS }) {
     if (event.kind === "edit" && firstEdit < 0 && isProductFile(event.path)) firstEdit = at;
     for (const trigger of TRIGGERS)
       if (!firstTrigger.has(trigger.id) && trigger.at(event)) firstTrigger.set(trigger.id, at);
-    if (event.kind !== "command") return;
-    const loaded = SKILL_COMMAND.exec(event.command);
-    if (loaded === null || SKILLS[loaded[1]] === undefined) return;
+    // The steering document the agent loaded by itself counts as context, though it names no skill.
+    if (event.kind === "steering" && firstSkill < 0) firstSkill = at;
+    const loaded = skillLoadOf(event);
+    if (loaded === undefined || SKILLS[loaded.skill] === undefined) return;
     if (firstSkill < 0) firstSkill = at;
-    const topic = REFERENCE_FLAG.exec(loaded[2]);
-    if (topic === null) counters.skillLoads[loaded[1]] = (counters.skillLoads[loaded[1]] ?? 0) + 1;
-    else if (SKILLS[loaded[1]].includes(topic[1])) {
-      const name = `${loaded[1]}:${topic[1]}`;
+    const topic = REFERENCE_FLAG.exec(loaded.rest);
+    if (topic === null) counters.skillLoads[loaded.skill] = (counters.skillLoads[loaded.skill] ?? 0) + 1;
+    else if (SKILLS[loaded.skill].includes(topic[1])) {
+      const name = `${loaded.skill}:${topic[1]}`;
       counters.referenceLoads[name] = (counters.referenceLoads[name] ?? 0) + 1;
       if (!loadedAt.has(name)) loadedAt.set(name, at);
     }
-    if (CUT_AFTER_SKILL.test(event.command)) counters.truncatedLoads += 1;
+    if (event.kind === "command" && CUT_AFTER_SKILL.test(event.command)) counters.truncatedLoads += 1;
   });
   if (firstEdit >= 0 && (firstSkill < 0 || firstEdit < firstSkill)) counters.editedBeforeAnySkill = 1;
   for (const trigger of TRIGGERS) {

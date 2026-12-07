@@ -1,0 +1,315 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261207-143635-audit-instrument-accuracy",
+  "title": "Sửa độ chính xác bộ đo audit agent (adapter, subagent, chỉ số tuân thủ)",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Làm cho scripts/audit đo đúng hành vi agent trên Claude Code, Kiro và Antigravity: khử trùng sự kiện lặp, đọc transcript subagent, nhận công cụ gốc của từng nền tảng, và định nghĩa lại các chỉ số tuân thủ sao cho kết luận cải tiến dựa trên số đo đáng tin.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Adapter Claude chỉ tạo sự kiện từ record assistant: một tool_use mang cùng id trong record api-request, api-request-blob hoặc api-request-shape không tạo thêm sự kiện command, read, edit, search hay subagent.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Adapter Claude đọc cả projects/<dir>/<session>/subagents/agent-*.jsonl với child=true, nên childRepoMapShare, childSearchCalls và mainBulkReads tách được session con khỏi session chính.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Adapter Kiro nhận read_files, grep_search, file_search, list_directory, sub_agent_start, orchestrate_subagent và disclose_context, nên repoMapShare, subagentPrompts và số lần nạp skill phản ánh công cụ gốc của Kiro.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Adapter Antigravity nhận view_file, grep_search, replace_file_content, multi_replace_file_content, write_to_file, invoke_subagent và skill_harnix-*, và vẫn ghép kết quả đúng thứ tự.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "delegationRefLoaded đếm mọi biến thể lệnh nạp reference delegation (thêm --raw, thứ tự cờ khác, harnix-plan, harnix-implement hoặc harnix-verify) ở cả session chính và session con.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "repeatedReads chỉ tính một lần đọc lại khi cùng đường dẫn và cùng dải dòng (offset, limit, StartLine, EndLine); đọc phân trang khác dải không bị tính.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "editedBeforeAnySkill không tính sửa chỉ chạm file tài liệu (docs, README, file .md) và tính việc nạp skill qua đọc SKILL.md, disclose_context hoặc steering tự nạp.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "Test privacy và catalog-drift vẫn xanh: audit không dùng API ghi, tiến trình hay mạng, và catalog liệt kê đủ hành vi mới.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2",
+        "ev-chk-audit-gates-2"
+      ]
+    },
+    {
+      "id": "ac-9",
+      "text": "Bộ phân loại lỗi trong scripts/audit/metrics/cli.mjs xếp các thông điệp hiện có (đã nêu hint hoặc không) vào loại đóng đúng thay vì other: --init thiếu tiêu đề, --prd-file cần --mode full, --epic xung đột follow-up, evidence chỉ đi với --criterion, và repo-map nhận tối đa một cờ truy vấn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-10",
+      "text": "reviewBeforeFinish tính subagent reviewer (code-reviewer, typescript-reviewer và tương tự) đã chạy trước lệnh finish.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-adapters-2"
+      ]
+    },
+    {
+      "id": "ac-11",
+      "text": "docs/AGENT_USAGE_AUDIT.md ghi lại định nghĩa mới của các chỉ số, các giới hạn đo còn lại, và việc số mới không so trực tiếp được với số cũ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-audit-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-audit-adapters",
+      "description": "Test adapter và chỉ số audit",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/workflow/audit",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "scripts/audit-agent-usage.mjs",
+        "scripts/audit/**",
+        "test/support/audit-fixtures.ts",
+        "test/support/audit-modules.ts",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-audit-gates",
+      "description": "Test hợp đồng nhanh sau khi sửa tài liệu audit",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-11",
+        "ac-8"
+      ],
+      "inputs": [
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-07T14:49:42.306+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Đo lại cho thấy 2688 tool_use trong record assistant đều có id duy nhất; 2250 bản lặp nằm ở record api-request*, mà adapter đã bỏ qua. Giả định khử trùng ban đầu sai, nên tiêu chí đổi thành test chốt hành vi hiện có.",
+      "artifactPaths": [
+        ".harnix/tasks/20261207-143635-audit-instrument-accuracy/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-audit-adapters-1",
+      "checkId": "chk-audit-adapters",
+      "recordedAt": "2026-12-07T14:58:47.950+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "514a5b33e3559117f7653a7a3bc686d061ea1696063d3589a4f32cd17cedb492",
+      "durationMs": 1986
+    },
+    {
+      "id": "ev-chk-audit-gates-1",
+      "checkId": "chk-audit-gates",
+      "recordedAt": "2026-12-07T14:59:03.744+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "78ca77121ee42c3c4a34a9f36bf79807a79f5132c9207b56ea83b4a7aea14cdd",
+      "durationMs": 10265
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-07T15:00:51.247+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9a5af456fefdd1a790e94f27692e16cbd9a512eef9cffdb59cb47a22e8faec19",
+      "durationMs": 106872
+    },
+    {
+      "id": "ev-chk-audit-adapters-2",
+      "checkId": "chk-audit-adapters",
+      "recordedAt": "2026-12-07T15:05:47.783+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "93dcf80e070690fabd289b34ab56a662cbeef44b73e6c691724198a98227386d",
+      "durationMs": 2039
+    },
+    {
+      "id": "ev-chk-audit-gates-2",
+      "checkId": "chk-audit-gates",
+      "recordedAt": "2026-12-07T15:05:57.398+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "24085b1d96cc7ab41c7decfb0af3c2538e1a9aa31cc69d942fa6ee9112d3f579",
+      "durationMs": 9137
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-07T15:07:50.357+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ccb356fe85fa15b09645fcd740f4bbd479b84f42a91a83da25bd8a1a1d9f2943",
+      "durationMs": 112361
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-07T14:36:35.023+07:00",
+  "updatedAt": "2026-12-07T15:07:53.325+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: chỉ sửa script audit chạy tay và tài liệu, một lần revert khôi phục toàn bộ; không công bố, không migration.",
+      "rationale": "Pass 1 của pre-ready-risk; Full vì nhiều adapter và chỉ số, nguyên nhân chưa chắc ở Kiro và delegationRefLoaded."
+    },
+    {
+      "id": "no-version-bump",
+      "text": "Không bump version: scripts/audit không nằm trong gói phát hành, task không đổi hành vi CLI hay skill.",
+      "rationale": "AGENTS.md chỉ yêu cầu bump cho thay đổi release-visible; người dùng có thể đổi quyết định khi duyệt plan."
+    },
+    {
+      "id": "version-bump-authorized",
+      "text": "Task này bump patch 2.41.8 và cập nhật CHANGELOG.md; task cli-error-hints sau đó bump 2.41.9. Mỗi task một commit.",
+      "rationale": "Người dùng yêu cầu 2026-12-07: chạy hai task, mỗi task một commit không cần chờ xác nhận, có bump version; thay thế quyết định no-version-bump."
+    },
+    {
+      "id": "kiro-subagent-count",
+      "text": "Kiro: chỉ đếm sự kiện payload sub_agent_start là subagent; orchestrate_subagent không tạo sự kiện riêng.",
+      "rationale": "orchestrate_subagent có thể đã sinh các sub_agent_start; đếm cả hai sẽ đếm đôi. Chưa kiểm được quan hệ, nên chọn cách đếm thấp."
+    },
+    {
+      "id": "review-2418",
+      "text": "Review (subagent haiku thu thập, model chính phân loại): sửa 4 điểm (compliance bỏ sự kiện session con, repo.mjs bỏ path rỗng, delegation regex không khớp tên dài hơn, trần file subagent) kèm test; ghi nhận đánh đổi .md là Bypass và bộ đếm chung của session con vào tài liệu.",
+      "rationale": "Mỗi ứng viên được đối chiếu với mã trước khi sửa; không sửa điểm chỉ-là-tài-liệu bằng mã."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-kiro-shape",
+      "text": "Hình dạng payload Kiro chỉ do subagent báo cáo, chưa tự kiểm. Tripwire: fixture viết theo giả định không khớp transcript thật (audit thật vẫn ra 0 cho công cụ mới). Mitigation: đọc 2-3 transcript Kiro thật trước khi viết fixture và chạy lại audit thật ở cuối. Stop condition: sau Slice 3 chạy audit thật mà subagentPrompts của Kiro vẫn 0 thì replan.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-numbers-shift",
+      "text": "Số mới sau khi khử trùng và đọc subagent sẽ khác số cũ và dễ bị đọc nhầm là hành vi đổi. Tripwire: tài liệu hoặc báo cáo so số mới với số cũ không kèm cảnh báo. Mitigation: ac-11 ghi rõ không so trực tiếp. Stop condition: nếu cần so sánh thì chạy cả hai bộ đo trên cùng dữ liệu.",
+      "severity": "low"
+    },
+    {
+      "id": "r-sub-ordering",
+      "text": "Sự kiện session con của Claude luôn xếp sau sự kiện session chính nên không đo được thứ tự thật giữa hai bên. Tripwire: một chỉ số tuân thủ cần thứ tự theo thời gian của session con. Mitigation: chỉ số tuân thủ bỏ qua sự kiện con. Stop condition: nếu cần đo thứ tự thật thì thêm dấu thời gian vào sự kiện và replan.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-07T15:07:53.325+07:00"
+}

@@ -3,7 +3,7 @@
 // Counts only; a subagent prompt never leaves the adapter.
 const REPO_MAP = /\bharnix\s+repo-map\b/u;
 const SEARCH = /(?:^|[\s;|&(])(?:grep\s+(?:-[A-Za-z]*[rR][A-Za-z]*|--recursive)|rg|Select-String|git\s+grep)(?:\s|$)/u;
-const DELEGATION_REF = /harnix\s+skill\s+harnix-plan\s+--reference\s+delegation\b/u;
+const DELEGATION_REF = /harnix\s+skill\s+harnix-[a-z-]+\b[^|&;\n]*--reference\s+delegation(?![\w-])/u;
 const INIT_EPIC = /harnix\s+workflow\b[^|\n]*--init-epic\b/u;
 const MEMBER = /--member\b/gu;
 

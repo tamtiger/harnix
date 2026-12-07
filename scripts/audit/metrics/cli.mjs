@@ -16,10 +16,13 @@ const ERROR_KINDS = [
   ["check-inputs", /verification input|inputs for check|input pattern/iu],
   ["ready-gate", /workflow ready|cannot enter|suite check command/iu],
   ["contract-revision", /contractRevision|cannot remove, reorder|retire|replan/iu],
-  ["init-arguments", /--slug|no project test command|does not accept operands|bounded json/iu],
+  [
+    "init-arguments",
+    /--slug|no project test command|does not accept operands|bounded json|--init requires|--prd-file and --plan-file require|conflicts with epic/iu,
+  ],
   [
     "flag-combination",
-    /cannot be combined|is not supported for|only together|requires --|requires repo-map|requires exactly one of|unknown option|không thuộc|works with|is required|takes an id|requires an executable/iu,
+    /cannot be combined|is not supported for|only together|combines only with|requires --|requires repo-map|requires exactly one of|requires at most one of|unknown option|không thuộc|works with|is required|takes an id|requires an executable/iu,
   ],
   [
     "task-state",

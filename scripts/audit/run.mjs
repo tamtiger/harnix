@@ -56,7 +56,7 @@ function auditAgent(agent, root, options) {
     for (const file of newestSessions(agent, root, options.since)) {
       if ((options.repoOnly ? report.harnixSessions : report.sessions) >= options.limit) break;
       const parsed =
-        agent.binary === true
+        agent.parseFile !== undefined
           ? agent.parseFile(file.path, options.since)
           : agent.parse(readFileSync(file.path, "utf8"));
       if (!isHarnixRepo(parsed.workdirs, parsed.events)) {

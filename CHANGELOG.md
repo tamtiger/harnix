@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.41.8] - 2026-12-07
+
+### Fixed
+
+- Sửa độ chính xác bộ đo audit: đọc transcript subagent Claude, nhận công cụ gốc của Kiro và Antigravity, tính subagent reviewer và steering tự nạp, bỏ sửa tài liệu khỏi editedBeforeAnySkill, repeatedReads khóa theo dải dòng, delegationRefLoaded nhận mọi cách viết lệnh, phân loại lỗi bớt rơi vào other
+
 ## [2.41.7] - 2026-12-06
 
 ### Added

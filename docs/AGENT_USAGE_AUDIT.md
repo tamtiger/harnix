@@ -32,23 +32,25 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|openco
 | --- | --- | --- |
 | `preflightBeforeEdit` | session sửa file sản phẩm đã chạy `workflow --preflight` trước lần sửa đầu | M |
 | `taskForEdit` | session sửa file sản phẩm có ghi trạng thái task | M |
-| `reviewBeforeFinish` | session `--finish` đã nạp `harnix-review` trước đó | M |
-| `editedBeforeAnySkill` | session sửa file trước khi nạp bất kỳ skill nào | M |
+| `reviewBeforeFinish` | session `--finish` đã nạp `harnix-review` hoặc đã chạy một subagent reviewer (loại có tên chứa `review` hoặc `test-analyzer`) trước đó; adapter chỉ giữ boolean `isReviewer` | M |
+| `editedBeforeAnySkill` | session sửa file sản phẩm (không tính `.harnix/`, thư mục `docs/` hay file `.md`, vì sửa tài liệu là Bypass) trước khi nạp bất kỳ skill nào; đọc `skills/harnix-*/SKILL.md`, `disclose_context` của Kiro, tool `skill_harnix-*` của Antigravity và việc Kiro tự nạp steering `harnix.md` (record `steering_inclusion`) đều tính là đã nạp | M |
 | `briefWrites` | lệnh ghi `harnix workflow` có `--brief` | D |
 | `inspectShare` | lệnh `--inspect` hoặc `--full` trên tổng lệnh `harnix` | D |
 | `failures`, `resultCoverage` | lệnh `harnix` thất bại, và tỷ lệ lệnh có kết quả đọc được | R |
-| `repoMapShare` | `harnix repo-map` so với tìm kiếm đệ quy (`grep -r`, `rg`, `Select-String`, `git grep`) | D |
-| `repeatedReads` | lần đọc lại cùng một file (Claude, Antigravity, Kiro; heuristic) | M |
+| `repoMapShare` | `harnix repo-map` so với tìm kiếm đệ quy: lệnh (`grep -r`, `rg`, `Select-String`, `git grep`) và công cụ tìm kiếm gốc (Claude `Grep`/`Glob`, Kiro `grep_search`/`file_search`, Antigravity `grep_search`) | D |
+| `repeatedReads` | lần đọc lại cùng một file với cùng dải dòng (`offset:limit` của Claude và Kiro, `StartLine:EndLine` của Antigravity); đọc phân trang khác dải không tính, và mọi session con của một session dùng chung một bộ đếm riêng, tách khỏi session chính (heuristic) | M |
 | `truncatedLoads` | lần nạp skill hoặc reference bị `head`/`tail` cắt | D |
 | `triggers.<id>` | reference "MUST" đã được nạp trước thời điểm kích hoạt (`ready-review`, `pre-ready-risk` ở `ready/ready --reviewed`; `brownfield` ở lần sửa file sản phẩm đầu; `evidence` ở `--evidence`) | M |
 | `advisoryFollowed` | kết quả `harnix` nêu một skill và skill đó được nạp trong 5 lệnh kế tiếp (heuristic, không phải quan hệ nhân quả) | M |
 | `subagentPromptHasRepoMap` | prompt gọi subagent (`task`/`Task`/`Agent`) có nhắc `repo-map`; adapter chỉ giữ boolean, không giữ prompt | D |
-| `childRepoMapShare` | trong session con (có `parent_id`), `harnix repo-map` so với tìm kiếm đệ quy | D |
+| `childRepoMapShare` | trong session con, `harnix repo-map` so với tìm kiếm đệ quy. Session con là `parent_id` của OpenCode và, từ 2.41.8, các file `<session>/subagents/agent-*.jsonl` của Claude (đọc cùng session cha; sửa file của session con không tính vào chỉ số tuân thủ). Kiro và Antigravity chưa có transcript riêng cho session con | D |
 | `epicMembersPerCommand` | số `--member` trung bình trên mỗi lệnh `workflow --init-epic` | D |
 
 Mức đo: D thấy ngay trên dòng lệnh; R cần kết quả công cụ; M đo một phần (heuristic); K không đo được. `counters` còn có số lệnh lỗi thời (`staleCommands`: lệnh đã gỡ như `roadmap`, `--audit-ready`), `unknownSkills`, `unknownReferences`, `resultChars`, `bigResults` (kết quả trên 20.000 ký tự), `workflowMdReads`, `mainBulkReads` (file đọc bởi session chính, không phải session con) và `delegationRefLoaded` (số lần nạp `harnix skill harnix-plan --reference delegation`). Danh mục đầy đủ mọi lệnh, cờ workflow, skill và reference kèm mức đo nằm ở `scripts/audit/catalog.mjs`; `test/workflow/audit/catalog-drift.test.ts` lỗi khi thêm cờ, skill, reference hay lệnh mà quên danh mục.
 
 Giới hạn đã biết: `brownfield` kích hoạt ở mọi lần sửa file sản phẩm đầu tiên, kể cả tạo file mới (skill chỉ bắt buộc khi sửa file có sẵn), nên tỷ lệ thấp hơn thực tế; `failures` tính cả lệnh shell hỏng quanh `harnix` (loại `shell`, `timeout`); một lần chạy trên 20–40 session chỉ là điểm xuất phát. Với OpenCode, cả `opencode.db` là một nguồn nên các session được cộng chung thành một `sampleSize`; `--since` lọc theo `time_updated` của từng session còn `--limit` không cắt số session bên trong DB (adapter chỉ đọc tối đa 50 session mới nhất và 2.000 part mỗi session), chỉ session nằm trong repo có `.harnix/config.yaml` mới được tính, và một DB WAL lớn mở read-only không được thì adapter trả rỗng thay vì lỗi.
+
+Giới hạn đo còn lại (2.41.8): Claude ghi mỗi `tool_use` ở cả record `assistant` lẫn các record `api-request`, `api-request-blob`, `api-request-shape`; adapter chỉ đọc record `assistant` (id duy nhất) nên không phải khử trùng. Kiro đếm subagent bằng record `sub_agent_start`, không đếm `orchestrate_subagent` riêng (tránh đếm đôi, chưa kiểm được quan hệ hai loại); Kiro và Antigravity chưa có transcript riêng cho session con nên `childRepoMapShare` chỉ có ở Claude và OpenCode. Kiro tự nạp steering nên "chưa nạp skill" chỉ còn là chỉ báo yếu của Kiro. Loại reviewer nhận ra qua tên (`review`, `test-analyzer`): một tên khác không được tính. Mọi file `.md` và thư mục `docs/` bị loại khỏi "file sản phẩm" theo quy tắc Bypass của sửa tài liệu, nên sửa một `SKILL.md` hay template `.md` của chính repo Harnix cũng không được tính là sửa sản phẩm. Chỉ số tuân thủ (preflight, task, finish, review) bỏ qua sự kiện của session con, và file subagent bị chặn ở 200 file mỗi session, mỗi file tối đa 64 MiB, và không bị lọc theo `--since` riêng (chỉ file chính bị lọc). `Codex` không có thư mục `sessions/` trên máy đã đo nên vẫn `unverified`, và Cursor không hỗ trợ. Số của lần chạy 2026-12-07 trở đi KHÔNG so trực tiếp với lần chạy đầu: bộ đo đã nhận thêm công cụ gốc (tìm kiếm, đọc, subagent), nên mẫu số và số session đã đổi (Antigravity từ 21 lên 60 session Harnix vì nhận được thêm file đã sửa và đã đọc). Muốn so sánh thì chạy lại cả hai bộ đo trên cùng dữ liệu.
 
 ## Từ số liệu đến cải tiến
 
@@ -93,3 +95,20 @@ Chốt ở task `audit-driven-improvements` (2.41.2) sau khi tách số liệu t
 | Tăng dùng `repo-map` cho Kiro | 2/448 lệnh ở các session Kiro từ 2026-11-10, dù hướng dẫn đã nằm trong khối luôn nạp từ 2026-11-09; không có session Kiro nào từ 2026-11-20; Kiro chưa có hook PreToolUse đã kiểm chứng | Hoãn: không có đòn bẩy trong phạm vi (trần token của khối luôn nạp không được nâng); cần research hook của Kiro và số liệu mới | Có |
 
 Đo lại: `node scripts/audit-agent-usage.mjs --repo-only --since <ngày phát hành> --compare <báo cáo cũ>` sau vài tuần; chỉ chốt cải tiến từ chỉ số có `confidence` cao hoặc trung bình.
+
+## Đo lại sau khi sửa bộ đo (2026-12-07, 2.41.8, `--repo-only --limit 60`)
+
+Task `audit-instrument-accuracy`. Số đếm, một máy; các số trong ngoặc là số của bộ đo cũ trên cùng dữ liệu. Phần lớn số đáng lo của lần chạy đầu là điểm mù của bộ đo, không phải bằng chứng agent làm sai. Một kết luận trung gian sai (bản lặp `tool_use` 1,84 lần) đã bị bác: bản lặp chỉ nằm ở record `api-request*` mà adapter vốn bỏ qua.
+
+| Chỉ số | Claude Code (40) | Antigravity (60) | Kiro (60) |
+| --- | --- | --- | --- |
+| `editedBeforeAnySkill` | 13/25 (19/29) | 16/32 (10/17) | 6/40 (42/49) |
+| `reviewBeforeFinish` | 3/14 (0/14) | 2/16 (0/10) | 1/14 (0/14) |
+| `repeatedReads` | 23/818 (98/436) | 878/4931 (724/1866) | 60/2079 (704/1910) |
+| `repoMapShare` | 242/1656 (229/829) | 92/996 (69/487) | 24/2421 (24/1174) |
+| `subagentPromptHasRepoMap` | 28/62 (19/53) | 1/14 (không đo) | 0/71 (không đo) |
+| `childRepoMapShare` | 6/496 (không đo) | không có | không có |
+| `delegationRefLoaded` | 1 (0) | 0 | 0 |
+| `failures` | 121/1078 (118/1033) | 42/1019 (39/543) | 215/1215 (215/1196) |
+
+Đọc kết quả: (1) Kiro không còn là agent "sửa file trước khi nạp skill" (6/40): nó tự nạp steering. (2) Review thật có xảy ra (subagent reviewer) nhưng vẫn chỉ ở 1 đến 3 trên mỗi 14 đến 16 session có finish. (3) Subagent của Kiro (71 lần) không bao giờ nhắc `repo-map`, và session con của Claude hầu như không dùng `repo-map` (6 trên 496 lần tìm kiếm). (4) Tỷ lệ lỗi `harnix` không đổi vì phần này của bộ đo không đổi. Các số này là điểm xuất phát mới cho `--since` và `--compare`; chỉ chốt cải tiến từ chỉ số có `confidence` cao hoặc trung bình.

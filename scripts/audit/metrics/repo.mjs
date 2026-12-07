@@ -26,7 +26,10 @@ export function isHarnixRepo(workdirs, events) {
   const cache = new Map();
   const candidates = [
     ...workdirs,
-    ...events.filter((event) => event.kind === "edit" || event.kind === "read").map((event) => dirname(event.path)),
+    // A read or edit with no path has no directory: `dirname("")` is the audit's own working directory.
+    ...events
+      .filter((event) => (event.kind === "edit" || event.kind === "read") && event.path.length > 0)
+      .map((event) => dirname(event.path)),
   ];
   return candidates.slice(0, 200).some((candidate) => hasHarnixAbove(candidate, cache));
 }

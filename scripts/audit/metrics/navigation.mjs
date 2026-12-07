@@ -13,8 +13,10 @@ export function navigation(events) {
       counters.searchCalls += 1;
     } else if (event.kind === "read") {
       counters.reads += 1;
-      if (seen.has(event.path)) counters.repeatedReads += 1;
-      seen.add(event.path);
+      // The same lines of one file read again; another range of the file is paging, and a subagent has its own context.
+      const key = `${event.child === true ? "child" : "main"}|${event.path}|${event.range ?? ""}`;
+      if (seen.has(key)) counters.repeatedReads += 1;
+      seen.add(key);
     }
   }
   return counters;

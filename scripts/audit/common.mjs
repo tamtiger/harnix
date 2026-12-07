@@ -20,16 +20,35 @@ export const command = (text, callId, options) => ({
   ...childOf(options),
 });
 export const edit = (path) => ({ kind: "edit", path: normalize(path) });
-export const read = (path, options) => ({ kind: "read", path: normalize(path), ...childOf(options) });
+/** `options.range` (`offset:limit` or `start:end`) tells a paged read of one file from a repeated read of the same lines. */
+export const read = (path, options) => ({
+  kind: "read",
+  path: normalize(path),
+  ...(typeof options?.range === "string" ? { range: options.range } : {}),
+  ...childOf(options),
+});
+/** `a:b` when either bound is a number, undefined for a whole-file read. */
+export const rangeOf = (first, second) => {
+  const bound = (value) => (typeof value === "number" && Number.isFinite(value) ? String(value) : "");
+  const range = `${bound(first)}:${bound(second)}`;
+  return range === ":" ? undefined : range;
+};
+/** The agent loaded the Harnix steering document by itself (Kiro lists it in a `steering_inclusion` record). */
+export const steering = () => ({ kind: "steering" });
 /** A recursive text search made by a native tool (`grep`, `glob`), which has no shell command line to read. */
 export const search = (callId, options) => ({ kind: "search", callId, ...childOf(options) });
-/** A subagent call: only whether its prompt names repo-map leaves the adapter, never the prompt. */
+/**
+ * A subagent call: only whether its prompt names repo-map and whether its role is a reviewer leave the adapter, never
+ * the prompt or the role text.
+ */
 export const subagent = (promptHasRepoMap, callId, options) => ({
   kind: "subagent",
   promptHasRepoMap: promptHasRepoMap === true,
+  ...(options?.isReviewer === true ? { isReviewer: true } : {}),
   callId,
   ...childOf(options),
 });
+export const isReviewerName = (name) => /review|test-analyzer/iu.test(String(name ?? ""));
 
 /** Whether a session directory sits inside a repository with `.harnix/config.yaml`; only the answer leaves. */
 export function inHarnixRepo(directory) {
