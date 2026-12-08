@@ -74,7 +74,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
       "--plan-file <path>",
       "Existing Markdown file to use as plan.md of a Full task for --init or --scaffold-docs",
     )
-    .option("--mode <mode>", "Task mode for --init: lite or full")
+    .option("--mode <mode>", "Task mode for --init or every member of --init-epic: lite or full")
     .option("--goal <goal>", "Task goal for --init")
     .option("--save", "Persist workflow state from stdin")
     .option("--snapshot", "Snapshot one required check")
@@ -124,6 +124,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
     .option("--set-paths", "Replace the relevant paths and/or specs of the active task")
     .option("--set-title <title>", "Update the title of the active task")
     .option("--set-goal <goal>", "Update the goal of the active task")
+    .option("--set-mode <mode>", "Raise a planning task to full (lite is accepted only as a no-op)")
     .option(
       "--tick <selector>",
       "Mark plan.md checklist items completed (- [x]) by check id (chk-3), index among unchecked items, 'all', or pattern",

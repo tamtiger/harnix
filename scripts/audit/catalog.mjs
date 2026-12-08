@@ -55,6 +55,7 @@ export const WORKFLOW_FLAGS = [
   "--set-paths",
   "--set-title",
   "--set-goal",
+  "--set-mode",
   "--set-criterion",
   "--set-baseline",
   "--epic-order",

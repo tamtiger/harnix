@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { detailPublicEpic } from "src/commands/epic.js";
@@ -52,6 +52,66 @@ describe("initEpicWorkflow", () => {
       "planning",
       "planning",
     ]);
+  });
+
+  it("creates every member as Full with prd.md and plan.md for the first one when mode is full", async () => {
+    const root = await project();
+
+    const result = await initEpicWorkflow(root, {
+      title: "Epic thử",
+      slug: "trial-epic",
+      members: MEMBERS,
+      mode: "full",
+      injectedNow: NOW,
+    });
+
+    const detail = await detailPublicEpic(root, result.epic.id, false);
+    expect("members" in detail && detail.members.map((member) => (member as { mode?: string }).mode)).toEqual([
+      "full",
+      "full",
+      "full",
+    ]);
+    expect(result.task?.mode).toBe("full");
+    const directory = `${root}/.harnix/tasks/2026-11/${result.members[0]?.id as string}`;
+    expect((await readFile(`${directory}/prd.md`, "utf8")).length).toBeGreaterThan(0);
+    expect((await readFile(`${directory}/plan.md`, "utf8")).length).toBeGreaterThan(0);
+  });
+
+  it("keeps every member Lite without a mode and rejects a value that is neither lite nor full", async () => {
+    const root = await project();
+
+    const result = await initEpicWorkflow(root, {
+      title: "Epic thử",
+      slug: "trial-epic",
+      members: MEMBERS,
+      injectedNow: NOW,
+    });
+    expect(result.task?.mode).toBe("lite");
+
+    await expect(
+      initEpicWorkflow(await project(), { title: "Epic", slug: "bad-mode", members: MEMBERS, mode: "medium" }),
+    ).rejects.toThrow(/lite or full/u);
+  });
+
+  it("returns the advisories for three Lite members and none for Full members", async () => {
+    const lite = await initEpicWorkflow(await project(), {
+      title: "Epic thử",
+      slug: "lite-epic",
+      members: MEMBERS,
+      dryRun: true,
+      injectedNow: NOW,
+    });
+    expect(lite.advisories.join("\n")).toContain("--mode full");
+
+    const full = await initEpicWorkflow(await project(), {
+      title: "Epic thử",
+      slug: "full-epic",
+      members: MEMBERS,
+      mode: "full",
+      dryRun: true,
+      injectedNow: NOW,
+    });
+    expect(full.advisories).toEqual([]);
   });
 
   it("writes nothing with dryRun and still reports the planned ids", async () => {

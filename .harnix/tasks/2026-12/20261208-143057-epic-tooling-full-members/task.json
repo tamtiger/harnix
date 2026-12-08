@@ -1,0 +1,281 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-143057-epic-tooling-full-members",
+  "title": "Sửa công cụ epic: member Full, đổi chế độ và cảnh báo gộp",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Sửa các lỗi công cụ khiến epic toàn member Lite: thêm --init-epic --mode, --set-mode và cảnh báo gộp đúng lúc, đúng đối tượng",
+  "nonGoals": [],
+  "epicId": "20261208-141750-agentkit-ideas-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "`harnix workflow --init-epic ... --mode full` tạo mọi member ở chế độ Full (member đầu có sẵn `prd.md` và `plan.md` mẫu); không có cờ thì vẫn là Lite như hiện nay; giá trị khác `lite` hoặc `full` bị từ chối kèm hint nêu hai giá trị hợp lệ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-epic-init-unit-5"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Cờ mới `harnix workflow --set-mode <lite|full> [--task <id>]` đổi chế độ của task còn ở `planning` mà không phải tạo lại task hay chuyển pointer; đổi Lite sang Full không làm mất tiêu chí, check, quyết định hay rủi ro; giá trị trùng chế độ hiện tại là no-op kèm `notice:`; hạ Full xuống Lite bị từ chối kèm hint (hợp đồng save hiện có không cho hạ); task đã qua planning bị từ chối kèm hint dùng replan; id sai liệt kê id hợp lệ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-epic-init-unit-5"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Khi tạo epic (kể cả `--dry-run`) với từ 3 member trở lên mà mọi member là Lite, `--init-epic` in một `notice:` nêu cách chọn Full (`--mode full` hoặc `--set-mode full`) và cách gộp member cùng module; cảnh báo gộp (`epicMergeAdvisories`) cũng chạy ngay lúc tạo chứ không chỉ ở `ready/ready`; cảnh báo chỉ tính member Lite và bỏ qua check dùng chung bắt buộc của mọi task (`check-suite`, phạm vi full), nên epic toàn member Full không còn bị nhắc gộp sai; không đổi kết quả, exit code hay bản ghi.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-epic-init-unit-5"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Logic mới nằm trong module riêng, `init-epic.ts` và các file wiring không vượt trần 300 dòng và độ phức tạp 20; bảng action, `--schema`, test hợp đồng CLI và golden snapshot chỉ thêm đúng chuỗi mới; `src/templates/harnix/workflow.md` (cookbook) và reference `harnix-plan --reference epic` nêu `--mode full` và `--set-mode`, đã chạy `pnpm selfhost:sync`; AGENTS.md, PRD và workflow ghi các cờ mới; `pnpm test:gates` xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-epic-init-unit",
+      "description": "Test init-epic với chế độ Full, set-mode, cảnh báo gộp và hợp đồng CLI",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/cli-workflow-commands.ts",
+        "src/commands/**",
+        "src/core/workflow/**",
+        "test/integration/commands/**",
+        "test/unit/core/workflow/**",
+        "test/workflow/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/actions.test.ts test/integration/commands/epic.test.ts test/workflow/cli-contract.test.ts test/workflow/action-checklist.test.ts"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Các test hợp đồng nhanh: kiến trúc, tài liệu, golden, ngân sách",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ],
+      "command": "pnpm test:gates"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-epic-init-unit-1",
+      "checkId": "chk-epic-init-unit",
+      "recordedAt": "2026-12-08T14:38:39.085+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/actions.test.ts test/integration/commands/epic.test.ts test/wor... — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "3b273bf611082f90b7d10ddb0b6a51251663d6a21f74b244127c0d60c5442e58",
+      "durationMs": 10688
+    },
+    {
+      "id": "ev-chk-epic-init-unit-2",
+      "checkId": "chk-epic-init-unit",
+      "recordedAt": "2026-12-08T14:38:56.742+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/actions.test.ts test/integration/commands/epic.test.ts test/wor... — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "20384abd2f6ac18956292d9f8ce2dbc1cee68127a83a34d45d57ca3ba2ece61a",
+      "durationMs": 11537
+    },
+    {
+      "id": "ev-chk-epic-init-unit-3",
+      "checkId": "chk-epic-init-unit",
+      "recordedAt": "2026-12-08T14:39:13.640+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/actions.test.ts test/integration/commands/epic.test.ts test/wor... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2f2fa53c39dd70d2073661ba0ccdbc801588ebd89e2c6a92ebdaf991d7b0fe4b",
+      "durationMs": 11823
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-08T14:42:47.485+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1c16fa5e7d4576d711e49ffbac82887427f8268576d01fea14fb722a91d921cd",
+      "durationMs": 11782
+    },
+    {
+      "id": "ev-chk-epic-init-unit-4",
+      "checkId": "chk-epic-init-unit",
+      "recordedAt": "2026-12-08T14:43:27.133+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/actions.test.ts test/integration/commands/epic.test.ts test/wor... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7319f966a9f66c597f94917cfd6627b09899f7b9f9483049e9f09ca725a68852",
+      "durationMs": 11117
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T14:45:34.006+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "4eb5513db4d8e0adfd6973175b6cdedd094de047c853036a5337dc27c410882f",
+      "durationMs": 125905
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T14:48:40.889+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c5b8a79f8a1145ca3b84fc34e657cec3e19a38ff3be13aa82cec9c591c2624c8",
+      "durationMs": 133966
+    },
+    {
+      "id": "ev-chk-epic-init-unit-5",
+      "checkId": "chk-epic-init-unit",
+      "recordedAt": "2026-12-08T14:49:22.971+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/actions.test.ts test/integration/commands/epic.test.ts test/wor... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7005d8a6696d535acfc0a73d6ac9ff8e4e4669ffdc60584a7cde0bc90d0053a6",
+      "durationMs": 10921
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-08T14:49:35.211+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c6b78ae68b3d727a74c1940292da76bd6d73e58c057315b5b145a0c46ab41e06",
+      "durationMs": 11599
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "src/cli-workflow-commands.ts",
+    "src/commands/workflow-command.ts",
+    "src/commands/workflow-flags.ts",
+    "src/commands/workflow-handlers.ts",
+    "src/core/workflow/actions.ts",
+    "src/core/workflow/epic-merge-advisory.ts",
+    "src/core/workflow/init-epic.ts",
+    "src/skills/harnix-plan/references/epic.md",
+    "src/templates/harnix/workflow.md",
+    "test/integration/commands/epic.test.ts",
+    "test/unit/core/workflow",
+    "test/workflow"
+  ],
+  "relevantSpecs": [
+    "docs/HARNIX_WORKFLOW.md"
+  ],
+  "createdAt": "2026-12-08T14:30:57.494+07:00",
+  "updatedAt": "2026-12-08T14:50:01.132+07:00",
+  "decisions": [
+    {
+      "id": "d-epic-members-mode",
+      "text": "Sửa gốc việc epic toàn member Lite: `--init-epic` thêm `--mode`, thêm `--set-mode` để đổi chế độ task đang planning, và cảnh báo gộp chạy lúc tạo epic. Mặc định không có cờ giữ nguyên Lite để không đổi hành vi hiện có.",
+      "rationale": "Nguyên nhân đã xác minh trong mã: `initEpicWorkflow` gọi `prepareInitTask` không truyền mode nên mọi member là Lite; `workflow --save` chỉ sửa task đang active nên không đổi được chế độ task khác; `epicMergeAdvisories` chỉ chạy ở ready/ready và nhắc gộp sai khi các member Full cùng dùng check-suite."
+    },
+    {
+      "id": "d-first-in-order",
+      "text": "Member này chạy đầu tiên trong epic (đặt bằng `--epic-order`) để các epic sau dùng được `--mode full`.",
+      "rationale": "Sửa công cụ tạo epic trước khi làm các member còn lại."
+    },
+    {
+      "id": "d-bump",
+      "text": "Bump `pnpm version:sync 2.43.0-dev.1 --summary <text> --kind fixed` và cập nhật CHANGELOG khi implement; chạy `pnpm selfhost:sync` vì template workflow đổi.",
+      "rationale": "Chính sách phiên bản của epic: member không cuối dùng pre-release X.Y.0-dev.N; member này chạy đầu."
+    },
+    {
+      "id": "d-no-downgrade",
+      "text": "--set-mode chỉ nâng Lite lên Full; Full sang Lite bị từ chối vì workflow save đã cấm hạ chế độ.",
+      "rationale": "Giữ nguyên hợp đồng hiện có của save (validateAgainstExisting); không thêm đường hạ chế độ."
+    },
+    {
+      "id": "d-epic-advisory-scope",
+      "text": "Cảnh báo gộp chỉ tính member Lite và bỏ qua check phạm vi full khi tìm check dùng chung; trường scope thêm vào EpicMemberRequiredCheck là tùy chọn.",
+      "rationale": "Check-suite là check bắt buộc mặc định của mọi task nên không phản ánh việc gộp được; một epic toàn Full đã là dạng đã gộp."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-new-flag-surface",
+      "text": "Thêm cờ `--set-mode` và `--mode` đổi bề mặt CLI: phải cập nhật bảng action, `--schema`, golden, cookbook trong workflow.md và test hợp đồng cùng lúc; quên một nơi chỉ lộ ra ở suite cuối.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-file-cap",
+      "text": "`workflow-command.ts` và `workflow-flags.ts` sát trần 300 dòng; logic mới phải nằm trong module mới.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-exercise-mode",
+      "text": "Exercise chạy CLI đã build trong thư mục tạm: --init-epic --mode full, --set-mode (nâng, no-op, hạ bị từ chối, id lạ) và notice gộp đều đúng; lỗi giá trị --mode của --init-epic nhắc '--init --mode' vì dùng chung kiểm của --init (thông điệp vẫn nêu lite hoặc full).",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-08T14:50:01.132+07:00"
+}

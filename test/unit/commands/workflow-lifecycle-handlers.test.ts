@@ -17,13 +17,14 @@ const context = (root: string, flags: WorkflowContext["flags"]): WorkflowContext
 });
 
 describe("workflow lifecycle handlers", () => {
-  it("exposes init, scaffoldDocs, setBaseline and epicOrder", () => {
+  it("exposes init, scaffoldDocs, setBaseline, setMode and epicOrder", () => {
     expect(Object.keys(LIFECYCLE_HANDLERS).sort()).toEqual([
       "epicOrder",
       "init",
       "initEpic",
       "scaffoldDocs",
       "setBaseline",
+      "setMode",
     ]);
   });
 

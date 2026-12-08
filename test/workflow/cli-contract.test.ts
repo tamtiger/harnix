@@ -158,6 +158,7 @@ describe("CLI command contract", () => {
       "--set-paths",
       "--set-title",
       "--set-goal",
+      "--set-mode",
       "--tick",
       "--file",
       "--batch",

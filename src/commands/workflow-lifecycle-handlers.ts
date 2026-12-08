@@ -5,6 +5,7 @@ import {
   scaffoldDocsWorkflow,
   setBaselineWorkflow,
   setEpicOrderWorkflow,
+  setModeWorkflow,
 } from "src/commands/internal-workflow.js";
 import {
   parseJson,
@@ -109,14 +110,20 @@ export const LIFECYCLE_HANDLERS: Record<string, Handler> = {
       title: flags.title,
       slug: flags.slug,
       goal: flags.goal,
+      mode: flags.mode,
       members: flags.member,
       command: flags.command,
       input: flags.input?.flatMap(splitGlobList),
       dryRun: flags.dryRun === true,
     });
-    for (const line of epicSizeAdvisories(result.members.length)) process.stderr.write(`notice: ${line}\n`);
-    const { task, ...plan } = result;
+    const { advisories, task, ...plan } = result;
+    for (const line of [...epicSizeAdvisories(result.members.length), ...advisories])
+      process.stderr.write(`notice: ${line}\n`);
     return task === undefined ? plan : { ...plan, task: presentTask(context, task) };
+  },
+  setMode: async (context) => {
+    const task = await setModeWorkflow(context.root, context.flags.setMode as string);
+    return presentTask(context, task);
   },
   epicOrder: async ({ root, flags }) => {
     const [epicId, ...taskIds] = [flags.epicOrder].flat().flatMap((item) => splitList(item as string));

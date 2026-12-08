@@ -6,6 +6,8 @@ import { mapWithLimit } from "src/utils/concurrency.js";
 export interface EpicMemberRequiredCheck {
   command: string;
   cwd?: string;
+  /** `full` for the suite check every task carries, which says nothing about whether members could be merged. */
+  scope?: string;
 }
 
 export interface EpicMember {
@@ -22,7 +24,11 @@ function requiredChecksOf(task: TaskRecord): EpicMemberRequiredCheck[] {
   const checks: EpicMemberRequiredCheck[] = [];
   for (const check of task.validationPlan) {
     if (!check.required || check.command === undefined) continue;
-    checks.push({ command: check.command, ...(check.cwd === undefined ? {} : { cwd: check.cwd }) });
+    checks.push({
+      command: check.command,
+      ...(check.cwd === undefined ? {} : { cwd: check.cwd }),
+      ...(check.scope === undefined ? {} : { scope: check.scope }),
+    });
   }
   return checks;
 }

@@ -46,6 +46,7 @@ export const WORKFLOW_ACTIONS: readonly WorkflowActionSpec[] = [
   action("setPaths", "switch", true),
   action("setTitle", "value", true),
   action("setGoal", "value", true),
+  action("setMode", "value", true),
   action("setCriterion", "value", true),
   action("setBaseline", "value", true),
   action("epicOrder", "value", false),

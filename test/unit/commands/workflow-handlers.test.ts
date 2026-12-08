@@ -56,6 +56,7 @@ describe("workflow handlers", () => {
         "setCheck",
         "setCriterion",
         "setGoal",
+        "setMode",
         "setPaths",
         "setTitle",
         "snapshot",

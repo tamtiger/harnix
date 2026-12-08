@@ -11,7 +11,7 @@ harnix workflow --epic-order <epic-id> <task-id>...   # explicit run order of an
 harnix workflow --schema --full              # the envelope schema plus the description of every flag
 harnix workflow --init --mode full ... --prd-file <path> --plan-file <path>   # Full: start from your own prd.md/plan.md instead of the templates; the result prints taskDir
 harnix workflow --tick <chk-id|N|all> [--brief]  # tick plan.md items by exact check id (preferred; N counts only unchecked items) (Full)
-harnix workflow --set-title | --set-goal "<t>" | --set-paths --relevant-path <p> --brief
+harnix workflow --set-title | --set-goal "<t>" | --set-mode full | --set-paths --relevant-path <p> --brief
 harnix workflow --remove-risk <id> --brief   # drop a settled residual risk
 harnix repo-map --query|--impact|--tests|--outline|--refs <x>   # navigation hints; verify the source yourself
 harnix workflow --reset-breaker <check-id> --reason "<why, 10-1000 characters>" --brief   # user-authorized; the other exits are a new input digest and --replace-check

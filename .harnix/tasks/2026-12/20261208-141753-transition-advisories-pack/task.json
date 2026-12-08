@@ -1,0 +1,143 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-141753-transition-advisories-pack",
+  "title": "Advisory chuyển trạng thái và khởi tạo epic với member Full",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Thêm advisory cỡ diff, lý do bỏ qua và từ mơ hồ; sửa công cụ epic để tạo member Full (--mode, --set-mode, cảnh báo gộp lúc tạo)",
+  "nonGoals": [],
+  "epicId": "20261208-141750-agentkit-ideas-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Khi chuyển `verifying/finishing` (kể cả `--dry-run`), nếu `git diff --numstat HEAD --ignore-all-space` cộng các file chưa theo dõi (bỏ `.harnix/`) vượt 400 dòng đổi, 8 file hoặc 200 dòng trong một file thì `advisories` có một dòng cảnh báo nêu số đo và ngưỡng; không đổi `valid`, exit code hay TaskRecord; im lặng khi không có Git.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Khi Git có mặt nhưng một lệnh đọc lỗi hoặc quá thời gian, advisory liên quan không biến mất âm thầm: `advisories` có một dòng nêu lý do thuộc từ vựng đóng (`git-timeout`, `git-failed`); khi không có Git thì vẫn im lặng.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "Khi vào `ready/ready` (kể cả `--dry-run`), tiêu chí chứa từ mơ hồ mà không kèm lệnh, con số hay đường dẫn (ví dụ 'tốt hơn', 'sạch hơn', 'better', 'cleaner') nhận một advisory trỏ tới quy tắc Done means; đây chỉ là gợi ý không chặn và không gắn cờ tiêu chí đã có lệnh, số hay đường dẫn cụ thể.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "Mỗi advisory mới nằm trong module riêng, `transition-advisories.ts` không vượt trần 300 dòng và độ phức tạp 20; test hợp đồng CLI và golden snapshot chỉ thêm đúng chuỗi mới; `src/templates/harnix/workflow.md` nêu các advisory mới, đã chạy `pnpm selfhost:sync`; AGENTS.md, PRD và workflow ghi các advisory mới; `pnpm test:gates` xanh.",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-advisories-unit",
+      "description": "Test advisory cỡ diff, lý do bỏ qua và từ mơ hồ cùng các advisory hiện có",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**",
+        "test/workflow/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/workflow/diff-size-advisory.test.ts test/unit/core/workflow/vague-criteria-advisory.test.ts test/unit/core/workflow/transition-advisories.test.ts test/unit/core/workflow/git-advisories.test.ts test/workflow/advisories-exercise.test.ts"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Các test hợp đồng nhanh: kiến trúc, tài liệu, golden, ngân sách",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ],
+      "command": "pnpm test:gates"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "src/core/workflow/git-advisories.ts",
+    "src/core/workflow/transition-advisories.ts",
+    "src/templates/harnix/workflow.md",
+    "test/unit/core/workflow",
+    "test/workflow"
+  ],
+  "relevantSpecs": [
+    "docs/HARNIX_WORKFLOW.md"
+  ],
+  "createdAt": "2026-12-08T14:17:53.705+07:00",
+  "updatedAt": "2026-12-08T14:31:38.952+07:00",
+  "decisions": [
+    {
+      "id": "d-advisory-only",
+      "text": "Các advisory ở member này chỉ là thông tin: nằm trong `advisories` của --dry-run và in `notice:` trên stderr khi chuyển thật, không đổi `valid`, exit code hay TaskRecord.",
+      "rationale": "Hợp đồng advisory hiện có (từ 2.40.0-dev.2) trong AGENTS.md."
+    },
+    {
+      "id": "d-thresholds",
+      "text": "Ngưỡng 400 dòng, 8 file, 200 dòng một file là hằng số cố định, chưa cho cấu hình trong `.harnix/config.yaml`.",
+      "rationale": "Giá trị mượn từ simplify-gate của AgentKit, chưa kiểm chứng trên lịch sử repo; thêm khóa cấu hình sẽ đổi hợp đồng đóng băng. Ghi kết quả đo khi verify để chỉnh sau."
+    },
+    {
+      "id": "d-bump",
+      "text": "Bump pnpm version:sync 2.43.0-dev.2 --summary <text> --kind added và cập nhật CHANGELOG khi implement; chạy pnpm selfhost:sync vì template workflow đổi.",
+      "rationale": "Chính sách phiên bản của epic; member này chạy thứ hai sau member sửa công cụ epic."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-false-positive",
+      "text": "Danh sách từ mơ hồ có thể gắn cờ nhầm; giữ danh sách ngắn, chỉ cảnh báo.",
+      "severity": "low"
+    },
+    {
+      "id": "r-git-cost",
+      "text": "Thêm lệnh git ở finishing: mỗi lệnh tối đa 2 giây, dùng chung bộ chạy git được tiêm của git-advisories, không chạy shell.",
+      "severity": "low"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "extractorVersion": 2,
   "generator": "harnix",
-  "inventoryFingerprint": "ea1a4b915154c8596edcca5b9efa69a5395e109be1162c9c99d9de0ecaae0ad5",
+  "inventoryFingerprint": "2d2c624c125a269240aac93294ea8e2cf06008bd617ccaa2542d980ce8524eaf",
   "records": [
     {
       "byteLength": 351,
@@ -77,8 +77,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 64832,
-      "contentHash": "0362cca5d57abf8b21c4d59978b8f8f6853bcfe1c87b6cffb7cdb4f89492d819",
+      "byteLength": 65009,
+      "contentHash": "beb505bb7b3c00ae3c021355aab04a26df2c1aa671fe431d2a2dacfe79632427",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -121,14 +121,16 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 117964,
-      "contentHash": "82cda186545751a597e773de6eec4c666a0132394b9477a4fb136916c0f4cd03",
+      "byteLength": 118040,
+      "contentHash": "a5d03ca0a304a2796a267d5d074775ba800de624e3f299000cf7842be4867c3b",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
+        "[2.40.1] - 2026-11-30",
+        "[2.41.0] - 2026-11-30",
         "[2.41.1] - 2026-11-30",
         "[2.41.2] - 2026-11-30",
         "[2.41.3] - 2026-12-01",
@@ -138,9 +140,7 @@
         "[2.41.7] - 2026-12-06",
         "[2.41.8] - 2026-12-07",
         "[2.41.9] - 2026-12-07",
-        "[2.42.0-dev.1] - 2026-12-08",
-        "[2.42.0-dev.2] - 2026-12-08",
-        "[2.42.0-dev.3] - 2026-12-08"
+        "[2.42.0] - 2026-12-08"
       ],
       "identifiers": [
         "b",
@@ -193,8 +193,8 @@
       "path": "NOTICE"
     },
     {
-      "byteLength": 57161,
-      "contentHash": "c0c0a0122651a44b487fb1f4519087c9124078ac5fc1de9dcafea9eef7a4d149",
+      "byteLength": 57155,
+      "contentHash": "cebeb6565afae281c1b37ddae0d7f4b58ff41e052df27d4be5194481c944feac",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -223,8 +223,8 @@
       "path": "README.md"
     },
     {
-      "byteLength": 17121,
-      "contentHash": "ee064952d96e8532c64666cb6fcb52d608ab1ac41ef5c5f7d1eccfd7b6d17a3d",
+      "byteLength": 17824,
+      "contentHash": "72963815192e74fa5432588d777bffef5fa6eefd395bc686e91a77aea8932186",
       "extension": "md",
       "headings": [
         "Audit cách agent dùng Harnix",
@@ -321,8 +321,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 119023,
-      "contentHash": "bafeaaac693c754ffb59b2fa045ac4a29797b7800bd41bb5c12f5a3f8a8f44ea",
+      "byteLength": 119190,
+      "contentHash": "4a51eba7fc5a0ed7dfe80aa28de72bc7873fd18deebe4736198dbbfc725bebd4",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -949,8 +949,8 @@
       ]
     },
     {
-      "byteLength": 3390,
-      "contentHash": "ae8ead5e9d951941afa9953115839cde5977b37f373f23a5b76594634252da7b",
+      "byteLength": 3384,
+      "contentHash": "fbbbc1c9a9d259ce78992ad40d2f38472de27c84cf3b107b60fbcd8f8c0c2811",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -997,8 +997,8 @@
       ]
     },
     {
-      "byteLength": 2913,
-      "contentHash": "691ed1c0f380d2f56f79696e6ca8e371d2637ff48ba9b2134268f86e125cc7ef",
+      "byteLength": 2956,
+      "contentHash": "1a5bcb957edfcc940d95ade66203f13e1810c9570d458ff6fdf6c970abbfe29a",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -1868,6 +1868,76 @@
       ]
     },
     {
+      "byteLength": 3758,
+      "contentHash": "e6502244d2f908b01ab4b7f74892a5530d4d1f9f37e53e9a1b3ac72c17024848",
+      "extension": "mjs",
+      "headings": [],
+      "identifiers": [
+        "CMDLET",
+        "LOWERCASE",
+        "MAX_KEPT_WORDS",
+        "MAX_SHAPES",
+        "MIN_SESSIONS",
+        "READ_ONLY_GIT",
+        "REDIRECTION",
+        "SEPARATOR",
+        "SHELL_METACHARACTERS",
+        "SKIPPED_TOOLS",
+        "Set",
+        "WORD",
+        "commandShape",
+        "commandShapes",
+        "event",
+        "isPlainWord",
+        "sessionShapes",
+        "shape",
+        "shapes",
+        "tallyShapes",
+        "text",
+        "tokens",
+        "topRepeats",
+        "words"
+      ],
+      "importTargets": [
+        ","
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "scripts/audit/metrics/repeats.mjs",
+      "language": "javascript",
+      "references": [
+        "are",
+        "branch",
+        "commandLine",
+        "done",
+        "empty",
+        "head",
+        "imports",
+        "inspection",
+        "left",
+        "log",
+        "navigation",
+        "own",
+        "plain",
+        "ran",
+        "reads",
+        "right",
+        "runs",
+        "segment",
+        "session",
+        "sessions",
+        "set",
+        "skipped",
+        "slice",
+        "split",
+        "subcommand",
+        "suggestions",
+        "tail",
+        "turn",
+        "word"
+      ]
+    },
+    {
       "byteLength": 1252,
       "contentHash": "dd870bfd75fd72a3e8d378745fdcff79025f00f255db9c399744b31d65de6d1b",
       "extension": "mjs",
@@ -2080,13 +2150,14 @@
       ]
     },
     {
-      "byteLength": 4183,
-      "contentHash": "2136e6eca01d21344205dbe9d6cb1fa71330c0936559b661c34a4dc806c58cbf",
+      "byteLength": 4483,
+      "contentHash": "0db01a4b992c1ee10a5c076909b77c429ee70ff811dd5d68f94df4f2889d7dd7",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
         "MAX_BYTES_PER_FILE",
         "MAX_FILES_PER_AGENT",
+        "Map",
         "SCHEMA_VERSION",
         "agent",
         "agents",
@@ -2101,6 +2172,7 @@
         "newestSessions",
         "parsed",
         "reason",
+        "repeatTally",
         "report",
         "settings",
         "stat",
@@ -2112,6 +2184,7 @@
       "importTargets": [
         "./agents.mjs",
         "./metrics.mjs",
+        "./metrics/repeats.mjs",
         "./rates.mjs",
         "./report.mjs",
         "node:fs"
@@ -2139,13 +2212,16 @@
         "rest",
         "right",
         "session",
+        "sessionShapes",
         "sessions",
         "since",
         "size",
         "skipped",
         "slice",
         "store",
+        "tallyShapes",
         "time",
+        "topRepeats",
         "unavailable",
         "unparsedLines",
         "workdirs"
@@ -5214,7 +5290,6 @@
         "integer",
         "listProjectChecks",
         "listPublicEpics",
-        "live",
         "managed",
         "matrix",
         "option",
@@ -5234,7 +5309,8 @@
         "readiness",
         "rebuild",
         "reference",
-        "refresh"
+        "refresh",
+        "refs"
       ]
     },
     {
@@ -7737,6 +7813,7 @@
         "does",
         "dry",
         "example",
+        "exitCode",
         "fail",
         "finish",
         "finishing",
@@ -7749,7 +7826,6 @@
         "must",
         "needs",
         "note",
-        "other",
         "own",
         "ownerHint",
         "owners",
@@ -10213,9 +10289,9 @@
         "malformed",
         "must",
         "normalizeRepositoryPath",
-        "other",
         "packagePaths",
         "per",
+        "planning",
         "pointer",
         "prd",
         "preflight",
@@ -10321,7 +10397,6 @@
         "isMissingPathError",
         "layer",
         "layout",
-        "live",
         "managed",
         "obsolete",
         "ownershipState",
@@ -10342,7 +10417,8 @@
         "sortFindings",
         "stat",
         "template",
-        "unchanged"
+        "unchanged",
+        "unsafe"
       ]
     },
     {
@@ -13115,8 +13191,8 @@
       ]
     },
     {
-      "byteLength": 2949,
-      "contentHash": "5c166ae0206b8ec7e6c535c9562480a7dc05aaca2350fe358ee3475c5cae976b",
+      "byteLength": 2933,
+      "contentHash": "ad768669e7a8fb8ee5bea6d07f2300603e78b0e26215bb18e605853190ae5eab",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -13346,18 +13422,20 @@
       ]
     },
     {
-      "byteLength": 4042,
-      "contentHash": "da7fbccec28fcd921cccb5e23ffc743a240a92b26167df09c6275c20a88de9f7",
+      "byteLength": 4912,
+      "contentHash": "c9375c2d74f373f2245f79ab98d29dd68309f8a1729636232948720e607a2e25",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "MAX_SIMILAR",
         "MERGE_THRESHOLD",
         "MIN_TOKEN_CHARACTERS",
+        "NEGATIONS",
         "SIMILARITY_THRESHOLD",
         "SIMILAR_STATUSES",
         "Set",
         "SimilarLearning",
+        "better",
         "delta",
         "findFoldedMatch",
         "findSimilarMatch",
@@ -13365,9 +13443,13 @@
         "found",
         "jaccard",
         "key",
+        "live",
         "matches",
+        "negated",
+        "negates",
         "newer",
         "observationTokens",
+        "other",
         "score",
         "shared",
         "similarLearning",
@@ -13390,25 +13472,30 @@
       "references": [
         "LearningState",
         "after",
+        "cannot",
         "compareCodeUnits",
+        "could",
+        "does",
+        "duplicate",
         "instead",
         "judge",
         "learning",
         "left",
         "link",
-        "live",
         "newest",
         "normalizeObservation",
         "note",
         "notes",
         "observation",
         "order",
-        "other",
         "promoted",
         "recordedAt",
+        "rejected",
         "removed",
+        "retired",
         "review",
         "right",
+        "rule",
         "size",
         "slice",
         "split",
@@ -13774,8 +13861,8 @@
       ]
     },
     {
-      "byteLength": 5107,
-      "contentHash": "db5dcdfa563362334f581660c99c6e427d28954f104a45c48b3ef2c6ac043d16",
+      "byteLength": 5476,
+      "contentHash": "90a279cff34577b1d18c15f3c5e6044bb8c7b30057ddb9fda8b81815e4fd95ba",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -13784,6 +13871,7 @@
         "MAX_SHAPE_CHARACTERS",
         "MAX_TOOL_SUGGESTIONS",
         "MIN_TASKS_FOR_SUGGESTION",
+        "MIXED_WORD_LENGTH",
         "Map",
         "PACKAGE_MANAGERS",
         "SHELL_METACHARACTERS",
@@ -13797,6 +13885,8 @@
         "commandShape",
         "draftSkill",
         "invokesKnownScript",
+        "isLongMixedWord",
+        "isValue",
         "joined",
         "kept",
         "key",
@@ -13804,6 +13894,7 @@
         "left",
         "lines",
         "pairs",
+        "previous",
         "right",
         "shape",
         "shapes",
@@ -13824,6 +13915,7 @@
       "language": "typescript",
       "references": [
         "advice",
+        "after",
         "analyzeLearningStatement",
         "compareCodeUnits",
         "earlier",
@@ -13834,6 +13926,7 @@
         "override",
         "pnpm",
         "ran",
+        "reads",
         "replaced",
         "runs",
         "scan",
@@ -13847,6 +13940,7 @@
         "substitution",
         "suggestion",
         "taskId",
+        "word",
         "written"
       ]
     },
@@ -16088,7 +16182,6 @@
         "language",
         "limits",
         "nearestPaths",
-        "other",
         "packagePath",
         "plus",
         "query",
@@ -16106,6 +16199,7 @@
         "slice",
         "stale",
         "store",
+        "tests",
         "used",
         "withMatchedSymbols",
         "withSuggestions",
@@ -18858,6 +18952,7 @@
       "path": "src/core/tasks/task-schema.ts",
       "language": "typescript",
       "references": [
+        "acceptanceCriteria",
         "accepts",
         "allowUnsafeCompletedEvidenceArtifacts",
         "assertExactKeys",
@@ -18900,7 +18995,6 @@
         "review",
         "set",
         "severity",
-        "shape",
         "skipped",
         "top",
         "updatedAt",
@@ -19408,6 +19502,7 @@
       "language": "typescript",
       "references": [
         "AcceptanceCriterion",
+        "Array",
         "TaskValidationOptions",
         "acceptance",
         "acceptanceCriterionKeys",
@@ -19440,7 +19535,6 @@
         "replan",
         "runs",
         "severity",
-        "shapes",
         "taskModes",
         "taskRecordKeys",
         "taskRecordV2Keys",
@@ -19815,7 +19909,7 @@
         "must",
         "normalizeLineEndings",
         "normalizeRepositoryPath",
-        "other",
+        "order",
         "own",
         "ran",
         "recordedAt",
@@ -21557,6 +21651,7 @@
       "references": [
         "EpicMember",
         "are",
+        "better",
         "cancelled",
         "epics",
         "have",
@@ -21676,6 +21771,7 @@
       "language": "typescript",
       "references": [
         "are",
+        "better",
         "dry",
         "focused",
         "merged",
@@ -22934,12 +23030,12 @@
         "must",
         "none",
         "normalizeRepositoryPath",
-        "other",
         "pending",
         "per",
         "planning",
         "pointer",
         "prd",
+        "problem",
         "process",
         "readProjectTimezone",
         "resolveLineage",
@@ -24280,6 +24376,7 @@
         "ignore",
         "included",
         "left",
+        "negated",
         "nested",
         "skipped",
         "slice",
@@ -25889,6 +25986,7 @@
       "language": "typescript",
       "references": [
         "are",
+        "better",
         "cancelled",
         "cannot",
         "cluster",
@@ -27196,8 +27294,8 @@
       ]
     },
     {
-      "byteLength": 3593,
-      "contentHash": "8ca75c4b47100344a3f198c328b7e60ec6a925691cf80e254eb600ebc074341a",
+      "byteLength": 3587,
+      "contentHash": "79912e4bd8128404f230769abc39ef4ab4fea1e6faf4373abc651ce8195e9de9",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -27267,8 +27365,8 @@
       "path": "src/skills/harnix-arch-review/references/wbs-consolidation.md"
     },
     {
-      "byteLength": 2029,
-      "contentHash": "e6bcfa8defd102109866d56d00394c99689f49a8aa615f9ba4f8779c738783ff",
+      "byteLength": 2023,
+      "contentHash": "fb100cb0df07d984fce1df15f04427a5069edcda6ad0ecc1cc530e82aa4a4149",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -27306,8 +27404,8 @@
       "path": "src/skills/harnix-bugfix-preserve/references/invariant-debugging.md"
     },
     {
-      "byteLength": 4798,
-      "contentHash": "6c35b4b66485bad789db66f5ae415f5f73b3d3fa87752555ce8c875a98bc3734",
+      "byteLength": 4792,
+      "contentHash": "1041165ecfe68d72ac58dbd118f98c668498c97fc0f54ea602f1bf4093df1432",
       "extension": "md",
       "headings": [
         "Capture",
@@ -27367,8 +27465,8 @@
       "path": "src/skills/harnix-debug/references/rival-hypotheses.md"
     },
     {
-      "byteLength": 3815,
-      "contentHash": "a11856e0e928ce7066311d12b4cb48a69b88bbd472f142af17116d4acf009094",
+      "byteLength": 3809,
+      "contentHash": "360aa52f6b6a76b6772333829a7558c21876a9818ad1975328252a3e41e1adb4",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -27522,8 +27620,8 @@
       "path": "src/skills/harnix-exercise/references/web.md"
     },
     {
-      "byteLength": 2572,
-      "contentHash": "65ef33c236a5d29a1fd89501afd45cdde03d06030891efb276309d9847efc173",
+      "byteLength": 2566,
+      "contentHash": "86dc9d4c7ba09aaa231107e58e5a4a21ae29f1376a0d2584cac19496be5c8fc7",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -27567,8 +27665,8 @@
       "path": "src/skills/harnix-flaky-test/references/concurrency-isolation.md"
     },
     {
-      "byteLength": 7642,
-      "contentHash": "335385d6b4bb197fbe5c99a2142f90c115c74b76f628b84bf611ab5cf6d978ba",
+      "byteLength": 7636,
+      "contentHash": "4458fdcbc044e5770ddc33f3956b2e1b468f59192d535edecf231d78c5a77a9d",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -27691,8 +27789,8 @@
       "path": "src/skills/harnix-implement/references/feedback.md"
     },
     {
-      "byteLength": 3136,
-      "contentHash": "e5deaa28476316b8ca7493916dd70a6c98017ba7eac7cd80cb78a7727f0a65d1",
+      "byteLength": 3130,
+      "contentHash": "7d9f25ad9ae72e6166163a9bcb87edc2d23e137c39f6084a03839178d4916d04",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -27734,8 +27832,8 @@
       "path": "src/skills/harnix-migration-safety/references/zero-downtime-evolution.md"
     },
     {
-      "byteLength": 6796,
-      "contentHash": "9d535d50ea14cfeafd9a8daa3588e2b1f095ddf4de27f8310249150e019b15b7",
+      "byteLength": 6790,
+      "contentHash": "8503bfa605539ec494eaae40e7ac9dd6313a78410701a059868d8f53e7e12594",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -27951,8 +28049,8 @@
       "path": "src/skills/harnix-plan/references/replan.md"
     },
     {
-      "byteLength": 4095,
-      "contentHash": "e80f79c8856a91c88696d62dbf3801d4273847636cd60c2182961f8914289eb2",
+      "byteLength": 4089,
+      "contentHash": "24d9a65ae3c13800441582664d847f0ace48c57e0c381374bad6056abcf23615",
       "extension": "md",
       "headings": [
         "Decide",
@@ -28007,8 +28105,8 @@
       "path": "src/skills/harnix-research/references/source-verification.md"
     },
     {
-      "byteLength": 4779,
-      "contentHash": "408c4bd56ee6a64f419351e0c3109669e3eeedc0e8cef1731db5fcadb12fa1d6",
+      "byteLength": 4773,
+      "contentHash": "296794dcb90784b2beb06a0590e78efcaf1d97683007b5734073cbdf29a673f6",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -28085,8 +28183,8 @@
       "path": "src/skills/harnix-review/references/multi-lens.md"
     },
     {
-      "byteLength": 3217,
-      "contentHash": "c9410dffaa9cd26ea8435e7ea359aa6302f34eef56fd038a9fe2be9d3fe6aeda",
+      "byteLength": 3211,
+      "contentHash": "147755cfa02cf55de6da0da468d310f81884ee318fc5959773f4f9fb369d3d2d",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -28127,8 +28225,8 @@
       "path": "src/skills/harnix-security-lens/references/injection-traversal-guardrails.md"
     },
     {
-      "byteLength": 2648,
-      "contentHash": "ecbe39a6acc9b171777ac4d7d6829e633d94dab70e3f107ee045ca9d14c958c7",
+      "byteLength": 2642,
+      "contentHash": "d448783f4f4040ee0b2672b2006cb6683d9eef0f9021cb96f76026e47bf889b6",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -28165,8 +28263,8 @@
       "path": "src/skills/harnix-sequential-thinking/references/multi-step-tree-search.md"
     },
     {
-      "byteLength": 3797,
-      "contentHash": "af211613946730628f6a5977a63b8eda703f142c7053f404aa663e6b7bdd6b20",
+      "byteLength": 3791,
+      "contentHash": "dc81dbcb724f7031a448e6eb647d2855f03455bf5883d9413a5af496504145c4",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -28200,8 +28298,8 @@
       "path": "src/skills/harnix-verification-gap/references/verification-blindspots.md"
     },
     {
-      "byteLength": 7222,
-      "contentHash": "603e79bda5caa4de3208487830eadc0a01a23ac3af39b54139d176b878abce1c",
+      "byteLength": 7216,
+      "contentHash": "2d187bf270ed77c64ff8aa372ae4f15179c159e232256981c5ec80cb754c0df8",
       "extension": "md",
       "headings": [
         "Finish",
@@ -31172,6 +31270,7 @@
       "language": "typescript",
       "references": [
         "Array",
+        "all",
         "allowed",
         "app",
         "buildEpic",
@@ -31194,7 +31293,6 @@
         "malformed",
         "nested",
         "nextAction",
-        "other",
         "out",
         "oversized",
         "planning",
@@ -35908,6 +36006,7 @@
         "instant",
         "lite",
         "met",
+        "mode",
         "needs",
         "offset",
         "overrides",
@@ -35918,7 +36017,6 @@
         "readConfig",
         "recordedAt",
         "retired",
-        "shape",
         "shapes",
         "shared",
         "specific",
@@ -38490,10 +38588,10 @@
         "lite",
         "maxEntries",
         "none",
-        "other",
         "planning",
         "pointer",
         "printed",
+        "promoted",
         "reference",
         "refs",
         "renderLearnedBlock",
@@ -41410,8 +41508,8 @@
       ]
     },
     {
-      "byteLength": 3013,
-      "contentHash": "54a40b8229870623883feb122f99177acf1fcd502c66e7d05e451b937aad0ede",
+      "byteLength": 3192,
+      "contentHash": "88d693dec588aab775cbd2ae6f02edab4432e06b3a484f839538364d672f0012",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -41431,6 +41529,7 @@
         "are",
         "bytes",
         "capture",
+        "changelog",
         "characters",
         "clock",
         "general",
@@ -41445,6 +41544,7 @@
         "notes",
         "preflight",
         "replan",
+        "rule",
         "statement",
         "suite",
         "version",
@@ -41624,8 +41724,8 @@
       ]
     },
     {
-      "byteLength": 6008,
-      "contentHash": "a318ef7d92c62183c866a82b938dd812058b995f177eef8bade960eeff578813",
+      "byteLength": 6978,
+      "contentHash": "0b8bf29518b9f77a5d81ebb0c24e5ac354e3f2e20f4868c5d78580d7225742ba",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -41642,8 +41742,10 @@
         "index",
         "match",
         "matches",
+        "mixed",
         "newer",
         "older",
+        "polar",
         "state",
         "states"
       ],
@@ -41668,6 +41770,7 @@
         "buildLearningEntry",
         "characters",
         "does",
+        "duplicate",
         "duplicates",
         "empty",
         "expected",
@@ -41679,10 +41782,12 @@
         "ignores",
         "jaccard",
         "learning",
+        "live",
         "more",
         "newer",
         "newest",
         "note",
+        "notes",
         "observationTokens",
         "old",
         "older",
@@ -41987,8 +42092,8 @@
       ]
     },
     {
-      "byteLength": 3345,
-      "contentHash": "f2ef2bf1f6b8171b8481a6035e702b8fa44772c393f285386b682089bdbaecba",
+      "byteLength": 3523,
+      "contentHash": "6a231a3a16d8c6ac1d67d7fb6c7065af1558c5693c98f00ac3129ee441d62822",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -42861,9 +42966,9 @@
         "manifests",
         "method",
         "modules",
+        "named",
         "nested",
         "notes",
-        "other",
         "packagePath",
         "plain",
         "reads",
@@ -43845,9 +43950,9 @@
         "none",
         "notes",
         "offset",
-        "other",
         "out",
         "outlineRepoMap",
+        "own",
         "packagePath",
         "prose",
         "query",
@@ -46650,7 +46755,6 @@
         "lint",
         "lite",
         "marker",
-        "other",
         "out",
         "overrides",
         "own",
@@ -46671,6 +46775,7 @@
         "taskFixture",
         "tests",
         "unchanged",
+        "updatedAt",
         "workspace"
       ]
     },
@@ -49633,6 +49738,7 @@
       "language": "typescript",
       "references": [
         "accepts",
+        "all",
         "are",
         "assertFlagGroups",
         "auto",
@@ -49658,7 +49764,6 @@
         "malformed",
         "needs",
         "none",
-        "other",
         "page",
         "per",
         "plain",
@@ -50035,6 +50140,7 @@
         "cannot",
         "contract",
         "definition",
+        "done",
         "edit",
         "fail",
         "finish",
@@ -50053,7 +50159,6 @@
         "must",
         "mutated",
         "needs",
-        "other",
         "passed",
         "pending",
         "planning",
@@ -50963,6 +51068,7 @@
         "expandBraces",
         "group",
         "groups",
+        "negated",
         "nested",
         "outside",
         "relevant",
@@ -51335,13 +51441,13 @@
         "lint",
         "none",
         "notice",
-        "other",
         "override",
         "passed",
         "planning",
         "pnpm",
         "process",
         "ran",
+        "recordedAt",
         "replan",
         "resolveActiveTask",
         "runCheckWorkflow",
@@ -51527,7 +51633,7 @@
         "lite",
         "met",
         "old",
-        "other",
+        "order",
         "pair",
         "planning",
         "plans",
@@ -53562,13 +53668,13 @@
         "optional",
         "packageName",
         "packageVersion",
+        "posix",
         "process",
         "readable",
         "readme",
         "release",
         "scan",
         "set",
-        "shapes",
         "since",
         "size",
         "slice",
@@ -54748,6 +54854,7 @@
         "decision",
         "does",
         "exact",
+        "expected",
         "fallback",
         "filesystem",
         "hints",
@@ -54761,7 +54868,6 @@
         "needs",
         "nested",
         "observed",
-        "other",
         "quoted",
         "renderAgentsTemplate",
         "renderHarnixRules",
@@ -55215,8 +55321,8 @@
         "must",
         "navigation",
         "notice",
-        "other",
         "out",
+        "own",
         "per",
         "preflight",
         "reads",
@@ -55479,6 +55585,72 @@
         "topic",
         "usage",
         "version"
+      ]
+    },
+    {
+      "byteLength": 3819,
+      "contentHash": "c9df61db3ddc39d637d55fe43d32bbe51be6c5490e52f6491e2844217d7cf0f5",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "Repeat",
+        "Report",
+        "chained",
+        "directories",
+        "directory",
+        "focused",
+        "harnixRepo",
+        "home",
+        "login",
+        "noisy",
+        "repo",
+        "run",
+        "session",
+        "text"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "test/support/audit-fixtures.js",
+        "test/support/audit-modules.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/audit/repeats.test.ts",
+      "language": "typescript",
+      "references": [
+        "agent",
+        "agents",
+        "audit",
+        "chunk",
+        "claude",
+        "claudeResult",
+        "claudeTool",
+        "does",
+        "extra",
+        "field",
+        "focused",
+        "head",
+        "ignores",
+        "jsonl",
+        "lint",
+        "makeHome",
+        "modules",
+        "navigation",
+        "out",
+        "part",
+        "pnpm",
+        "segment",
+        "session",
+        "sessions",
+        "shape",
+        "shapes",
+        "splice",
+        "tail",
+        "version",
+        "word"
       ]
     },
     {
@@ -57947,7 +58119,7 @@
         "noTask",
         "note",
         "notes",
-        "other",
+        "own",
         "pair",
         "pairSteps",
         "per",

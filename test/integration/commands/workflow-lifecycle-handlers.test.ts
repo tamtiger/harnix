@@ -89,3 +89,74 @@ describe("workflow --init artifacts and task directory", () => {
     expect(outside.code).not.toBe(0);
   });
 });
+
+async function epicProject(): Promise<string> {
+  const root = await project();
+  await writeFile(join(root, "package.json"), JSON.stringify({ scripts: { test: "vitest run" } }));
+  await mkdir(join(root, "test"), { recursive: true });
+  await writeFile(join(root, "test", "sample.test.ts"), "");
+  return root;
+}
+const MEMBERS = [
+  "--member",
+  "Thêm cổng kiểm|add-gate",
+  "--member",
+  "Đồng bộ tài liệu|sync-docs",
+  "--member",
+  "Phát hành|release",
+];
+
+describe.sequential("workflow --init-epic --mode and --set-mode", () => {
+  it("prints the Full hint on stderr only, and leaves the printed result free of advisories", async () => {
+    await epicProject();
+
+    const result = await run(["--init-epic", "--title", "Epic thử", "--slug", "trial-epic", ...MEMBERS]);
+
+    expect(result.code).toBe(0);
+    expect(result.err).toMatch(/notice: every member is Lite: pass --mode full/u);
+    expect(result.out).not.toContain("advisories");
+  });
+
+  it("creates Full members with --mode full and gives no mode hint", async () => {
+    await epicProject();
+
+    const result = await run([
+      "--init-epic",
+      "--mode",
+      "full",
+      "--title",
+      "Epic thử",
+      "--slug",
+      "full-epic",
+      "--full",
+      ...MEMBERS,
+    ]);
+
+    expect(result.code).toBe(0);
+    expect(result.err).not.toContain("every member is Lite");
+    expect((JSON.parse(result.out) as { task: { mode: string } }).task.mode).toBe("full");
+  });
+
+  it("raises a planning member to Full with --set-mode and --task", async () => {
+    await epicProject();
+    const created = await run(["--init-epic", "--title", "Epic thử", "--slug", "trial-epic", ...MEMBERS]);
+    const ids = (JSON.parse(created.out) as { members: { id: string }[] }).members.map(({ id }) => id);
+
+    const raised = await run(["--set-mode", "full", "--task", ids[1] as string, "--full"]);
+
+    expect(raised.code).toBe(0);
+    expect((JSON.parse(raised.out) as { id: string; mode: string }).mode).toBe("full");
+    const lowered = await run(["--set-mode", "lite", "--task", ids[1] as string]);
+    expect(lowered.code).not.toBe(0);
+    expect(lowered.err).toContain("cannot be lowered");
+  });
+
+  it("rejects --mode with another action and --set-mode with an unknown task id", async () => {
+    await epicProject();
+
+    const misplaced = await run(["--inspect", "--mode", "full"]);
+    expect(misplaced.code).not.toBe(0);
+    const unknown = await run(["--set-mode", "full", "--task", "20260101-000000-nope"]);
+    expect(unknown.code).not.toBe(0);
+  });
+});

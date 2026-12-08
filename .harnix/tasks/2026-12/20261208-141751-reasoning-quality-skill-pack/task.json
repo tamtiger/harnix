@@ -1,0 +1,193 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-141751-reasoning-quality-skill-pack",
+  "title": "Gói chất lượng review, debug và lập kế hoạch trong skill",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Gói chất lượng review, debug và lập kế hoạch trong skill",
+  "nonGoals": [],
+  "epicId": "20261208-141750-agentkit-ideas-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Reference `disclosure` của harnix-review có cổng 4 câu hỏi trước khi báo một finding (trích được dòng chính xác, mô tả được kịch bản lỗi cụ thể, đã đọc ngữ cảnh xung quanh, mức độ bảo vệ được), quy tắc finding HIGH hoặc CRITICAL phải có đoạn mã, kịch bản lỗi và lý do guard hiện có không chặn (không đủ thì hạ mức), quy tắc finding thiếu `file:line` bị loại, danh sách không báo (style, đặt tên, magic number), và nêu rõ không có finding là kết quả hợp lệ.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Reference mới `harnix skill harnix-review --reference anti-slop` có danh mục AI slop (cấu trúc, vi mô, quy trình) kèm công thức grep cho linter bị tắt và file đặt tên chung chung, quy tắc 'không nêu được chi phí cụ thể trong codebase này thì không báo', và hai lăng kính lỗi bị nuốt cùng comment sai hoặc cũ; SKILL.md có đúng một dòng trỏ tới nó và catalog đăng ký nó.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "Các reference của harnix-review có: EXTRA và WARN khi đối chiếu spec (việc làm thừa được nêu cho người dùng, không tự gỡ), reviewer mới mỗi vòng không mang trí nhớ vòng trước với tiêu chí PASS hoặc FAIL khách quan, câu chống dễ dãi cho người kiểm chứng, và quy tắc gom mọi câu hỏi làm rõ trước khi sửa.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Reference mới `harnix skill harnix-debug --reference root-cause-gate` có cổng 6 mục (triệu chứng, cách tái hiện, kỳ vọng so với thực tế, nguyên nhân kèm `file:line`, vì sao bây giờ, phạm vi ảnh hưởng), chứng minh hồi quy bằng cách hoàn tác bản sửa rồi xem test fail, và quy tắc timeout là chưa xác minh chứ không phải pass; SKILL.md có đúng một dòng trỏ và catalog đăng ký.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "`harnix-verify --reference evidence` có quy tắc cho con số đo (gắn nhãn measured, inferred hoặc guessed; kết luận inconclusive không bao giờ là pass), và `task-state` có dòng yêu cầu xác nhận lại mọi phê duyệt đang treo sau compaction hoặc resume, không được coi là đã duyệt.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Các reference của harnix-plan và harnix-implement có: phân loại 5 kết quả trước khi lập plan (gồm 'không đáng làm' và dừng trước khi tạo task), Done means là trạng thái quan sát được kể cả trạng thái dọn dẹp, danh sách điều kiện dừng đóng cho khối bàn giao tự động kèm 'không làm yếu test', gom điều kiện đầu vào không tự lấy được trong một lượt, bảng chọn phương án có điều kiện bỏ cuộc và dấu hiệu xem lại, fallback khi không tương tác (mặc định cho quyết định đảo ngược được, dừng khi liên quan bảo mật), quy tắc nêu số người gọi thay vì 'cập nhật mọi nơi gọi', và 'tìm trước rồi đọc theo cửa sổ'.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "Scaffold `plan.md` của `harnix workflow --scaffold-docs` có mục `Patterns to Mirror` và `NOT Building`; tài liệu đã có nội dung riêng của người dùng vẫn không bị ghi đè khi thiếu `--force`.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-8",
+      "text": "Không trần token nào được nâng và `referenceExemptions` vẫn rỗng; mọi reference mới có đúng một dòng trỏ; `docs/UPSTREAM_MAPPING.md` và PRD ghi nguồn các reference mới; `pnpm test:gates` xanh.",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-skill-wording",
+      "description": "Test khóa nội dung và đăng ký của các reference skill mới và sửa",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "test/unit/skills/**",
+        "test/workflow/**"
+      ],
+      "command": "pnpm vitest run test/workflow/agentkit-reference-wording.test.ts test/workflow/review-verify-wording.test.ts test/workflow/reasoning-references.test.ts test/workflow/skill-reference-audit.test.ts test/unit/skills/catalog.test.ts"
+    },
+    {
+      "id": "chk-scaffold",
+      "description": "Test mẫu plan.md và scaffold-docs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "src/core/workflow/artifact-templates.ts",
+        "src/core/workflow/scaffold-docs.ts",
+        "test/unit/core/workflow/**",
+        "test/workflow/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/workflow/artifact-templates.test.ts test/unit/core/workflow/scaffold-docs.test.ts test/workflow/scaffold-docs-exercise.test.ts"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Các test hợp đồng nhanh: ngân sách token, tài liệu, nguồn skill, định tuyến",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-8"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ],
+      "command": "pnpm test:gates"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "docs/HARNIX_PRD.md",
+    "docs/UPSTREAM_MAPPING.md",
+    "scripts/audit/catalog.mjs",
+    "src/core/workflow/artifact-templates.ts",
+    "src/skills/catalog.ts",
+    "src/skills/harnix-debug",
+    "src/skills/harnix-implement",
+    "src/skills/harnix-plan",
+    "src/skills/harnix-review",
+    "src/skills/harnix-verify",
+    "test/workflow"
+  ],
+  "relevantSpecs": [
+    "docs/HARNIX_PRD.md"
+  ],
+  "createdAt": "2026-12-08T14:17:51.705+07:00",
+  "updatedAt": "2026-12-08T14:31:31.078+07:00",
+  "decisions": [
+    {
+      "id": "d-replace-not-add",
+      "text": "Mỗi dòng thêm vào reference phải đi kèm việc cắt chữ yếu hơn; không nâng trần token, không thêm vào `referenceExemptions`.",
+      "rationale": "AGENTS.md: trần token chỉ chặn tăng, chỉ hạ khi có chỗ dư, không bao giờ nâng để qua test."
+    },
+    {
+      "id": "d-verify-source",
+      "text": "Trước khi chép một quy tắc từ AgentKit, đọc lại file nguồn trong ~/.claude/skills hoặc ~/.claude/agents để xác nhận chữ và ý; viết lại bằng lời của Harnix, không dán nguyên.",
+      "rationale": "Báo cáo nghiên cứu do subagent viết, chưa được kiểm từng trích dẫn (xem research.md của epic)."
+    },
+    {
+      "id": "d-bump",
+      "text": "Bump pnpm version:sync 2.43.0-dev.3 --summary <text> --kind added và cập nhật CHANGELOG khi implement; member này chạy thứ ba.",
+      "rationale": "Chính sách phiên bản của epic."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-budget",
+      "text": "Reference sát trần 1200 token (ước lượng ký tự chia 4); thêm quy tắc có thể làm instruction-budget fail.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-golden",
+      "text": "Thêm reference hoặc đổi mẫu plan.md có thể làm đổi danh sách tham chiếu trong test tích hợp và golden snapshot; chỉ cập nhật đúng chuỗi mới, không tái tạo toàn bộ golden.",
+      "severity": "medium"
+    }
+  ]
+}

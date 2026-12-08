@@ -46,6 +46,7 @@ export interface WorkflowFlags {
   removeRisk?: string;
   mitigation?: string;
   setTitle?: string;
+  setMode?: string;
   setGoal?: string;
   tick?: string;
   file?: string;

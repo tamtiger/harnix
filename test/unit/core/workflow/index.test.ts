@@ -54,6 +54,7 @@ describe("workflow index", () => {
       "setCriterionWorkflow",
       "setEpicOrderWorkflow",
       "setGoalWorkflow",
+      "setModeWorkflow",
       "setPathsWorkflow",
       "setTitleWorkflow",
       "shouldReassessArchitecture",

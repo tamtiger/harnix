@@ -1,0 +1,16 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261208-141750-agentkit-ideas-adoption",
+  "title": "Áp dụng ý tưởng chọn lọc từ AgentKit vào Harnix",
+  "goal": "Đưa vào Harnix các cơ chế đã chọn lọc từ kho AgentKit: chất lượng review và debug, hook Claude không phụ thuộc Git Bash, advisory mới, nâng cấp vòng learning và doctor, mà vẫn giữ ranh giới sản phẩm (không daemon, không mạng, hook không chặn, trần token chỉ giảm).",
+  "createdAt": "2026-12-08T14:17:50.705+07:00",
+  "updatedAt": "2026-12-08T14:32:40.743+07:00",
+  "order": [
+    "20261208-143057-epic-tooling-full-members",
+    "20261208-141753-transition-advisories-pack",
+    "20261208-141751-reasoning-quality-skill-pack",
+    "20261208-141754-learning-quality-signals",
+    "20261208-141752-claude-hook-without-bash"
+  ]
+}

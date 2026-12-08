@@ -1,0 +1,216 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-141752-claude-hook-without-bash",
+  "title": "Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Hook Claude chạy bằng PowerShell trên Windows; doctor --score xác định và manifest có provenance build",
+  "nonGoals": [],
+  "epicId": "20261208-141750-agentkit-ideas-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Trên win32, nhóm hook UserPromptSubmit `harnix-context` và nhóm PreToolUse `harnix-repo-map-hint` do configurator Claude sinh ra có `shell: \"powershell\"`; trên hệ điều hành khác đầu ra giữ nguyên từng byte so với hiện tại.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Việc nhận diện quyền sở hữu nhóm hook nhận cả dạng cũ (không có `shell`) và dạng mới, nên `update --global` nâng bản đã cài tại chỗ mà không để lại hai nhóm và `uninstall --global` gỡ được cả hai dạng; nội dung người dùng tự thêm trong `settings.json` được giữ nguyên.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "`harnix doctor --global` không báo lỗi cho cả hai dạng; trên win32 với hook dạng cũ nó đưa ra finding mức info `claude-hook-shell-form` sửa được bằng `doctor --fix --global`; mã mới có trong `DOCTOR_FINDING_CODES` kèm fixture.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Tài liệu nền tảng (PRD, AGENTS.md, README) mô tả dạng hook mới và nêu rõ điều chưa xác minh được từ nguồn chính (mốc phiên bản Claude Code tối thiểu của trường `shell`); không test nào chạm `~/.claude` thật.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "`harnix doctor --score` thêm trường `score` ({ overall, max, categories[], topActions[] tối đa 3 }) tính xác định từ các kiểm tra nhị phân có trọng số của doctor trong sáu hạng mục (hướng dẫn, kiểm chứng, học tập, bảo mật, chi phí token, nền tảng); không có `--score` thì đầu ra doctor không đổi; cùng đầu vào cho cùng điểm.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Sidecar manifest ghi thêm `sourceCommit` và `artifactSha256` của bản build (tùy chọn, bản cũ đọc như cũ), và `cli-version-skew` dùng chúng để phân biệt cùng phiên bản nhưng khác bản build; không dùng mạng, không ghi đường dẫn tuyệt đối.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "Người dùng đã chấp nhận rõ ràng thay đổi hợp đồng manifest (ghi trong decision), PRD, workflow và IMPLEMENTATION_PLAN mô tả điểm và các trường mới, migration test đọc manifest cũ, và `pnpm test:gates` xanh.",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-claude-hook",
+      "description": "Test hook Claude toàn cục: hình dạng, nhận diện sở hữu, doctor",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/configurators/**",
+        "src/core/doctor/**",
+        "src/core/global/**",
+        "test/platform/**",
+        "test/unit/core/doctor/**",
+        "test/workflow/**"
+      ],
+      "command": "pnpm vitest run test/platform/claude-global.test.ts test/unit/core/doctor/claude-hook-shell-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts"
+    },
+    {
+      "id": "chk-doctor-score",
+      "description": "Test điểm doctor xác định, manifest có provenance và đọc bản cũ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/core/doctor/**",
+        "src/core/global/**",
+        "src/core/managed/**",
+        "test/migration/**",
+        "test/unit/core/doctor/**",
+        "test/unit/core/global/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/doctor test/unit/core/global/manifest.test.ts test/migration"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Các test hợp đồng nhanh: tài liệu, hợp đồng đóng băng, kiến trúc",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-7"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/templates/**",
+        "test/**"
+      ],
+      "command": "pnpm test:gates"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "src/configurators/claude.ts",
+    "src/core/doctor",
+    "src/core/global",
+    "src/core/managed",
+    "test/migration",
+    "test/platform/claude-global.test.ts",
+    "test/unit/core/doctor",
+    "test/unit/core/global"
+  ],
+  "relevantSpecs": [
+    "docs/HARNIX_PRD.md"
+  ],
+  "createdAt": "2026-12-08T14:17:52.705+07:00",
+  "updatedAt": "2026-12-08T14:25:33.547+07:00",
+  "decisions": [
+    {
+      "id": "d-hook-form",
+      "text": "Chọn `shell: \"powershell\"` chỉ trên win32 thay vì dạng exec (`command: node` kèm `args` và đường dẫn tuyệt đối tới cli.js).",
+      "rationale": "Docs Claude Code: dạng exec trên Windows cần command là tệp thực thi thật, shim `.cmd` của npm như `harnix` không chạy được; đường dẫn tuyệt đối lộ đường dẫn máy trong đầu ra setup và cũ đi khi gói cập nhật. PowerShell phân giải `harnix.cmd` qua PATHEXT; bản Claude Code cũ bỏ qua trường lạ."
+    },
+    {
+      "id": "d-research-first",
+      "text": "Trước khi implement slice hook phải làm một lượt harnix-research có giới hạn về mốc phiên bản Claude Code hỗ trợ trường `shell` của hook và đo thời gian khởi động PowerShell; nếu nguồn chính cho thấy trường không tồn tại ở bản stable thì replan thay vì làm tiếp.",
+      "rationale": "Mốc phiên bản chưa tìm thấy trong nghiên cứu của epic; không được đoán."
+    },
+    {
+      "id": "d-contract-gate",
+      "text": "ac-6 đổi hợp đồng đóng băng (manifest sidecar); chỉ implement sau khi người dùng chấp nhận rõ ràng. Nếu bị từ chối thì gỡ ac-6 và phần liên quan của ac-7 ngay trong planning bằng `--remove-criterion`.",
+      "rationale": "AGENTS.md: không đổi tên trường hay hợp đồng đóng băng nếu chưa cập nhật PRD, workflow, migration và test trong cùng thay đổi, và người dùng chưa chấp nhận phạm vi."
+    },
+    {
+      "id": "d-score-deterministic",
+      "text": "Điểm là hàm thuần của các finding và kiểm tra hiện có của doctor, trọng số cố định trong mã, không chấm lại bằng tay; chỉ hiện khi có `--score`.",
+      "rationale": "Nguyên tắc của harness-audit trong AgentKit: script là nguồn sự thật; tránh thêm bề mặt sản phẩm mới ngoài doctor."
+    },
+    {
+      "id": "d-release",
+      "text": "Đây là member cuối theo thứ tự chạy: đóng epic bằng `pnpm version:sync 2.43.0 --fold-dev` và hợp nhất mọi mục changelog 2.43.0-dev.N; sau đó chạy harnix-review một lần trên toàn bộ diff của epic. Nếu member này bị hủy, đặt lại thứ tự bằng `--epic-order` để member cuối còn lại đóng epic.",
+      "rationale": "Chính sách phiên bản và review của epic trong AGENTS.md."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-global-write",
+      "text": "Đổi nội dung ghi vào thư mục người dùng (`~/.claude/settings.json`): mọi test phải dùng thư mục home dùng một lần được tiêm; không chạm profile thật; giữ nguyên nội dung người dùng tự thêm.",
+      "severity": "high"
+    },
+    {
+      "id": "r-powershell-latency",
+      "text": "PowerShell khởi động chậm hơn bash trong khi hook UserPromptSubmit có timeout 5 giây; cần đo trên máy thật trước khi chốt.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-installed-skew",
+      "text": "Bản đã cài dạng cũ phải được nâng bằng `update --global` hoặc `doctor --fix --global`; không bao giờ tự sửa trong `setup` lặng lẽ ngoài hợp đồng sở hữu.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-frozen-contract",
+      "text": "Thêm trường vào manifest là đổi hợp đồng đóng băng: cần stamp thời điểm build (tsup define), migration an toàn cho manifest cũ và đồng bộ PRD, workflow, IMPLEMENTATION_PLAN.",
+      "severity": "high"
+    },
+    {
+      "id": "r-score-gaming",
+      "text": "Điểm tổng có thể bị hiểu như mục tiêu; chỉ hiển thị khi có `--score` và luôn kèm 3 việc nên làm, không dùng làm cổng chặn.",
+      "severity": "low"
+    }
+  ]
+}

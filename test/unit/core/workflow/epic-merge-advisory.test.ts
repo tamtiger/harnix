@@ -65,6 +65,26 @@ describe("epicMergeAdvisories", () => {
     ).toEqual([]);
   });
 
+  it("counts only Lite members, so an epic of Full members is never told to merge", () => {
+    expect(
+      epicMergeAdvisories([
+        member({ id: "a", mode: "full" }),
+        member({ id: "b", mode: "full" }),
+        member({ id: "c", mode: "full" }),
+      ]),
+    ).toEqual([]);
+  });
+
+  it("does not take the full-scope suite check as a check the members share", () => {
+    expect(
+      epicMergeAdvisories([
+        member({ id: "a", acceptanceCriteriaCount: 3, requiredChecks: [{ command: "pnpm run test", scope: "full" }] }),
+        member({ id: "b", acceptanceCriteriaCount: 3, requiredChecks: [{ command: "pnpm run test", scope: "full" }] }),
+        member({ id: "c", acceptanceCriteriaCount: 3, requiredChecks: [{ command: "pnpm run test", scope: "full" }] }),
+      ]),
+    ).toEqual([]);
+  });
+
   it("ignores cancelled members when counting but keeps them out of the decision", () => {
     const found = epicMergeAdvisories([
       member({ id: "a", acceptanceCriteriaCount: 2 }),

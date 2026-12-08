@@ -1,8 +1,10 @@
 import { readProjectTimezone } from "src/core/config/config.js";
 import type { EpicRecord } from "src/core/epics/epic.js";
-import type { TaskRecord } from "src/core/tasks/task.js";
+import type { EpicMember } from "src/core/epics/members.js";
+import type { TaskMode, TaskRecord } from "src/core/tasks/task.js";
 import { formatInstant, idPrefix } from "src/utils/clock.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { epicInitAdvisories } from "./epic-init-advisory.js";
 import { flagIssueError } from "./flag-issues.js";
 import { asciiFold, slugOrIssue } from "./init-issues.js";
 import { prepareInitTask, type PreparedInitTask } from "./init-task.js";
@@ -15,6 +17,8 @@ export interface InitEpicOptions {
   goal?: string | undefined;
   /** One `<title>|<english-slug>` per member task, in run order. */
   members: string[] | undefined;
+  /** `lite` (default) or `full`, for every member. */
+  mode?: string | undefined;
   command?: string | undefined;
   input?: string[] | undefined;
   dryRun?: boolean | undefined;
@@ -25,6 +29,8 @@ export interface InitEpicResult {
   dryRun: boolean;
   epic: { id: string; title: string; goal: string };
   members: { id: string; title: string; checks: string[] }[];
+  /** Advice for the caller to print as `notice:`; never part of the printed result. */
+  advisories: string[];
   /** The first member, now active; absent for a dry run. */
   task?: TaskRecord;
 }
@@ -79,6 +85,23 @@ function checkParams(options: InitEpicOptions) {
   return { title, slug: epicSlug.slug as string, members: parsed.members };
 }
 
+/** The member view the advisories read, taken from a task that is not saved yet. */
+function asMember(task: TaskRecord): EpicMember {
+  return {
+    id: task.id,
+    status: task.status,
+    mode: task.mode,
+    title: task.title,
+    goal: task.goal,
+    acceptanceCriteriaCount: task.acceptanceCriteria.length,
+    requiredChecks: task.validationPlan.flatMap((check) =>
+      check.required && check.command !== undefined
+        ? [{ command: check.command, ...(check.cwd === undefined ? {} : { cwd: check.cwd }), scope: check.scope }]
+        : [],
+    ),
+  };
+}
+
 /**
  * Creates an epic and all its member tasks in one save: IDs take the clock prefix, one second apart so the members run
  * in the order given, the first member becomes active and the rest stay in planning. A dry run only reports the plan.
@@ -96,6 +119,7 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
       await prepareInitTask(root, {
         title: member.title,
         slug: member.slug,
+        ...(options.mode === undefined ? {} : { mode: options.mode as TaskMode }),
         command: options.command,
         input: options.input,
         epicPending: epicId,
@@ -120,7 +144,8 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
       checks: candidate.validationPlan.map(({ id }) => id),
     })),
   };
-  if (options.dryRun === true) return { dryRun: true, ...summary };
+  const advisories = epicInitAdvisories(prepared.map(({ candidate }) => asMember(candidate)));
+  if (options.dryRun === true) return { dryRun: true, ...summary, advisories };
   const [first, ...rest] = prepared as [PreparedInitTask, ...PreparedInitTask[]];
   const task = await saveWorkflow(root, {
     epic,
@@ -128,5 +153,5 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
     epicMembers: rest.map(({ candidate }) => candidate),
     ...(first.artifacts ? { artifacts: first.artifacts } : {}),
   });
-  return { dryRun: false, ...summary, task };
+  return { dryRun: false, ...summary, advisories, task };
 }
