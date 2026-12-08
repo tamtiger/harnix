@@ -231,7 +231,8 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
     .option("--fix", "Repair safe, unchanged managed files")
     .option("--global", "Allow --fix to reconcile safe global integration drift")
     .option("--allow-warnings", "Exit 0 when only warnings remain; errors and invalid state still fail")
-    .action(async (options: { allowWarnings?: boolean; fix?: boolean; global?: boolean }) => {
+    .option("--score", "Add a deterministic score (overall, categories, top actions) to the report")
+    .action(async (options: { allowWarnings?: boolean; fix?: boolean; global?: boolean; score?: boolean }) => {
       const result = await diagnoseProject({
         ...(programOptions.capabilityLookup === undefined ? {} : { capabilityLookup: programOptions.capabilityLookup }),
         ...(programOptions.commandLookup === undefined ? {} : { commandLookup: programOptions.commandLookup }),
@@ -239,6 +240,7 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
         ...(programOptions.homeResolver === undefined ? {} : { homeResolver: programOptions.homeResolver }),
         fix: options.fix,
         global: options.global,
+        score: options.score,
         root: await resolveProjectRoot(process.cwd()),
       });
       process.stdout.write(`${JSON.stringify(result)}\n`);

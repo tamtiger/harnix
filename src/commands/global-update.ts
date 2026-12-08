@@ -19,6 +19,8 @@ export interface UpdateGlobalPlatformsOptions {
   readonly commandLookup?: HookCommandLookup | undefined;
   /** Missing owned fragments are preserved by default; callers must opt in to restoration. */
   readonly restoreDeleted?: boolean | undefined;
+  /** Which platform the Claude hook form is written for; defaults to the running one (tests pin it). */
+  readonly hookPlatform?: NodeJS.Platform | undefined;
 }
 
 /** Reconciles selected integrations, or only roots that already carry a valid Harnix sidecar. */
@@ -35,6 +37,6 @@ export async function updateGlobalPlatforms(options: UpdateGlobalPlatformsOption
     commandLookup: options.commandLookup ?? defaultCommandLookup,
     generatorVersion: packageVersion,
     lockAcquirer: acquireHarnixFileLock,
-    plans: configuratorPlans(),
+    plans: configuratorPlans(options.hookPlatform),
   });
 }

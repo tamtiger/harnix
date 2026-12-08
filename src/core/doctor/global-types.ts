@@ -43,6 +43,8 @@ export interface DiagnoseGlobalIntegrationsOptions {
   environment?: Readonly<Record<string, string | undefined>> | undefined;
   /** Verifies the fixed `harnix` hook command without constructing shell input. */
   commandLookup?: GlobalDoctorCommandLookup | undefined;
+  /** Which platform the Claude hook form is checked against; defaults to the running one (tests pin it). */
+  hookPlatform?: NodeJS.Platform | undefined;
   /** Optional external evidence for the exact current Codex hook trust decision. */
   codexTrustLookup?: CodexTrustLookup | undefined;
   /** Optional externally verified version, precedence, or activation evidence. */

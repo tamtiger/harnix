@@ -1,4 +1,4 @@
-import { normalizeObservation } from "src/core/journal/learning.js";
+import { effectiveLearningStatus, normalizeObservation } from "src/core/journal/learning.js";
 import type { LearningState } from "src/core/journal/learning-store.js";
 import { compareCodeUnits } from "src/utils/order.js";
 
@@ -101,12 +101,13 @@ export function findSimilarMatch(
 export function findContradicted(
   states: ReadonlyMap<string, LearningState>,
   statement: string,
+  now: number = Date.now(),
 ): LearningState | undefined {
   const tokens = observationTokens(statement);
   const negated = negates(tokens);
   let found: { state: LearningState; score: number; promoted: boolean } | undefined;
   for (const state of states.values()) {
-    const { status } = state.candidate;
+    const status = effectiveLearningStatus(state.candidate.status, state.entry.recordedAt, now);
     if (status !== "draft" && status !== "candidate" && status !== "promoted") continue;
     const other = observationTokens(state.candidate.statement);
     if (negates(other) === negated) continue;

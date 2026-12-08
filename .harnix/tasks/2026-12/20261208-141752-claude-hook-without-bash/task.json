@@ -4,8 +4,8 @@
   "id": "20261208-141752-claude-hook-without-bash",
   "title": "Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Hook Claude chạy bằng PowerShell trên Windows; doctor --score xác định và manifest có provenance build",
   "nonGoals": [],
   "epicId": "20261208-141750-agentkit-ideas-adoption",
@@ -13,44 +13,65 @@
     {
       "id": "ac-1",
       "text": "Trên win32, nhóm hook UserPromptSubmit `harnix-context` và nhóm PreToolUse `harnix-repo-map-hint` do configurator Claude sinh ra có `shell: \"powershell\"`; trên hệ điều hành khác đầu ra giữ nguyên từng byte so với hiện tại.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-claude-hook-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Việc nhận diện quyền sở hữu nhóm hook nhận cả dạng cũ (không có `shell`) và dạng mới, nên `update --global` nâng bản đã cài tại chỗ mà không để lại hai nhóm và `uninstall --global` gỡ được cả hai dạng; nội dung người dùng tự thêm trong `settings.json` được giữ nguyên.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-claude-hook-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "`harnix doctor --global` không báo lỗi cho cả hai dạng; trên win32 với hook dạng cũ nó đưa ra finding mức info `claude-hook-shell-form` sửa được bằng `doctor --fix --global`; mã mới có trong `DOCTOR_FINDING_CODES` kèm fixture.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-claude-hook-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Tài liệu nền tảng (PRD, AGENTS.md, README) mô tả dạng hook mới và nêu rõ điều chưa xác minh được từ nguồn chính (mốc phiên bản Claude Code tối thiểu của trường `shell`); không test nào chạm `~/.claude` thật.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
     },
     {
       "id": "ac-5",
       "text": "`harnix doctor --score` thêm trường `score` ({ overall, max, categories[], topActions[] tối đa 3 }) tính xác định từ các kiểm tra nhị phân có trọng số của doctor trong sáu hạng mục (hướng dẫn, kiểm chứng, học tập, bảo mật, chi phí token, nền tảng); không có `--score` thì đầu ra doctor không đổi; cùng đầu vào cho cùng điểm.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-doctor-score-2"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Sidecar manifest ghi thêm `sourceCommit` và `artifactSha256` của bản build (tùy chọn, bản cũ đọc như cũ), và `cli-version-skew` dùng chúng để phân biệt cùng phiên bản nhưng khác bản build; không dùng mạng, không ghi đường dẫn tuyệt đối.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-doctor-score-2"
+      ]
     },
     {
       "id": "ac-7",
       "text": "Người dùng đã chấp nhận rõ ràng thay đổi hợp đồng manifest (ghi trong decision), PRD, workflow và IMPLEMENTATION_PLAN mô tả điểm và các trường mới, migration test đọc manifest cũ, và `pnpm test:gates` xanh.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
     }
   ],
   "validationPlan": [
@@ -84,6 +105,7 @@
     {
       "id": "chk-claude-hook",
       "description": "Test hook Claude toàn cục: hình dạng, nhận diện sở hữu, doctor",
+      "command": "pnpm vitest run test/platform/claude-global.test.ts test/platform/claude-hook-shell.test.ts test/unit/core/doctor/claude-hook-shell-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts",
       "scope": "focused",
       "required": true,
       "criterionIds": [
@@ -98,12 +120,12 @@
         "test/platform/**",
         "test/unit/core/doctor/**",
         "test/workflow/**"
-      ],
-      "command": "pnpm vitest run test/platform/claude-global.test.ts test/unit/core/doctor/claude-hook-shell-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts"
+      ]
     },
     {
       "id": "chk-doctor-score",
       "description": "Test điểm doctor xác định, manifest có provenance và đọc bản cũ",
+      "command": "pnpm vitest run test/unit/core/doctor test/unit/core/versions test/unit/core/managed test/unit/core/global/manifest.test.ts test/migration",
       "scope": "focused",
       "required": true,
       "criterionIds": [
@@ -117,8 +139,7 @@
         "test/migration/**",
         "test/unit/core/doctor/**",
         "test/unit/core/global/**"
-      ],
-      "command": "pnpm vitest run test/unit/core/doctor test/unit/core/global/manifest.test.ts test/migration"
+      ]
     },
     {
       "id": "chk-gates",
@@ -137,7 +158,85 @@
       "command": "pnpm test:gates"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-claude-hook-1",
+      "checkId": "chk-claude-hook",
+      "recordedAt": "2026-12-08T16:45:47.387+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/platform/claude-global.test.ts test/platform/claude-hook-shell.test.ts test/unit/core/doctor/claude-hook-shell-finding.test.ts test/workflow/doctor-finding-fixtures-project.tes... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "761b9d242bfa6391b6de664c3877846a3575b7bb840e02567f047eccc2db818c",
+      "durationMs": 5328
+    },
+    {
+      "id": "ev-chk-doctor-score-1",
+      "checkId": "chk-doctor-score",
+      "recordedAt": "2026-12-08T16:45:57.467+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/doctor test/unit/core/versions test/unit/core/managed test/unit/core/global/manifest.test.ts test/migration — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c2609f3675828ff8f947cdbc593ecfeae81690bf7dac6545e81f3db923231673",
+      "durationMs": 9711
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-08T16:46:09.862+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f635260ae92e4e7695a20c7e0ae6cf0db1cd28f433e3f8938cbe3b3ce8cc8dad",
+      "durationMs": 11982
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T16:48:31.052+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "346dce39c67bd17b70f3c6937a5972ca931c662fefa5c7866e489d77cbf877d1",
+      "durationMs": 140480
+    },
+    {
+      "id": "ev-chk-doctor-score-2",
+      "checkId": "chk-doctor-score",
+      "recordedAt": "2026-12-08T16:54:12.540+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/doctor test/unit/core/versions test/unit/core/managed test/unit/core/global/manifest.test.ts test/migration — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b7fd49601f80ba181544dfd261cf08f7f4dd104c1a578955b1b7323e04ce2ee9",
+      "durationMs": 9254
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-08T16:54:24.851+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f82d88310dfe1eafcd1a59392eb71daaa9574af52c510b92e91ffad9ed6a8117",
+      "durationMs": 11881
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T16:56:43.679+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6bbcf4343fe6501ea5a9b3c16904ff9b420f22a6c2342ca58c509d18bb789d06",
+      "durationMs": 138168
+    }
+  ],
   "relevantPaths": [
     "AGENTS.md",
     "CHANGELOG.md",
@@ -158,7 +257,7 @@
     "docs/HARNIX_PRD.md"
   ],
   "createdAt": "2026-12-08T14:17:52.705+07:00",
-  "updatedAt": "2026-12-08T14:25:33.547+07:00",
+  "updatedAt": "2026-12-08T16:56:53.229+07:00",
   "decisions": [
     {
       "id": "d-hook-form",
@@ -184,6 +283,11 @@
       "id": "d-release",
       "text": "Đây là member cuối theo thứ tự chạy: đóng epic bằng `pnpm version:sync 2.43.0 --fold-dev` và hợp nhất mọi mục changelog 2.43.0-dev.N; sau đó chạy harnix-review một lần trên toàn bộ diff của epic. Nếu member này bị hủy, đặt lại thứ tự bằng `--epic-order` để member cuối còn lại đóng epic.",
       "rationale": "Chính sách phiên bản và review của epic trong AGENTS.md."
+    },
+    {
+      "id": "dec-user-accepts-manifest",
+      "text": "Người dùng chấp nhận rõ ràng thay đổi hợp đồng manifest: thêm sourceCommit và artifactSha256 tùy chọn vào .harnix/.template-hashes.json (xác nhận 2026-12-08).",
+      "rationale": "Để cli-version-skew phân biệt cùng phiên bản nhưng khác bản build; manifest cũ đọc như cũ."
     }
   ],
   "residualRisks": [
@@ -211,6 +315,17 @@
       "id": "r-score-gaming",
       "text": "Điểm tổng có thể bị hiểu như mục tiêu; chỉ hiển thị khi có `--score` và luôn kèm 3 việc nên làm, không dùng làm cổng chặn.",
       "severity": "low"
+    },
+    {
+      "id": "risk-contradiction-heuristic",
+      "text": "findContradicted so sánh phân cực theo cả túi từ: ghi chú chỉ thiếu một mệnh đề phủ định của luật có thể bị đếm là trái nghĩa; chỉ tăng bộ đếm và finding info, không xoá hay promote gì.",
+      "severity": "low"
+    },
+    {
+      "id": "risk-shell-min-version",
+      "text": "Mốc phiên bản Claude Code tối thiểu hỗ trợ trường hook shell chưa xác minh được từ nguồn chính; bản cũ có thể bỏ qua hoặc từ chối trường này.",
+      "severity": "low"
     }
-  ]
+  ],
+  "completedAt": "2026-12-08T16:56:53.229+07:00"
 }

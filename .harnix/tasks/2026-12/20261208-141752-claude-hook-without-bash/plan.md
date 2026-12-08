@@ -3,10 +3,10 @@
 ## Execution Slices
 
 ### Slice 1: Implementation & Verification
-- [ ] [check-suite] Toàn bộ test của dự án phải xanh (Lệnh: `pnpm run test`)
-- [ ] [chk-claude-hook] Test hook Claude toàn cục: hình dạng, nhận diện sở hữu, doctor (Lệnh: `pnpm vitest run test/platform/claude-global.test.ts test/unit/core/doctor/claude-hook-shell-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts`)
-- [ ] [chk-doctor-score] Test điểm doctor xác định, manifest có provenance và đọc bản cũ (Lệnh: `pnpm vitest run test/unit/core/doctor test/unit/core/global/manifest.test.ts test/migration`)
-- [ ] [chk-gates] Các test hợp đồng nhanh: tài liệu, hợp đồng đóng băng, kiến trúc (Lệnh: `pnpm test:gates`)
+- [x] [check-suite] Toàn bộ test của dự án phải xanh (Lệnh: `pnpm run test`)
+- [x] [chk-claude-hook] Test hook Claude toàn cục: hình dạng, nhận diện sở hữu, doctor (Lệnh: `pnpm vitest run test/platform/claude-global.test.ts test/unit/core/doctor/claude-hook-shell-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts`)
+- [x] [chk-doctor-score] Test điểm doctor xác định, manifest có provenance và đọc bản cũ (Lệnh: `pnpm vitest run test/unit/core/doctor test/unit/core/global/manifest.test.ts test/migration`)
+- [x] [chk-gates] Các test hợp đồng nhanh: tài liệu, hợp đồng đóng băng, kiến trúc (Lệnh: `pnpm test:gates`)
 
 ## Guardrails & Invariants
 - Duy trì tính tương thích ngược 100% (Backward Compatibility).

@@ -83,7 +83,7 @@ describe("CLI command contract", () => {
       "--refresh",
     ]);
     expect(repoMap?.options.find((option) => option.long === "--refresh")?.hidden).toBe(false);
-    expect(doctor?.options.map((option) => option.long)).toEqual(["--fix", "--global", "--allow-warnings"]);
+    expect(doctor?.options.map((option) => option.long)).toEqual(["--fix", "--global", "--allow-warnings", "--score"]);
     expect(status?.options.map((option) => option.long)).toEqual([
       "--explain",
       "--summary",

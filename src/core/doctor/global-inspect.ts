@@ -1,7 +1,10 @@
-import { readFile } from "node:fs/promises";
-
+import {
+  CLAUDE_HOOK_SHELL_FORM_MESSAGE,
+  claudeHookShellFormLabels,
+} from "src/core/doctor/claude-hook-shell-finding.js";
 import { finding, sortFindings, type DoctorFinding } from "src/core/doctor/findings.js";
 import { inspectLinkedEntries } from "src/core/doctor/global-linked.js";
+import { inspectShadowingFiles } from "src/core/doctor/global-shadowing.js";
 import type { GlobalDoctorPlatform } from "src/core/doctor/global-types.js";
 import {
   readGlobalManagedManifest,
@@ -14,8 +17,7 @@ import {
   type GlobalManagedWarning,
 } from "src/core/global/managed-files.js";
 import type { GlobalTarget } from "src/core/global/targets.js";
-import { getPlatform } from "src/core/platform/registry.js";
-import { selectedUserRoot, type SelectedUserPlatformRoots, type UserPathRoot } from "src/core/platform/user-paths.js";
+import type { SelectedUserPlatformRoots, UserPathRoot } from "src/core/platform/user-paths.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
 /** A registered target together with what the configurators say it should contain. */
@@ -89,69 +91,6 @@ export async function inspectPlatform(
   return { platform, state: drifted ? "drifted" : "healthy", findings: sortFindings(findings) };
 }
 
-/** A non-empty shadowing file (for example Codex AGENTS.override.md) takes precedence over the Harnix block. */
-async function inspectShadowingFiles(
-  platform: GlobalDoctorPlatform,
-  roots: SelectedUserPlatformRoots,
-): Promise<DoctorFinding[]> {
-  const record = getPlatform(platform);
-  const findings: DoctorFinding[] = [];
-  for (const shadow of record.shadowingFiles) {
-    const root = selectedUserRoot(roots, platform, shadow.rootKey);
-    if (root === undefined) continue;
-    findings.push(...(await inspectShadowingFile(root, shadow, record.label, record.instructionFile ?? "")));
-  }
-  return findings;
-}
-
-async function inspectShadowingFile(
-  root: UserPathRoot,
-  shadow: { path: string; code: string; subject: string },
-  label: string,
-  instructionFile: string,
-): Promise<DoctorFinding[]> {
-  const display = root.display(shadow.path);
-  let path: string;
-  try {
-    path = await resolveSafeGlobalPath(root, shadow.path);
-  } catch {
-    return [
-      finding(
-        `${shadow.code}-invalid`,
-        "error",
-        display,
-        `The ${label} ${shadow.subject} path cannot be inspected safely.`,
-        false,
-      ),
-    ];
-  }
-  try {
-    const content = await readFile(path, "utf8");
-    return content.trim().length === 0
-      ? []
-      : [
-          finding(
-            `${shadow.code}-shadowed`,
-            "warning",
-            display,
-            `A non-empty ${label} ${shadow.path} takes precedence over the Harnix global ${instructionFile} block.`,
-            false,
-          ),
-        ];
-  } catch (error: unknown) {
-    if (isMissingPathError(error)) return [];
-    return [
-      finding(
-        `${shadow.code}-invalid`,
-        "error",
-        display,
-        `The ${label} ${shadow.subject} cannot be inspected safely.`,
-        false,
-      ),
-    ];
-  }
-}
-
 async function inspectTarget(target: DoctorTarget, generatorVersion: string): Promise<TargetInspection> {
   let manifestPath: string;
   try {
@@ -198,10 +137,24 @@ async function inspectTarget(target: DoctorTarget, generatorVersion: string): Pr
       root: target.root,
       ...(target.memberMatchers === undefined ? {} : { memberMatchers: target.memberMatchers }),
     });
+    const shellForm = await claudeHookShellFormLabels(target, reconciliation.updated);
+    const current = {
+      ...reconciliation,
+      updated: reconciliation.updated.filter((label) => !shellForm.includes(label)),
+    };
     return {
       state: manifest === undefined ? "missing" : "valid",
       findings: [
-        ...findingsFromReconciliation(target, manifest, reconciliation),
+        ...shellForm.map((label) =>
+          finding(
+            "claude-hook-shell-form",
+            "info",
+            displayLabel(target.root, label),
+            CLAUDE_HOOK_SHELL_FORM_MESSAGE,
+            true,
+          ),
+        ),
+        ...findingsFromReconciliation(target, manifest, current),
         ...(await inspectLinkedEntries(target, manifest)),
       ],
     };

@@ -224,4 +224,34 @@ describe("contradiction signals", () => {
     await writeJournalFile(legacy, "2026-09-29.jsonl", [buildLearningEntry({ id: "obs-old" })]);
     expect((await readLearningStates(legacy)).get("obs-old")?.candidate.corroborations).toBeUndefined();
   });
+
+  it("counts two contradicting notes of one task once, without failing the capture", async () => {
+    const root = await temporaryRepository();
+    await writeJournalFile(root, "2026-09-29.jsonl", [
+      buildLearningEntry({ id: "obs-rule", statement: rule, status: "promoted" }),
+    ]);
+    const twice = buildTaskV3({
+      id: "20260929-090000-a",
+      decisions: [
+        { id: "d1", text: opposite, rationale: "Because." },
+        { id: "d2", text: `${opposite} nữa nhé`, rationale: "Because." },
+      ],
+      evidence: [buildEvidence({ id: "ev-a" })],
+    });
+
+    await captureLearningAtFinish(root, join(root, "2026-09-29.jsonl"), "tam", twice, at(10));
+
+    expect((await readLearningStates(root)).get("obs-rule")?.candidate.contradictions).toBe(1);
+  });
+
+  it("does not revive a lapsed draft through a contradicting note", async () => {
+    const root = await temporaryRepository();
+    await writeJournalFile(root, "2026-09-29.jsonl", [
+      buildLearningEntry({ id: "obs-old", statement: rule, status: "draft" }, { recordedAt: at(0) }),
+    ]);
+    const states = await readLearningStates(root);
+
+    expect(findContradicted(states, opposite, Date.parse(at(0)) + 60 * 86_400_000)).toBeUndefined();
+    expect(findContradicted(states, opposite, Date.parse(at(0)) + 86_400_000)?.candidate.id).toBe("obs-old");
+  });
 });

@@ -1,3 +1,5 @@
+import type { BuildInfo } from "src/core/versions/build-info.js";
+
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/u;
 
 export interface VersionSkew {
@@ -5,6 +7,8 @@ export interface VersionSkew {
   recorded: string;
   /** The version of the CLI that is running. */
   running: string;
+  /** Same version, but the manifest was written by a different build (commit or bundle hash differ). */
+  sameVersionOtherBuild?: true;
 }
 
 function comparePrerelease(left: string | undefined, right: string | undefined): number {
@@ -42,18 +46,33 @@ export function compareVersions(left: string, right: string): number {
 
 /** Skew exists when the project was written by a newer Harnix than the one running; local, no network, never blocking. */
 export function detectVersionSkew(
-  manifest: { entries: readonly { generatorVersion: string }[] },
+  manifest: { entries: readonly { generatorVersion: string }[] } & BuildInfo,
   running: string,
+  build?: BuildInfo,
 ): VersionSkew | undefined {
   let recorded: string | undefined;
   for (const { generatorVersion } of manifest.entries) {
     if (!SEMVER.test(generatorVersion)) continue;
     if (recorded === undefined || compareVersions(generatorVersion, recorded) > 0) recorded = generatorVersion;
   }
-  return recorded !== undefined && SEMVER.test(running) && compareVersions(recorded, running) > 0
-    ? { recorded, running }
-    : undefined;
+  if (recorded === undefined || !SEMVER.test(running)) return undefined;
+  const order = compareVersions(recorded, running);
+  if (order > 0) return { recorded, running };
+  return order === 0 && buildDiffers(manifest, build) ? { recorded, running, sameVersionOtherBuild: true } : undefined;
 }
 
-export const skewMessage = ({ recorded, running }: VersionSkew): string =>
-  `harnix ${running} on PATH is older than the ${recorded} this project was written with, so newer gates may be missing: rebuild and reinstall the repository's harnix (only if the user allows).`;
+/** Both sides must name a build for the same field before a difference counts; a missing field proves nothing. */
+function buildDiffers(recorded: BuildInfo, running: BuildInfo | undefined): boolean {
+  if (running === undefined) return false;
+  const commits = recorded.sourceCommit !== undefined && running.sourceCommit !== undefined;
+  const hashes = recorded.artifactSha256 !== undefined && running.artifactSha256 !== undefined;
+  return (
+    (commits && recorded.sourceCommit !== running.sourceCommit) ||
+    (hashes && recorded.artifactSha256 !== running.artifactSha256)
+  );
+}
+
+export const skewMessage = ({ recorded, running, sameVersionOtherBuild }: VersionSkew): string =>
+  sameVersionOtherBuild === true
+    ? `harnix ${running} on PATH has the same version as this project was written with (${recorded}) but is a different build, so gates may differ: rebuild and reinstall the repository's harnix if that is not intended (only if the user allows).`
+    : `harnix ${running} on PATH is older than the ${recorded} this project was written with, so newer gates may be missing: rebuild and reinstall the repository's harnix (only if the user allows).`;

@@ -189,6 +189,8 @@ interface ManagedManifestV1 {
   generator: "harnix";
   schemaVersion: 1;
   entries: ManagedEntryV1[]; // sorted by path
+  sourceCommit?: string;     // optional (2.43.0): 7-40 hex of the build that wrote it
+  artifactSha256?: string;   // optional (2.43.0): 64 hex SHA-256 of that build's bundle
 }
 ```
 

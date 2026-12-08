@@ -62,7 +62,7 @@ export async function captureLearningAtFinish(
     .slice(0, MAX_EVIDENCE_PER_TASK);
   let created = 0;
   for (const statement of observations) {
-    const contradicted = findContradicted(states, statement);
+    const contradicted = findContradicted(states, statement, Date.parse(now));
     if (contradicted !== undefined) {
       const noted = await recordContradiction(journalRoot, journalPath, developer, task.id, contradicted, now);
       if (noted !== undefined) states.set(contradicted.candidate.id, noted);
@@ -131,8 +131,6 @@ async function recordContradiction(
   state: LearningState,
   now: string,
 ): Promise<LearningState | undefined> {
-  // The newest entry of this candidate is already this task's count: a retry must not add a second one.
-  if (state.entry.taskId === taskId && state.entry.id.endsWith("-contradiction")) return undefined;
   const next: LearningCandidate = {
     ...state.candidate,
     contradictions: (state.candidate.contradictions ?? 0) + 1,
@@ -150,8 +148,13 @@ async function recordContradiction(
     evidenceIds: next.evidenceIds,
     learning: next,
   };
-  const result = await appendJournalIdempotent(journalRoot, journalPath, entry);
-  return result.created ? { entry, candidate: next } : undefined;
+  // The entry id is fixed per task and candidate: a second contradiction, or a retry, conflicts and counts once.
+  try {
+    const result = await appendJournalIdempotent(journalRoot, journalPath, entry);
+    return result.created ? { entry, candidate: next } : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function grade(

@@ -34,6 +34,6 @@ export async function diagnoseGlobalIntegrations(
   return diagnoseGlobal(options, {
     defaultCommandLookup,
     generatorVersion: packageVersion,
-    plans: configuratorPlans(),
+    plans: configuratorPlans(options.hookPlatform),
   });
 }

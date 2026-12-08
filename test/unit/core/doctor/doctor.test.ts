@@ -55,6 +55,23 @@ describe("doctor run", () => {
     expect(calls).toEqual({ project: 0, global: 0 });
   });
 
+  it("adds a score only with the score option and leaves the rest of the report unchanged", async () => {
+    const { root, homeResolver, commandLookup } = await setup();
+    const run = (score: boolean) =>
+      runDoctor({ root, homeResolver, commandLookup, environment: {}, score }, deps({ project: 0, global: 0 }));
+
+    const plain = await run(false);
+    const scored = await run(true);
+    const { score, ...rest } = scored;
+
+    expect(plain).not.toHaveProperty("score");
+    expect(rest).toEqual(plain);
+    expect(score?.max).toBeGreaterThan(0);
+    expect(score?.categories).toHaveLength(6);
+    expect(score?.overall).toBeLessThanOrEqual(score?.max ?? 0);
+    expect((await run(true)).score).toEqual(score);
+  });
+
   it("reports the missing exercise runbook as info that never adds to the warning count or the exit code", async () => {
     const { root, homeResolver, commandLookup } = await setup();
     await writeFile(join(root, "package.json"), JSON.stringify({ scripts: { test: "vitest" } }));

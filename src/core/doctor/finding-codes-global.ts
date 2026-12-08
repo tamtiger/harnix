@@ -1,5 +1,6 @@
 /** Static finding codes of the user-global diagnosis (`doctor --global`). */
 export const GLOBAL_FINDING_CODES = [
+  "claude-hook-shell-form",
   "global-binary-unavailable",
   "global-fragment-malformed",
   "global-integration-active",

@@ -1,4 +1,5 @@
 import { sortFindings, finding, redact } from "src/core/doctor/findings.js";
+import { scoreDoctor, type DoctorScore } from "src/core/doctor/score.js";
 import { restoreFullArtifacts } from "src/core/doctor/restore-artifacts.js";
 import { diagnoseGlobal, type DiagnoseGlobalDeps } from "src/core/doctor/global.js";
 import type {
@@ -23,11 +24,15 @@ export interface DoctorReport {
   project: DoctorProjectSection;
   globalIntegrations: GlobalIntegrationDiagnosis[];
   summary: { errors: number; warnings: number; fixed: number };
+  /** Present only with `--score`; a deterministic score over weighted binary checks of the findings above. */
+  score?: DoctorScore;
 }
 
 export interface DoctorRunOptions extends Omit<DiagnoseGlobalIntegrationsOptions, "platforms" | "roots"> {
   root: string;
   fix?: boolean | undefined;
+  /** Adds a `score` to the report; the rest of the report is unchanged. */
+  score?: boolean | undefined;
   /** Opt-in safe reconciliation of already-owned user-global integrations. */
   global?: boolean | undefined;
   userRoots?: DiagnoseGlobalIntegrationsOptions["roots"];
@@ -37,6 +42,7 @@ export type GlobalFix = (options: {
   commandLookup?: DiagnoseGlobalIntegrationsOptions["commandLookup"];
   environment?: DiagnoseGlobalIntegrationsOptions["environment"];
   homeResolver?: DiagnoseGlobalIntegrationsOptions["homeResolver"];
+  hookPlatform?: DiagnoseGlobalIntegrationsOptions["hookPlatform"];
   restoreDeleted: true;
 }) => Promise<{ platforms: readonly { created: readonly string[]; updated: readonly string[] }[] }>;
 
@@ -55,7 +61,7 @@ export async function runDoctor(options: DoctorRunOptions, deps: DoctorDeps): Pr
   const diagnoseGlobals = () => diagnoseGlobal(globalOptions(options), deps);
   let project = await diagnoseProjectSection(options.root, deps.desiredPaths, deps.generatorVersion);
   let globalIntegrations = await diagnoseGlobals();
-  if (!options.fix) return report(project, globalIntegrations, 0);
+  if (!options.fix) return report(project, globalIntegrations, 0, options.score === true);
 
   let fixed = 0;
   let fixFailures: string[] = [];
@@ -71,6 +77,7 @@ export async function runDoctor(options: DoctorRunOptions, deps: DoctorDeps): Pr
         ...(options.commandLookup === undefined ? {} : { commandLookup: options.commandLookup }),
         ...(options.environment === undefined ? {} : { environment: options.environment }),
         ...(options.homeResolver === undefined ? {} : { homeResolver: options.homeResolver }),
+        ...(options.hookPlatform === undefined ? {} : { hookPlatform: options.hookPlatform }),
         restoreDeleted: true,
       });
       fixed += reconciliation.platforms.reduce(
@@ -91,7 +98,7 @@ export async function runDoctor(options: DoctorRunOptions, deps: DoctorDeps): Pr
   if (globalRollbackPartial.length > 0) {
     globalIntegrations = addPartialRollbackFindings(globalIntegrations, globalRollbackPartial);
   }
-  return report(project, globalIntegrations, fixed);
+  return report(project, globalIntegrations, fixed, options.score === true);
 }
 
 /** `redact` hides the project root; any other absolute path in an error message is hidden too. */
@@ -135,6 +142,7 @@ function globalOptions(options: DoctorRunOptions): DiagnoseGlobalIntegrationsOpt
     ...(options.commandLookup === undefined ? {} : { commandLookup: options.commandLookup }),
     ...(options.environment === undefined ? {} : { environment: options.environment }),
     ...(options.homeResolver === undefined ? {} : { homeResolver: options.homeResolver }),
+    ...(options.hookPlatform === undefined ? {} : { hookPlatform: options.hookPlatform }),
     ...(options.userRoots === undefined ? {} : { roots: options.userRoots }),
   };
 }
@@ -178,6 +186,7 @@ function report(
   project: DoctorProjectSection,
   globalIntegrations: GlobalIntegrationDiagnosis[],
   fixed: number,
+  withScore: boolean,
 ): DoctorReport {
   const all = [...project.findings, ...globalIntegrations.flatMap((integration) => integration.findings)];
   const errors = all.filter((item) => item.severity === "error").length;
@@ -189,5 +198,15 @@ function report(
     project: { ...project, findings: sortFindings(project.findings) },
     globalIntegrations,
     summary: { errors, warnings, fixed },
+    ...(withScore
+      ? {
+          score: scoreDoctor({
+            projectInspected: project.status === "ready",
+            globalInspected: globalIntegrations.some((integration) => integration.status !== "not-installed"),
+            projectFindings: project.findings,
+            globalFindings: globalIntegrations.flatMap((integration) => integration.findings),
+          }),
+        }
+      : {}),
   };
 }

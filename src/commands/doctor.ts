@@ -33,6 +33,6 @@ export async function diagnoseProject(options: DoctorOptions): Promise<DoctorRep
       );
     },
     generatorVersion: packageVersion,
-    plans: configuratorPlans(),
+    plans: configuratorPlans(options.hookPlatform),
   });
 }

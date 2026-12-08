@@ -1,4 +1,5 @@
 import { readFile, rm } from "node:fs/promises";
+import { ARTIFACT_SHA256_PATTERN, readBuildInfo, SOURCE_COMMIT_PATTERN } from "src/core/versions/build-info.js";
 import { decideObsoleteFile, decideWholeFile } from "src/core/managed/decision.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 import type { AtomicFileSystem } from "src/utils/atomic-write.js";
@@ -20,6 +21,9 @@ export interface ManagedManifest {
   generator: "harnix";
   schemaVersion: 1;
   entries: ManagedEntry[];
+  /** Optional: the build that last wrote the manifest; an older manifest has neither field. */
+  sourceCommit?: string;
+  artifactSha256?: string;
 }
 export type OwnershipState = "new" | "unchanged" | "modified" | "deleted" | "obsolete-unchanged" | "obsolete-modified";
 
@@ -48,7 +52,20 @@ export function validateManifest(value: unknown): ManagedManifest {
     previous = path;
     return entry as unknown as ManagedEntry;
   });
-  return { generator: "harnix", schemaVersion: 1, entries };
+  const { sourceCommit, artifactSha256 } = value;
+  if (
+    (sourceCommit !== undefined && !(typeof sourceCommit === "string" && SOURCE_COMMIT_PATTERN.test(sourceCommit))) ||
+    (artifactSha256 !== undefined &&
+      !(typeof artifactSha256 === "string" && ARTIFACT_SHA256_PATTERN.test(artifactSha256)))
+  )
+    throw new ManagedManifestError("Invalid managed manifest build fields.");
+  return {
+    generator: "harnix",
+    schemaVersion: 1,
+    entries,
+    ...(sourceCommit === undefined ? {} : { sourceCommit: sourceCommit }),
+    ...(artifactSha256 === undefined ? {} : { artifactSha256: artifactSha256 }),
+  };
 }
 
 export async function readManifest(path: string): Promise<ManagedManifest> {
@@ -61,7 +78,13 @@ export async function writeManifest(
   manifest: ManagedManifest,
   options: { filesystem?: AtomicFileSystem; randomSuffix?: () => string } = {},
 ): Promise<void> {
-  await atomicWriteFile(path, `${JSON.stringify(validateManifest(manifest), null, 2)}\n`, options);
+  const build = readBuildInfo();
+  // The stamp always describes the writing build, never a mix with an earlier one.
+  const { sourceCommit: oldCommit, artifactSha256: oldHash, ...unstamped } = manifest;
+  void oldCommit;
+  void oldHash;
+  const stamped = validateManifest({ ...unstamped, ...build });
+  await atomicWriteFile(path, `${JSON.stringify(stamped, null, 2)}\n`, options);
 }
 
 export async function ownershipState(

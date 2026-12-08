@@ -31,4 +31,36 @@ describe("version skew", () => {
     expect(detectVersionSkew(manifest("unknown", ""), "1.0.0")).toBeUndefined();
     expect(skewMessage({ recorded: "2.2.0", running: "2.0.4" })).toMatch(/2\.0\.4[\s\S]*2\.2\.0[\s\S]*reinstall/u);
   });
+
+  it("tells two builds of one version apart only when both sides name the same kind of build id", () => {
+    const sha = (character: string) => character.repeat(64);
+    const written = { ...manifest("2.2.0"), sourceCommit: "a".repeat(40), artifactSha256: sha("1") };
+
+    expect(detectVersionSkew(written, "2.2.0", { sourceCommit: "b".repeat(40) })).toEqual({
+      recorded: "2.2.0",
+      running: "2.2.0",
+      sameVersionOtherBuild: true,
+    });
+    expect(detectVersionSkew(written, "2.2.0", { artifactSha256: sha("2") })).toMatchObject({
+      sameVersionOtherBuild: true,
+    });
+    expect(
+      detectVersionSkew(written, "2.2.0", { sourceCommit: "a".repeat(40), artifactSha256: sha("1") }),
+    ).toBeUndefined();
+    expect(detectVersionSkew(written, "2.2.0", {})).toBeUndefined();
+    expect(detectVersionSkew(written, "2.2.0")).toBeUndefined();
+    expect(detectVersionSkew(manifest("2.2.0"), "2.2.0", { sourceCommit: "b".repeat(40) })).toBeUndefined();
+  });
+
+  it("keeps an older running CLI a plain skew and words the same-version case differently", () => {
+    const written = { ...manifest("2.3.0"), sourceCommit: "a".repeat(40) };
+
+    expect(detectVersionSkew(written, "2.2.0", { sourceCommit: "a".repeat(40) })).toEqual({
+      recorded: "2.3.0",
+      running: "2.2.0",
+    });
+    expect(skewMessage({ recorded: "2.2.0", running: "2.2.0", sameVersionOtherBuild: true })).toMatch(
+      /same version[\s\S]*different build/u,
+    );
+  });
 });

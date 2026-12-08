@@ -1,3 +1,4 @@
+import { claudeGlobalContextHookGroupFor } from "src/configurators/claude.js";
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -109,9 +110,7 @@ describe("setupPlatforms user-global lifecycle", () => {
     expect(settings.theme).toBe("dark");
     expect(settings.hooks.UserPromptSubmit).toHaveLength(2);
     expect(settings.hooks.UserPromptSubmit[0]).toEqual({ hooks: [{ type: "command", command: "my-own-hook" }] });
-    expect(settings.hooks.UserPromptSubmit[1]).toEqual({
-      hooks: [{ command: "harnix context --platform claude", timeout: 5, type: "command" }],
-    });
+    expect(settings.hooks.UserPromptSubmit[1]).toEqual(claudeGlobalContextHookGroupFor(process.platform));
     await expect(readFile(join(home, ".claude.json"), "utf8")).resolves.toBe(JSON.stringify({ mcpServers: {} }) + "\n");
   });
 

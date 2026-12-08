@@ -36,31 +36,36 @@ export const CLAUDE_GLOBAL_PRETOOL_SELECTOR: JsonArrayMemberSelector = {
   memberId: "harnix-repo-map-hint",
 };
 
-export const claudeGlobalPretoolHookGroup: JsonValue = {
-  hooks: [
-    {
-      command: CLAUDE_GLOBAL_CONTEXT_COMMAND,
-      timeout: 5,
-      type: "command",
-    },
-  ],
-  matcher: "Grep|Bash|PowerShell|Task|Agent",
-};
+/**
+ * On Windows a hook without `shell` runs in Git Bash (or in PowerShell when Git Bash is missing), so Harnix names
+ * PowerShell there and the hook no longer depends on Git Bash. Every other platform keeps the original handler byte
+ * for byte. The `shell` field is documented at https://code.claude.com/docs/en/hooks; the Claude Code version that
+ * introduced it is not stated there, so the minimum version stays unverified.
+ */
+function claudeHookHandler(platform: NodeJS.Platform): JsonValue {
+  return platform === "win32"
+    ? { command: CLAUDE_GLOBAL_CONTEXT_COMMAND, shell: "powershell", timeout: 5, type: "command" }
+    : { command: CLAUDE_GLOBAL_CONTEXT_COMMAND, timeout: 5, type: "command" };
+}
+
+export function claudeGlobalPretoolHookGroupFor(platform: NodeJS.Platform): JsonValue {
+  return { hooks: [claudeHookHandler(platform)], matcher: "Grep|Bash|PowerShell|Task|Agent" };
+}
+
+export function claudeGlobalContextHookGroupFor(platform: NodeJS.Platform): JsonValue {
+  return { hooks: [claudeHookHandler(platform)] };
+}
+
+/** The handler as written on a non-Windows platform (the original form). */
+export const claudeGlobalPretoolHookGroup: JsonValue = claudeGlobalPretoolHookGroupFor("linux");
 
 export const claudeGlobalMemoryContent = `## Harnix
 
 ${renderHarnixRules()}
 `;
 
-export const claudeGlobalContextHookGroup: JsonValue = {
-  hooks: [
-    {
-      command: CLAUDE_GLOBAL_CONTEXT_COMMAND,
-      timeout: 5,
-      type: "command",
-    },
-  ],
-};
+/** The handler as written on a non-Windows platform (the original form). */
+export const claudeGlobalContextHookGroup: JsonValue = claudeGlobalContextHookGroupFor("linux");
 
 /**
  * Root-relative plan for the single `~/.claude` root. Harnix owns only the
@@ -68,7 +73,7 @@ export const claudeGlobalContextHookGroup: JsonValue = {
  * sign-in session, MCP servers, and project state Claude Code keeps for itself
  * are never part of this plan.
  */
-export function claudeGlobalDesiredFiles(): DesiredGlobalManagedFile[] {
+export function claudeGlobalDesiredFiles(platform: NodeJS.Platform = process.platform): DesiredGlobalManagedFile[] {
   return [
     ...globalSkillDesiredFiles("claude-skill"),
     {
@@ -80,7 +85,7 @@ export function claudeGlobalDesiredFiles(): DesiredGlobalManagedFile[] {
     },
     {
       kind: "json-member",
-      member: claudeGlobalContextHookGroup,
+      member: claudeGlobalContextHookGroupFor(platform),
       memberMatcher: matchesClaudeGlobalContextHookGroup,
       path: "settings.json",
       preserveIfUnmatched: true,
@@ -89,7 +94,7 @@ export function claudeGlobalDesiredFiles(): DesiredGlobalManagedFile[] {
     },
     {
       kind: "json-member",
-      member: claudeGlobalPretoolHookGroup,
+      member: claudeGlobalPretoolHookGroupFor(platform),
       memberMatcher: matchesClaudeGlobalPretoolHookGroup,
       path: "settings.json",
       preserveIfUnmatched: true,

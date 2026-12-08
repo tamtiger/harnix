@@ -32,6 +32,8 @@ export interface SetupPlatformsOptions {
   readonly homeResolver?: HomeResolver | undefined;
   readonly environment?: Readonly<Record<string, string | undefined>> | undefined;
   readonly commandLookup?: HookCommandLookup | undefined;
+  /** Which platform the Claude hook form is written for; defaults to the running one (tests pin it). */
+  readonly hookPlatform?: NodeJS.Platform | undefined;
   /** Internal lifecycle option used by `update --global` to prune unchanged retired fragments. */
   readonly removeObsolete?: boolean | undefined;
   /** Defaults to true for setup; global update opts out unless `--restore` is explicit. */
@@ -41,12 +43,12 @@ export interface SetupPlatformsOptions {
 }
 
 /** The desired files and hook matchers each registered target installs, supplied by the configurators. */
-export function configuratorPlans(): GlobalPlanProvider {
+export function configuratorPlans(platform: NodeJS.Platform = process.platform): GlobalPlanProvider {
   const codex = createCodexGlobalSurfacePlan();
   const desired = {
     kiro: kiroGlobalDesiredFiles(),
     "antigravity-plugin": antigravityGlobalPluginDesiredFiles(),
-    claude: claudeGlobalDesiredFiles(),
+    claude: claudeGlobalDesiredFiles(platform),
     "codex-config": codex.config,
     "codex-skills": codex.skills,
     opencode: opencodeGlobalDesiredFiles(),
@@ -80,6 +82,6 @@ export async function setupPlatforms(options: SetupPlatformsOptions): Promise<Se
     commandLookup: options.commandLookup ?? defaultCommandLookup,
     generatorVersion: packageVersion,
     lockAcquirer: options.lockAcquirer ?? acquireHarnixFileLock,
-    plans: configuratorPlans(),
+    plans: configuratorPlans(options.hookPlatform),
   });
 }

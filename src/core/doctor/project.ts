@@ -16,6 +16,7 @@ import { inspectTrackedRuntimeFiles, type GitReader } from "src/core/doctor/proj
 import { inspectStorageLayout } from "src/core/doctor/layout-finding.js";
 import { inspectTaskRecords } from "src/core/doctor/project-tasks.js";
 import { ownershipState, readManifest, type ManagedManifest } from "src/core/managed/project-files.js";
+import { readBuildInfo } from "src/core/versions/build-info.js";
 import { detectVersionSkew, skewMessage } from "src/core/versions/skew.js";
 import { diagnoseRepoMap } from "src/core/repo-map/service.js";
 import { resolveSafeHarnixPath, resolveSafeProjectPath } from "src/utils/paths.js";
@@ -82,9 +83,11 @@ export async function diagnoseProjectSection(
     };
   }
 
-  const skew = runningVersion === undefined ? undefined : detectVersionSkew(manifest, runningVersion);
-  if (skew !== undefined)
-    findings.push(finding("cli-version-skew", "warning", ".harnix/.template-hashes.json", skewMessage(skew), false));
+  const skew = runningVersion === undefined ? undefined : detectVersionSkew(manifest, runningVersion, readBuildInfo());
+  if (skew !== undefined) {
+    const severity = skew.sameVersionOtherBuild === true ? "info" : "warning";
+    findings.push(finding("cli-version-skew", severity, ".harnix/.template-hashes.json", skewMessage(skew), false));
+  }
   const desired = new Set(desiredPaths(config));
   inspectProfiles(config, findings);
   await inspectConfigDrift(root, config, findings);

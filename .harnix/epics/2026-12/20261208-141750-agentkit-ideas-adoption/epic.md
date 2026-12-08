@@ -6,7 +6,7 @@
 
 ## Next task
 
-- `20261208-141752-claude-hook-without-bash` — Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (5 tasks)
 
@@ -16,7 +16,7 @@
 | 2 | `20261208-141753-transition-advisories-pack` | Advisory chuyển trạng thái: cỡ diff, lý do bỏ qua và từ mơ hồ | `full` | `completed` |
 | 3 | `20261208-141751-reasoning-quality-skill-pack` | Gói chất lượng review, debug và lập kế hoạch trong skill | `full` | `completed` |
 | 4 | `20261208-141754-learning-quality-signals` | Learning: tín hiệu chất lượng và gợi ý từ lịch sử git | `full` | `completed` |
-| 5 | `20261208-141752-claude-hook-without-bash` | Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance | `full` | `planning` |
+| 5 | `20261208-141752-claude-hook-without-bash` | Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance | `full` | `completed` |
 
 ## Task Overview & Scope
 
@@ -46,7 +46,7 @@
 
 ### 5. `20261208-141752-claude-hook-without-bash` — Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Hook Claude chạy bằng PowerShell trên Windows; doctor --score xác định và manifest có provenance build
 - **Tiêu chí nghiệm thu:** 7 tiêu chí
 
