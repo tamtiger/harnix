@@ -5,10 +5,12 @@ import { collectEpicMembers } from "src/core/epics/members.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 
+import { diffSizeAdvisories } from "./diff-size-advisory.js";
 import { epicMergeAdvisories } from "./epic-merge-advisory.js";
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
+import { vagueCriteriaAdvisories } from "./vague-criteria-advisory.js";
 import { brownfieldSkillHints, finishingSkillHints, implementingSkillHints, readySkillHints } from "./skill-hints.js";
 
 /** The task's `relevantPaths` that already exist under the repository (a path inside it, never outside). */
@@ -37,8 +39,8 @@ async function epicMergeTransitionAdvisories(root: string, task: TaskRecord): Pr
 }
 
 /**
- * The advisories a transition target carries: ready/ready (early edits, stale draft), in_progress/implementing (early
- * edits) and verifying/finishing (a code-only or partial run without a risk). A dry run lists them in `advisories`; a
+ * The advisories a transition target carries: ready/ready (early edits, stale draft, vague criteria), in_progress/implementing
+ * (early edits) and verifying/finishing (an oversized diff, a code-only or partial run without a risk). A dry run lists them in `advisories`; a
  * real transition prints them as `notice:` lines on stderr. They never change `valid`, the exit code or the task.
  */
 export async function transitionAdvisories(
@@ -54,6 +56,7 @@ export async function transitionAdvisories(
       ...(await earlyEditAdvisories(root, task, git)),
       ...(await staleDraftAdvisories(root, task, now, git)),
       ...(await epicMergeTransitionAdvisories(root, task)),
+      ...vagueCriteriaAdvisories(task),
       ...readySkillHints(task),
     ];
   }
@@ -64,6 +67,6 @@ export async function transitionAdvisories(
       ...brownfieldSkillHints(await existingRelevantPaths(root, task)),
     ];
   if (status === "verifying" && checkpoint === "finishing")
-    return [...evidenceModeAdvisories(task), ...finishingSkillHints(task)];
+    return [...(await diffSizeAdvisories(root, git)), ...evidenceModeAdvisories(task), ...finishingSkillHints(task)];
   return [];
 }

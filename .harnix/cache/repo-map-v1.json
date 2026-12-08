@@ -1,7 +1,7 @@
 {
   "extractorVersion": 2,
   "generator": "harnix",
-  "inventoryFingerprint": "2d2c624c125a269240aac93294ea8e2cf06008bd617ccaa2542d980ce8524eaf",
+  "inventoryFingerprint": "b373d7bb3baba18d5258e67cfaa4c6f76e938f9686d21e4f0d0034091e14ba87",
   "records": [
     {
       "byteLength": 351,
@@ -77,8 +77,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 65009,
-      "contentHash": "beb505bb7b3c00ae3c021355aab04a26df2c1aa671fe431d2a2dacfe79632427",
+      "byteLength": 65378,
+      "contentHash": "78fbca0134d66d07ac93b97ced60f6a1e0dbc172c91f5a2a0725948c89d1520e",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -121,15 +121,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 118040,
-      "contentHash": "a5d03ca0a304a2796a267d5d074775ba800de624e3f299000cf7842be4867c3b",
+      "byteLength": 118231,
+      "contentHash": "588fec3146e70d99e8083ecf81e0aa9f656e713ae43b6f73dca84df1761615b0",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.40.1] - 2026-11-30",
         "[2.41.0] - 2026-11-30",
         "[2.41.1] - 2026-11-30",
         "[2.41.2] - 2026-11-30",
@@ -140,7 +139,8 @@
         "[2.41.7] - 2026-12-06",
         "[2.41.8] - 2026-12-07",
         "[2.41.9] - 2026-12-07",
-        "[2.42.0] - 2026-12-08"
+        "[2.42.0] - 2026-12-08",
+        "[2.43.0-dev.1] - 2026-12-08"
       ],
       "identifiers": [
         "b",
@@ -193,8 +193,8 @@
       "path": "NOTICE"
     },
     {
-      "byteLength": 57155,
-      "contentHash": "cebeb6565afae281c1b37ddae0d7f4b58ff41e052df27d4be5194481c944feac",
+      "byteLength": 57161,
+      "contentHash": "df992c5cc6a558fba89271efbc44f4ed386ad8670e208ab5d55d12c15995cf50",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -321,8 +321,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 119190,
-      "contentHash": "4a51eba7fc5a0ed7dfe80aa28de72bc7873fd18deebe4736198dbbfc725bebd4",
+      "byteLength": 119332,
+      "contentHash": "23cf03329843e330a8dbb69f42bfb2f0f6bd1506d4e5536c80681386d72bd884",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -367,8 +367,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 94931,
-      "contentHash": "06094e03ae6c4900056632a3869fc0aced131f0ed42c4d2b031ceac043014151",
+      "byteLength": 95729,
+      "contentHash": "177716dc35eaf74440a92a91211373082a2ebbd300ba34561292254b76decc6e",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -949,8 +949,8 @@
       ]
     },
     {
-      "byteLength": 3384,
-      "contentHash": "fbbbc1c9a9d259ce78992ad40d2f38472de27c84cf3b107b60fbcd8f8c0c2811",
+      "byteLength": 3390,
+      "contentHash": "a202fb9304c0f52f378984bab8f88e58066af26943dea57912410927b6bb1547",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -1465,8 +1465,8 @@
       ]
     },
     {
-      "byteLength": 5216,
-      "contentHash": "191e38bb1ec122d22dda490f400ded674ea40a6a0c37f93cae05ff2a1155d661",
+      "byteLength": 5232,
+      "contentHash": "685eae0886963f8076eb0cc4052bd29c7636beadbb5b8eb39cefb1401d08a5d9",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -2917,6 +2917,7 @@
       "path": "scripts/exercise-scaffold-docs.mjs",
       "language": "javascript",
       "references": [
+        "Lite",
         "action",
         "argv",
         "assertBuilt",
@@ -3476,13 +3477,13 @@
       "references": [
         "AGENTS",
         "Array",
+        "Lite",
         "agent",
         "are",
         "argv",
         "block",
         "budgetUsage",
         "claude",
-        "clock",
         "common",
         "confidence",
         "createIsolatedUserEnvironment",
@@ -7481,8 +7482,8 @@
       ]
     },
     {
-      "byteLength": 12221,
-      "contentHash": "5d02247b6aa070395b01905086736e9dddce35b5fd67c49432ed41f8841ab443",
+      "byteLength": 12353,
+      "contentHash": "486bc89f1525d448178c3716485a2fcf76ea8636c4ac0171f31a4647502bc821",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -7682,8 +7683,8 @@
       ]
     },
     {
-      "byteLength": 6277,
-      "contentHash": "aeba8072a3d817b851eee707d4c27f05f071bc1b2502e0600b731278a0df7e41",
+      "byteLength": 6324,
+      "contentHash": "b4c45eca10db9da7a7e443b7c5b886393b06d609744230548abe4f83303ae6b0",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -7751,8 +7752,8 @@
       ]
     },
     {
-      "byteLength": 13263,
-      "contentHash": "95e6d49eb3debcb12009751c5880defae266c92fe4df5ff39b185d370245e818",
+      "byteLength": 13283,
+      "contentHash": "855b369eabb8c5e52cc2543e53e98303b4a96be4270f707f308ffda12a20466c",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -8021,8 +8022,8 @@
       ]
     },
     {
-      "byteLength": 6043,
-      "contentHash": "4858df255863d6074d83e26556f243351bd1908b2be448f2492c54171e32dc8f",
+      "byteLength": 6287,
+      "contentHash": "0d574f9021153416327796b4837ceecb9f63c9df39cf56a6d57aff6cc4b35980",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -8098,6 +8099,7 @@
         "scaffoldDocsWorkflow",
         "setBaselineWorkflow",
         "setEpicOrderWorkflow",
+        "setModeWorkflow",
         "shape",
         "slug",
         "spec",
@@ -10936,8 +10938,8 @@
       ]
     },
     {
-      "byteLength": 3307,
-      "contentHash": "76ed24832773bea99362bd86e958744121539c2b113ff4cbd87c6bcdbc156d44",
+      "byteLength": 3524,
+      "contentHash": "28502060575312223ac73294a373557546b0580191d20d794b36735d72ba0adb",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -10981,6 +10983,7 @@
         "cancelled",
         "cannot",
         "completed",
+        "could",
         "count",
         "earlier",
         "epicIds",
@@ -10991,6 +10994,7 @@
         "loadTask",
         "location",
         "mapWithLimit",
+        "merged",
         "mode",
         "month",
         "monthBucket",
@@ -10999,6 +11003,7 @@
         "scan",
         "skipped",
         "starts",
+        "suite",
         "taskFilePath",
         "title"
       ]
@@ -19135,6 +19140,7 @@
       "path": "src/core/tasks/task-store.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "archived",
         "artifact",
         "assertTaskWritable",
@@ -19169,7 +19175,6 @@
         "resolveSafeProjectPath",
         "resolveTaskDirectory",
         "review",
-        "risk",
         "saveContextManifest",
         "saveContextSelectionSnapshot",
         "selection",
@@ -20164,8 +20169,8 @@
       ]
     },
     {
-      "byteLength": 3171,
-      "contentHash": "198e8da5e3a370ab4cf8e85783c78c985233c20deb1da1b87301f621778b21e0",
+      "byteLength": 3207,
+      "contentHash": "2f0af346d4694058a3bd7be18a5db0e49cc090480d627921d57c357d49d8671b",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -21568,6 +21573,47 @@
       ]
     },
     {
+      "byteLength": 1021,
+      "contentHash": "c3021b330659f6209801c70bade63484446c235f915a203d491f8da6be6aa7f1",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "active",
+        "advisories",
+        "epicInitAdvisories"
+      ],
+      "importTargets": [
+        "./epic-merge-advisory.js",
+        "src/core/epics/members.js",
+        "type"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/workflow/epic-init-advisory.ts",
+      "language": "typescript",
+      "references": [
+        "EPIC_MERGE_MIN_MEMBERS",
+        "EpicMember",
+        "Lite",
+        "advice",
+        "advisory",
+        "all",
+        "are",
+        "cancelled",
+        "dry",
+        "epicMergeAdvisories",
+        "epics",
+        "mode",
+        "more",
+        "notice",
+        "planning",
+        "plus",
+        "printed",
+        "ready",
+        "set"
+      ]
+    },
+    {
       "byteLength": 3049,
       "contentHash": "6cd27cbc48aa0a77618a917de768d3a69aa6dd1fee31287d79b773588bb3c025",
       "extension": "ts",
@@ -21623,8 +21669,8 @@
       ]
     },
     {
-      "byteLength": 1851,
-      "contentHash": "45faf14b7dda150c60f22e612cd113d2c47ac230af5d766435ddfe8e80fa87f0",
+      "byteLength": 2122,
+      "contentHash": "a859084f1305541fbd860d668e29d798f1fd297a720329a5c4b2fe1b4918b9ae",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -21650,18 +21696,23 @@
       "language": "typescript",
       "references": [
         "EpicMember",
+        "Lite",
         "are",
         "better",
         "cancelled",
         "epics",
+        "focused",
         "have",
         "instead",
         "merged",
+        "mode",
         "notice",
         "printed",
         "ready",
         "reference",
-        "size"
+        "size",
+        "suite",
+        "work"
       ]
     },
     {
@@ -22415,8 +22466,8 @@
       ]
     },
     {
-      "byteLength": 4266,
-      "contentHash": "ba9c71687768cf881c72d547b6f0f2894b354a7fb0f37786f3aef1f97f22260e",
+      "byteLength": 4315,
+      "contentHash": "55a23cc39113df100c995ff73445052ee86795611575c608088ec57006ced2fa",
       "extension": "ts",
       "headings": [],
       "identifiers": [],
@@ -22452,7 +22503,7 @@
         "./scaffold-docs.js",
         "./schema.js",
         "./set-criterion.js",
-        "./snapshot.js"
+        "./set-mode.js"
       ],
       "kind": "source",
       "packagePath": "",
@@ -22530,6 +22581,7 @@
       "path": "src/core/workflow/init-artifacts.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "TaskMode",
         "artifact",
         "dropped",
@@ -22638,8 +22690,8 @@
       ]
     },
     {
-      "byteLength": 5276,
-      "contentHash": "dd2cc7ffe0aa32ce9b3dc420f0115cecae20f4e9e7a99e74574dda803ae3086e",
+      "byteLength": 6376,
+      "contentHash": "6d27e561b35f1fdc922ae692d62ffe6021eea75a8f1ce282bae9cb96b1131df7",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -22649,6 +22701,8 @@
         "MemberSpec",
         "PreparedInitTask",
         "Set",
+        "advisories",
+        "asMember",
         "baseMs",
         "checkParams",
         "cut",
@@ -22675,6 +22729,7 @@
         "title"
       ],
       "importTargets": [
+        "./epic-init-advisory.js",
         "./flag-issues.js",
         "./init-issues.js",
         "./init-task.js",
@@ -22682,6 +22737,7 @@
         "./support.js",
         "src/core/config/config.js",
         "src/core/epics/epic.js",
+        "src/core/epics/members.js",
         "src/core/tasks/task.js",
         "src/utils/clock.js",
         "src/utils/paths.js",
@@ -22692,8 +22748,12 @@
       "path": "src/core/workflow/init-epic.ts",
       "language": "typescript",
       "references": [
+        "EpicMember",
         "IDs",
+        "TaskMode",
         "absent",
+        "acceptanceCriteria",
+        "advisory",
         "all",
         "asciiFold",
         "call",
@@ -22701,6 +22761,7 @@
         "currentInstant",
         "dry",
         "empty",
+        "epicInitAdvisories",
         "epicMembers",
         "epics",
         "flagIssueError",
@@ -22710,14 +22771,19 @@
         "idPrefix",
         "invalid",
         "issue",
+        "lite",
+        "mode",
         "more",
         "must",
         "needs",
+        "notice",
         "order",
         "own",
+        "part",
         "per",
         "planning",
         "prepareInitTask",
+        "printed",
         "problem",
         "readProjectTimezone",
         "resolveSafeHarnixPath",
@@ -25038,6 +25104,7 @@
       "path": "src/core/workflow/save.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "assertLegalTransition",
         "assertNewEvidenceDigests",
         "assertNewEvidenceNotFuture",
@@ -25084,8 +25151,7 @@
         "semanticTaskEqual",
         "send",
         "setActiveTask",
-        "targetTaskId",
-        "taskFilePath"
+        "targetTaskId"
       ]
     },
     {
@@ -25133,6 +25199,7 @@
       "path": "src/core/workflow/scaffold-docs.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "activeV3",
         "applies",
         "are",
@@ -25167,8 +25234,8 @@
       ]
     },
     {
-      "byteLength": 17392,
-      "contentHash": "132062a201c62dbdd4ec650764756f22c0fe7e71ade2bb2fe5b5def0e2bbd696",
+      "byteLength": 18086,
+      "contentHash": "bdf7c06724d963f21bd0fd32285d78c555db94a86bcca896b092d0494401ecd1",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -25193,6 +25260,7 @@
       "language": "typescript",
       "references": [
         "BOM",
+        "Lite",
         "acceptance",
         "acceptanceCriterionKeys",
         "accepts",
@@ -25238,8 +25306,7 @@
         "inspect",
         "launcher",
         "layout",
-        "lite",
-        "load"
+        "lite"
       ]
     },
     {
@@ -25425,6 +25492,7 @@
       "path": "src/core/workflow/set-criterion.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "activeV3",
         "contract",
         "currentInstant",
@@ -25446,6 +25514,55 @@
         "saveObligationEdit",
         "saveWorkflow",
         "unknownIdError",
+        "updatedAt"
+      ]
+    },
+    {
+      "byteLength": 1649,
+      "contentHash": "4a4bb67bd3962f72288ff74e4918b12b3d2208cd5eaa6b5f3e1a47a5e0ee8b79",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "Error",
+        "Lite",
+        "now",
+        "setModeWorkflow",
+        "task"
+      ],
+      "importTargets": [
+        "./plan-edit.js",
+        "./save.js",
+        "./support.js",
+        "src/core/tasks/task.js",
+        "src/core/tasks/workflow-helpers.js",
+        "type"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/workflow/set-mode.ts",
+      "language": "typescript",
+      "references": [
+        "activeV3",
+        "after",
+        "cannot",
+        "contract",
+        "currentInstant",
+        "does",
+        "edit",
+        "have",
+        "laterTimestamp",
+        "lite",
+        "mode",
+        "must",
+        "needs",
+        "noteNothingChanged",
+        "part",
+        "planning",
+        "prd",
+        "refused",
+        "replan",
+        "saveWorkflow",
+        "set",
         "updatedAt"
       ]
     },
@@ -26261,6 +26378,7 @@
       "path": "src/core/workflow/transition.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "READY_REVIEW_CHECKLIST",
         "all",
         "assertLegalTransition",
@@ -27294,8 +27412,8 @@
       ]
     },
     {
-      "byteLength": 3587,
-      "contentHash": "79912e4bd8128404f230769abc39ef4ab4fea1e6faf4373abc651ce8195e9de9",
+      "byteLength": 3593,
+      "contentHash": "02f28dc4956fa53dc6c72d974a39bcbfb8f2ada9c3fb5182e7165f9cff0a253e",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -27365,8 +27483,8 @@
       "path": "src/skills/harnix-arch-review/references/wbs-consolidation.md"
     },
     {
-      "byteLength": 2023,
-      "contentHash": "fb100cb0df07d984fce1df15f04427a5069edcda6ad0ecc1cc530e82aa4a4149",
+      "byteLength": 2029,
+      "contentHash": "4b37ef24e18c1a71d9b0b885f0da811479999e1c77e51cbcdd5420cf948aeea0",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -27404,8 +27522,8 @@
       "path": "src/skills/harnix-bugfix-preserve/references/invariant-debugging.md"
     },
     {
-      "byteLength": 4792,
-      "contentHash": "1041165ecfe68d72ac58dbd118f98c668498c97fc0f54ea602f1bf4093df1432",
+      "byteLength": 4798,
+      "contentHash": "0d31a126e98d0e5f445c0c135c50db32a531353177b7c110912286f599c0dfb5",
       "extension": "md",
       "headings": [
         "Capture",
@@ -27465,8 +27583,8 @@
       "path": "src/skills/harnix-debug/references/rival-hypotheses.md"
     },
     {
-      "byteLength": 3809,
-      "contentHash": "360aa52f6b6a76b6772333829a7558c21876a9818ad1975328252a3e41e1adb4",
+      "byteLength": 3815,
+      "contentHash": "3476877d8e51546cc62becbe04212bb79fd8c950798d45f3d1eeab3dac4616fa",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -27620,8 +27738,8 @@
       "path": "src/skills/harnix-exercise/references/web.md"
     },
     {
-      "byteLength": 2566,
-      "contentHash": "86dc9d4c7ba09aaa231107e58e5a4a21ae29f1376a0d2584cac19496be5c8fc7",
+      "byteLength": 2572,
+      "contentHash": "2b262cdeb9a8460dfaa3a53ffa2ab9b071ba0d9976a6db14aa8d62c18ae773cc",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -27665,8 +27783,8 @@
       "path": "src/skills/harnix-flaky-test/references/concurrency-isolation.md"
     },
     {
-      "byteLength": 7636,
-      "contentHash": "4458fdcbc044e5770ddc33f3956b2e1b468f59192d535edecf231d78c5a77a9d",
+      "byteLength": 7642,
+      "contentHash": "afe3e6e614c6848ba8b21482bac683ba9229f3855394d25a47aae04d68bffb01",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -27789,8 +27907,8 @@
       "path": "src/skills/harnix-implement/references/feedback.md"
     },
     {
-      "byteLength": 3130,
-      "contentHash": "7d9f25ad9ae72e6166163a9bcb87edc2d23e137c39f6084a03839178d4916d04",
+      "byteLength": 3136,
+      "contentHash": "895cfde35d265691e582a326e87ad1a36b1a4d2a74d1e85b2675913c66cea49f",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -27832,8 +27950,8 @@
       "path": "src/skills/harnix-migration-safety/references/zero-downtime-evolution.md"
     },
     {
-      "byteLength": 6790,
-      "contentHash": "8503bfa605539ec494eaae40e7ac9dd6313a78410701a059868d8f53e7e12594",
+      "byteLength": 6796,
+      "contentHash": "214ef21d71520f0f81c490326e14a7ede343fe995691d274e9786c5d8ac593ad",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -27912,8 +28030,8 @@
       "path": "src/skills/harnix-plan/references/epic-git.md"
     },
     {
-      "byteLength": 4663,
-      "contentHash": "e314902f933db7c14e73c154fe222251b6bc1028838227e6548d8f8b383f1708",
+      "byteLength": 4797,
+      "contentHash": "0eca48a105c1e318132e395beb35f9842d488cc146148cac358197ec384e1ffb",
       "extension": "md",
       "headings": [
         "Epics",
@@ -28049,8 +28167,8 @@
       "path": "src/skills/harnix-plan/references/replan.md"
     },
     {
-      "byteLength": 4089,
-      "contentHash": "24d9a65ae3c13800441582664d847f0ace48c57e0c381374bad6056abcf23615",
+      "byteLength": 4095,
+      "contentHash": "64a1d5cf87257a662083f3aceb551654bdd4b8bb75a7c82fe6d55de8f2a42d18",
       "extension": "md",
       "headings": [
         "Decide",
@@ -28105,8 +28223,8 @@
       "path": "src/skills/harnix-research/references/source-verification.md"
     },
     {
-      "byteLength": 4773,
-      "contentHash": "296794dcb90784b2beb06a0590e78efcaf1d97683007b5734073cbdf29a673f6",
+      "byteLength": 4779,
+      "contentHash": "9db7c83c9b3a610a246192657853d6a9a09e0f34c2095b44dcb33355cb52d950",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -28183,8 +28301,8 @@
       "path": "src/skills/harnix-review/references/multi-lens.md"
     },
     {
-      "byteLength": 3211,
-      "contentHash": "147755cfa02cf55de6da0da468d310f81884ee318fc5959773f4f9fb369d3d2d",
+      "byteLength": 3217,
+      "contentHash": "8565f7127fbb81a2043a3fa023f597b56e051752267897e50688c466252d3e11",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -28225,8 +28343,8 @@
       "path": "src/skills/harnix-security-lens/references/injection-traversal-guardrails.md"
     },
     {
-      "byteLength": 2642,
-      "contentHash": "d448783f4f4040ee0b2672b2006cb6683d9eef0f9021cb96f76026e47bf889b6",
+      "byteLength": 2648,
+      "contentHash": "bea2a21e64b52fa3ede7770dc77ec3b3f5be9f3bd0eaaefab82f265ac4f815c3",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -28263,8 +28381,8 @@
       "path": "src/skills/harnix-sequential-thinking/references/multi-step-tree-search.md"
     },
     {
-      "byteLength": 3791,
-      "contentHash": "dc81dbcb724f7031a448e6eb647d2855f03455bf5883d9413a5af496504145c4",
+      "byteLength": 3797,
+      "contentHash": "07a3e6704dffc66c8bc571ec68b8d5ba63db18dc0a9356dbf01cbd07c99aad69",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -28298,8 +28416,8 @@
       "path": "src/skills/harnix-verification-gap/references/verification-blindspots.md"
     },
     {
-      "byteLength": 7216,
-      "contentHash": "2d187bf270ed77c64ff8aa372ae4f15179c159e232256981c5ec80cb754c0df8",
+      "byteLength": 7222,
+      "contentHash": "48459a0705cb8d918acc036165ecf6da430f8c44d2bc37a5b045caa1812f302a",
       "extension": "md",
       "headings": [
         "Finish",
@@ -28337,8 +28455,8 @@
       "path": "src/skills/harnix-verify/references/agent-transport.md"
     },
     {
-      "byteLength": 3226,
-      "contentHash": "56171058c44e80fd041bec12282da6aa216bb94cb644ddb491fa74d9cb1fd6db",
+      "byteLength": 3244,
+      "contentHash": "c4e33cf651c26aff79df56d3e8520e027af2154a890a96e9fc17a6acd0041645",
       "extension": "md",
       "headings": [
         "Less common commands and command details"
@@ -28591,9 +28709,9 @@
       "path": "src/templates/harnix/activation.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "accepts",
         "are",
-        "block",
         "branch",
         "budgets",
         "cmd",
@@ -28815,8 +28933,8 @@
       ]
     },
     {
-      "byteLength": 9697,
-      "contentHash": "274e3f3e573131bfaa309093bc70d6f07625a5dc4fef700f8dd7bf9f61eb0f6f",
+      "byteLength": 9834,
+      "contentHash": "4a0d8722421aa3fc7abd21409fb6eb9468d2ef7b1e7091fb21495a141f0b0c22",
       "extension": "md",
       "headings": [
         "Agent transport",
@@ -32370,24 +32488,32 @@
       ]
     },
     {
-      "byteLength": 3307,
-      "contentHash": "bae34fbd0048ee9f8c6701efe9189620fe91efbc71d56547f48ad2e0d0364f58",
+      "byteLength": 5860,
+      "contentHash": "ede9a5ec713e63d6054f4b225369c73535dfcf55e1424e9fab550adfee8edb1c",
       "extension": "ts",
       "headings": [],
       "identifiers": [
+        "MEMBERS",
         "code",
+        "created",
+        "epicProject",
         "fixture",
+        "ids",
         "lite",
+        "lowered",
+        "misplaced",
         "originalCwd",
         "originalExitCode",
         "outside",
         "parsed",
         "project",
+        "raised",
         "result",
         "root",
         "run",
         "stderr",
-        "stdout"
+        "stdout",
+        "unknown"
       ],
       "importTargets": [
         "node:fs/promises",
@@ -32403,23 +32529,35 @@
       "path": "test/integration/commands/workflow-lifecycle-handlers.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
+        "action",
         "argv",
         "brief",
         "calls",
+        "cannot",
         "exitCode",
         "fixture",
+        "gate",
         "initializeUtcProject",
+        "inspect",
         "instead",
         "lite",
         "mode",
         "notes",
+        "notice",
         "out",
         "outside",
+        "planning",
         "pnpm",
         "prd",
+        "printed",
         "process",
         "program",
+        "release",
+        "scripts",
+        "set",
         "slice",
+        "slug",
         "stdout",
         "taskDir",
         "title",
@@ -36259,6 +36397,7 @@
         "FinishReport",
         "FinishReportDependencies",
         "LearningCandidate",
+        "Lite",
         "acceptanceCriteria",
         "activeTask",
         "appendEvidenceWorkflow",
@@ -37898,9 +38037,9 @@
       "language": "typescript",
       "references": [
         "CASES",
+        "Lite",
         "acceptance",
         "action",
-        "after",
         "allowed",
         "are",
         "bounded",
@@ -38034,8 +38173,8 @@
       ]
     },
     {
-      "byteLength": 9415,
-      "contentHash": "584c118cc2bbdedf6158f608b60999ce7a855388eb7d93fb272a9a69c882d9a0",
+      "byteLength": 9434,
+      "contentHash": "0463ee6bfe07731ce51fddfe133ae07ef0a4d75224b3c6fb35efdb45181a5f9c",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -38120,8 +38259,8 @@
       ]
     },
     {
-      "byteLength": 3723,
-      "contentHash": "ed80d21053778209f08fa85731bd51e9a280a2927d45f56132083ee42b793bf0",
+      "byteLength": 3749,
+      "contentHash": "5f74bace0d4ab72db075695ec200525ce51222f1c1e50023b65b52136a127809",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -39585,6 +39724,7 @@
       "path": "test/unit/core/doctor/restore-artifacts.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "buildTaskV3",
         "doctor",
         "does",
@@ -45860,6 +46000,7 @@
       "path": "test/unit/core/tasks/task-review.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "absent",
         "acceptance",
         "bare",
@@ -45876,7 +46017,6 @@
         "earlier",
         "example",
         "extractCodeImpactSection",
-        "fail",
         "finishing",
         "followUpOf",
         "formatDisplay",
@@ -46090,6 +46230,7 @@
       "language": "typescript",
       "references": [
         "CodeImpactGitRunner",
+        "Lite",
         "acceptanceCriteria",
         "added",
         "archiveTask",
@@ -48427,6 +48568,46 @@
       ]
     },
     {
+      "byteLength": 1488,
+      "contentHash": "d19f7052cfa693165935ed3894e85b5439a04bf39fd7736e9fc06d56e48c127b",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "found",
+        "member"
+      ],
+      "importTargets": [
+        "src/core/epics/members.js",
+        "src/core/workflow/epic-init-advisory.js",
+        "type",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/workflow/epic-init-advisory.test.ts",
+      "language": "typescript",
+      "references": [
+        "EpicMember",
+        "Lite",
+        "advisory",
+        "all",
+        "are",
+        "epicInitAdvisories",
+        "epics",
+        "goal",
+        "lite",
+        "mode",
+        "more",
+        "overrides",
+        "planning",
+        "pnpm",
+        "reference",
+        "set",
+        "suite",
+        "title"
+      ]
+    },
+    {
       "byteLength": 5233,
       "contentHash": "a7ffa2196922678fedadfb0da4355caaa03c6e2a11cc739d1925619b18693861",
       "extension": "ts",
@@ -48498,8 +48679,8 @@
       ]
     },
     {
-      "byteLength": 3211,
-      "contentHash": "9c1388d828ce823b9879e01f94ae77bf174bd22fc64bd0f693de3f5a3fa2e6d6",
+      "byteLength": 4030,
+      "contentHash": "dbc15016da531b4558b6af5dee28146a0e507d998c317dd8d032fd7bce3d03ed",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -48519,9 +48700,11 @@
       "references": [
         "EPIC_MERGE_MIN_MEMBERS",
         "EpicMember",
+        "Lite",
         "advisory",
         "cancelled",
         "decision",
+        "does",
         "epicMergeAdvisories",
         "epics",
         "goal",
@@ -48534,6 +48717,7 @@
         "planning",
         "pnpm",
         "reference",
+        "suite",
         "title"
       ]
     },
@@ -49248,8 +49432,8 @@
       ]
     },
     {
-      "byteLength": 2189,
-      "contentHash": "e22a2c6c43b9eebe7a6c093a845f0e6a84c4a774e12523eef3c24ddce0d3de55",
+      "byteLength": 2214,
+      "contentHash": "539ed0687c5c8016791cc1f0a1a687b59c180bdbfa947344a5aef6abeee4efe2",
       "extension": "ts",
       "headings": [],
       "identifiers": [],
@@ -49337,6 +49521,7 @@
       "path": "test/unit/core/workflow/init-artifacts.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "artifact",
         "given",
         "initTaskWorkflow",
@@ -49439,8 +49624,8 @@
       ]
     },
     {
-      "byteLength": 4511,
-      "contentHash": "84b2d0489352ea70c31084863607ca628fbe8d672f7d2af01a0356794b873fe5",
+      "byteLength": 6526,
+      "contentHash": "3b68982f11ccfab1c09c2b1a34d92a1a8f1e3fec1d06ada9e26b80639a01ecdf",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -49448,8 +49633,11 @@
         "NOW",
         "advice",
         "detail",
+        "directory",
         "epic",
         "failure",
+        "full",
+        "lite",
         "project",
         "result",
         "root",
@@ -49472,6 +49660,7 @@
       "path": "test/unit/core/workflow/init-epic.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "NOW",
         "advice",
         "advisory",
@@ -49484,12 +49673,16 @@
         "groups",
         "initEpicWorkflow",
         "initializeUtcProject",
+        "lite",
         "loadEpicRecord",
+        "mode",
         "more",
         "must",
+        "none",
         "plain",
         "planned",
         "planning",
+        "prd",
         "problem",
         "problems",
         "reference",
@@ -50256,6 +50449,7 @@
       "path": "test/unit/core/workflow/plan-criterion-notice.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "acceptanceCriteria",
         "addCriterionWorkflow",
         "added",
@@ -50701,6 +50895,7 @@
       "path": "test/unit/core/workflow/ready-artifacts.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "accepts",
         "advisory",
         "applies",
@@ -50851,6 +51046,7 @@
       "path": "test/unit/core/workflow/ready-review.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "READY_REVIEW_CHECKLIST",
         "accepts",
         "buildCheck",
@@ -51312,6 +51508,7 @@
       "path": "test/unit/core/workflow/routing.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "action",
         "artifact",
         "cancelled",
@@ -51321,7 +51518,6 @@
         "conflict",
         "conflicts",
         "contract",
-        "decision",
         "dependency",
         "edit",
         "fail",
@@ -51705,6 +51901,7 @@
       "path": "test/unit/core/workflow/save.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "accepts",
         "buildEvidence",
         "cannot",
@@ -51740,7 +51937,6 @@
         "prd",
         "readiness",
         "ready",
-        "recordedAt",
         "rejected",
         "reverseObjectKeys",
         "saveWorkflow",
@@ -51793,6 +51989,7 @@
       "path": "test/unit/core/workflow/scaffold-docs.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "acceptanceCriteria",
         "addCriterionWorkflow",
         "edit",
@@ -52055,6 +52252,7 @@
       "language": "typescript",
       "references": [
         "CheckRunner",
+        "Lite",
         "acceptanceCriteria",
         "after",
         "are",
@@ -52089,6 +52287,61 @@
         "stale",
         "taskV3",
         "untouched"
+      ]
+    },
+    {
+      "byteLength": 2899,
+      "contentHash": "46b766fa9707ca34fc6cba2c1b8c3e2de3e7e3b0b83386da0d767111cee391b4",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "NOW",
+        "after",
+        "before",
+        "planning",
+        "planningProject",
+        "root",
+        "temporaryRepository",
+        "write"
+      ],
+      "importTargets": [
+        "src/core/tasks/task.js",
+        "src/core/workflow/save.js",
+        "src/core/workflow/set-mode.js",
+        "test/support/temporary-repository.js",
+        "test/support/workflow-fixtures.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/workflow/set-mode.test.ts",
+      "language": "typescript",
+      "references": [
+        "Lite",
+        "NOW",
+        "acceptanceCriteria",
+        "after",
+        "calls",
+        "cannot",
+        "decisions",
+        "initializeUtcProject",
+        "lite",
+        "lower",
+        "mode",
+        "notice",
+        "planning",
+        "process",
+        "ready",
+        "replan",
+        "resolveActiveTask",
+        "risks",
+        "saveWorkflow",
+        "set",
+        "setModeWorkflow",
+        "taskV3",
+        "updatedAt",
+        "write",
+        "writeProjectSource"
       ]
     },
     {
@@ -52182,6 +52435,7 @@
       "language": "typescript",
       "references": [
         "FAILED_CHECK_HINT",
+        "Lite",
         "brownfieldSkillHints",
         "buildCheck",
         "buildTaskV3",
@@ -52877,6 +53131,7 @@
       "path": "test/unit/core/workflow/transition.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "acceptance",
         "advisory",
         "are",
@@ -52901,7 +53156,6 @@
         "locked",
         "nextAction",
         "out",
-        "persisted",
         "planning",
         "pnpm",
         "prd",
@@ -54838,6 +55092,7 @@
         "ANTIGRAVITY_GLOBAL_RULE",
         "HARNIX_RULES",
         "KIRO_GLOBAL_STEERING",
+        "Lite",
         "action",
         "actual",
         "agent",
@@ -54854,7 +55109,6 @@
         "decision",
         "does",
         "exact",
-        "expected",
         "fallback",
         "filesystem",
         "hints",
@@ -55205,6 +55459,7 @@
       "language": "typescript",
       "references": [
         "Event",
+        "Lite",
         "accepts",
         "agent",
         "audit",
@@ -55245,7 +55500,6 @@
         "refs",
         "require",
         "review",
-        "scripts",
         "session",
         "sessions",
         "steering",
@@ -55743,8 +55997,8 @@
       ]
     },
     {
-      "byteLength": 56805,
-      "contentHash": "1e891666218a0d902c2989d5415d185f752272ffe03e23d5ea38032876420b8d",
+      "byteLength": 57563,
+      "contentHash": "a1b38bed5631acc2dd253aec50fdef3a036187d0d120fa73a502a86639f89988",
       "extension": "json",
       "headings": [],
       "identifiers": [
@@ -56043,8 +56297,8 @@
       ]
     },
     {
-      "byteLength": 11749,
-      "contentHash": "b048c25dfcc1c33af1208ec25c6292d8fead9203ab283ef911e4bb700fc69b99",
+      "byteLength": 11769,
+      "contentHash": "7eb5cb8185f478e6d44a6319077d442b4a1ea2eba48e03b028de0d3e18063b66",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -58091,6 +58345,7 @@
       "path": "test/workflow/measure-tokens.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "TOKEN_APPROXIMATION",
         "absent",
         "block",
@@ -58119,7 +58374,6 @@
         "noTask",
         "note",
         "notes",
-        "own",
         "pair",
         "pairSteps",
         "per",
@@ -59131,6 +59385,7 @@
       "language": "typescript",
       "references": [
         "CHECK_NAMES",
+        "Lite",
         "built",
         "byte",
         "cancelled",
@@ -59739,6 +59994,7 @@
       "path": "test/workflow/skill-sources.test.ts",
       "language": "typescript",
       "references": [
+        "Lite",
         "REQUIRED",
         "acceptance",
         "alias",
@@ -59785,8 +60041,7 @@
         "sources",
         "split",
         "stage",
-        "subagent",
-        "template"
+        "subagent"
       ]
     },
     {
@@ -60086,6 +60341,7 @@
         "AGENTS",
         "Detected",
         "HARNIX_RULES",
+        "Lite",
         "agent",
         "branch",
         "buffer",
@@ -60129,8 +60385,7 @@
         "stage",
         "unchanged",
         "updateProject",
-        "workflowGuidance",
-        "workflowSkills"
+        "workflowGuidance"
       ]
     },
     {

@@ -95,6 +95,20 @@ describe("earlyEditAdvisories", () => {
     expect(await earlyEditAdvisories(root, task, failing)).toEqual([]);
   });
 
+  it("says why it was skipped when Git times out or fails", async () => {
+    const root = await project(["src/a.ts"]);
+    const task = buildTaskV3({ status: "planning", relevantPaths: ["src/**"] });
+    const timeout = async () => {
+      throw Object.assign(new Error("Command failed"), { killed: true, signal: "SIGTERM" });
+    };
+    const failed = async () => {
+      throw new Error("fatal: bad revision HEAD");
+    };
+
+    expect((await earlyEditAdvisories(root, task, timeout)).join("\n")).toContain("git-timeout");
+    expect((await earlyEditAdvisories(root, task, failed)).join("\n")).toContain("git-failed");
+  });
+
   it("names at most five files and counts the rest", async () => {
     const files = Array.from({ length: 7 }, (_, index) => `src/f${index}.ts`);
     const root = await project(files);
@@ -139,6 +153,17 @@ describe("staleDraftAdvisories", () => {
     const task = buildTaskV3({ status: "planning", createdAt: created, relevantPaths: ["src/**"] });
 
     expect(await staleDraftAdvisories(root, task, daysLater(1), gitRunner())).toEqual([]);
+  });
+
+  it("says why the draft check was skipped when git log times out", async () => {
+    const root = await project(["src/a.ts"]);
+    const task = buildTaskV3({ status: "planning", createdAt: created, relevantPaths: ["src/**"] });
+    const timeout = async (_cwd: string, args: readonly string[]) => {
+      if (args.includes("log")) throw Object.assign(new Error("Command failed"), { killed: true, signal: "SIGTERM" });
+      return "";
+    };
+
+    expect((await staleDraftAdvisories(root, task, daysLater(9), timeout)).join("\n")).toContain("git-timeout");
   });
 
   it("stays silent after planning, without relevantPaths, and when Git cannot answer", async () => {

@@ -1,7 +1,8 @@
 import type { TaskRecord } from "src/core/tasks/task.js";
 
 import { coveredFiles, expandBraces, relevantPatterns } from "./relevant-paths.js";
-import { changedPaths, defaultGitRunner, type SecretScanGitRunner } from "./secret-scan-changes.js";
+import { gitSkippedAdvisory, gitSkipReason } from "./git-skip-reason.js";
+import { defaultGitRunner, readChangedPaths, type SecretScanGitRunner } from "./secret-scan-changes.js";
 
 const MAX_NAMED = 5;
 const STALE_AFTER_DAYS = 3;
@@ -25,10 +26,10 @@ export async function earlyEditAdvisories(
   const patterns = relevantPatterns(task);
   if (patterns.length === 0) return [];
   try {
-    const changed = await changedPaths(root, git);
-    if (changed === undefined) return [];
+    const result = await readChangedPaths(root, git);
+    if ("skip" in result) return gitSkippedAdvisory("early edits", result.skip);
     const covered = await coveredFiles(root, patterns);
-    const hits = [...changed].filter((path) => !path.startsWith(".harnix/") && covered.has(path)).sort();
+    const hits = [...result.paths].filter((path) => !path.startsWith(".harnix/") && covered.has(path)).sort();
     if (hits.length === 0) return [];
     const more = hits.length > MAX_NAMED ? `, +${hits.length - MAX_NAMED} more` : "";
     return [
@@ -78,8 +79,8 @@ export async function staleDraftAdvisories(
       ...patterns.flatMap(expandBraces).map((pattern) => `:(glob)${pattern}`),
     ]);
     commits = output.split("\n").filter((line) => line.trim() !== "").length;
-  } catch {
-    return [];
+  } catch (error) {
+    return gitSkippedAdvisory("stale draft", gitSkipReason(error));
   }
   if (days < STALE_AFTER_DAYS && commits === 0) return [];
   return [

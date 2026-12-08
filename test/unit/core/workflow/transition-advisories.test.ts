@@ -179,3 +179,35 @@ describe("transitionAdvisories", () => {
     ).toEqual([]);
   });
 });
+
+describe("transitionAdvisories diff size and vague criteria", () => {
+  const bigDiff = async (_cwd: string, args: readonly string[]) => (args.includes("diff") ? "500\t0\tsrc/a.ts\n" : "");
+
+  it("adds the diff size advisory at verifying/finishing only", async () => {
+    const root = await project();
+    const finishing = buildTaskV3({ status: "verifying", checkpoint: "verifying" });
+
+    expect(
+      (await transitionAdvisories(root, finishing, "verifying", "finishing", at(0), bigDiff)).join("\n"),
+    ).toContain("500");
+    expect(
+      (await transitionAdvisories(root, finishing, "in_progress", "implementing", at(0), bigDiff)).join("\n"),
+    ).not.toContain("changed lines");
+  });
+
+  it("adds the vague wording advisory at ready/ready only", async () => {
+    const root = await project();
+    const vague = buildTaskV3({
+      status: "planning",
+      createdAt: at(0),
+      acceptanceCriteria: [buildCriterion({ id: "ac-1", text: "Mã sạch hơn" })],
+    });
+
+    const atReady = await transitionAdvisories(root, vague, "ready", "ready", at(0), runner(""));
+    expect(atReady.join("\n")).toContain("ac-1");
+    expect(atReady.join("\n")).toContain("--reference ready-review");
+    expect(
+      (await transitionAdvisories(root, vague, "in_progress", "implementing", at(0), runner(""))).join("\n"),
+    ).not.toContain("vague");
+  });
+});

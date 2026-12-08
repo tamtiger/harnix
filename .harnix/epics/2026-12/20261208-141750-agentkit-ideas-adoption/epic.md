@@ -6,14 +6,14 @@
 
 ## Next task
 
-- `20261208-141753-transition-advisories-pack` — Advisory chuyển trạng thái và khởi tạo epic với member Full (`planning`)
+- `20261208-141751-reasoning-quality-skill-pack` — Gói chất lượng review, debug và lập kế hoạch trong skill (`planning`)
 
 ## Members (5 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
 | 1 | `20261208-143057-epic-tooling-full-members` | Sửa công cụ epic: member Full, đổi chế độ và cảnh báo gộp | `full` | `completed` |
-| 2 | `20261208-141753-transition-advisories-pack` | Advisory chuyển trạng thái và khởi tạo epic với member Full | `full` | `planning` |
+| 2 | `20261208-141753-transition-advisories-pack` | Advisory chuyển trạng thái: cỡ diff, lý do bỏ qua và từ mơ hồ | `full` | `completed` |
 | 3 | `20261208-141751-reasoning-quality-skill-pack` | Gói chất lượng review, debug và lập kế hoạch trong skill | `full` | `planning` |
 | 4 | `20261208-141754-learning-quality-signals` | Learning: tín hiệu chất lượng và gợi ý từ lịch sử git | `full` | `planning` |
 | 5 | `20261208-141752-claude-hook-without-bash` | Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance | `full` | `planning` |
@@ -26,10 +26,10 @@
 - **Mục tiêu:** Sửa các lỗi công cụ khiến epic toàn member Lite: thêm --init-epic --mode, --set-mode và cảnh báo gộp đúng lúc, đúng đối tượng
 - **Tiêu chí nghiệm thu:** 4 tiêu chí
 
-### 2. `20261208-141753-transition-advisories-pack` — Advisory chuyển trạng thái và khởi tạo epic với member Full
+### 2. `20261208-141753-transition-advisories-pack` — Advisory chuyển trạng thái: cỡ diff, lý do bỏ qua và từ mơ hồ
 
-- **Trạng thái:** `planning`
-- **Mục tiêu:** Thêm advisory cỡ diff, lý do bỏ qua và từ mơ hồ; sửa công cụ epic để tạo member Full (--mode, --set-mode, cảnh báo gộp lúc tạo)
+- **Trạng thái:** `completed`
+- **Mục tiêu:** Thêm ba advisory chỉ thông tin: cỡ diff ở verifying/finishing, lý do bỏ qua khi Git lỗi, và từ mơ hồ ở ready/ready
 - **Tiêu chí nghiệm thu:** 4 tiêu chí
 
 ### 3. `20261208-141751-reasoning-quality-skill-pack` — Gói chất lượng review, debug và lập kế hoạch trong skill

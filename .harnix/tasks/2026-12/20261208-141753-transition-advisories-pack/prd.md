@@ -1,21 +1,28 @@
-# PRD: Advisory chuyển trạng thái và khởi tạo epic với member Full
+# PRD: Advisory chuyển trạng thái: cỡ diff, lý do bỏ qua và từ mơ hồ
 
 ## 1. Context & Problem Statement (Bối cảnh & Vấn đề)
-Thêm advisory cỡ diff, lý do bỏ qua và từ mơ hồ; sửa công cụ epic để tạo member Full (--mode, --set-mode, cảnh báo gộp lúc tạo)
+Các advisory chuyển trạng thái hiện có (sửa sớm, bản nháp cũ, hint skill) chỉ thông tin và im lặng khi Git lỗi, nên một lỗi Git hay quá hạn làm advisory biến mất mà người dùng không biết. Chưa có cảnh báo khi một thay đổi quá lớn để review tốt, và chưa có cảnh báo cho tiêu chí viết bằng từ mơ hồ không kiểm chứng được. Ý tưởng lấy từ AgentKit (simplify-gate, quy tắc done-means) và thu hẹp về đúng hợp đồng advisory của Harnix: chỉ thông tin, không chặn, không thêm trường vào TaskRecord.
 
 ## 2. Scope & Boundaries (Phạm vi & Ranh giới)
 - **In-Scope**:
-  - Advisory chuyển trạng thái và khởi tạo epic với member Full
+  - Advisory cỡ diff ở `verifying/finishing`: 400 dòng đổi, 8 file, 200 dòng một file (hằng số cố định).
+  - Lý do bỏ qua thuộc từ vựng đóng `git-timeout` hoặc `git-failed` cho advisory dùng Git (sửa sớm, bản nháp cũ, cỡ diff); im lặng khi không có Git.
+  - Advisory từ mơ hồ ở `ready/ready`, trỏ tới quy tắc ngưỡng của `harnix skill harnix-plan --reference ready-review` (mục Criteria).
+  - Đồng bộ AGENTS.md, PRD và workflow.
 - **Out-of-Scope (Non-Goals)**:
-  - (Chưa có non-goals bổ sung)
+  - Cho cấu hình ngưỡng trong `.harnix/config.yaml` (đổi hợp đồng đóng băng).
+  - Chặn chuyển trạng thái, đổi `valid`, exit code hay TaskRecord.
+  - Sửa `--init-epic`, `--set-mode` (đã làm ở task trước của epic).
+  - Thêm dòng vào template `workflow.md` (sát trần token).
 
 ## 3. Anchored Acceptance Criteria (Tiêu chí Nghiệm thu Cốt lõi)
-- **ac-1**: Khi chuyển `verifying/finishing` (kể cả `--dry-run`), nếu `git diff --numstat HEAD --ignore-all-space` cộng các file chưa theo dõi (bỏ `.harnix/`) vượt 400 dòng đổi, 8 file hoặc 200 dòng trong một file thì `advisories` có một dòng cảnh báo nêu số đo và ngưỡng; không đổi `valid`, exit code hay TaskRecord; im lặng khi không có Git.
-- **ac-2**: Khi Git có mặt nhưng một lệnh đọc lỗi hoặc quá thời gian, advisory liên quan không biến mất âm thầm: `advisories` có một dòng nêu lý do thuộc từ vựng đóng (`git-timeout`, `git-failed`); khi không có Git thì vẫn im lặng.
-- **ac-3**: Khi vào `ready/ready` (kể cả `--dry-run`), tiêu chí chứa từ mơ hồ mà không kèm lệnh, con số hay đường dẫn (ví dụ 'tốt hơn', 'sạch hơn', 'better', 'cleaner') nhận một advisory trỏ tới quy tắc Done means; đây chỉ là gợi ý không chặn và không gắn cờ tiêu chí đã có lệnh, số hay đường dẫn cụ thể.
-- **ac-7**: Mỗi advisory mới nằm trong module riêng, `transition-advisories.ts` không vượt trần 300 dòng và độ phức tạp 20; test hợp đồng CLI và golden snapshot chỉ thêm đúng chuỗi mới; `src/templates/harnix/workflow.md` nêu các advisory mới, đã chạy `pnpm selfhost:sync`; AGENTS.md, PRD và workflow ghi các advisory mới; `pnpm test:gates` xanh.
+- **ac-1**: cỡ diff vượt ngưỡng nhận advisory nêu số đo và ngưỡng ở `verifying/finishing`; im lặng khi không có Git.
+- **ac-2**: Git có mặt nhưng lỗi hoặc quá hạn thì advisory nêu `git-timeout` hoặc `git-failed`; không có Git thì im lặng.
+- **ac-3**: tiêu chí từ mơ hồ không kèm lệnh, con số hay đường dẫn nhận một advisory ở `ready/ready` trỏ tới quy tắc ngưỡng.
+- **ac-7**: mỗi advisory ở module riêng trong trần 300 dòng; tài liệu đồng bộ; `pnpm test:gates` xanh.
 
 ## 4. Architectural & Safety Constraints (Ràng buộc Kiến trúc & An toàn)
-- Bảo đảm ranh giới kiến trúc và tính toàn vẹn của mã nguồn.
-- Giữ vững các invariant hiện tại, tuân thủ TDD và phòng ngừa hồi quy (regression).
-- Mọi thay đổi tuân thủ AGENTS.md và các guide trong .harnix/spec/guides/ của dự án, và không để lọt rò rỉ bảo mật.
+- Advisory chỉ nằm trong `advisories` của `--dry-run` và `notice:` trên stderr; không đổi `valid`, exit code hay TaskRecord.
+- Git chỉ đọc qua bộ chạy được tiêm (`runGit`, không shell, 2 giây mỗi lệnh); `changedPaths` giữ nguyên hợp đồng cho secret-scan và finish-advice.
+- Không in đường dẫn tuyệt đối hay nội dung file; tuân thủ AGENTS.md và `.harnix/spec/guides/`.
+- Giả định: runner git giả trong test hiện có trả một chuỗi cho mọi lệnh lạ (`assumed`, ảnh hưởng: advisory sai trong test cũ nếu parser không bỏ qua dòng sai khuôn; đã thành rủi ro `r-existing-tests`).
