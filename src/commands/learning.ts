@@ -9,6 +9,8 @@ import { analyzeLearningStatement } from "src/core/journal/learning-safety.js";
 import { similarLearning, type SimilarLearning } from "src/core/journal/learning-similarity.js";
 import { createSourcePathsLoader } from "src/core/journal/learning-sources.js";
 import { readLearningStates } from "src/core/journal/learning-store.js";
+import { suggestToolsForProject } from "src/core/journal/tool-suggestions-source.js";
+import type { ToolSuggestion } from "src/core/journal/tool-suggestions.js";
 import { currentInstant, journalFilePath } from "src/core/workflow/support.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
@@ -28,6 +30,7 @@ export interface LearningCommandOptions {
   promote?: string | undefined;
   retire?: string | undefined;
   prune?: boolean | undefined;
+  suggestTools?: boolean | undefined;
   apply?: boolean | undefined;
   reason?: string | undefined;
 }
@@ -47,6 +50,7 @@ export interface LearningListItem {
 
 export type LearningCommandResult =
   | { generator: "harnix"; schemaVersion: 1; action: "list"; items: LearningListItem[]; spec: LearnedSpecStats }
+  | { generator: "harnix"; schemaVersion: 1; action: "suggest-tools"; scanned: number; suggestions: ToolSuggestion[] }
   | {
       generator: "harnix";
       schemaVersion: 1;
@@ -86,9 +90,16 @@ function chosenAction(options: LearningCommandOptions): { action: Action; id: st
   return { action: one.action, id: ids.join(",") };
 }
 
+function assertSuggestToolsAlone(options: LearningCommandOptions, otherAction: boolean): void {
+  const others = [options.apply, options.status, options.limit, options.reason];
+  if (options.suggestTools === true && (otherAction || others.some((value) => value !== undefined)))
+    throw new Error("--suggest-tools cannot be combined with another action or a listing option.");
+}
+
 function validate(options: LearningCommandOptions): { action: Action; id: string } | undefined {
   const picked = chosenAction(options);
   const pruning = options.prune === true;
+  assertSuggestToolsAlone(options, picked !== undefined || pruning);
   if (options.apply === true && picked?.action !== "promote" && !pruning)
     throw new Error("--apply only goes with --promote or --prune.");
   if (options.reason !== undefined && picked?.action !== "reject") throw new Error("--reason only goes with --reject.");
@@ -132,6 +143,8 @@ export async function runLearning(cwd: string, options: LearningCommandOptions):
     now,
   };
   const head = { generator: "harnix", schemaVersion: 1 } as const;
+  if (options.suggestTools === true)
+    return { ...head, action: "suggest-tools", ...(await suggestToolsForProject(root)) };
   if (options.prune === true) return { ...head, ...(await prune(journalRoot, base, options.apply === true)) };
   if (picked === undefined) return { ...head, ...(await list(root, journalRoot, now, options.status, limit)) };
   const ids = splitIds(picked.id);

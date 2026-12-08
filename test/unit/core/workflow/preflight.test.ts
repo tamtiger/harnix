@@ -16,6 +16,22 @@ import { taskMonth } from "test/support/task-paths.js";
 const temporaryRepository = useTemporaryRepositories();
 
 describe("workflow preflight", () => {
+  it("adds a one-line review hint at plan only while a candidate waits for review", async () => {
+    const root = await temporaryRepository();
+    await initializeUtcProject(root);
+    const journal = join(root, ".harnix", "workspace", "tam", "journal");
+    const now = Date.parse(at(60));
+    expect((await preflightWorkflow(root, now)).learningReviewHint).toBeUndefined();
+    await writeJournalFile(journal, "2026-09-29.jsonl", [
+      buildLearningEntry({ id: "obs-note", status: "candidate", statement: "Prefer builders over hand-built records" }),
+    ]);
+
+    const hint = (await preflightWorkflow(root, now)).learningReviewHint;
+
+    expect(hint).toContain("harnix learning --status candidate");
+    expect(hint).not.toMatch(/[\r\n]/u);
+  });
+
   it("returns learning notes only when the next stage is plan", async () => {
     const root = await temporaryRepository();
     await initializeUtcProject(root);

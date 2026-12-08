@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 
 import { AGENTS, UNSUPPORTED, UNVERIFIED } from "./agents.mjs";
 import { isHarnixRepo, measureSession, mergeCounters } from "./metrics.mjs";
+import { sessionShapes, tallyShapes, topRepeats } from "./metrics/repeats.mjs";
 import { confidenceOf, ratesOf } from "./rates.mjs";
 import { compareRates } from "./report.mjs";
 
@@ -50,6 +51,7 @@ function emptyReport() {
 
 function auditAgent(agent, root, options) {
   const report = emptyReport();
+  const repeatTally = new Map();
   if (agent.unavailable?.() !== undefined) return report;
   if (existsSync(root)) {
     const total = {};
@@ -65,6 +67,7 @@ function auditAgent(agent, root, options) {
         continue;
       }
       const counters = measureSession(parsed.events);
+      if (options.repeats) tallyShapes(repeatTally, sessionShapes(parsed.events));
       report.sessions += 1;
       report.harnixSessions += 1;
       report.unparsedLines += parsed.unparsedLines;
@@ -77,6 +80,7 @@ function auditAgent(agent, root, options) {
     Object.assign(report, { skillLoads, referenceLoads, truncatedLoads, counters: rest });
     report.rates = ratesOf(total);
   }
+  if (options.repeats) report.repeats = topRepeats(repeatTally);
   report.sampleSize = report.harnixSessions;
   report.confidence = confidenceOf(report.sampleSize);
   return report;
@@ -92,6 +96,7 @@ export function auditHome(home, options = {}, env = {}) {
     limit: options.limit ?? 20,
     repoOnly: options.repoOnly === true,
     since: options.since ?? 0,
+    repeats: options.repeats === true,
   };
   const agents = {};
   const unsupported = [...UNSUPPORTED];

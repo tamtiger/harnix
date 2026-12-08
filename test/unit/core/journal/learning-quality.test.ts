@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { MIN_LEARNING_CHARACTERS, isTaskSpecific, lowValueReason } from "src/core/journal/learning-quality.js";
+import {
+  MIN_LEARNING_CHARACTERS,
+  isProcessNote,
+  isTaskSpecific,
+  lowValueReason,
+} from "src/core/journal/learning-quality.js";
 
 describe("lowValueReason", () => {
   it("rejects a statement shorter than the minimum, counting characters not bytes", () => {
@@ -40,5 +45,22 @@ describe("isTaskSpecific", () => {
 
   it("is false for a general statement", () => {
     expect(isTaskSpecific("Luôn chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm")).toBe(false);
+  });
+});
+
+describe("isProcessNote", () => {
+  it("flags tripwire, mitigation, stop condition and version bump notes", () => {
+    expect(isProcessNote("Hint dài. Tripwire: một thông điệp có hai dòng Gợi ý")).toBe(true);
+    expect(isProcessNote("Mitigation: bảng chỉ nối khi chưa có marker")).toBe(true);
+    expect(isProcessNote("Stop condition: nếu golden đổi thì dừng lại và replan")).toBe(true);
+    expect(isProcessNote("Bump patch 2.41.9 và CHANGELOG khi hoàn tất")).toBe(true);
+  });
+
+  it("keeps a rule that only mentions the changelog", () => {
+    expect(isProcessNote("Luôn cập nhật CHANGELOG khi phát hành bản mới của gói")).toBe(false);
+  });
+
+  it("keeps a reusable lesson", () => {
+    expect(isProcessNote("Luôn chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm")).toBe(false);
   });
 });

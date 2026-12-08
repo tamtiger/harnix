@@ -83,6 +83,7 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
     )
     .option("--retire <ids>", "Remove promoted rules (comma-separated ids) from .harnix/spec/learned.md and archive")
     .option("--prune", "List drafts and candidates the capture quality filter rejects; with --apply reject them")
+    .option("--suggest-tools", "Read-only: suggest a script or skill for commands that 3+ tasks repeat")
     .option("--apply", "With --promote or --prune: write the change instead of only previewing it")
     .option("--reason <text>", "With --reject: why, kept in the journal summary")
     .action(async (options: LearningCommandOptions) => {

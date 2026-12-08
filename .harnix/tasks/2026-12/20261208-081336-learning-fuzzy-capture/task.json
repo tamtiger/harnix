@@ -1,0 +1,103 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-081336-learning-fuzzy-capture",
+  "title": "Gộp và lọc ghi chú learning",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Gộp và lọc ghi chú learning",
+  "nonGoals": [],
+  "epicId": "20261208-081335-learning-repeat-tool-suggestions",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Hai ghi chú gần giống nhau (Jaccard từ 0.6) đến từ hai task khác nhau được gộp vào một candidate với hai nguồn, thay vì tạo hai draft riêng; ghi chú khác nghĩa vẫn tách riêng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-suite-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Ghi chú chỉ là dấu vết của task (bắt đầu bằng hoặc chứa Tripwire:, Stop condition:, Mitigation:, hoặc nói về bump version/CHANGELOG) không được capture thành learning.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-focus",
+      "description": "Test tập trung learning capture, similarity, quality",
+      "command": "pnpm vitest run test/unit/core/journal/learning-capture.test.ts test/unit/core/journal/learning-similarity.test.ts test/unit/core/journal/learning-quality.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/journal/**",
+        "test/unit/core/journal/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-focus-1",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-08T08:19:33.818+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/journal/learning-capture.test.ts test/unit/core/journal/learning-similarity.test.ts test/unit/core/journal/learning-quality.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "833a247e2589f671178398369748f217320e7380aa8832f147cc44374392bffd",
+      "durationMs": 3399
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T08:21:32.008+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9f72f1189c9557d955f3e2b1ce41d66f1df8fceea9c932cbc317eea8eb0086a9",
+      "durationMs": 104078
+    }
+  ],
+  "relevantPaths": [
+    "src/core/journal",
+    "test/unit/core/journal"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-08T08:13:36.650+07:00",
+  "updatedAt": "2026-12-08T08:21:58.484+07:00",
+  "completedAt": "2026-12-08T08:21:58.484+07:00"
+}

@@ -17,7 +17,7 @@ import { stageOwnerFor } from "./routing.js";
 import type { LearningSummaryItem } from "src/core/journal/learning-summary.js";
 import { readGitContext, type GitContext } from "src/utils/git.js";
 import { taskContextDrift } from "./context.js";
-import { projectLearningSummary } from "./support.js";
+import { projectLearningReviewHint, projectLearningSummary } from "./support.js";
 
 export interface WorkflowPreflightResultV1 {
   generator: "harnix";
@@ -43,6 +43,8 @@ export interface WorkflowPreflightResultV1 {
   clock: { timezone: string; now: string; idPrefix: string };
   /** Redacted, bounded notes from earlier tasks (at most 5); the source for platforms without hooks. */
   learning: LearningSummaryItem[];
+  /** One line, at plan only, when learning candidates wait for a person to promote or reject them. */
+  learningReviewHint?: string;
   /** Read-only git context (branch, clean status, short commit hash) when in a Git repository. */
   git?: GitContext;
   /** Present only when the running CLI is older than the version recorded in the project manifest. */
@@ -82,6 +84,7 @@ export async function preflightWorkflow(
   const routed = await routePreflight(root, now);
   const result =
     routed.nextStage === "plan" ? { ...routed, learning: await projectLearningSummary(root, now) } : routed;
+  const reviewHint = routed.nextStage === "plan" ? await projectLearningReviewHint(root, now) : undefined;
   const skew = cliVersion === undefined ? undefined : await recordedSkew(root, cliVersion);
   const hint = await recordedBaselineHint(root);
   const git = await readGitContext(root);
@@ -98,6 +101,7 @@ export async function preflightWorkflow(
     ...(taskSwitched === undefined ? {} : { taskSwitched }),
     ...(skew === undefined ? {} : { versionSkew: skewMessage(skew) }),
     ...(hint === undefined ? {} : { baselineHint: hint }),
+    ...(reviewHint === undefined ? {} : { learningReviewHint: reviewHint }),
     ...(git === undefined ? {} : { git }),
     ...(factsStale === undefined ? {} : { projectFactsStale: factsStale }),
     ...(factsStale === true ? { factsHint: FACTS_HINT } : {}),

@@ -12,7 +12,7 @@ import {
   isBugfixTask,
   MAX_OBSERVATIONS_PER_TASK,
 } from "src/core/journal/learning-notes.js";
-import { findFoldedMatch, foldObservation } from "src/core/journal/learning-similarity.js";
+import { findFoldedMatch, findSimilarMatch, foldObservation } from "src/core/journal/learning-similarity.js";
 import { readLearningStates, type LearningState } from "src/core/journal/learning-store.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
 import { compareCodeUnits } from "src/utils/order.js";
@@ -77,6 +77,7 @@ export async function captureLearningAtFinish(
     };
     const result = await appendJournalIdempotent(journalRoot, journalPath, entry);
     if (result.created) created += 1;
+    states.set(id, { entry, candidate: next });
   }
   return created;
 }
@@ -92,7 +93,7 @@ function captureTarget(
   taskId: string,
   now: number,
 ): { id: string; previous: LearningCandidate | undefined } | undefined {
-  const state = findFoldedMatch(states, statement);
+  const state = findFoldedMatch(states, statement) ?? findSimilarMatch(states, statement);
   const id = state?.candidate.id ?? observationCandidateId(statement);
   if (state === undefined) return { id, previous: undefined };
   const status = effectiveLearningStatus(state.candidate.status, state.entry.recordedAt, now);

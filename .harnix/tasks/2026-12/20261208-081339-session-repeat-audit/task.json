@@ -1,0 +1,178 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-081339-session-repeat-audit",
+  "title": "Phát hiện lặp trong transcript session",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Phát hiện lặp trong transcript session",
+  "nonGoals": [],
+  "epicId": "20261208-081335-learning-repeat-tool-suggestions",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "scripts/audit-agent-usage.mjs --repeats thêm vào báo cáo của mỗi agent mảng repeats: các khuôn lệnh shell (tối đa 3 từ đầu, phần còn lại thành <arg>) lặp ở ít nhất 3 session Harnix khác nhau, kèm số session, tối đa 10, xếp theo số session giảm dần.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-2",
+        "ev-check-suite-4"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Không có --repeats thì báo cáo không có trường repeats; với --repeats báo cáo không chứa cờ, đường dẫn hay giá trị của lệnh; chuỗi lệnh nối bằng &&, ||, | hoặc ; được tách thành từng đoạn và mỗi đoạn được chuẩn hóa riêng (đoạn còn ký tự shell bị bỏ); các lệnh harnix, cd, ls, cat, echo bị bỏ qua.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-2",
+        "ev-check-suite-4"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-focus",
+      "description": "Test tập trung bộ audit (repeats, privacy, report, catalog)",
+      "command": "pnpm vitest run test/workflow/audit",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/**",
+        "test/support/**",
+        "test/workflow/audit/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-08T08:42:24.886+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Chạy thật trên transcript Claude cho repeats rỗng vì hầu hết lệnh là chuỗi nối; cần tách đoạn.",
+      "artifactPaths": [
+        ".harnix/tasks/20261208-081339-session-repeat-audit/task.json"
+      ]
+    },
+    {
+      "id": "ev-check-focus-1",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-08T08:45:57.116+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "847a074b0013c2a1bfd82d3ec9e9dea66e1242311746681ef303c51729cedad8",
+      "durationMs": 1974
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T08:47:42.708+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b37116cdbfe54c0ec60eb8c93ac54dbf4402444ac1a4305cf8a37584ae4f9709",
+      "durationMs": 105034
+    },
+    {
+      "id": "ev-check-focus-2",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-08T08:54:04.934+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "36697de1d2280d98259590f4c98550fad024ecd03e2e6b108f6f9d3e39e059d5",
+      "durationMs": 2254
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T08:56:14.076+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "22e71e4c603303557812d4cfdd064d6a606402e64eec4ce16f5f32af29869afd",
+      "durationMs": 128521
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T09:06:21.115+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "f37aae785b9bb31eb7384cd331ead770c7e0c2026b9e087eb8fc75bcc3cdd8d7",
+      "durationMs": 129212
+    },
+    {
+      "id": "ev-check-suite-4",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T10:53:23.521+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f37aae785b9bb31eb7384cd331ead770c7e0c2026b9e087eb8fc75bcc3cdd8d7",
+      "durationMs": 139880
+    }
+  ],
+  "relevantPaths": [
+    "docs/AGENT_USAGE_AUDIT.md",
+    "scripts/audit",
+    "scripts/audit-agent-usage.mjs",
+    "test/workflow/audit"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-08T08:13:39.650+07:00",
+  "updatedAt": "2026-12-08T10:53:35.656+07:00",
+  "decisions": [
+    {
+      "id": "d-privacy",
+      "text": "Khuôn lệnh chỉ giữ tối đa 3 từ đầu hợp lệ, mọi cờ và giá trị thành <arg>; logic chuẩn hóa nhân bản gọn từ src/core/journal/tool-suggestions.ts vì script audit chạy độc lập, không import src.",
+      "rationale": "Báo cáo audit vốn chỉ chứa số đếm; không để cờ riêng tư lọt vào."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-opposite",
+      "text": "Gộp theo Jaccard vẫn có thể ghép hai note trái nghĩa không chứa từ phủ định (trước/sau khi merge, bật/tắt); chỉ chặn bước promote thủ công.",
+      "severity": "low"
+    },
+    {
+      "id": "r-review-leftovers",
+      "text": "Review epic để lại: doctor đếm journal của mọi developer trong khi harnix learning chỉ liệt kê developer trong config; gợi ý skill ghép cặp có thể nhiễu; repeats tính theo từng agent; khuôn lệnh vẫn là heuristic nên còn nhiễu.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-08T10:53:35.656+07:00"
+}

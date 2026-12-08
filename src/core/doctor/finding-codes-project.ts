@@ -16,6 +16,7 @@ export const PROJECT_FINDING_CODES = [
   "journal-root-unreadable",
   "journal-task-unlinked",
   "journal-unreadable",
+  "learning-review-pending",
   "legacy-project-duplicate-hook",
   "legacy-project-surface",
   "legacy-project-surface-missing",

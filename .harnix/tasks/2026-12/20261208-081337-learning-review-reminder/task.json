@@ -1,0 +1,149 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-081337-learning-review-reminder",
+  "title": "Nhắc duyệt learning",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Nhắc duyệt learning",
+  "nonGoals": [],
+  "epicId": "20261208-081335-learning-repeat-tool-suggestions",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "countReviewableLearning đếm số learning ở trạng thái hiệu lực candidate (chưa quá hạn 28 ngày) trong một thư mục journal và trả 0 khi không có journal.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-suite-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix doctor thêm finding learning-review-pending mức info, không fixable, khi một journal có ít nhất một candidate chờ duyệt; im lặng khi không có.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-gates-1",
+        "ev-check-suite-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "workflow --preflight ở nextStage plan trả learningReviewHint một dòng khi có ít nhất một candidate chờ duyệt, nhắc báo người dùng chạy harnix learning --status candidate và không tự promote; không có trường này khi không có candidate.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-gates-1",
+        "ev-check-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-focus",
+      "description": "Test tập trung đếm candidate, finding doctor và hint preflight",
+      "command": "pnpm vitest run test/unit/core/journal/learning-pending.test.ts test/unit/core/doctor/learning-review-finding.test.ts test/unit/core/workflow/preflight.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/doctor/**",
+        "src/core/journal/**",
+        "src/core/workflow/**",
+        "test/unit/core/doctor/**",
+        "test/unit/core/journal/**",
+        "test/unit/core/workflow/**"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Test hợp đồng nhanh (golden, schema, doctor codes, docs)",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-focus-1",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-08T08:25:51.931+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/journal/learning-pending.test.ts test/unit/core/doctor/learning-review-finding.test.ts test/unit/core/workflow/preflight.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d995159edba82440a9d15661e64d3885fec37849e1cf5b6fdc968f9feea49f2a",
+      "durationMs": 7222
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-08T08:26:02.389+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d2b6979b8cb156ce6b6be009f3808a7ce9d729eee87cd4282bb011c4ee8b3271",
+      "durationMs": 9956
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T08:27:44.505+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8cbab5f5f6f9c425d4fc608b990d5d2c2015a24f94757b0bb034d50202bae598",
+      "durationMs": 101483
+    }
+  ],
+  "relevantPaths": [
+    "src/core/doctor",
+    "src/core/journal",
+    "src/core/workflow",
+    "test/unit/core"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-08T08:13:37.650+07:00",
+  "updatedAt": "2026-12-08T08:27:48.498+07:00",
+  "completedAt": "2026-12-08T08:27:48.498+07:00"
+}

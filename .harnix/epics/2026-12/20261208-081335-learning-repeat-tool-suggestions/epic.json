@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261208-081335-learning-repeat-tool-suggestions",
+  "title": "Learning hiệu quả và gợi ý tool cho việc lặp lại",
+  "goal": "Làm cho vòng learning thật sự hoạt động (gộp ghi chú gần giống thành candidate, lọc ghi chú cục bộ, nhắc duyệt) và thêm khả năng gợi ý tool cho các thao tác lặp đi lặp lại từ dữ liệu task và transcript session.",
+  "createdAt": "2026-12-08T08:13:35.650+07:00",
+  "updatedAt": "2026-12-08T08:13:35.650+07:00"
+}

@@ -52,6 +52,7 @@ function readOptions(argv) {
       ...(agents.length > 0 ? { agents } : {}),
       limit: Number.isInteger(limit) && limit > 0 ? limit : 20,
       repoOnly: argv.includes("--repo-only"),
+      repeats: argv.includes("--repeats"),
       since,
       previous,
     },

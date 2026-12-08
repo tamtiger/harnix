@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.42.0] - 2026-12-08
+
+### Fixed
+
+- learning: gộp ghi chú gần giống (Jaccard từ 0.6) từ các task khác nhau thành một candidate và bỏ ghi chú chỉ là dấu vết của task (Tripwire, Mitigation, Stop condition, bump version).
+
+### Added
+
+- learning: nhắc duyệt candidate qua finding doctor learning-review-pending (info) và dòng learningReviewHint của preflight ở bước plan.
+- learning: harnix learning --suggest-tools gợi ý script hoặc project skill cho lệnh check mà từ 3 task trở lên lặp lại (chỉ đọc, không ghi file).
+- audit: scripts/audit-agent-usage.mjs --repeats liệt kê khuôn lệnh lặp qua các session (chỉ giữ từ đầu, cờ và giá trị thành <arg>).
+
 ## [2.41.9] - 2026-12-07
 
 ### Changed

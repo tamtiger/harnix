@@ -4,6 +4,8 @@ import { compareCodeUnits } from "src/utils/order.js";
 
 export const SIMILARITY_THRESHOLD = 0.5;
 export const MAX_SIMILAR = 5;
+/** Capture joins a reworded observation to a stored note only from this overlap, stricter than the review hint. */
+export const MERGE_THRESHOLD = 0.6;
 const MIN_TOKEN_CHARACTERS = 2;
 const SIMILAR_STATUSES = new Set(["draft", "candidate", "promoted"]);
 
@@ -53,6 +55,42 @@ export function findFoldedMatch(
     if (found === undefined || newer(state, found)) found = state;
   }
   return found;
+}
+
+/** Words that flip what a rule says; two notes that differ on them never describe the same lesson. */
+const NEGATIONS = new Set(["khong", "not", "never", "avoid", "tranh"]);
+
+function negates(tokens: ReadonlySet<string>): boolean {
+  for (const token of tokens) if (NEGATIONS.has(token)) return true;
+  return false;
+}
+
+/**
+ * The stored note a reworded statement overlaps most (token Jaccard from {@link MERGE_THRESHOLD}), newest first on a
+ * tie. Used after {@link findFoldedMatch} so two tasks that word one lesson differently still add up to one candidate.
+ * A note with the opposite polarity (one negates, the other does not) never matches, and a live `draft` or `candidate`
+ * wins over a decided or retired note, so a rejected near-duplicate cannot swallow a note a live one could absorb.
+ */
+export function findSimilarMatch(
+  states: ReadonlyMap<string, LearningState>,
+  statement: string,
+): LearningState | undefined {
+  const tokens = observationTokens(statement);
+  const negated = negates(tokens);
+  let found: { state: LearningState; score: number; live: boolean } | undefined;
+  for (const state of states.values()) {
+    const other = observationTokens(state.candidate.statement);
+    if (negates(other) !== negated) continue;
+    const score = jaccard(tokens, other);
+    if (score < MERGE_THRESHOLD) continue;
+    const live = state.candidate.status === "draft" || state.candidate.status === "candidate";
+    const better =
+      found === undefined ||
+      (live && !found.live) ||
+      (live === found.live && (score > found.score || (score === found.score && newer(state, found.state))));
+    if (better) found = { state, score, live };
+  }
+  return found?.state;
 }
 
 /** Other live or promoted notes that read like this one (token Jaccard from the threshold), for the reviewer to judge. */

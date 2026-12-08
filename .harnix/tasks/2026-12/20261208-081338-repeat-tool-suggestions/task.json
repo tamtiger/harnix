@@ -1,0 +1,154 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261208-081338-repeat-tool-suggestions",
+  "title": "Gợi ý tool từ dữ liệu task",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Gợi ý tool từ dữ liệu task",
+  "nonGoals": [],
+  "epicId": "20261208-081335-learning-repeat-tool-suggestions",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "commandShape chuẩn hóa một lệnh về khuôn: giữ từ khóa và cờ, thay đường dẫn hoặc giá trị bằng <arg>, và bỏ lệnh có ký tự shell hoặc dấu hiệu bí mật.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-suite-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "suggestTools gợi ý kind script cho khuôn lệnh xuất hiện ở ít nhất 3 task khác nhau và chưa là script có sẵn, kind skill cho cặp khuôn cùng xuất hiện ở ít nhất 3 task; tối đa 10 gợi ý, xếp theo số task giảm dần.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-suite-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix learning --suggest-tools đọc các task hiện có, in một dòng JSON action suggest-tools gồm scanned và suggestions, không ghi file nào, và bị từ chối khi đi cùng cờ hành động khác.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-1",
+        "ev-check-gates-1",
+        "ev-check-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-focus",
+      "description": "Test tập trung khuôn lệnh, gợi ý tool, nguồn task và lệnh learning",
+      "command": "pnpm vitest run test/unit/core/journal/tool-suggestions.test.ts test/unit/core/journal/tool-suggestions-source.test.ts test/integration/commands/learning.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/cli-workflow-commands.ts",
+        "src/commands/**",
+        "src/core/journal/**",
+        "test/integration/commands/**",
+        "test/unit/core/journal/**"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Test hợp đồng nhanh (cli-contract, golden, docs)",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-focus-1",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-08T08:36:14.881+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/journal/tool-suggestions.test.ts test/unit/core/journal/tool-suggestions-source.test.ts test/integration/commands/learning.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a3480249df74760769cfd072d57bacf01bf2d4119e08b822c269fe96623f2e7d",
+      "durationMs": 7175
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-08T08:36:25.651+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a6ef6f194c5592d4871685f14169ae709aae5e1b6bef7cb4ca7cdd0177967656",
+      "durationMs": 10288
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T08:38:08.157+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5535dacb542c89efffee2bea2f3c968ec8d357feb7d26165ccb84f552d92ad9f",
+      "durationMs": 101852
+    }
+  ],
+  "relevantPaths": [
+    "src/cli-workflow-commands.ts",
+    "src/commands",
+    "src/core/journal",
+    "test/integration/commands",
+    "test/unit/core/journal"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-08T08:13:38.650+07:00",
+  "updatedAt": "2026-12-08T08:38:42.911+07:00",
+  "decisions": [
+    {
+      "id": "d-scope",
+      "text": "Gợi ý chỉ in ra (kèm bản nháp văn bản), không lưu thành note learning và không ghi file; nguồn là lệnh của check trong các task hiện có, transcript để member sau.",
+      "rationale": "Tránh đổi schema candidate đã đóng băng và giữ ranh giới không ghi khi chưa có người duyệt."
+    }
+  ],
+  "completedAt": "2026-12-08T08:38:42.911+07:00"
+}

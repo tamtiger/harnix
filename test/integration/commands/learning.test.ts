@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runCli } from "src/cli-program.js";
 import { initializeProject } from "src/commands/init.js";
 import { saveTask } from "src/core/tasks/task.js";
-import { at, buildTaskV3 } from "test/support/builders.js";
+import { at, buildCheck, buildTaskV3 } from "test/support/builders.js";
 import { buildLearningEntry, writeJournalFile } from "test/support/learning-fixtures.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
@@ -221,6 +221,36 @@ describe.sequential("learning command", () => {
     expect(similar("obs-twin2")?.map((match) => match.id)).toEqual(["obs-twin"]);
     expect(similar("obs-a")).toEqual([]);
     expect((preview.json.similar as { id: string }[]).map((match) => match.id)).toEqual(["obs-twin2"]);
+  });
+
+  it("--suggest-tools suggests a script for a command three tasks share and writes nothing", async () => {
+    const root = await project();
+    for (const index of [1, 2, 3]) {
+      await saveTask(
+        join(root, ".harnix"),
+        buildTaskV3({
+          id: `20260929-10000${index}-focus-${index}`,
+          validationPlan: [buildCheck({ command: `pnpm vitest run test/file-${index}.test.ts` })],
+        }),
+      );
+    }
+
+    const result = await learning("--suggest-tools");
+
+    expect(result.code).toBe(0);
+    expect(result.json).toMatchObject({ action: "suggest-tools", scanned: 4 });
+    expect(result.json.suggestions).toEqual([
+      expect.objectContaining({ kind: "script", shape: "pnpm vitest run <arg>", tasks: 3 }),
+    ]);
+    await expect(readFile(join(root, ".harnix", "spec", "learned.md"), "utf8")).rejects.toThrow();
+  });
+
+  it("--suggest-tools cannot be combined with another action or a listing option", async () => {
+    await project();
+
+    expect((await learning("--suggest-tools", "--promote", "obs-a")).code).toBe(2);
+    expect((await learning("--suggest-tools", "--status", "draft")).code).toBe(2);
+    expect((await learning("--suggest-tools", "--apply")).code).toBe(2);
   });
 
   it("fails closed outside an initialized project", async () => {

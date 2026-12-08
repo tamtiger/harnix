@@ -293,3 +293,69 @@ describe("autoBugfixObservation", () => {
     expect(statement).toMatch(/\bbảo đảm\b/u);
   });
 });
+
+describe("captureLearningAtFinish with near-duplicate wording", () => {
+  const first = "Luôn chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm";
+  const near = "Nên chạy test:gates trước khi vào verifying để bắt sớm lỗi hợp đồng";
+
+  it("joins a reworded observation from another task into one candidate", async () => {
+    const root = await temporaryRepository();
+    await capture(root, taskWith("20260929-090000-a", [first]), 0);
+
+    await capture(root, taskWith("20260929-090100-b", [near]), 5);
+
+    const states = [...(await readLearningStates(root)).values()];
+    expect(states).toHaveLength(1);
+    const { candidate } = states[0]!;
+    expect(candidate.id).toBe(observationCandidateId(first));
+    expect(candidate.statement).toBe(first);
+    expect(candidate.status).toBe("candidate");
+    expect(candidate.sourceTaskIds).toEqual(["20260929-090000-a", "20260929-090100-b"]);
+  });
+
+  it("keeps a different lesson as its own draft", async () => {
+    const root = await temporaryRepository();
+    await capture(root, taskWith("20260929-090000-a", [first]), 0);
+
+    await capture(
+      root,
+      taskWith("20260929-090100-b", ["Khóa tệp learned.md khi ghi để hai lệnh đồng thời không làm mất khối"]),
+      5,
+    );
+
+    expect([...(await readLearningStates(root)).values()]).toHaveLength(2);
+  });
+
+  it("does not reopen a rejected candidate through a reworded observation", async () => {
+    const root = await temporaryRepository();
+    await writeJournalFile(root, "2026-09-28.jsonl", [
+      buildLearningEntry({ id: observationCandidateId(first), statement: first, status: "rejected" }),
+    ]);
+
+    const created = await capture(root, taskWith("20260929-090000-a", [near]));
+
+    expect(created).toBe(0);
+  });
+
+  it("does not count the same task twice when it holds two similar notes", async () => {
+    const root = await temporaryRepository();
+
+    await capture(root, taskWith("20260929-090000-a", [first, near]), 0);
+
+    const states = [...(await readLearningStates(root)).values()];
+    expect(states).toHaveLength(1);
+    expect(states[0]!.candidate.sourceTaskIds).toEqual(["20260929-090000-a"]);
+  });
+
+  it("drops task process notes instead of capturing them", () => {
+    const task = taskWith("20260929-090000-a", [
+      "Tripwire: một thông điệp có hai dòng Gợi ý thì dừng lại và đọc lại bảng",
+      "Mitigation: bảng chỉ nối khi chưa có marker, test khẳng định một marker",
+      "Stop condition: nếu golden đổi ngoài mục tiêu thì dừng và replan",
+      "Bump patch 2.41.9 và CHANGELOG khi hoàn tất; một commit riêng cho task này",
+      first,
+    ]);
+
+    expect(extractObservations(task)).toEqual([first]);
+  });
+});

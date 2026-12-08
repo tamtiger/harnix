@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_SIMILAR,
   SIMILARITY_THRESHOLD,
+  MERGE_THRESHOLD,
   findFoldedMatch,
+  findSimilarMatch,
   foldObservation,
   jaccard,
   observationTokens,
@@ -112,5 +114,42 @@ describe("similarLearning", () => {
 
   it("returns nothing for an unknown id", () => {
     expect(similarLearning(all, "obs-missing")).toEqual([]);
+  });
+});
+
+describe("findSimilarMatch", () => {
+  const states = new Map([
+    ["obs-a", state("obs-a", "Luôn chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm")],
+    ["obs-b", state("obs-b", "Khoá ghi tệp learned.md để tránh mất khối khi hai lệnh chạy đồng thời")],
+  ]);
+
+  it("finds the stored note a reworded statement overlaps from the merge threshold", () => {
+    expect(MERGE_THRESHOLD).toBeGreaterThanOrEqual(SIMILARITY_THRESHOLD);
+    expect(
+      findSimilarMatch(states, "Nên chạy test:gates trước khi vào verifying để bắt sớm lỗi hợp đồng")?.candidate.id,
+    ).toBe("obs-a");
+  });
+
+  it("never merges notes of opposite polarity", () => {
+    const polar = new Map([["obs-n", state("obs-n", "Không chạy trực tiếp lệnh deploy trên nhánh main")]]);
+
+    expect(findSimilarMatch(polar, "Chạy trực tiếp lệnh deploy trên nhánh main")).toBeUndefined();
+    expect(findSimilarMatch(polar, "Không nên chạy trực tiếp lệnh deploy trên nhánh main")?.candidate.id).toBe("obs-n");
+  });
+
+  it("prefers a live note over a rejected near-duplicate", () => {
+    const mixed = new Map([
+      ["obs-r", state("obs-r", "Luôn chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm", "rejected")],
+      ["obs-l", state("obs-l", "Nên chạy test:gates trước khi vào verifying để bắt lỗi sớm hơn nữa", "draft")],
+    ]);
+
+    expect(
+      findSimilarMatch(mixed, "Chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm")?.candidate.id,
+    ).toBe("obs-l");
+  });
+
+  it("returns undefined when no stored note reaches the threshold", () => {
+    expect(findSimilarMatch(states, "Chạy test:gates trước khi mở pull request mới")).toBeUndefined();
+    expect(findSimilarMatch(new Map(), "Nên chạy test:gates trước khi vào verifying")).toBeUndefined();
   });
 });

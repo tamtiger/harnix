@@ -7,6 +7,7 @@ Script chạy tay, chỉ đọc, cục bộ: `node scripts/audit-agent-usage.mjs
 ```text
 node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|opencode ...] [--limit N]
   [--repo-only] [--since YYYY-MM-DD] [--compare <earlier-report.json>] [--format json|markdown] [--home <dir>]
+  [--repeats]
 ```
 
 - Mặc định in đúng một dòng JSON có `schemaVersion`, mỗi agent một khối; `--format markdown` in bảng cho người đọc.
@@ -24,7 +25,7 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|openco
 
 ## Riêng tư
 
-Đầu ra chỉ có số đếm. Không có đường dẫn, thư mục làm việc, nội dung lệnh, giá trị cờ, thông điệp lỗi, prompt subagent (adapter chỉ giữ một boolean "prompt có nhắc repo-map") hay tên skill ngoài danh mục. Với OpenCode, adapter mở `opencode.db` ở chế độ `readOnly` qua `node:sqlite` và chỉ đọc các cột cần thiết; không ghi, không chạy tiến trình, không mạng. Thông điệp lỗi của `harnix` được ánh xạ về một loại trong danh sách đóng (`flag-combination`, `plan-checklist`, `ready-gate`, `check-command`, `criterion-coverage`, `check-inputs`, `contract-revision`, `init-arguments`, `task-state`, `not-found`, `validation`, `lock-timeout`, `timeout`, `shell`, `workflow-other`), không khớp thì là `other`; chuỗi thô không được giữ. `test/workflow/audit/privacy.test.ts` dựng transcript có secret, đường dẫn và thông điệp lạ và khẳng định đầu ra sạch, và mã nguồn không dùng API ghi, tiến trình hay mạng.
+`--repeats` thêm vào mỗi agent mảng `repeats`: khuôn lệnh shell lặp ở ít nhất 3 session Harnix (tối đa 10). Khuôn chỉ giữ tối đa 3 từ đầu của lệnh, mọi cờ, đường dẫn và giá trị thành `<arg>`; chuỗi nối bằng `&&`, `||`, `|`, `;` hoặc xuống dòng được tách từng đoạn, thân heredoc bị cắt, lệnh `harnix`, điều hướng, đọc thuần và cmdlet PowerShell bị bỏ qua. Đây là heuristic nên còn nhiễu; nó gợi ý việc đáng gói thành tool, và `harnix learning --suggest-tools` làm việc tương tự trên lệnh check của task. Đầu ra chỉ có số đếm (và các khuôn lệnh đã chuẩn hóa của `--repeats`). Không có đường dẫn, thư mục làm việc, nội dung lệnh, giá trị cờ, thông điệp lỗi, prompt subagent (adapter chỉ giữ một boolean "prompt có nhắc repo-map") hay tên skill ngoài danh mục. Với OpenCode, adapter mở `opencode.db` ở chế độ `readOnly` qua `node:sqlite` và chỉ đọc các cột cần thiết; không ghi, không chạy tiến trình, không mạng. Thông điệp lỗi của `harnix` được ánh xạ về một loại trong danh sách đóng (`flag-combination`, `plan-checklist`, `ready-gate`, `check-command`, `criterion-coverage`, `check-inputs`, `contract-revision`, `init-arguments`, `task-state`, `not-found`, `validation`, `lock-timeout`, `timeout`, `shell`, `workflow-other`), không khớp thì là `other`; chuỗi thô không được giữ. `test/workflow/audit/privacy.test.ts` dựng transcript có secret, đường dẫn và thông điệp lạ và khẳng định đầu ra sạch, và mã nguồn không dùng API ghi, tiến trình hay mạng.
 
 ## Chỉ số
 

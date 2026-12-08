@@ -1,5 +1,6 @@
 import { effectiveTimezone, readConfig, readProjectTimezone, type HarnixConfigV2 } from "src/core/config/config.js";
 import { loadEpicRecord, renderEpicMarkdown } from "src/core/epics/epic.js";
+import { countReviewableLearning } from "src/core/journal/learning-pending.js";
 import { summarizeLearning, type LearningSummaryItem } from "src/core/journal/learning-summary.js";
 import { createSourcePathsLoader } from "src/core/journal/learning-sources.js";
 import { resolveActiveTask, type TaskRecord } from "src/core/tasks/task.js";
@@ -35,6 +36,22 @@ export async function projectLearningSummary(root: string, now: number): Promise
     });
   } catch {
     return [];
+  }
+}
+
+/** One line telling the agent to report candidates that wait for review; undefined when none or on any read problem. */
+export async function projectLearningReviewHint(root: string, now: number): Promise<string | undefined> {
+  try {
+    const config = await readConfig(await resolveSafeHarnixPath(root, "config.yaml"));
+    const waiting = await countReviewableLearning(
+      await resolveSafeHarnixPath(root, `workspace/${config.developer}/journal`),
+      now,
+    );
+    return waiting === 0
+      ? undefined
+      : `${waiting} learning candidate(s) wait for review: tell the user to run \`harnix learning --status candidate\`; never promote or reject without the user asking.`;
+  } catch {
+    return undefined;
   }
 }
 

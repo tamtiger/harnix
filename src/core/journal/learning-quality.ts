@@ -60,3 +60,13 @@ export function isLocalDecisionOnly(statement: string): boolean {
   if (hasApplicableCondition(text)) return false;
   return /(?:\b(?:src|test|lib|docs)\/|\.(?:ts|js|py|json|md|yaml|yml)\b)/u.test(text);
 }
+
+const PROCESS_NOTE_PATTERN = /\b(?:tripwire|stop condition|mitigation)\s*:|\bbump\b.*\b(?:patch|version)\b/iu;
+
+/**
+ * A note that records how one task was run (a risk's tripwire, mitigation or stop condition, a version bump) and not a
+ * lesson another task can use; capture leaves it out so the learning list holds rules worth promoting.
+ */
+export function isProcessNote(statement: string): boolean {
+  return PROCESS_NOTE_PATTERN.test(statement);
+}
