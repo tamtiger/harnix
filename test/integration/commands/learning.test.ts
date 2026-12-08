@@ -253,6 +253,52 @@ describe.sequential("learning command", () => {
     expect((await learning("--suggest-tools", "--apply")).code).toBe(2);
   });
 
+  it("--promote without --apply lists the promoted rules the note overlaps and suggests Save, Improve, Absorb or Drop", async () => {
+    const root = await project();
+    expect((await learning("--promote", "obs-a", "--apply")).code).toBe(0);
+    await writeJournalFile(join(root, ".harnix", "workspace", "tam", "journal"), "2099-01-02.jsonl", [
+      buildLearningEntry(
+        {
+          id: "obs-c",
+          status: "candidate",
+          statement: "Inject the clock into every unit test for stable determinism",
+          sourceTaskIds: [SOURCE_TASK],
+        },
+        { id: "c-1", recordedAt: at(2) },
+      ),
+    ]);
+
+    const preview = await learning("--promote", "obs-c");
+    const applied = await learning("--promote", "obs-c", "--apply");
+
+    expect(preview.json.overlaps).toEqual([{ id: "obs-a", score: expect.any(Number) }]);
+    expect(preview.json.hint).toEqual(expect.stringContaining("Absorb"));
+    expect(preview.json.hint).toEqual(expect.stringContaining("--apply"));
+    expect(applied.json.overlaps).toBeUndefined();
+    expect(applied.json.status).toBe("promoted");
+  });
+
+  it("--suggest-rules reads Git history only: without a repository it answers empty with a closed reason and writes nothing", async () => {
+    const root = await project();
+
+    const result = await learning("--suggest-rules");
+
+    expect(result.code).toBe(0);
+    expect(result.json).toMatchObject({ action: "suggest-rules", scanned: 0, rules: [], coupling: [] });
+    expect(["no-git", "git-failed", "git-timeout"]).toContain(result.json.skipped);
+    expect(JSON.stringify(result.json)).not.toContain(root);
+    await expect(readFile(join(root, ".harnix", "spec", "learned.md"), "utf8")).rejects.toThrow();
+  });
+
+  it("--suggest-rules cannot be combined with another action, a listing option or --suggest-tools", async () => {
+    await project();
+
+    expect((await learning("--suggest-rules", "--promote", "obs-a")).code).toBe(2);
+    expect((await learning("--suggest-rules", "--status", "draft")).code).toBe(2);
+    expect((await learning("--suggest-rules", "--apply")).code).toBe(2);
+    expect((await learning("--suggest-rules", "--suggest-tools")).code).toBe(2);
+  });
+
   it("fails closed outside an initialized project", async () => {
     process.chdir(await temporaryRepository());
 

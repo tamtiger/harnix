@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   MIN_LEARNING_CHARACTERS,
+  isLocationOnly,
   isProcessNote,
   isTaskSpecific,
   lowValueReason,
@@ -62,5 +63,25 @@ describe("isProcessNote", () => {
 
   it("keeps a reusable lesson", () => {
     expect(isProcessNote("Luôn chạy test:gates trước khi vào verifying để bắt lỗi hợp đồng sớm")).toBe(false);
+  });
+});
+
+describe("isLocationOnly", () => {
+  it("flags a note that only says where something is, in Vietnamese and English", () => {
+    expect(isLocationOnly("Hàm tính digest nằm ở src/core/verification/input-digest.ts")).toBe(true);
+    expect(isLocationOnly("The retry helper is located in src/utils/retry.ts")).toBe(true);
+    expect(isLocationOnly("Logic chọn skill được định nghĩa tại src/skills/catalog.ts")).toBe(true);
+  });
+
+  it("flags a bare list of paths and commands", () => {
+    expect(isLocationOnly("src/a.ts src/b.ts test/a.test.ts pnpm test --run")).toBe(true);
+  });
+
+  it("keeps a real rule, even when it names a path or a location", () => {
+    expect(isLocationOnly("Khi sửa src/core/workflow/save.ts, luôn chạy test:workflow trước")).toBe(false);
+    expect(isLocationOnly("Never import from src/commands inside src/core; the helper lives in src/utils")).toBe(false);
+    expect(isLocationOnly("Always check the digest because it lives in src/core/verification")).toBe(false);
+    expect(isLocationOnly("Dùng builder để tạo task record trong mọi test của dự án")).toBe(false);
+    expect(isLocationOnly("")).toBe(false);
   });
 });

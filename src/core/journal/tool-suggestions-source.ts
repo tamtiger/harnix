@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { readLearnedRules } from "src/core/journal/learned-spec.js";
+import { suggestSkillsFromRules } from "src/core/journal/learned-skill-suggestions.js";
 import { suggestTools, type TaskCommands, type ToolSuggestion } from "src/core/journal/tool-suggestions.js";
 import { listTaskIds, taskFilePath } from "src/core/tasks/task-location.js";
 import { loadTask } from "src/core/tasks/task-store.js";
@@ -47,5 +49,7 @@ export async function suggestToolsForProject(root: string): Promise<ToolSuggesti
     }
   });
   const tasks = loaded.filter((task): task is TaskCommands => task !== undefined);
-  return { scanned: tasks.length, suggestions: suggestTools(tasks, { knownScripts: await packageScripts(root) }) };
+  const commandTools = suggestTools(tasks, { knownScripts: await packageScripts(root) });
+  const ruleSkills = suggestSkillsFromRules(await readLearnedRules(root));
+  return { scanned: tasks.length, suggestions: [...commandTools, ...ruleSkills] };
 }

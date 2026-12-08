@@ -3,10 +3,10 @@
 ## Execution Slices
 
 ### Slice 1: Implementation & Verification
-- [ ] [check-suite] Toàn bộ test của dự án phải xanh (Lệnh: `pnpm run test`)
-- [ ] [chk-learning-unit] Test vòng đời learning: promote, capture, bộ đếm, finding doctor (Lệnh: `pnpm vitest run test/unit/core/journal test/integration/commands/learning.test.ts test/unit/core/doctor/learned-rule-contradicted-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts`)
-- [ ] [chk-suggest-unit] Test khai thác lịch sử git, co-change, gợi ý skill và hợp đồng CLI (Lệnh: `pnpm vitest run test/unit/core/journal test/integration/commands/learning.test.ts test/workflow/cli-contract.test.ts test/workflow/action-checklist.test.ts`)
-- [ ] [chk-gates] Các test hợp đồng nhanh: tài liệu, kiến trúc, trần dòng, mã doctor (Lệnh: `pnpm test:gates`)
+- [x] [check-suite] Toàn bộ test của dự án phải xanh (Lệnh: `pnpm run test`)
+- [x] [chk-learning-unit] Test vòng đời learning: promote, capture, bộ đếm, finding doctor (Lệnh: `pnpm vitest run test/unit/core/journal test/integration/commands/learning.test.ts test/unit/core/doctor/learned-rule-contradicted-finding.test.ts test/workflow/doctor-finding-fixtures-project.test.ts`)
+- [x] [chk-suggest-unit] Test khai thác lịch sử git, co-change, gợi ý skill và hợp đồng CLI (Lệnh: `pnpm vitest run test/unit/core/journal test/integration/commands/learning.test.ts test/workflow/cli-contract.test.ts test/workflow/action-checklist.test.ts`)
+- [x] [chk-gates] Các test hợp đồng nhanh: tài liệu, kiến trúc, trần dòng, mã doctor (Lệnh: `pnpm test:gates`)
 
 ## Guardrails & Invariants
 - Duy trì tính tương thích ngược 100% (Backward Compatibility).

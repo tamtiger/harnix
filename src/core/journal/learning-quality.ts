@@ -61,6 +61,38 @@ export function isLocalDecisionOnly(statement: string): boolean {
   return /(?:\b(?:src|test|lib|docs)\/|\.(?:ts|js|py|json|md|yaml|yml)\b)/u.test(text);
 }
 
+/** Word edges that also work next to a Vietnamese letter, where `\b` does not. */
+const EDGE_START = "(?<![\\p{L}\\p{N}])";
+const EDGE_END = "(?![\\p{L}\\p{N}])";
+const LOCATION_PHRASE = new RegExp(
+  [
+    `${EDGE_START}nằm\\s+(?:ở|tại|trong)${EDGE_END}`,
+    `${EDGE_START}nam\\s+(?:o|tai|trong)${EDGE_END}`,
+    `${EDGE_START}được\\s+định\\s+nghĩa\\s+(?:ở|tại|trong)${EDGE_END}`,
+    `${EDGE_START}duoc\\s+dinh\\s+nghia\\s+(?:o|tai|trong)${EDGE_END}`,
+    `${EDGE_START}(?:is|are)\\s+(?:located|defined|found|implemented)\\s+(?:in|at)${EDGE_END}`,
+    `${EDGE_START}(?:located|defined|lives)\\s+(?:in|at)${EDGE_END}`,
+    `${EDGE_START}see\\s+\\S+/`,
+  ].join("|"),
+  "iu",
+);
+const PATH_OR_COMMAND_TOKEN =
+  /^(?:[\w.@-]+\/[\w./@-]*|[\w-]+\.[a-z]{1,5}|--?[a-z][\w-]*|(?:pnpm|npm|node|git|harnix)\b)/iu;
+const LISTING_SHARE = 0.6;
+
+/**
+ * A note that only says where something is, or lists paths and commands, with no rule or reason (what a reader gets
+ * from the code or `harnix repo-map`). A rule word (`khi`, `luôn`, `when`, `never`, ...) always keeps the note.
+ */
+export function isLocationOnly(statement: string): boolean {
+  const text = statement.replace(/\s+/gu, " ").trim();
+  if (text === "" || hasApplicableCondition(text)) return false;
+  if (LOCATION_PHRASE.test(text)) return true;
+  const tokens = text.split(" ").map((token) => token.replace(/^[`'"(]+|[`'",.;:)]+$/gu, ""));
+  const listed = tokens.filter((token) => PATH_OR_COMMAND_TOKEN.test(token)).length;
+  return tokens.length > 0 && listed / tokens.length >= LISTING_SHARE;
+}
+
 const PROCESS_NOTE_PATTERN = /\b(?:tripwire|stop condition|mitigation)\s*:|\bbump\b.*\b(?:patch|version)\b/iu;
 
 /**

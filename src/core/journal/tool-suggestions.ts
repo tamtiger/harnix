@@ -27,6 +27,8 @@ export interface ToolSuggestion {
   steps?: string[];
   /** What to do with it; advice only, nothing is written. */
   hint: string;
+  /** Ids of the promoted rules a skill suggestion would gather; present when it comes from `learned.md`. */
+  evolvedFrom?: string[];
   /** A skeleton a person can save as a project skill; present for `skill`. */
   draft?: string;
 }

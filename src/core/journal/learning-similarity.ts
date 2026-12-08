@@ -93,6 +93,35 @@ export function findSimilarMatch(
   return found?.state;
 }
 
+/**
+ * The stored `draft`, `candidate` or `promoted` note a statement contradicts: it overlaps from {@link MERGE_THRESHOLD}
+ * but has the opposite polarity by the negation words. Newest first on a tie; `promoted` wins, since a contradicted
+ * rule is what a reviewer needs to hear about.
+ */
+export function findContradicted(
+  states: ReadonlyMap<string, LearningState>,
+  statement: string,
+): LearningState | undefined {
+  const tokens = observationTokens(statement);
+  const negated = negates(tokens);
+  let found: { state: LearningState; score: number; promoted: boolean } | undefined;
+  for (const state of states.values()) {
+    const { status } = state.candidate;
+    if (status !== "draft" && status !== "candidate" && status !== "promoted") continue;
+    const other = observationTokens(state.candidate.statement);
+    if (negates(other) === negated) continue;
+    const score = jaccard(tokens, other);
+    if (score < MERGE_THRESHOLD) continue;
+    const promoted = status === "promoted";
+    const better =
+      found === undefined ||
+      (promoted && !found.promoted) ||
+      (promoted === found.promoted && (score > found.score || (score === found.score && newer(state, found.state))));
+    if (better) found = { state, score, promoted };
+  }
+  return found?.state;
+}
+
 /** Other live or promoted notes that read like this one (token Jaccard from the threshold), for the reviewer to judge. */
 export function similarLearning(states: ReadonlyMap<string, LearningState>, id: string): SimilarLearning[] {
   const target = states.get(id);

@@ -25,7 +25,7 @@ interface Ranked {
   order: number;
 }
 
-function statementOf(block: LearnedBlock): string | undefined {
+export function statementOf(block: LearnedBlock): string | undefined {
   const line = /^Statement-JSON: ([^\n\r]*)$/mu.exec(block.text)?.[1];
   if (line === undefined) return undefined;
   try {
@@ -102,5 +102,24 @@ export async function learnedSpecStats(projectRoot: string): Promise<LearnedSpec
     return { ...empty, blocks: parseLearnedBlocks(content).length, characters: content.length };
   } catch {
     return empty;
+  }
+}
+
+export interface LearnedRule {
+  id: string;
+  paths: string[];
+  statement: string;
+}
+
+/** The promoted rules with their statements, in file order; a missing file or a block without a statement is skipped. */
+export async function readLearnedRules(projectRoot: string): Promise<LearnedRule[]> {
+  try {
+    const content = await readFile(await resolveSafeProjectPath(projectRoot, LEARNED_SPEC_PATH), "utf8");
+    return parseLearnedBlocks(content).flatMap((block) => {
+      const statement = statementOf(block);
+      return statement === undefined ? [] : [{ id: block.id, paths: block.paths, statement }];
+    });
+  } catch {
+    return [];
   }
 }

@@ -1,4 +1,9 @@
-import { isLocalDecisionOnly, isProcessNote, lowValueReason } from "src/core/journal/learning-quality.js";
+import {
+  isLocalDecisionOnly,
+  isLocationOnly,
+  isProcessNote,
+  lowValueReason,
+} from "src/core/journal/learning-quality.js";
 import { foldObservation } from "src/core/journal/learning-similarity.js";
 import { analyzeLearningStatement } from "src/core/journal/learning-safety.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
@@ -38,7 +43,8 @@ export function extractObservations(task: TaskRecord): string[] {
       seen.has(key) ||
       lowValueReason(text) !== undefined ||
       isProcessNote(text) ||
-      isLocalDecisionOnly(text)
+      isLocalDecisionOnly(text) ||
+      isLocationOnly(text)
     )
       continue;
     const analysis = analyzeLearningStatement(text);

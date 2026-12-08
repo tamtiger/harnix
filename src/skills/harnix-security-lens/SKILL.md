@@ -2,7 +2,7 @@
 name: harnix-security-lens
 description: Use when reviewing or implementing security-critical code paths including untrusted input boundaries, command execution, path traversal and credential handling.
 metadata:
-  version: "2.43.0-dev.3"
+  version: "2.43.0-dev.4"
 ---
 
 # Security review lens

@@ -12,7 +12,12 @@ import {
   isBugfixTask,
   MAX_OBSERVATIONS_PER_TASK,
 } from "src/core/journal/learning-notes.js";
-import { findFoldedMatch, findSimilarMatch, foldObservation } from "src/core/journal/learning-similarity.js";
+import {
+  findContradicted,
+  findFoldedMatch,
+  findSimilarMatch,
+  foldObservation,
+} from "src/core/journal/learning-similarity.js";
 import { readLearningStates, type LearningState } from "src/core/journal/learning-store.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
 import { compareCodeUnits } from "src/utils/order.js";
@@ -57,12 +62,21 @@ export async function captureLearningAtFinish(
     .slice(0, MAX_EVIDENCE_PER_TASK);
   let created = 0;
   for (const statement of observations) {
+    const contradicted = findContradicted(states, statement);
+    if (contradicted !== undefined) {
+      const noted = await recordContradiction(journalRoot, journalPath, developer, task.id, contradicted, now);
+      if (noted !== undefined) states.set(contradicted.candidate.id, noted);
+    }
     const target = captureTarget(states, statement, task.id, Date.parse(now));
     if (target === undefined) continue;
     const { id, previous } = target;
     const sourceTaskIds = [...(previous?.sourceTaskIds ?? []), task.id];
     const mergedEvidence = [...(previous?.evidenceIds ?? []), ...evidenceIds];
-    const next = grade({ id, statement: previous?.statement ?? statement, sourceTaskIds, evidenceIds: mergedEvidence });
+    const next = grade(
+      { id, statement: previous?.statement ?? statement, sourceTaskIds, evidenceIds: mergedEvidence },
+      previous?.contradictions,
+      now,
+    );
     const entry: JournalEntry = {
       generator: "harnix",
       schemaVersion: 1,
@@ -104,10 +118,56 @@ function captureTarget(
   return previous?.sourceTaskIds.includes(taskId) === true ? undefined : { id, previous };
 }
 
-function grade(input: { id: string; statement: string; sourceTaskIds: string[]; evidenceIds: string[] }) {
+/**
+ * Counts one task whose note says the opposite of a stored one: a new journal entry for that candidate with
+ * `contradictions` raised and `lastObservedAt` set, status unchanged. Nothing is retired or rejected here; the doctor
+ * only mentions it. Returns the new state, or undefined when this task already recorded it.
+ */
+async function recordContradiction(
+  journalRoot: string,
+  journalPath: string,
+  developer: string,
+  taskId: string,
+  state: LearningState,
+  now: string,
+): Promise<LearningState | undefined> {
+  // The newest entry of this candidate is already this task's count: a retry must not add a second one.
+  if (state.entry.taskId === taskId && state.entry.id.endsWith("-contradiction")) return undefined;
+  const next: LearningCandidate = {
+    ...state.candidate,
+    contradictions: (state.candidate.contradictions ?? 0) + 1,
+    lastObservedAt: now,
+  };
+  const entry: JournalEntry = {
+    generator: "harnix",
+    schemaVersion: 1,
+    id: `${taskId}-${next.id}-contradiction`,
+    recordedAt: now,
+    developer,
+    taskId,
+    kind: "learning",
+    summary: `Learning contradicted: ${next.id}`,
+    evidenceIds: next.evidenceIds,
+    learning: next,
+  };
+  const result = await appendJournalIdempotent(journalRoot, journalPath, entry);
+  return result.created ? { entry, candidate: next } : undefined;
+}
+
+function grade(
+  input: { id: string; statement: string; sourceTaskIds: string[]; evidenceIds: string[] },
+  contradictions: number | undefined,
+  now: string,
+) {
   const candidate = createLearningCandidate({ ...input, status: "candidate" });
   const eligible =
     candidate.sourceTaskIds.length >= 2 && candidate.evidenceIds.length >= 2 && candidate.confidence >= 0.8;
   const status: LearningStatus = eligible ? "candidate" : "draft";
-  return { ...candidate, status };
+  return {
+    ...candidate,
+    status,
+    corroborations: candidate.sourceTaskIds.length,
+    ...(contradictions === undefined ? {} : { contradictions }),
+    lastObservedAt: now,
+  };
 }

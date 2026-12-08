@@ -9,6 +9,7 @@ import {
   readOptionalSafe,
 } from "src/core/doctor/project-legacy.js";
 import { inspectExerciseRunbook } from "src/core/doctor/exercise-runbook-finding.js";
+import { inspectContradictedRules } from "src/core/doctor/learned-rule-contradicted-finding.js";
 import { inspectLearningReview } from "src/core/doctor/learning-review-finding.js";
 import { inspectSkillContent } from "src/core/doctor/skill-content-finding.js";
 import { inspectTrackedRuntimeFiles, type GitReader } from "src/core/doctor/project-runtime.js";
@@ -98,6 +99,7 @@ export async function diagnoseProjectSection(
   await inspectTrackedRuntimeFiles(root, findings, git);
   await inspectExerciseRunbook(root, findings);
   await inspectLearningReview(root, findings);
+  await inspectContradictedRules(root, findings);
   await inspectSkillContent(root, findings);
   await inspectSensitiveFiles(root, findings);
   await inspectPermissions(root, manifest, findings);

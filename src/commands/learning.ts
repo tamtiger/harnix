@@ -1,6 +1,7 @@
 import { readConfig } from "src/core/config/config.js";
 import { learnedPathPrefixes } from "src/core/journal/learned-blocks.js";
-import { learnedSpecStats, type LearnedSpecStats } from "src/core/journal/learned-spec.js";
+import { learnedOverlaps, OVERLAP_HINT } from "src/core/journal/learned-overlap.js";
+import { learnedSpecStats, readLearnedRules, type LearnedSpecStats } from "src/core/journal/learned-spec.js";
 import { effectiveLearningStatus, type LearningStatus } from "src/core/journal/learning.js";
 import { promoteLearning, retireLearning } from "src/core/journal/learned-promote.js";
 import { findLowValueLearning, pruneLearning, type PruneMatch } from "src/core/journal/learning-prune.js";
@@ -9,6 +10,7 @@ import { analyzeLearningStatement } from "src/core/journal/learning-safety.js";
 import { similarLearning, type SimilarLearning } from "src/core/journal/learning-similarity.js";
 import { createSourcePathsLoader } from "src/core/journal/learning-sources.js";
 import { readLearningStates } from "src/core/journal/learning-store.js";
+import { suggestRulesForProject, type RuleSuggestionReport } from "src/core/journal/rule-suggestions-source.js";
 import { suggestToolsForProject } from "src/core/journal/tool-suggestions-source.js";
 import type { ToolSuggestion } from "src/core/journal/tool-suggestions.js";
 import { currentInstant, journalFilePath } from "src/core/workflow/support.js";
@@ -31,6 +33,7 @@ export interface LearningCommandOptions {
   retire?: string | undefined;
   prune?: boolean | undefined;
   suggestTools?: boolean | undefined;
+  suggestRules?: boolean | undefined;
   apply?: boolean | undefined;
   reason?: string | undefined;
 }
@@ -51,6 +54,7 @@ export interface LearningListItem {
 export type LearningCommandResult =
   | { generator: "harnix"; schemaVersion: 1; action: "list"; items: LearningListItem[]; spec: LearnedSpecStats }
   | { generator: "harnix"; schemaVersion: 1; action: "suggest-tools"; scanned: number; suggestions: ToolSuggestion[] }
+  | ({ generator: "harnix"; schemaVersion: 1; action: "suggest-rules" } & RuleSuggestionReport)
   | {
       generator: "harnix";
       schemaVersion: 1;
@@ -90,16 +94,23 @@ function chosenAction(options: LearningCommandOptions): { action: Action; id: st
   return { action: one.action, id: ids.join(",") };
 }
 
-function assertSuggestToolsAlone(options: LearningCommandOptions, otherAction: boolean): void {
+function assertSuggestAlone(options: LearningCommandOptions, otherAction: boolean): void {
   const others = [options.apply, options.status, options.limit, options.reason];
-  if (options.suggestTools === true && (otherAction || others.some((value) => value !== undefined)))
-    throw new Error("--suggest-tools cannot be combined with another action or a listing option.");
+  const flags = [
+    options.suggestTools === true ? "--suggest-tools" : "",
+    options.suggestRules === true ? "--suggest-rules" : "",
+  ];
+  const chosen = flags.filter((flag) => flag !== "");
+  if (chosen.length > 1) throw new Error("Use only one of --suggest-tools and --suggest-rules.");
+  const [flag] = chosen;
+  if (flag !== undefined && (otherAction || others.some((value) => value !== undefined)))
+    throw new Error(`${flag} cannot be combined with another action or a listing option.`);
 }
 
 function validate(options: LearningCommandOptions): { action: Action; id: string } | undefined {
   const picked = chosenAction(options);
   const pruning = options.prune === true;
-  assertSuggestToolsAlone(options, picked !== undefined || pruning);
+  assertSuggestAlone(options, picked !== undefined || pruning);
   if (options.apply === true && picked?.action !== "promote" && !pruning)
     throw new Error("--apply only goes with --promote or --prune.");
   if (options.reason !== undefined && picked?.action !== "reject") throw new Error("--reason only goes with --reject.");
@@ -145,6 +156,8 @@ export async function runLearning(cwd: string, options: LearningCommandOptions):
   const head = { generator: "harnix", schemaVersion: 1 } as const;
   if (options.suggestTools === true)
     return { ...head, action: "suggest-tools", ...(await suggestToolsForProject(root)) };
+  if (options.suggestRules === true)
+    return { ...head, action: "suggest-rules", ...(await suggestRulesForProject(root)) };
   if (options.prune === true) return { ...head, ...(await prune(journalRoot, base, options.apply === true)) };
   if (picked === undefined) return { ...head, ...(await list(root, journalRoot, now, options.status, limit)) };
   const ids = splitIds(picked.id);
@@ -172,7 +185,7 @@ export async function runLearning(cwd: string, options: LearningCommandOptions):
     status: promoted.applied ? "promoted" : "unchanged",
     proposal: content,
     similar: similarLearning(states, picked.id),
-    ...(promoted.applied ? {} : { hint: "Run again with --apply to write the rule." }),
+    ...(promoted.applied ? {} : await previewAdvice(root, picked.id, states.get(picked.id)?.candidate.statement)),
   };
 }
 
@@ -250,4 +263,16 @@ async function bulk(
     }
   }
   return { action, id: ids.join(","), ids: done, status: action === "reject" ? "rejected" : "archived", failed };
+}
+
+/** The dry-run extras: promoted rules the note overlaps (never the note itself) and what to do next. */
+async function previewAdvice(
+  root: string,
+  id: string,
+  statement: string | undefined,
+): Promise<{ overlaps: ReturnType<typeof learnedOverlaps>; hint: string }> {
+  const rules = (await readLearnedRules(root)).filter((rule) => rule.id !== id);
+  const overlaps = statement === undefined ? [] : learnedOverlaps(rules, statement);
+  const apply = "Run again with --apply to write the rule.";
+  return { overlaps, hint: overlaps.length === 0 ? apply : `${OVERLAP_HINT} ${apply}` };
 }

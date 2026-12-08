@@ -14,6 +14,12 @@ export interface LearningCandidate {
   occurrences: number;
   confidence: number;
   status: LearningStatus;
+  /** Distinct tasks that observed this note; absent on a record written before the field existed. */
+  corroborations?: number;
+  /** Notes of other tasks that said the opposite (by the negation rule); only counted, nothing is removed by it. */
+  contradictions?: number;
+  /** When a task last observed this note or its opposite. */
+  lastObservedAt?: string;
 }
 export interface LearningCaptureInput {
   id: string;
@@ -83,7 +89,10 @@ export function validateLearningCandidate(value: unknown): LearningCandidate {
     !Number.isFinite(value.confidence) ||
     value.confidence < 0 ||
     value.confidence > 1 ||
-    !["draft", "candidate", "approved", "promoted", "rejected", "archived"].includes(String(value.status))
+    !["draft", "candidate", "approved", "promoted", "rejected", "archived"].includes(String(value.status)) ||
+    !optionalCount(value.corroborations) ||
+    !optionalCount(value.contradictions) ||
+    (value.lastObservedAt !== undefined && typeof value.lastObservedAt !== "string")
   )
     throw new Error("Invalid learning candidate.");
   return value as unknown as LearningCandidate;
@@ -109,6 +118,9 @@ export function observationCandidateId(text: string): string {
   return `obs-${sha256(normalizeObservation(text)).slice(0, 16)}`;
 }
 
+function optionalCount(value: unknown): boolean {
+  return value === undefined || (Number.isInteger(value) && (value as number) >= 0);
+}
 function stringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }

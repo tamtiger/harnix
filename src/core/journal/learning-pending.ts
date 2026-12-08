@@ -9,3 +9,11 @@ export async function countReviewableLearning(journalRoot: string, now: number):
   }
   return count;
 }
+
+/** Ids of promoted rules that a later task's note contradicted (sorted, at most `limit`); nothing is changed by it. */
+export async function contradictedRuleIds(journalRoot: string, limit = 5): Promise<string[]> {
+  const ids: string[] = [];
+  for (const { candidate } of (await readLearningStates(journalRoot)).values())
+    if (candidate.status === "promoted" && (candidate.contradictions ?? 0) > 0) ids.push(candidate.id);
+  return ids.sort((left, right) => (left < right ? -1 : left > right ? 1 : 0)).slice(0, limit);
+}

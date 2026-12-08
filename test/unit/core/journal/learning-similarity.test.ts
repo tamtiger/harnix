@@ -1,9 +1,13 @@
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { captureLearningAtFinish } from "src/core/journal/learning-capture.js";
 
 import {
   MAX_SIMILAR,
   SIMILARITY_THRESHOLD,
   MERGE_THRESHOLD,
+  findContradicted,
   findFoldedMatch,
   findSimilarMatch,
   foldObservation,
@@ -11,8 +15,12 @@ import {
   observationTokens,
   similarLearning,
 } from "src/core/journal/learning-similarity.js";
-import type { LearningState } from "src/core/journal/learning-store.js";
-import { buildLearningEntry } from "test/support/learning-fixtures.js";
+import { readLearningStates, type LearningState } from "src/core/journal/learning-store.js";
+import { at, buildEvidence, buildTaskV3 } from "test/support/builders.js";
+import { useTemporaryRepositories } from "test/support/temporary-repository.js";
+import { buildLearningEntry, writeJournalFile } from "test/support/learning-fixtures.js";
+
+const temporaryRepository = useTemporaryRepositories("harnix-learning-contradiction-");
 
 function state(id: string, statement: string, status: "draft" | "candidate" | "rejected" = "draft"): LearningState {
   const entry = buildLearningEntry({ id, statement, status });
@@ -151,5 +159,69 @@ describe("findSimilarMatch", () => {
   it("returns undefined when no stored note reaches the threshold", () => {
     expect(findSimilarMatch(states, "Chạy test:gates trước khi mở pull request mới")).toBeUndefined();
     expect(findSimilarMatch(new Map(), "Nên chạy test:gates trước khi vào verifying")).toBeUndefined();
+  });
+});
+
+const rule = "Luôn tiêm đồng hồ vào test để kết quả chạy ổn định";
+const opposite = "Không tiêm đồng hồ vào test để kết quả chạy ổn định";
+
+function task(id: string, text: string) {
+  return buildTaskV3({
+    id,
+    decisions: [{ id: "d1", text, rationale: "Because." }],
+    evidence: [buildEvidence({ id: `ev-${id}` })],
+  });
+}
+
+describe("contradiction signals", () => {
+  it("findContradicted matches the opposite polarity of a promoted rule, not the same polarity", async () => {
+    const root = await temporaryRepository();
+    await writeJournalFile(root, "2026-09-29.jsonl", [
+      buildLearningEntry({ id: "obs-rule", statement: rule, status: "promoted" }),
+    ]);
+    const states = await readLearningStates(root);
+
+    expect(findContradicted(states, opposite)?.candidate.id).toBe("obs-rule");
+    expect(findContradicted(states, `${rule} nhé`)).toBeUndefined();
+    expect(findContradicted(states, "Một ghi chú hoàn toàn khác về giấy phép thư viện")).toBeUndefined();
+  });
+
+  it("counts a contradicting note once per task on the promoted rule, keeps its status and never removes it", async () => {
+    const root = await temporaryRepository();
+    await writeJournalFile(root, "2026-09-29.jsonl", [
+      buildLearningEntry({ id: "obs-rule", statement: rule, status: "promoted" }),
+    ]);
+    const journalPath = join(root, "2026-09-29.jsonl");
+    const contradicting = task("20260929-090000-a", opposite);
+
+    await captureLearningAtFinish(root, journalPath, "tam", contradicting, at(10));
+    await captureLearningAtFinish(root, journalPath, "tam", contradicting, at(11));
+    const states = await readLearningStates(root);
+    await captureLearningAtFinish(root, journalPath, "tam", task("20260929-090100-b", opposite), at(12));
+    const second = (await readLearningStates(root)).get("obs-rule")?.candidate.contradictions;
+
+    expect(states.get("obs-rule")?.candidate).toMatchObject({
+      status: "promoted",
+      contradictions: 1,
+      lastObservedAt: at(10),
+    });
+    expect(second).toBe(2);
+  });
+
+  it("records corroborations and lastObservedAt on a captured note, and reads an old record without them", async () => {
+    const root = await temporaryRepository();
+    const journalPath = join(root, "2026-09-29.jsonl");
+    await captureLearningAtFinish(root, journalPath, "tam", task("20260929-090000-a", rule), at(5));
+    await captureLearningAtFinish(root, journalPath, "tam", task("20260929-090100-b", rule), at(6));
+    const [{ candidate }] = [...(await readLearningStates(root)).values()] as unknown as [
+      { candidate: Record<string, unknown> },
+    ];
+
+    expect(candidate).toMatchObject({ corroborations: 2, lastObservedAt: at(6) });
+    expect(candidate.contradictions).toBeUndefined();
+
+    const legacy = await temporaryRepository();
+    await writeJournalFile(legacy, "2026-09-29.jsonl", [buildLearningEntry({ id: "obs-old" })]);
+    expect((await readLearningStates(legacy)).get("obs-old")?.candidate.corroborations).toBeUndefined();
   });
 });
