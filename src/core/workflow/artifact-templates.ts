@@ -42,6 +42,7 @@ ${criteriaList}
 /**
  * Sinh nội dung template Plan với mô hình Execution Slices và tag liên kết check-id:
  * - Execution Slices kèm tag `- [ ] [chk-id]`
+ * - Khối Patterns to Mirror và NOT Building
  * - Khối Guardrails & Invariants
  * - Bảng Verification Matrix
  */
@@ -68,6 +69,12 @@ export function renderPlanTemplate(task: TaskRecordV3): string {
 
 ### Slice 1: Implementation & Verification
 ${checkItems}
+
+## Patterns to Mirror
+- Liệt kê file mẫu trong repo mà các slice phải bám theo (đường dẫn và lý do chọn), hoặc ghi "không có".
+
+## NOT Building
+- Liệt kê việc cố ý không làm trong task này để chặn phình phạm vi, hoặc ghi "không có".
 
 ## Guardrails & Invariants
 - Duy trì tính tương thích ngược 100% (Backward Compatibility).

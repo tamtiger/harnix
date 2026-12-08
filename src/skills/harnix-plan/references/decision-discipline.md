@@ -42,3 +42,15 @@ Trigger the hardening review stage whenever work involves:
 4. Any change marked review-required or blocked.
 
 For backend implementation, order slices systematically: `Entity + Migration → Repository → Service → Controller → Tests`. Use 3-point estimation `(O + 4M + P)/6` with buffer for uncertain tasks.
+
+## 8. Triage the request first
+
+Sort the request into one of five outcomes before planning: Bypass, Lite, Full, Epic, or not worth doing (the benefit does not justify the cost, or the repository already does it). For the last, say so with the evidence and stop before creating a task.
+
+## 9. Options table
+
+When several approaches remain, give an options table: the option, its cost, its risk, its give-up condition (when to abandon it) and its review signal (what would make you revisit the choice). Recommend one.
+
+## 10. When nobody can answer
+
+In a non-interactive run, pick the safe default for a reversible decision and record it with `--add-decision`; stop and report when security, data loss or an external side effect is involved.

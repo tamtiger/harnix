@@ -86,6 +86,18 @@ describe("scaffoldDocsWorkflow", () => {
     expect(await read(root, id, "plan.md")).toBe(planBefore);
   });
 
+  it("writes Patterns to Mirror and NOT Building into a new plan.md and keeps a plan with its own content", async () => {
+    const { root, id } = await project("full");
+    await scaffoldDocsWorkflow(root, { plan: "# Kế hoạch riêng\n\n- [ ] [check-suite] Việc của tôi\n" });
+
+    await expect(scaffoldDocsWorkflow(root, {})).rejects.toThrow(/--force/u);
+    expect(await read(root, id, "plan.md")).toContain("Việc của tôi");
+
+    await scaffoldDocsWorkflow(root, { force: true });
+    expect(await read(root, id, "plan.md")).toContain("## Patterns to Mirror");
+    expect(await read(root, id, "plan.md")).toContain("## NOT Building");
+  });
+
   it("replaces an unedited scaffold with a given text without --force", async () => {
     const { root, id } = await project("full");
 

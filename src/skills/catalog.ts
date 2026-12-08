@@ -1,6 +1,7 @@
 import debugSource from "./harnix-debug/SKILL.md";
 import feedbackLoopReference from "./harnix-debug/references/feedback-loop.md";
 import rivalHypothesesReference from "./harnix-debug/references/rival-hypotheses.md";
+import rootCauseGateReference from "./harnix-debug/references/root-cause-gate.md";
 import implementSource from "./harnix-implement/SKILL.md";
 import brownfieldReference from "./harnix-implement/references/brownfield.md";
 import commitHygieneReference from "./harnix-implement/references/commit-hygiene.md";
@@ -28,6 +29,7 @@ import planSource from "./harnix-plan/SKILL.md";
 import researchSource from "./harnix-research/SKILL.md";
 import scoutingIsolationReference from "./harnix-research/references/scouting-isolation.md";
 import sourceVerificationReference from "./harnix-research/references/source-verification.md";
+import antiSlopReference from "./harnix-review/references/anti-slop.md";
 import disclosureReference from "./harnix-review/references/disclosure.md";
 import findingTriageReference from "./harnix-review/references/finding-triage.md";
 import multiLensReference from "./harnix-review/references/multi-lens.md";
@@ -90,13 +92,25 @@ const canonicalSources: readonly [string, Record<string, string>][] = [
   ],
   [
     reviewSource,
-    { "multi-lens": multiLensReference, "finding-triage": findingTriageReference, disclosure: disclosureReference },
+    {
+      "multi-lens": multiLensReference,
+      "finding-triage": findingTriageReference,
+      disclosure: disclosureReference,
+      "anti-slop": antiSlopReference,
+    },
   ],
   [
     researchSource,
     { "scouting-isolation": scoutingIsolationReference, "source-verification": sourceVerificationReference },
   ],
-  [debugSource, { "feedback-loop": feedbackLoopReference, "rival-hypotheses": rivalHypothesesReference }],
+  [
+    debugSource,
+    {
+      "feedback-loop": feedbackLoopReference,
+      "rival-hypotheses": rivalHypothesesReference,
+      "root-cause-gate": rootCauseGateReference,
+    },
+  ],
 ];
 
 /**

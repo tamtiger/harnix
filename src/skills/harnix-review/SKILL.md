@@ -2,7 +2,7 @@
 name: harnix-review
 description: Use when Harnix needs a standalone read-only code review of a diff, commit range or paths, or an evaluation of review feedback, without touching any task.
 metadata:
-  version: "2.43.0-dev.2"
+  version: "2.43.0-dev.3"
 ---
 
 # Review code (read-only)
@@ -39,7 +39,7 @@ Evaluate changes along two distinct axes: **Spec axis** (task behavioral require
 
 Do not report: readability-only redundancy, a request to comment a threshold, consistency-only reshaping, a harmless no-op, style a linter enforces, or anything the diff already fixes. Read the complete diff before flagging a gap. Two tiers when the platform has a subagent tool: the cheapest-model subagent collects candidate findings with `file:line` (MUST, `harnix skill harnix-plan --reference delegation`); you confirm each against the code and give the verdict, since a verdict never goes to the subagent. A wide or risky change may use independent lenses, with subagents when the platform has them: read `./references/multi-lens.md` (or `harnix skill harnix-review --reference multi-lens`).
 
-Triage each finding before reporting it: `harnix skill harnix-review --reference finding-triage`.
+Triage each finding before reporting it: `harnix skill harnix-review --reference finding-triage`. A diff that looks machine-written: `harnix skill harnix-review --reference anti-slop`.
 
 ## Report
 

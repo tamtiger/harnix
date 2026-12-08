@@ -38,3 +38,7 @@ When the user responds or confirms an option:
 1. Record the decision in the task record: `harnix workflow --add-decision <id> --text "<decision>" --rationale "<reason>"`.
 2. Turn confirmed requirements into verifiable acceptance criteria: `harnix workflow --add-criterion --text "<criterion>"`.
 3. Update `prd.md` and `plan.md` accordingly before proceeding to the `ready` gate.
+
+## Missing inputs
+
+When you need prerequisites you cannot get yourself (access, credentials, choices), ask for all of them in one pass instead of one per round.

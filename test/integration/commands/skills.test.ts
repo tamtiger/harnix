@@ -60,9 +60,9 @@ describe("harnix skill", () => {
       "cookbook-notes",
       "cookbook-commands",
     ]);
-    expect(skills.get("harnix-review")).toEqual(["multi-lens", "finding-triage", "disclosure"]);
+    expect(skills.get("harnix-review")).toEqual(["multi-lens", "finding-triage", "disclosure", "anti-slop"]);
     expect(skills.get("harnix-research")).toEqual(["scouting-isolation", "source-verification"]);
-    expect(skills.get("harnix-debug")).toEqual(["feedback-loop", "rival-hypotheses"]);
+    expect(skills.get("harnix-debug")).toEqual(["feedback-loop", "rival-hypotheses", "root-cause-gate"]);
   });
 
   it("should_return_byte_identical_canonical_content_for_one_skill", () => {

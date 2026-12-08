@@ -14,7 +14,7 @@ Confine modifications strictly to the lines and functions required to fulfill th
 
 ## 3. Understand existing invariants
 
-Before altering a routine, identify all callers, expected side effects, and implicit invariants. Read surrounding tests to understand why edge cases were written. If an existing behavior looks odd, apply Chesterton's Fence: understand why it was built before changing it.
+Before altering a routine, identify all callers, expected side effects, and implicit invariants. Read surrounding tests to understand why edge cases were written. If an existing behavior looks odd, apply Chesterton's Fence: understand why it was built before changing it. State the number of callers you found (`3 callers: a.ts, b.ts, c.ts`), not `update all call sites`. Search first, then read a window: find the hit with `harnix repo-map --refs` or `rg -n`, then read the lines around it, not the whole file.
 
 ## 4. Protect existing test coverage
 

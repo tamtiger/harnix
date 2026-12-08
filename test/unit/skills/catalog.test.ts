@@ -30,9 +30,9 @@ const expectedReferences: Record<string, string[]> = {
     "technical-recap",
     "workflow-routing",
   ],
-  "harnix-review": ["disclosure", "finding-triage", "multi-lens"],
+  "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],
   "harnix-research": ["scouting-isolation", "source-verification"],
-  "harnix-debug": ["feedback-loop", "rival-hypotheses"],
+  "harnix-debug": ["feedback-loop", "rival-hypotheses", "root-cause-gate"],
 };
 
 describe("skill catalog references", () => {

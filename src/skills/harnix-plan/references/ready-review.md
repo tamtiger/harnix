@@ -4,6 +4,7 @@ Run every item before `ready`; if one fails keep the current planning status, us
 
 - **Decisions:** no unresolved material decision is disguised as an implementation step.
 - **Criteria:** every criterion is atomic: one behavior, one result observable from outside the code, a threshold beside every quantitative word ("fast", "large"), no internal name where the user-visible effect can be stated, one actor. Split a criterion that joins two behaviors.
+- **Done means:** each criterion ends in an observable state (what a command or a user sees), cleanup included: temporary files, flags, branches and processes are gone; `implemented` is not a state.
 - **Assumptions:** list each assumption in `prd.md` as `validated` (checked this session), `assumed` (from context or memory, unchecked) or `unknown`, with its impact if wrong. An `unknown` of high impact becomes a decision, a check or a blocker before `ready`.
 - **Coverage:** every requirement maps to an implementation slice and a validation check; the project-level suite check runs the project's test command from `harnix verify-plan` (a command that runs only part of the tests is rejected).
 - **Contracts:** field names, enums, inputs, outputs, errors, precedence, migration and ownership are exact where they affect implementation.

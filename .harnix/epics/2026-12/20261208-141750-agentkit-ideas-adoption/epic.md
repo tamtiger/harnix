@@ -6,7 +6,7 @@
 
 ## Next task
 
-- `20261208-141751-reasoning-quality-skill-pack` — Gói chất lượng review, debug và lập kế hoạch trong skill (`planning`)
+- `20261208-141754-learning-quality-signals` — Learning: tín hiệu chất lượng và gợi ý từ lịch sử git (`planning`)
 
 ## Members (5 tasks)
 
@@ -14,7 +14,7 @@
 |---|---------|-------|------|--------|
 | 1 | `20261208-143057-epic-tooling-full-members` | Sửa công cụ epic: member Full, đổi chế độ và cảnh báo gộp | `full` | `completed` |
 | 2 | `20261208-141753-transition-advisories-pack` | Advisory chuyển trạng thái: cỡ diff, lý do bỏ qua và từ mơ hồ | `full` | `completed` |
-| 3 | `20261208-141751-reasoning-quality-skill-pack` | Gói chất lượng review, debug và lập kế hoạch trong skill | `full` | `planning` |
+| 3 | `20261208-141751-reasoning-quality-skill-pack` | Gói chất lượng review, debug và lập kế hoạch trong skill | `full` | `completed` |
 | 4 | `20261208-141754-learning-quality-signals` | Learning: tín hiệu chất lượng và gợi ý từ lịch sử git | `full` | `planning` |
 | 5 | `20261208-141752-claude-hook-without-bash` | Hook Claude không phụ thuộc Git Bash, điểm doctor và provenance | `full` | `planning` |
 
@@ -34,7 +34,7 @@
 
 ### 3. `20261208-141751-reasoning-quality-skill-pack` — Gói chất lượng review, debug và lập kế hoạch trong skill
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Gói chất lượng review, debug và lập kế hoạch trong skill
 - **Tiêu chí nghiệm thu:** 8 tiêu chí
 

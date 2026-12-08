@@ -63,6 +63,8 @@ describe("artifact-templates", () => {
       expect(plan).toContain("- [ ] [check-unit]");
       expect(plan).toContain("- [ ] [check-suite]");
       expect(plan).toContain("## Verification Matrix");
+      expect(plan).toContain("## Patterns to Mirror");
+      expect(plan).toContain("## NOT Building");
       expect(plan).toContain("| ac-1 | check-unit | `pnpm test:unit` | focused |");
       expect(plan).toContain("| ac-1, ac-2 | check-suite | `pnpm test` | full |");
     });
@@ -76,6 +78,10 @@ describe("artifact-templates stay neutral for any project", () => {
     for (const harnixOnly of ["300 LOC", "commands -> core", "giới hạn LOC"]) expect(text).not.toContain(harnixOnly);
     expect(text).toContain("AGENTS.md");
     expect(text).toContain(".harnix/spec/guides/");
+  });
+
+  it("carries no hard placeholder token in the new Patterns to Mirror and NOT Building sections", () => {
+    expect(renderPlanTemplate(sampleTask)).not.toMatch(/\b(?:TBD|TODO|FIXME)\b|\?\?\?|<placeholder>/u);
   });
 
   it("keeps the section headings that the ready gate and the init flow read", () => {

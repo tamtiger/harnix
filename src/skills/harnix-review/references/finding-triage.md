@@ -15,3 +15,15 @@ Each confirmed finding has one destination: a defect goes back to `harnix-implem
 ## Evidence gaps
 
 A requirement with no quoted evidence is `Not assessed`, never `Pass`; list it with what would assess it.
+
+## Spec check: EXTRA and WARN
+
+When you compare the change with its spec or criteria, mark work no requirement asks for as **EXTRA** and behavior that meets a requirement but carries a risk as **WARN**. Tell the user about EXTRA work; never remove it yourself.
+
+## Rounds and verifiers
+
+Each re-review round uses a fresh reviewer with no memory of earlier rounds, given only the diff, the requirement and an objective PASS or FAIL rule per criterion (an observable result such as a command's exit code). A verifier is asked to try to disprove a finding or a fix, not told it is probably right; "looks fine" without evidence is `Not assessed`.
+
+## Clarifying questions
+
+Collect every clarifying question in one batch before fixing anything; do not interleave questions with edits.

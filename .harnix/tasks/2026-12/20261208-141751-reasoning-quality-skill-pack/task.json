@@ -4,8 +4,8 @@
   "id": "20261208-141751-reasoning-quality-skill-pack",
   "title": "Gói chất lượng review, debug và lập kế hoạch trong skill",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Gói chất lượng review, debug và lập kế hoạch trong skill",
   "nonGoals": [],
   "epicId": "20261208-141750-agentkit-ideas-adoption",
@@ -13,50 +13,74 @@
     {
       "id": "ac-1",
       "text": "Reference `disclosure` của harnix-review có cổng 4 câu hỏi trước khi báo một finding (trích được dòng chính xác, mô tả được kịch bản lỗi cụ thể, đã đọc ngữ cảnh xung quanh, mức độ bảo vệ được), quy tắc finding HIGH hoặc CRITICAL phải có đoạn mã, kịch bản lỗi và lý do guard hiện có không chặn (không đủ thì hạ mức), quy tắc finding thiếu `file:line` bị loại, danh sách không báo (style, đặt tên, magic number), và nêu rõ không có finding là kết quả hợp lệ.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-wording-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Reference mới `harnix skill harnix-review --reference anti-slop` có danh mục AI slop (cấu trúc, vi mô, quy trình) kèm công thức grep cho linter bị tắt và file đặt tên chung chung, quy tắc 'không nêu được chi phí cụ thể trong codebase này thì không báo', và hai lăng kính lỗi bị nuốt cùng comment sai hoặc cũ; SKILL.md có đúng một dòng trỏ tới nó và catalog đăng ký nó.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-wording-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "Các reference của harnix-review có: EXTRA và WARN khi đối chiếu spec (việc làm thừa được nêu cho người dùng, không tự gỡ), reviewer mới mỗi vòng không mang trí nhớ vòng trước với tiêu chí PASS hoặc FAIL khách quan, câu chống dễ dãi cho người kiểm chứng, và quy tắc gom mọi câu hỏi làm rõ trước khi sửa.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-wording-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Reference mới `harnix skill harnix-debug --reference root-cause-gate` có cổng 6 mục (triệu chứng, cách tái hiện, kỳ vọng so với thực tế, nguyên nhân kèm `file:line`, vì sao bây giờ, phạm vi ảnh hưởng), chứng minh hồi quy bằng cách hoàn tác bản sửa rồi xem test fail, và quy tắc timeout là chưa xác minh chứ không phải pass; SKILL.md có đúng một dòng trỏ và catalog đăng ký.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-wording-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "`harnix-verify --reference evidence` có quy tắc cho con số đo (gắn nhãn measured, inferred hoặc guessed; kết luận inconclusive không bao giờ là pass), và `task-state` có dòng yêu cầu xác nhận lại mọi phê duyệt đang treo sau compaction hoặc resume, không được coi là đã duyệt.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-wording-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Các reference của harnix-plan và harnix-implement có: phân loại 5 kết quả trước khi lập plan (gồm 'không đáng làm' và dừng trước khi tạo task), Done means là trạng thái quan sát được kể cả trạng thái dọn dẹp, danh sách điều kiện dừng đóng cho khối bàn giao tự động kèm 'không làm yếu test', gom điều kiện đầu vào không tự lấy được trong một lượt, bảng chọn phương án có điều kiện bỏ cuộc và dấu hiệu xem lại, fallback khi không tương tác (mặc định cho quyết định đảo ngược được, dừng khi liên quan bảo mật), quy tắc nêu số người gọi thay vì 'cập nhật mọi nơi gọi', và 'tìm trước rồi đọc theo cửa sổ'.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-skill-wording-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "Scaffold `plan.md` của `harnix workflow --scaffold-docs` có mục `Patterns to Mirror` và `NOT Building`; tài liệu đã có nội dung riêng của người dùng vẫn không bị ghi đè khi thiếu `--force`.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-scaffold-1"
+      ]
     },
     {
       "id": "ac-8",
       "text": "Không trần token nào được nâng và `referenceExemptions` vẫn rỗng; mọi reference mới có đúng một dòng trỏ; `docs/UPSTREAM_MAPPING.md` và PRD ghi nguồn các reference mới; `pnpm test:gates` xanh.",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
     }
   ],
   "validationPlan": [
@@ -141,7 +165,74 @@
       "command": "pnpm test:gates"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-skill-wording-1",
+      "checkId": "chk-skill-wording",
+      "recordedAt": "2026-12-08T15:19:11.557+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/agentkit-reference-wording.test.ts test/workflow/review-verify-wording.test.ts test/workflow/reasoning-references.test.ts test/workflow/skill-reference-audit.test.ts t... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0211ac5b3eb1b9f2b5903b365d93181d6471d9f26564c49c5117f5081efa4584",
+      "durationMs": 4899
+    },
+    {
+      "id": "ev-chk-scaffold-1",
+      "checkId": "chk-scaffold",
+      "recordedAt": "2026-12-08T15:19:17.006+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/artifact-templates.test.ts test/unit/core/workflow/scaffold-docs.test.ts test/workflow/scaffold-docs-exercise.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8ade8f3ccae02edebb0f182de76bdabc6578ebe5a14cc2618c63f9c56c4f9ebd",
+      "durationMs": 5137
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-08T15:19:29.236+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c1cc43c12fb1bae693538f5ca5a9fbc05a59906f60b3c332b481ede30fac0d72",
+      "durationMs": 11762
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T15:21:52.852+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "3fd99b27c982a75dcd95b5f1d1376ee4c92667c3d358fb1e1ed744c776c3e222",
+      "durationMs": 142936
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-08T15:22:15.806+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "79c0cc79386e6a1f85e489421ae3bbfc9f047c4ac957150b4039d27eaec8e571",
+      "durationMs": 12613
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-08T15:24:29.991+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a5f637d4b955ccfa0ef83a4099467c265642116da2baa4759bd39c263b0cb95d",
+      "durationMs": 133483
+    }
+  ],
   "relevantPaths": [
     "CHANGELOG.md",
     "docs/HARNIX_PRD.md",
@@ -160,7 +251,7 @@
     "docs/HARNIX_PRD.md"
   ],
   "createdAt": "2026-12-08T14:17:51.705+07:00",
-  "updatedAt": "2026-12-08T14:31:31.078+07:00",
+  "updatedAt": "2026-12-08T15:24:37.427+07:00",
   "decisions": [
     {
       "id": "d-replace-not-add",
@@ -189,5 +280,6 @@
       "text": "Thêm reference hoặc đổi mẫu plan.md có thể làm đổi danh sách tham chiếu trong test tích hợp và golden snapshot; chỉ cập nhật đúng chuỗi mới, không tái tạo toàn bộ golden.",
       "severity": "medium"
     }
-  ]
+  ],
+  "completedAt": "2026-12-08T15:24:37.427+07:00"
 }

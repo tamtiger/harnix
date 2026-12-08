@@ -71,7 +71,7 @@ export const WORKFLOW_FLAGS = [
 export const SKILLS = {
   "harnix-arch-review": ["domain-briefs", "domain-briefs-operations", "wbs-consolidation"],
   "harnix-bugfix-preserve": ["invariant-debugging"],
-  "harnix-debug": ["feedback-loop", "rival-hypotheses"],
+  "harnix-debug": ["feedback-loop", "rival-hypotheses", "root-cause-gate"],
   "harnix-exercise": ["api", "cli", "detection", "evidence", "runbook", "safety", "web"],
   "harnix-flaky-test": ["concurrency-isolation"],
   "harnix-implement": ["brownfield", "commit-hygiene", "discoveries", "dotnet-microservices", "feedback"],
@@ -90,7 +90,7 @@ export const SKILLS = {
     "replan",
   ],
   "harnix-research": ["scouting-isolation", "source-verification"],
-  "harnix-review": ["disclosure", "finding-triage", "multi-lens"],
+  "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],
   "harnix-security-lens": ["injection-traversal-guardrails"],
   "harnix-sequential-thinking": ["multi-step-tree-search"],
   "harnix-verification-gap": ["verification-blindspots"],
