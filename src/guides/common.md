@@ -24,6 +24,7 @@ Run the commands it prints and read every exit code. Do not guess verify command
 ## Common mistakes
 
 - Claiming success without a fresh exit code 0 from the verify command.
+- Reasoning about what a compiler, linter, type checker or test can answer; run the tool first and spend judgment only on what it cannot decide.
 - Fixing adjacent problems instead of the requested outcome.
 - Swallowing an error or logging it without operation context.
 - Mocking the unit under test instead of its dependency.

@@ -1,0 +1,145 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261209-103454-static-check-advisory",
+  "title": "Advisory static-check tại ready/ready",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Nhắc (không chặn) khi dự án có lệnh lint hoặc typecheck mà task chưa có required check nào chạy chúng.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Tại ready/ready, khi verify-plan có lint hoặc typecheck chỉ-đọc mà không required check nào chứa lệnh đó, advisory nêu lệnh còn thiếu; im lặng khi đã có check, khi lệnh ghi file hoặc khi không có lệnh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-1-2",
+        "ev-check-lint-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-1",
+      "description": "Kiểm chứng: Advisory static-check tại ready/ready",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/unit/core/workflow/static-check-advisory.test.ts test/unit/core/workflow/transition-advisories.test.ts",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ suite xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ],
+      "baseline": {
+        "result": "fail",
+        "classification": "environment",
+        "authorizedBy": "user",
+        "scope": "Git Bash/sh.exe lỗi cygwin add_item trên máy này làm test status-workspace (git clone) lỗi; test git.test fsmonitor timeout khi máy tải, chạy riêng thì xanh. Không liên quan thay đổi."
+      }
+    },
+    {
+      "id": "check-lint",
+      "description": "Lint xanh",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-1-1",
+      "checkId": "check-1",
+      "recordedAt": "2026-12-09T10:37:01.508+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/static-check-advisory.test.ts test/unit/core/workflow/transition-advisories.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2d4ad8e59c8afff703272e864344afc30252cdd75130413b1fda52d824f7c15e",
+      "durationMs": 3365
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-09T10:39:43.158+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "2be3f4533188ec0b24ea82a405e949cea106af5bdd2e3a58280f437062c4541e",
+      "durationMs": 161032
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-09T10:40:36.340+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dacc67977e7e9b68db8d78a93b6076dac7d2700dea1c1f37f9b6967441b75aab",
+      "durationMs": 27602
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-09T10:50:08.037+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "6375d92911c9e410ea69403c5312f53ae4389e414cec42ff23f3b0efd2de3058",
+      "durationMs": 159011
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-09T10:51:16.138+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "48e2f75005265bc989c0467bff1c7ad1d5893b1e1309e5cab7a4f98281343551",
+      "durationMs": 27803
+    },
+    {
+      "id": "ev-check-1-2",
+      "checkId": "check-1",
+      "recordedAt": "2026-12-09T10:51:20.533+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/static-check-advisory.test.ts test/unit/core/workflow/transition-advisories.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2d4ad8e59c8afff703272e864344afc30252cdd75130413b1fda52d824f7c15e",
+      "durationMs": 3670
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-09T10:34:54.256+07:00",
+  "updatedAt": "2026-12-09T10:51:25.411+07:00",
+  "completedAt": "2026-12-09T10:51:25.411+07:00"
+}

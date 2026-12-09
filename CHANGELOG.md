@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.43.2] - 2026-12-09
+
+### Changed
+
+- Ba dòng hướng dẫn từ bài 7 lớp kỹ thuật: chạy công cụ tĩnh trước khi suy luận, mã cũ không phải best practice, tính chất mà ví dụ không chứng minh được.
+
+## [2.43.1] - 2026-12-09
+
+### Added
+
+- Advisory static-check tại ready/ready: nêu lệnh lint hoặc typecheck chỉ-đọc mà task chưa có required check nào chạy.
+
 ## [2.43.0] - 2026-12-08
 
 ### Fixed

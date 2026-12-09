@@ -3,6 +3,7 @@ import { isAbsolute, join } from "node:path";
 
 import { collectEpicMembers } from "src/core/epics/members.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
+import { buildVerifyPlan } from "src/core/stack/verify-plan.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 
 import { diffSizeAdvisories } from "./diff-size-advisory.js";
@@ -10,6 +11,7 @@ import { epicMergeAdvisories } from "./epic-merge-advisory.js";
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
+import { staticCheckAdvisories } from "./static-check-advisory.js";
 import { vagueCriteriaAdvisories } from "./vague-criteria-advisory.js";
 import { brownfieldSkillHints, finishingSkillHints, implementingSkillHints, readySkillHints } from "./skill-hints.js";
 
@@ -38,8 +40,17 @@ async function epicMergeTransitionAdvisories(root: string, task: TaskRecord): Pr
   return epicMergeAdvisories(await collectEpicMembers(harnixRoot, task.epicId));
 }
 
+/** The static-check advisory from the project's detected lint and typecheck commands; silent when they cannot be read. */
+async function staticCheckTransitionAdvisories(root: string, task: TaskRecord): Promise<string[]> {
+  try {
+    return staticCheckAdvisories(task, (await buildVerifyPlan(root)).commands);
+  } catch {
+    return [];
+  }
+}
+
 /**
- * The advisories a transition target carries: ready/ready (early edits, stale draft, vague criteria), in_progress/implementing
+ * The advisories a transition target carries: ready/ready (early edits, stale draft, vague criteria, missing static check), in_progress/implementing
  * (early edits) and verifying/finishing (an oversized diff, a code-only or partial run without a risk). A dry run lists them in `advisories`; a
  * real transition prints them as `notice:` lines on stderr. They never change `valid`, the exit code or the task.
  */
@@ -57,6 +68,7 @@ export async function transitionAdvisories(
       ...(await staleDraftAdvisories(root, task, now, git)),
       ...(await epicMergeTransitionAdvisories(root, task)),
       ...vagueCriteriaAdvisories(task),
+      ...(await staticCheckTransitionAdvisories(root, task)),
       ...readySkillHints(task),
     ];
   }

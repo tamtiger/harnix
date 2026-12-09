@@ -7,6 +7,7 @@ Run every item before `ready`; if one fails keep the current planning status, us
 - **Done means:** each criterion ends in an observable state (what a command or a user sees), cleanup included: temporary files, flags, branches and processes are gone; `implemented` is not a state.
 - **Assumptions:** list each assumption in `prd.md` as `validated` (checked this session), `assumed` (from context or memory, unchecked) or `unknown`, with its impact if wrong. An `unknown` of high impact becomes a decision, a check or a blocker before `ready`.
 - **Coverage:** every requirement maps to an implementation slice and a validation check; the project-level suite check runs the project's test command from `harnix verify-plan` (a command that runs only part of the tests is rejected).
+- **Static tools:** what a tool can verify is a check, not a review comment: when `harnix verify-plan` lists a read-only lint or typecheck command, a required check runs it (`--init --with-lint`, or `--with-check` with `scope=full`); never one that rewrites files.
 - **Contracts:** field names, enums, inputs, outputs, errors, precedence, migration and ownership are exact where they affect implementation.
 - **Placeholders:** no `TBD`, `TODO`, "handle appropriately", "similar to above", unnamed type or deferred choice that could change the implementation.
 - **Consistency:** PRD, plan, research, task record and repository instructions do not contradict each other.

@@ -1,0 +1,113 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261209-111254-seven-layers-guidance-lines",
+  "title": "Hướng dẫn 7 lớp: ba dòng guide và skill",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Thêm ba dòng hướng dẫn (guide common, brownfield, verification-gap) lấy ý từ bài 7 lớp kỹ thuật, trong ngân sách token và quy tắc guide.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Ba dòng được thêm đúng ba file (common.md mục Common mistakes còn 6 mục, brownfield.md mục 1, verification-gap SKILL.md focus area 7); pnpm test:gates và pnpm lint thoát 0, behavior-snapshot.golden.json không đổi.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-1-1",
+        "ev-check-lint-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-1",
+      "description": "Kiểm chứng: Hướng dẫn 7 lớp: ba dòng guide và skill",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/guides/**",
+        "src/skills/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "Lint xanh",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ suite xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ],
+      "baseline": {
+        "result": "fail",
+        "classification": "environment",
+        "authorizedBy": "user",
+        "scope": "Chạy pnpm làm tiến trình cha khiến sh.exe của Git lỗi cygwin add_item (status-workspace clone) và git.test fsmonitor timeout; chạy bằng vitest.cmd ngoài sandbox thì 495 file, 4050 test xanh. Không liên quan thay đổi."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-1-1",
+      "checkId": "check-1",
+      "recordedAt": "2026-12-09T11:13:34.052+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "774888e359e7db53fb4e533a07b5d2eeaa32bf22ff14f6415766f859cc9a50df",
+      "durationMs": 15846
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-09T11:14:10.166+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0d21ed23a9956d07601d16ed84dc7b695a3158d099f58703c82a6c2dcaed1630",
+      "durationMs": 31248
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-09T11:20:09.653+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "7efbb88d27b58973a593421e8245c9c499b3037d9823171a71159a9a3783ebba",
+      "durationMs": 167642
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-09T11:12:54.444+07:00",
+  "updatedAt": "2026-12-09T11:21:35.624+07:00",
+  "completedAt": "2026-12-09T11:21:35.624+07:00"
+}

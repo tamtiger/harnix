@@ -211,3 +211,21 @@ describe("transitionAdvisories diff size and vague criteria", () => {
     ).not.toContain("vague");
   });
 });
+
+describe("transitionAdvisories static check", () => {
+  it("names a detected lint and typecheck command at ready/ready only when no required check runs them", async () => {
+    const root = await project();
+    await writeFile(
+      join(root, "package.json"),
+      JSON.stringify({ scripts: { test: "vitest run", lint: "eslint .", typecheck: "tsc --noEmit" } }),
+    );
+    const task = buildTaskV3({ status: "planning", createdAt: at(0) });
+
+    const atReady = (await transitionAdvisories(root, task, "ready", "ready", at(0), runner(""))).join("\n");
+    expect(atReady).toContain("No required check runs");
+    expect(atReady).toContain("lint");
+    expect(
+      (await transitionAdvisories(root, task, "in_progress", "implementing", at(0), runner(""))).join("\n"),
+    ).not.toContain("No required check runs");
+  });
+});

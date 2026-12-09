@@ -2,7 +2,7 @@
 name: harnix-verification-gap
 description: Use when evaluating whether a test suite, verification plan or review scope has hidden gaps, false-success blind spots or unverified critical requirements.
 metadata:
-  version: "2.43.0"
+  version: "2.43.2"
 ---
 
 # Verification gap analysis
@@ -51,6 +51,7 @@ Automated tests and agent self-evaluations frequently exhibit false success when
 7. **What a check does not prove**:
    - For each check name the claim it leaves open (a passing unit test does not prove the packaged artifact works) and write its scanned scope: the files, inputs or sample it actually covered. A clean result over a sample is not a result over the whole.
    - A skipped check, a run that executed zero tests, or a filter that matched nothing is not a pass; call it unverified.
+   - For a critical state machine, concurrency or money path, name the property examples cannot prove; suggest a property-based test (`harnix skill harnix-bugfix-preserve --reference invariant-debugging`), and a model check only when the project already uses one.
 
 ## Analysis steps
 

@@ -8,6 +8,8 @@ When editing an existing file or module, conform to the existing syntax, naming 
 
 Prefer a few user-approved exemplars to reading many files: when a matching guide in `.harnix/spec/guides/` or a rule in `.harnix/spec/learned.md` names a sample file (a canonical component, service or test), read that file and match its structure, naming and test rigor. Never pick a sample on your own authority; with none named, use the nearest file `harnix repo-map --query <text>` returns and say so.
 
+Existing code is evidence of history, not of best practice: do not copy a pattern marked deprecated, legacy or obsolete, or one that contradicts a guide. Record dead code or a stale API you meet as a discovery (`harnix skill harnix-implement --reference discoveries`); do not clean it up outside the task.
+
 ## 2. Minimal surgical change
 
 Confine modifications strictly to the lines and functions required to fulfill the frozen task obligation. Avoid opportunistic refactoring, sweeping renames, or unrelated cleanups that clutter git diffs and increase regression risk.
