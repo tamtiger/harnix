@@ -38,3 +38,23 @@ describe("extractIdentifiers", () => {
     expect(extractIdentifiers("public string Name { get; set; }", "typescript")).toEqual([]);
   });
 });
+
+describe("extractIdentifiers for Rust", () => {
+  it("reads declared names with the regex fallback and leaves local bindings out", () => {
+    const source =
+      "pub struct A;\nenum E { One }\ntrait T { fn t(&self); }\nimpl A { pub fn new() -> A { let local = 1; A } }\nmod m { pub const LIMIT: u8 = 1; }\ntype Id = u32;\n";
+
+    expect(extractIdentifiers(source, "rust")).toEqual(["A", "E", "Id", "LIMIT", "T", "m", "new", "t"]);
+  });
+
+  it("keeps the function name of a const or unsafe fn and ignores a lifetime named static", () => {
+    const source =
+      "pub const fn make() {}\nconst unsafe fn risky() {}\nstatic mut COUNTER: u8 = 0;\nfn f(x: &'static str) {}\n";
+
+    expect(extractIdentifiers(source, "rust")).toEqual(["COUNTER", "f", "make", "risky"]);
+  });
+
+  it("takes the names the caller already read from the syntax tree", () => {
+    expect(extractIdentifiers("fn ignored() {}", "rust", ["tree_name"])).toEqual(["tree_name"]);
+  });
+});

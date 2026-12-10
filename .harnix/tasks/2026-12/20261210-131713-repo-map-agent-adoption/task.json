@@ -1,0 +1,188 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261210-131713-repo-map-agent-adoption",
+  "title": "Đo và tăng mức dùng repo-map của agent",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Tăng tỷ lệ agent dùng repo-map thay cho tìm kiếm thủ công mà không thêm chữ vào khối luôn nạp, skill, config hay cờ CLI: đo hình dạng lời gọi tìm kiếm, ghi số trước và sau khi cài hook, và chỉ mở rộng hook PreToolUse khi số đo chỉ ra khoảng trống.",
+  "nonGoals": [],
+  "epicId": "20261210-100417-repo-map-symbol-extraction",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Script audit-agent-usage.mjs đếm lời gọi tìm kiếm theo hình dạng (định danh đơn, nhiều định danh, đường dẫn, đọc cả file nguồn) cho mỗi nền tảng, chỉ in số đếm (không đường dẫn, lệnh hay prompt), và scripts/audit/catalog.mjs liệt kê các khóa mới.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-audit-shapes-2",
+        "ev-check-suite-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "pnpm test:gates vẫn qua sau khi thêm chỉ số audit và cập nhật tài liệu liên quan (docs/AGENT_USAGE_AUDIT.md).",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-suite-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-audit-shapes",
+      "description": "check-audit-shapes",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/workflow/audit",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "check-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-audit-shapes-1",
+      "checkId": "check-audit-shapes",
+      "recordedAt": "2026-12-10T14:21:33.671+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2b8267a5f884ba3f7b5343376e4a45101a16ed1294eb65c06a8e14d62b11fa61",
+      "durationMs": 2579
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-10T14:21:47.213+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "60f4ea9333f118091c5a6585ab5cedea821ded69ad385cab133d21e4bd49ab0b",
+      "durationMs": 12647
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T14:24:21.326+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "44602fe8a0374dc4bb91214809f1139624a26cecf0eacf7729d0c0c8fa36bd99",
+      "durationMs": 153019
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T14:27:24.244+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3032678f18e4787ef5e8edcf3cf874a649d1ef2268c02c4466fe471d21cfc912",
+      "durationMs": 156464
+    },
+    {
+      "id": "ev-check-audit-shapes-2",
+      "checkId": "check-audit-shapes",
+      "recordedAt": "2026-12-10T14:28:11.262+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2b8267a5f884ba3f7b5343376e4a45101a16ed1294eb65c06a8e14d62b11fa61",
+      "durationMs": 2532
+    },
+    {
+      "id": "ev-check-gates-2",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-10T14:28:24.727+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "148d061c387713e21779c9845c3e5f5a3fcc0b961c05dba29965cc5bc6978021",
+      "durationMs": 12560
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-10T13:17:13.996+07:00",
+  "updatedAt": "2026-12-10T14:28:27.389+07:00",
+  "decisions": [
+    {
+      "id": "dec-hook-first",
+      "text": "Bước đầu là cài hook Harnix vào ~/.claude (setup --claude, người dùng đồng ý 2026-12-10) và đo lại, không viết code trước.",
+      "rationale": "Hook PreToolUse chưa được cài trên máy này nên chưa thể kết luận hook hiện tại không đủ; setup --claude --dry-run báo tạo mới hai hook. repoMapShare Claude 5,1% (n=452, tin cậy cao); session con dùng repo-map 2/98 dù 7/14 prompt có nhắc."
+    },
+    {
+      "id": "dec-no-text",
+      "text": "Không thêm chữ vào khối luôn nạp, skill hay reference để tăng mức dùng repo-map.",
+      "rationale": "Nhắc bằng chữ trong prompt subagent không đổi hành vi (2/98); khối luôn nạp và harnix-plan đang sát trần token (1.698/1.700)."
+    },
+    {
+      "id": "trace-door",
+      "text": "Two-way door: bước đo chỉ thêm số đếm vào script thủ công; bước mở rộng hook chỉ thêm gợi ý tĩnh và gỡ được.",
+      "rationale": "Quy ước trace-door của epic."
+    },
+    {
+      "id": "dec-no-hook-expansion",
+      "text": "Không mở rộng pretoolHintFor trong epic này: chỉ 19,8% tìm kiếm là định danh (51/257, độ tin cậy cao), 76% là văn bản tự do mà repo-map không tìm theo; PreToolUse chưa chạy trong session nào (hook cài giữa session), nên khoảng trống là hook chưa hoạt động.",
+      "rationale": "Số đo audit --since 2026-12-10, 6 session Harnix; cần 10 session mới sau khi cài để kết luận về tác dụng của hook."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-sample-small",
+      "text": "Tripwire: số đo trước và sau khi cài hook dựa trên ít hơn 10 session Harnix hoặc có độ tin cậy low. Mitigation: ghi n và confidence vào evidence, không kết luận. Stop condition: chưa đủ mẫu thì ghi residual risk và không mở rộng hook.",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-10T14:28:27.389+07:00"
+}

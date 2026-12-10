@@ -5,6 +5,7 @@ import { sha256 } from "src/utils/hashing.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { extractImports } from "./extract-imports.js";
 import { extractIdentifiers, secretValue, selectNames } from "./extract-symbols.js";
+import { extractWithLoadedParser } from "./tree-sitter/tree-symbols.js";
 import { repoMapRecordLimits, type RepoMapFileKind, type RepoMapInventoryFile, type RepoMapRecordV1 } from "./types.js";
 
 const languageByExtension: Readonly<Record<string, string>> = {
@@ -17,10 +18,11 @@ const languageByExtension: Readonly<Record<string, string>> = {
   cjs: "javascript",
   php: "php",
   py: "python",
+  rs: "rust",
   ts: "typescript",
   tsx: "typescript",
 };
-const sourceExtensions = new Set(["cs", "go", "java", "js", "jsx", "mjs", "cjs", "php", "py", "ts", "tsx"]);
+const sourceExtensions = new Set(["cs", "go", "java", "js", "jsx", "mjs", "cjs", "php", "py", "rs", "ts", "tsx"]);
 const configExtensions = new Set(["json", "yaml", "yml", "toml", "ini", "xml"]);
 const documentationExtensions = new Set(["md", "mdx", "rst", "txt"]);
 
@@ -31,7 +33,7 @@ export interface ExtractedRepoMapFile {
 }
 
 const MAX_USED_NAMES = 1_000;
-const referenceLanguages = new Set(["csharp", "go", "java", "javascript", "php", "python", "typescript"]);
+const referenceLanguages = new Set(["csharp", "go", "java", "javascript", "php", "python", "rust", "typescript"]);
 
 function usedNamesOf(content: string, record: RepoMapRecordV1): ReadonlySet<string> {
   const names = new Set<string>();
@@ -69,7 +71,7 @@ export async function extractRepoMapFile(
     contentHash: sha256(content),
     extension,
     headings: headings(content),
-    identifiers: extractIdentifiers(content, language),
+    identifiers: extractIdentifiers(content, language, treeNames(content, language)),
     importTargets: extractImports(content, language),
     kind: fileKind(file.path, extension),
     packagePath: nearestPackage(file.path, packageRoots),
@@ -77,6 +79,12 @@ export async function extractRepoMapFile(
     ...(language === undefined ? {} : { language }),
   };
   return hasSensitiveOutline(record) ? undefined : { record, usedNames: usedNamesOf(content, record) };
+}
+
+/** Declared names read from the syntax tree when the Rust grammar is loaded; undefined means the regex patterns decide. */
+function treeNames(content: string, language: string | undefined): string[] | undefined {
+  if (language !== "rust") return undefined;
+  return extractWithLoadedParser(content, "rs")?.map((symbol) => symbol.name);
 }
 
 function headings(content: string): string[] {

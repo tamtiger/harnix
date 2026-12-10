@@ -18,3 +18,10 @@ recorded in docs/UPSTREAM_BASELINE.md and docs/UPSTREAM_MAPPING.md.
 - microsoft/hve-core (MIT, Copyright (c) Microsoft Corporation. All rights reserved.)
 - KalarisLabs/research-agent-skills (MIT, Copyright (c) 2026 Kalaris Labs)
 - product-on-purpose/thinking-framework-skills (Apache-2.0)
+
+The package also ships third-party components that the repo-map symbol extractor loads at run time:
+
+- web-tree-sitter (MIT, Copyright (c) 2018-2024 Max Brunsfeld)
+- @vscode/tree-sitter-wasm (MIT, Copyright (c) Microsoft Corporation), the WASM builds of the grammars below
+- tree-sitter-c-sharp (MIT, Copyright (c) 2014-2023 Max Brunsfeld, Damien Guard, Amaan Qureshi, and contributors)
+- tree-sitter-rust (MIT, Copyright (c) 2017 Maxim Sokolov)

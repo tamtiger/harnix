@@ -1,4 +1,4 @@
-import { access, mkdtemp, readdir, rm } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -11,6 +11,7 @@ const repository = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const artifacts = join(repository, ".artifacts");
 const tarball = (await readdir(artifacts)).find((name) => name.endsWith(".tgz"));
 if (!tarball) throw new Error("Run pnpm pack:check before smoke:tarball.");
+let outlineChecked = false;
 
 for (const platforms of [
   ["--kiro"],
@@ -43,6 +44,10 @@ for (const platforms of [
       pathPrefix: join(project, "node_modules", ".bin"),
     });
     run(process.execPath, [cli, "init", "--user", "smoke", "--languages", "vue"], project, environment);
+    if (!outlineChecked) {
+      await assertTreeSitterOutline(cli, project, environment);
+      outlineChecked = true;
+    }
     const setup = run(process.execPath, [cli, "setup", ...platforms], project, environment, [0, 1]);
     assertGlobalSetupResult(setup, platforms, home);
     await assertNoProjectLocalPlatformSurfaces(project);
@@ -65,6 +70,28 @@ function run(executable, args, cwd, env, expectedStatuses = [0]) {
     );
   }
   return result;
+}
+
+/** The installed package reads C# with its bundled grammar: an explicit interface method is invisible to the regex fallback. */
+async function assertTreeSitterOutline(cli, project, environment) {
+  await mkdir(join(project, "src"), { recursive: true });
+  await writeFile(
+    join(project, "src", "Billing.cs"),
+    "public class Billing\n{\n    void IDisposable.Dispose() { }\n}\n",
+  );
+  const outline = run(
+    process.execPath,
+    [cli, "repo-map", "--outline", "src/Billing.cs", "--format", "compact"],
+    project,
+    environment,
+  );
+  const symbols = JSON.parse(outline.stdout).symbols;
+  if (
+    !Array.isArray(symbols) ||
+    !symbols.some((s) => s.startsWith("Billing ")) ||
+    !symbols.some((s) => s.startsWith("Dispose "))
+  )
+    throw new Error(`repo-map --outline did not read C# through the bundled grammar: ${outline.stdout}`);
 }
 
 function assertGlobalSetupResult(processResult, platforms, home) {

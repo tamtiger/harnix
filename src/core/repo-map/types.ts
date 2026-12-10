@@ -18,7 +18,7 @@ export interface RepoMapRecordV1 {
 export interface RepoMapV1 {
   generator: "harnix";
   schemaVersion: 1;
-  extractorVersion: 2;
+  extractorVersion: 3;
   inventoryFingerprint: string;
   records: RepoMapRecordV1[];
 }

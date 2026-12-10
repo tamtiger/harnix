@@ -5,6 +5,7 @@ import { classifyError, cli } from "./metrics/cli.mjs";
 import { compliance } from "./metrics/compliance.mjs";
 import { delegation } from "./metrics/delegation.mjs";
 import { navigation } from "./metrics/navigation.mjs";
+import * as searchShape from "./search-shape.mjs";
 import { isHarnixRepo } from "./metrics/repo.mjs";
 import { skills } from "./metrics/skills.mjs";
 import { tokens } from "./metrics/tokens.mjs";
@@ -14,7 +15,7 @@ export { classifyError, isHarnixRepo };
 const MEASURES = [
   compliance,
   (events) => cli(events, catalog),
-  navigation,
+  (events) => navigation(events, searchShape),
   (events) => skills(events, catalog),
   tokens,
   advisory,

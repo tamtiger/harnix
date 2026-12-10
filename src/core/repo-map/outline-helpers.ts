@@ -22,6 +22,8 @@ export function makeSymbol([
   return { ...(container === undefined ? {} : { container }), endLine, exported, kind, name, signature, startLine };
 }
 
+export const secretValue = /(?:api[_-]?key|secret|token|password)\s*[=:]\s*[^\s,]{8,}/iu;
+
 export function stripComments(raw: string): string {
   return raw
     .trim()

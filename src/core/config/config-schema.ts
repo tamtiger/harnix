@@ -102,7 +102,20 @@ export interface CreateConfigOptions {
   verify?: VerifyConfig | undefined;
 }
 
-export const languageIds = new Set<LanguageId>(["csharp", "typescript", "javascript", "php", "python", "java", "go"]);
+export const languageIds = new Set<LanguageId>([
+  "csharp",
+  "typescript",
+  "javascript",
+  "php",
+  "python",
+  "java",
+  "go",
+  "rust",
+  "kotlin",
+  "swift",
+  "dart",
+  "cpp",
+]);
 
 export const technologyIds = new Set<TechnologyId>([
   "dotnet",

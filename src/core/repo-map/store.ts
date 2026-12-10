@@ -43,7 +43,7 @@ export async function readInventoryFingerprint(root: string): Promise<string> {
 export async function isOlderExtractorCache(root: string): Promise<boolean> {
   try {
     const { extractorVersion } = await readCacheHeader(root);
-    return typeof extractorVersion === "number" && Number.isInteger(extractorVersion) && extractorVersion < 2;
+    return typeof extractorVersion === "number" && Number.isInteger(extractorVersion) && extractorVersion < 3;
   } catch {
     return false;
   }
@@ -57,7 +57,7 @@ export async function writeRepoMap(root: string, map: RepoMapV1): Promise<void> 
 export function createRepoMap(records: readonly RepoMapRecordV1[]): RepoMapV1 {
   const sorted = [...records].sort((left, right) => compareRepositoryPaths(left.path, right.path));
   return validateRepoMap({
-    extractorVersion: 2,
+    extractorVersion: 3,
     generator: "harnix",
     inventoryFingerprint: sha256(sorted.map(({ contentHash, path }) => `${path}\0${contentHash}`).join("\n")),
     records: sorted,
@@ -70,7 +70,7 @@ export function validateRepoMap(value: unknown): RepoMapV1 {
     !isRecord(value) ||
     value.generator !== "harnix" ||
     value.schemaVersion !== 1 ||
-    value.extractorVersion !== 2 ||
+    value.extractorVersion !== 3 ||
     !hash(value.inventoryFingerprint) ||
     !Array.isArray(value.records)
   )
@@ -83,7 +83,7 @@ export function validateRepoMap(value: unknown): RepoMapV1 {
     previous = record.path;
   }
   return {
-    extractorVersion: 2,
+    extractorVersion: 3,
     generator: "harnix",
     inventoryFingerprint: value.inventoryFingerprint,
     records,

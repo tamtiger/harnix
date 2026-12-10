@@ -1,4 +1,4 @@
-import { readdir, rm } from "node:fs/promises";
+import { readFile, readdir, rm } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 
 const artifactsDirectory = new URL("../.artifacts/", import.meta.url);
@@ -27,9 +27,16 @@ for (const required of [
   "package/NOTICE",
   "package/dist/cli.js",
   "package/dist/index.js",
+  "package/dist/grammars/tree-sitter-c-sharp.wasm",
+  "package/dist/grammars/tree-sitter-rust.wasm",
 ])
   if (!files.includes(required)) throw new Error(`Tarball is missing ${required}.`);
 if (
   files.some((path) => path.includes("node_modules/") || path.startsWith("package/src/") || path.includes(".artifacts"))
 )
   throw new Error("Tarball contains development-only files.");
+const manifest = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+if (manifest.dependencies?.["web-tree-sitter"] === undefined)
+  throw new Error("web-tree-sitter must be a runtime dependency of the package.");
+if (manifest.dependencies?.["@vscode/tree-sitter-wasm"] !== undefined)
+  throw new Error("The grammar package is a build-time devDependency only; it must not ship as a dependency.");

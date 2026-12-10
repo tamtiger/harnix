@@ -24,7 +24,10 @@ function toolEvent(h, block, options) {
     const range = h.rangeOf(input.offset, input.limit);
     return h.read(input.file_path, { ...options, range });
   }
-  if (block.name === "Grep" || block.name === "Glob") return h.search(block.id, options);
+  // A Glob lists files and is not a content search, so it has no shape and stays out of `symbolSearchShare`.
+  if (block.name === "Glob") return h.search(block.id, options);
+  if (block.name === "Grep")
+    return [h.search(block.id, options), h.searchShape(h.shapeOfPattern(input.pattern), block.id, options)];
   if (block.name === "Task" || block.name === "Agent")
     return h.subagent(REPO_MAP.test(String(input.prompt ?? "")), block.id, {
       ...options,
@@ -33,6 +36,13 @@ function toolEvent(h, block, options) {
   if (block.name === "Skill" && String(input.skill ?? "").startsWith("harnix-"))
     return h.command(`harnix skill ${input.skill}`, undefined, options);
   return undefined;
+}
+
+/** A `hook_success` attachment whose output is a Harnix reminder; the text is read only to tell it from another tool's hook. */
+function hookReminder(h, entry) {
+  const attachment = entry?.attachment;
+  if (attachment?.type !== "hook_success" || typeof attachment.content !== "string") return undefined;
+  return attachment.content.startsWith("Harnix") ? h.hook(attachment.hookEvent) : undefined;
 }
 
 /**
@@ -70,8 +80,11 @@ export const createClaude = (h) => {
             : entry.type === "assistant" && block?.type === "tool_use"
               ? toolEvent(h, block, options)
               : undefined;
-        if (event !== undefined) events.push(event);
+        if (Array.isArray(event)) events.push(...event);
+        else if (event !== undefined) events.push(event);
       }
+      const reminder = hookReminder(h, entry);
+      if (reminder !== undefined) events.push(reminder);
     }
     return h.parsed(events, workdirs, stats);
   }

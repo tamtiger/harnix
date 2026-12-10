@@ -25,6 +25,9 @@ const MODIFIERS = String.raw`(?:(?:static|virtual|override|abstract|sealed|requi
 
 const declaration =
   /\b(?:class|interface|function|enum|type|namespace|record|struct|const|let|var)\s+([A-Za-z_$][\w$]*)/gu;
+/** Rust declarations; `let` bindings and closures stay out, so only items count. */
+const rustDeclaration =
+  /\b(?:(?:struct|enum|union|trait|fn|type|mod)\s+|(?:const|static)\s+(?:mut\s+)?(?=\w+\s*[:=]))([A-Za-z_]\w*)/gu;
 const csharpProperty = new RegExp(
   String.raw`\b${ACCESS}\s+${MODIFIERS}${TYPE}\s+([A-Za-z_]\w*)\s*\{\s*(?:get|set|init)\b`,
   "gu",
@@ -61,7 +64,7 @@ function matches(pattern: RegExp, content: string, skip?: ReadonlySet<string>): 
 
 function declaredNames(content: string, language: string | undefined): string[] {
   const found = [
-    ...matches(declaration, content),
+    ...matches(language === "rust" ? rustDeclaration : declaration, content),
     ...(language === "csharp" ? matches(csharpProperty, content) : []),
     ...(language === "csharp" || language === "java" ? matches(memberMethod, content, notMethodNames) : []),
     ...(language === "php" ? matches(phpProperty, content) : []),
@@ -69,15 +72,22 @@ function declaredNames(content: string, language: string | undefined): string[] 
   return found.sort((left, right) => left.index - right.index).map((match) => match.name);
 }
 
-/** Declared names first (in order of appearance), then test references, then route and topic names. */
-export function extractIdentifiers(content: string, language: string | undefined): string[] {
+/**
+ * Declared names first (in order of appearance), then test references, then route and topic names. `declared` carries
+ * names the caller already read from a syntax tree; without it they come from the regex patterns.
+ */
+export function extractIdentifiers(
+  content: string,
+  language: string | undefined,
+  declared?: readonly string[],
+): string[] {
   const testRefs = [
     ...content.matchAll(/\b(?:new|typeof)\s+([A-Za-z_$][\w$]*)/gu),
     ...content.matchAll(/\b(?:Mock|Substitute\.For|A\.Fake)\s*<\s*([A-Za-z_$][\w$]*)/gu),
   ].map((match) => match[1] ?? "");
   const { count, length } = repoMapRecordLimits.identifiers;
   return selectNames(
-    [...declaredNames(content, language), ...testRefs, ...extractRouteAndTopicIdentifiers(content)],
+    [...(declared ?? declaredNames(content, language)), ...testRefs, ...extractRouteAndTopicIdentifiers(content)],
     count,
     length,
   );

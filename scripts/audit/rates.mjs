@@ -41,10 +41,14 @@ function cliRates(c) {
 /** Navigation, skills and advisory; the read and advisory rates are heuristics and always `low`. */
 function habitRates(c) {
   const loads = sum(c.skillLoads) + sum(c.referenceLoads);
+  const shapes = c.searchShapes ?? {};
   const triggers = {};
   for (const [id, value] of Object.entries(c.triggers ?? {})) triggers[id] = rate(value.loadedBefore, value.triggered);
   return {
     repoMapShare: rate(at(c, "repoMapCalls"), at(c, "repoMapCalls") + at(c, "searchCalls")),
+    // Searches `repo-map --refs` answers (one or several identifiers) among the searches whose shape is known.
+    symbolSearchShare: rate(at(shapes, "symbol") + at(shapes, "multiSymbol"), sum(shapes)),
+    wholeSourceReadShare: rate(at(c, "wholeSourceReads"), at(c, "sourceReads"), true),
     repeatedReads: rate(at(c, "repeatedReads"), at(c, "reads"), true),
     truncatedLoads: rate(at(c, "truncatedLoads"), loads),
     advisoryFollowed: rate(at(c, "advisoryFollowed"), at(c, "advisorySeen"), true),

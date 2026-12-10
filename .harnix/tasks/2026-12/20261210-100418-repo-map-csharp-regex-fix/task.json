@@ -1,0 +1,381 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261210-100418-repo-map-csharp-regex-fix",
+  "title": "Sửa regex trích xuất symbol C#",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Sửa regex trích xuất symbol C#",
+  "nonGoals": [],
+  "epicId": "20261210-100417-repo-map-symbol-extraction",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "extractFileSymbols với phần mở rộng cs trích ra type khai báo với mọi tổ hợp modifier (public static class, private sealed class, internal static partial class, public sealed partial class, private enum) kèm tên, dòng bắt đầu và dòng kết thúc đúng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-outline-brace-2",
+        "ev-check-repo-map-regression-2",
+        "ev-check-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Type lồng trong type khác và các method của nó được trích ra với container đúng; method khai báo sau một type lồng vẫn thuộc type ngoài.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-outline-brace-2",
+        "ev-check-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Method của interface hoặc abstract kết thúc bằng dấu chấm phẩy và method expression-bodied (=>) được trích ra, với endLine bằng dòng cuối của khai báo.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-outline-brace-2",
+        "ev-check-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Hành vi các ngôn ngữ khác (TS/JS, Go, Python, Markdown) và các ca C# đang pass không đổi: toàn bộ test/unit/core/repo-map và test migration extractor pass.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-repo-map-regression-2",
+        "ev-check-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Cổng hợp đồng nhanh (pnpm test:gates) pass sau khi tách logic ngôn ngữ ngoặc nhọn sang outline-brace.ts: mỗi file src dưới 300 dòng code, mỗi module có test tương ứng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Method có chữ ký nhiều dòng, kiểu trả về generic có dấu cách (Task<Dictionary<string, int>>) hoặc ràng buộc where được trích ra, với endLine đúng của thân ngoặc nhọn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-outline-brace-2",
+        "ev-check-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Một dòng C# dài bất thường 20.000 ký tự được xử lý trong dưới 200 ms (regex không backtrack bậc hai).",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-outline-brace-2",
+        "ev-check-typecheck-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của gói",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ],
+      "baseline": {
+        "result": "fail",
+        "classification": "pre-existing",
+        "authorizedBy": "user",
+        "scope": "Môi trường: sh.exe của Git Bash trên máy này crash (add_item failed) nên test/integration/scenarios/status-workspace.test.ts không thực hiện được git clone; không liên quan repo-map. Người dùng ủy quyền 2026-12-10; 4054 test còn lại phải xanh."
+      }
+    },
+    {
+      "id": "check-outline-brace",
+      "description": "Test đơn vị trích xuất symbol C# của outline-brace",
+      "command": "pnpm exec vitest run test/unit/core/repo-map/outline-brace.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/core/repo-map/**",
+        "test/unit/core/repo-map/**"
+      ]
+    },
+    {
+      "id": "check-repo-map-regression",
+      "description": "Hồi quy toàn bộ test repo-map và migration extractor",
+      "command": "pnpm exec vitest run test/unit/core/repo-map test/migration/repo-map-extractor-v2.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/repo-map/**",
+        "test/migration/repo-map-extractor-v2.test.ts",
+        "test/unit/core/repo-map/**"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Cổng hợp đồng nhanh sau khi tách outline-brace",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "Lint và kiểm tra định dạng",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm tra kiểu TypeScript",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-outline-brace-1",
+      "checkId": "check-outline-brace",
+      "recordedAt": "2026-12-10T13:24:02.186+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map/outline-brace.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "117ddf0e729a3f76164c4f06affc8f08d822a8e8b2a28eedb07ab13f0bf01d91",
+      "durationMs": 2241
+    },
+    {
+      "id": "ev-check-repo-map-regression-1",
+      "checkId": "check-repo-map-regression",
+      "recordedAt": "2026-12-10T13:24:08.432+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/migration/repo-map-extractor-v2.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c1715a0d1d1a132b85519d4260fd3fda0b7dc45365b95cb7c311b270f467d352",
+      "durationMs": 5637
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-10T13:25:54.866+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5db5c55ae218026b076c9e6136d832905dab14fa50f2e572673adee3120f1f31",
+      "durationMs": 12491
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-10T13:26:19.574+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "36ca7a55a059ab8a46292f585bb10fe65c2bc918788eaa6b363b9219ba304003",
+      "durationMs": 23737
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-10T13:26:26.302+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1f91e321b1318c298dce7c70f567c93ea4b7bb38beaa0312acf6702047825127",
+      "durationMs": 5838
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T13:28:35.818+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "393ce34f9c099bcb46b59fb6f181b33d622d0a152364099be16afc3b9f77f530",
+      "durationMs": 125068
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T13:48:51.814+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "393ce34f9c099bcb46b59fb6f181b33d622d0a152364099be16afc3b9f77f530",
+      "durationMs": 154220
+    },
+    {
+      "id": "ev-check-outline-brace-2",
+      "checkId": "check-outline-brace",
+      "recordedAt": "2026-12-10T13:49:24.172+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map/outline-brace.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b233f898b468ba21c36f3074aeb33f8bff4f21b3defe7a15e2d0661ee578d0c4",
+      "durationMs": 1939
+    },
+    {
+      "id": "ev-check-repo-map-regression-2",
+      "checkId": "check-repo-map-regression",
+      "recordedAt": "2026-12-10T13:49:30.329+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/migration/repo-map-extractor-v2.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c50363ec5be8843a501785d8e6988587e2d5534540f6be0dea95fec14c5d054d",
+      "durationMs": 5595
+    },
+    {
+      "id": "ev-check-gates-2",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-10T13:49:43.343+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5db5c55ae218026b076c9e6136d832905dab14fa50f2e572673adee3120f1f31",
+      "durationMs": 12182
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-10T13:50:10.574+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "36ca7a55a059ab8a46292f585bb10fe65c2bc918788eaa6b363b9219ba304003",
+      "durationMs": 26239
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-10T13:50:18.272+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1f91e321b1318c298dce7c70f567c93ea4b7bb38beaa0312acf6702047825127",
+      "durationMs": 6668
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-10T10:04:18.653+07:00",
+  "updatedAt": "2026-12-10T13:50:31.814+07:00",
+  "decisions": [
+    {
+      "id": "dec-cs-only",
+      "text": "Các sửa regex chỉ bật cho phần mở rộng cs qua một profile; TS/JS/Java giữ nguyên bộ regex cũ.",
+      "rationale": "Hàm ngoặc nhọn dùng chung cho nhiều ngôn ngữ; nhận khai báo kết thúc bằng dấu chấm phẩy sẽ đổi kết quả TS/JS/Java ngoài phạm vi và ngoài số đo đã có."
+    },
+    {
+      "id": "trace-door",
+      "text": "Two-way door: một lần revert khôi phục mọi thứ; không đổi cache, hợp đồng công khai hay dữ liệu. Giữ Full vì chạm đường xử lý chung của nhiều ngôn ngữ.",
+      "rationale": "Verdict của pass one-way door trong pre-ready-risk."
+    },
+    {
+      "id": "trace-bench",
+      "text": "Benchmark mã thật của repo trên payment-hub (2041 file C#): type recall 89,5% lên 99,7%, precision 100% xuống 99,7%; method recall 48,2% lên 92,7%, precision 98,2% lên 99,5%; TypeScript trên harnix/src không đổi (type 100%, hàm 98,9%).",
+      "rationale": "Đo bằng tree-sitter làm chuẩn, công cụ ở scratchpad ngoài repo."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-shared-path",
+      "text": "Tripwire: test hồi quy TS/JS/Java hoặc ac-4 đỏ. Mitigation: profile chỉ bật cho cs (dec-cs-only). Stop condition: một ca ngôn ngữ khác đổi kết quả thì replan, không chỉnh test cũ.",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-regex-backtrack",
+      "text": "Tripwire: test dòng dài 20.000 ký tự chạy trên 200 ms. Mitigation: không dùng lượng từ lồng nhau; giới hạn độ dài khi nối dòng và khi khớp. Stop condition: không đạt sau một vòng sửa thì bỏ nhóm kiểu trả về có dấu cách và ghi vào residual risk.",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-extract-cache",
+      "text": "Tripwire: grep cho thấy extract.ts hoặc extract-symbols.ts gọi hàm đã đổi. Mitigation: nâng extractorVersion đủ bốn chỗ và isOlderExtractorCache. Stop condition: test migration extractor đỏ thì replan.",
+      "severity": "low"
+    },
+    {
+      "id": "risk-existing-cs-tests",
+      "text": "Tripwire: test/unit/core/repo-map/outline.test.ts:230 (toEqual chính xác trên csSource) hoặc event-discovery.test.ts:181 (csCode) đổi kết quả khi regex C# trích thêm type và method. Mitigation: so từng khác biệt với tree-sitter trên cùng fixture để xác định kỳ vọng cũ sai hay bản sửa sai; chỉ cập nhật kỳ vọng khi khác biệt là symbol thật bị bỏ sót, ghi lý do vào evidence; tuyệt đối không nới toEqual để qua. Stop condition: một khác biệt không giải thích được bằng tree-sitter thì replan.",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-10T13:50:31.814+07:00"
+}

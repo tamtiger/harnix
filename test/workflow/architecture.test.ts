@@ -92,6 +92,20 @@ describe("architecture", () => {
     expect([...new Set(offenders)]).toEqual([]);
   });
 
+  it("reaches web-tree-sitter only from its repo-map folder and its loader only from the repo-map command and the cache refresh", () => {
+    const outside = edges
+      .filter((edge) => edge.specifier === "web-tree-sitter" && !edge.from.startsWith("core/repo-map/tree-sitter/"))
+      .map((edge) => edge.from);
+    const loaderUsers = edges
+      .filter((edge) => /(?:^|\/)tree-sitter\/grammar-loader\.js$|^\.\/grammar-loader\.js$/u.test(edge.specifier))
+      .map((edge) => edge.from);
+
+    expect(outside).toEqual([]);
+    // The hook and every other command never import the loader, so they never load WASM; the cache refresh loads the
+    // Rust grammar itself and the hook never refreshes.
+    expect([...new Set(loaderUsers)].sort()).toEqual(["commands/repo-map-internal.ts", "core/repo-map/service.ts"]);
+  });
+
   it("defines each canonical JSON helper exactly once", () => {
     const definitions = (name: string): string[] =>
       sourceFiles

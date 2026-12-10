@@ -1,6 +1,6 @@
 {
   "name": "@tamtiger/harnix",
-  "version": "2.43.2",
+  "version": "2.44.2",
   "description": "Coding-agent harness with project-local workflow data and user-global Kiro, Antigravity, Codex, Claude Code, OpenCode, and Cursor integrations.",
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -53,12 +53,14 @@
     "globby": "^14.1.0",
     "inquirer": "^12.4.1",
     "minisearch": "^7.2.0",
+    "web-tree-sitter": "0.25.10",
     "yaml": "^2.9.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
     "@types/node": "^22.13.5",
     "@vitest/coverage-v8": "3.2.7",
+    "@vscode/tree-sitter-wasm": "0.3.1",
     "eslint": "^9.21.0",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.9.9",

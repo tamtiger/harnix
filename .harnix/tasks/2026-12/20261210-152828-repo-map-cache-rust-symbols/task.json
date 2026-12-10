@@ -1,0 +1,244 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261210-152828-repo-map-cache-rust-symbols",
+  "title": "Lập chỉ mục symbol Rust và tree-sitter trong cache repo-map",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Để harnix repo-map --query và --refs tìm được symbol Rust (và symbol đọc bằng tree-sitter cho C#): thêm Rust vào bản ghi cache, nâng extractorVersion, giữ schemaVersion 1 và không ghi thân mã nguồn.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Sau khi dựng lại cache, file .rs có bản ghi với language rust, kind source và identifiers gồm tên struct, enum, trait, hàm, hằng và alias khai báo trong file.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-2-1",
+        "ev-check-suite-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix repo-map --query <tên hàm Rust> trả về file .rs kèm matchedSymbols, và --refs <tên> trả về dòng khai báo cùng các chỗ dùng trong file Rust khác.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-2-1",
+        "ev-check-suite-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Cache có extractorVersion mới: cache cũ được báo là cũ và dựng lại đúng một lần với freshness refreshed; schemaVersion vẫn là 1 và validator vẫn nhận mọi bản ghi cũ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-2-1",
+        "ev-check-suite-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Cache không chứa thân mã nguồn, literal hay dòng giống secret; số tên mỗi file vẫn nằm trong repoMapRecordLimits; thứ tự bản ghi và dấu vân tay deterministic giữa hai lần dựng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-2-1",
+        "ev-check-suite-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Hook và các đường không gọi harnix repo-map không nạp WASM; khi thiếu grammar, refresh vẫn thành công và bản ghi C# dùng identifiers của regex.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-2-1",
+        "ev-check-suite-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-1",
+      "description": "Kiểm chứng: Lập chỉ mục symbol Rust và tree-sitter trong cache repo-map",
+      "scope": "focused",
+      "required": false,
+      "command": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/commands/repo-map-internal.ts",
+        "src/core/repo-map/**",
+        "test/integration/scenarios/**",
+        "test/unit/core/repo-map/**"
+      ]
+    },
+    {
+      "id": "check-2",
+      "description": "Test repo-map (không gồm test git môi trường)",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/commands/repo-map-internal.ts",
+        "src/core/repo-map/**",
+        "test/integration/scenarios/repo-map-tree-sitter.test.ts",
+        "test/migration/repo-map-extractor-v2.test.ts",
+        "test/unit/core/repo-map/**",
+        "test/workflow/architecture.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/repo-map test/migration/repo-map-extractor-v2.test.ts test/integration/scenarios/repo-map-tree-sitter.test.ts test/workflow/architecture.test.ts"
+    },
+    {
+      "id": "check-suite",
+      "description": "Bộ test đầy đủ",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "baseline": {
+        "result": "fail",
+        "classification": "environment",
+        "authorizedBy": "user",
+        "scope": "Môi trường: sh.exe của Git Bash trên máy này lỗi nên test/integration/scenarios/status-workspace.test.ts (git clone) và test/unit/utils/git.test.ts (fsmonitor) đỏ; không liên quan repo-map. Người dùng ủy quyền 2026-12-10; mọi test còn lại phải xanh."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-1-1",
+      "checkId": "check-1",
+      "recordedAt": "2026-12-10T15:48:11.590+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "699ed420a9c49995aa1d2bc33213977c23ffa019228243dbb7bac04b9b072866",
+      "durationMs": 26217
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T15:50:47.011+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "952477718dec8b213f54bd340e5b84ce64d1de7b4e5be80148028c49c8d2bd74",
+      "durationMs": 154353
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T15:53:54.046+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "952477718dec8b213f54bd340e5b84ce64d1de7b4e5be80148028c49c8d2bd74",
+      "durationMs": 163519
+    },
+    {
+      "id": "ev-check-1-2",
+      "checkId": "check-1",
+      "recordedAt": "2026-12-10T15:58:39.460+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "40ea05964f40615a8ae7b8a8eed97991192afc9b016677160badc12bdc39f774",
+      "durationMs": 25958
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-10T16:01:24.776+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e50b5eddf3fa117cb1757ac926786acd00a182d2d38344c0dbf761723474b324",
+      "durationMs": 164265
+    },
+    {
+      "id": "ev-check-1-3",
+      "checkId": "check-1",
+      "recordedAt": "2026-12-10T16:01:58.736+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "40ea05964f40615a8ae7b8a8eed97991192afc9b016677160badc12bdc39f774",
+      "durationMs": 28566
+    },
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-10T16:02:15.700+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng ủy quyền 2026-12-10: check-1 đỏ hai lần do test môi trường status-workspace (sh.exe Git Bash lỗi); check mới loại test đó, chỉ chạy test repo-map.",
+      "artifactPaths": [
+        ".harnix/tasks/20261210-152828-repo-map-cache-rust-symbols/task.json"
+      ]
+    },
+    {
+      "id": "ev-check-2-1",
+      "checkId": "check-2",
+      "recordedAt": "2026-12-10T16:02:24.563+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/migration/repo-map-extractor-v2.test.ts test/integration/scenarios/repo-map-tree-sitter.test.ts test/workflow/architecture.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6e781fe73d8b92a5ab262e0529b36a63939bd43f6bed17a36f395f6644d18b39",
+      "durationMs": 8004
+    }
+  ],
+  "relevantPaths": [
+    "src/commands/repo-map-internal.ts",
+    "src/core/repo-map",
+    "test/unit/core/repo-map"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-10T15:28:28.135+07:00",
+  "updatedAt": "2026-12-10T16:02:32.295+07:00",
+  "decisions": [
+    {
+      "id": "dec-d1-tree-sitter",
+      "text": "D1: tên khai báo Rust trong cache đọc bằng tree-sitter ở bước refresh (prepareSymbolExtraction cho rs), rơi về regex khi thiếu grammar; cache lưu cùng một danh sách tên bất kể nguồn.",
+      "rationale": "Người dùng chọn D1b ngày 2026-12-10; nhất quán với --outline."
+    },
+    {
+      "id": "dec-d2-csharp-deferred",
+      "text": "D2: chưa đưa tên C# từ tree-sitter vào identifiers của cache trong task này (mặc định đề xuất, người dùng chưa phản đối); đo trước khi đổi.",
+      "rationale": "Regex đã phủ 92,7% method C#."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-cache-upgrade-paths",
+      "text": "Residual: cache version 2 đọc ở workspace member (repo-map --workspace) báo invalid không kèm hint và verify-plan ghi đè cache version cao hơn bằng version 3; cả hai là hành vi có sẵn với mọi lần nâng extractorVersion, sửa bằng harnix repo-map --refresh. Cache dựng không có grammar (CI) có thể khác cache có grammar ở vài tên Rust (comment, lifetime); không ảnh hưởng dấu vân tay hay freshness.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-10T16:02:32.295+07:00"
+}

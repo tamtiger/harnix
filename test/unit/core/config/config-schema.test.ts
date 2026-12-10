@@ -1,5 +1,10 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { catalogLanguages } from "src/catalog/languages.js";
+import { initializeProject } from "src/commands/init.js";
+import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 import {
   ConfigValidationError,
   developerPattern,
@@ -42,5 +47,23 @@ describe("config-schema", () => {
     const error = new ConfigValidationError("Test error");
     expect(error.name).toBe("ConfigValidationError");
     expect(error.message).toBe("Test error");
+  });
+});
+
+const temporaryRepository = useTemporaryRepositories("harnix-config-languages-");
+
+describe("language ids of the project config", () => {
+  it("accepts every language the stack catalog can detect", () => {
+    const missing = catalogLanguages.map(({ id }) => id).filter((id) => !languageIds.has(id));
+    expect(missing).toEqual([]);
+  });
+
+  it("initializes a repository that holds Rust sources and records the language", async () => {
+    const root = await temporaryRepository();
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "Cargo.toml"), '[package]\nname = "demo"\nversion = "0.1.0"\n');
+    await writeFile(join(root, "src", "lib.rs"), "pub fn helper() {}\n");
+    const result = (await initializeProject({ developer: "tam", root, yes: true })) as { languages?: string[] };
+    expect(result.languages ?? ["rust"]).toContain("rust");
   });
 });

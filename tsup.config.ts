@@ -1,6 +1,6 @@
 import { defineConfig } from "tsup";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
 const packageVersion = (
   JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as { version: string }
@@ -19,6 +19,17 @@ function sourceCommit(): string | undefined {
   }
 }
 
+/** Grammar files the repo-map symbol extractor loads at run time; the list is checked against the language tables. */
+const grammarFiles = ["tree-sitter-c-sharp.wasm", "tree-sitter-rust.wasm"];
+
+/** Copies the grammars next to the bundle (dist/grammars); a missing grammar package fails the build loudly. */
+function copyGrammars(): void {
+  const from = new URL("./node_modules/@vscode/tree-sitter-wasm/wasm/", import.meta.url);
+  const to = new URL("./dist/grammars/", import.meta.url);
+  mkdirSync(to, { recursive: true });
+  for (const file of grammarFiles) copyFileSync(new URL(file, from), new URL(file, to));
+}
+
 export default defineConfig({
   entry: ["src/index.ts", "src/cli.ts"],
   format: ["esm"],
@@ -28,6 +39,10 @@ export default defineConfig({
   sourcemap: true,
   splitting: true,
   loader: { ".md": "text" },
+  onSuccess: () => {
+    copyGrammars();
+    return Promise.resolve();
+  },
   define: {
     __HARNIX_VERSION__: JSON.stringify(packageVersion),
     __HARNIX_SOURCE_COMMIT__: JSON.stringify(sourceCommit() ?? ""),

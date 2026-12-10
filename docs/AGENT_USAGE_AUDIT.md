@@ -45,6 +45,8 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|openco
 | `advisoryFollowed` | kết quả `harnix` nêu một skill và skill đó được nạp trong 5 lệnh kế tiếp (heuristic, không phải quan hệ nhân quả) | M |
 | `subagentPromptHasRepoMap` | prompt gọi subagent (`task`/`Task`/`Agent`) có nhắc `repo-map`; adapter chỉ giữ boolean, không giữ prompt | D |
 | `childRepoMapShare` | trong session con, `harnix repo-map` so với tìm kiếm đệ quy. Session con là `parent_id` của OpenCode và, từ 2.41.8, các file `<session>/subagents/agent-*.jsonl` của Claude (đọc cùng session cha; sửa file của session con không tính vào chỉ số tuân thủ). Kiro và Antigravity chưa có transcript riêng cho session con | D |
+| `symbolSearchShare` | trong các tìm kiếm có biết hình dạng, phần mà `harnix repo-map --refs` trả lời được: mẫu là một định danh hoặc nhiều định danh nối bằng dấu gạch đứng. Hình dạng của lời gọi gốc (Claude `Grep`; `Glob` liệt kê file nên không có hình dạng và không vào mẫu số) và của lệnh shell (`grep -r`, `rg`, `Select-String`, `git grep`) chỉ rời bộ đọc dưới dạng tên đóng `symbol`, `multiSymbol`, `path` hoặc `text`, không bao giờ là mẫu. Các nền tảng khác chưa có hình dạng của lời gọi gốc, chỉ có lệnh shell (từ 2.44.0) | M |
+| `wholeSourceReadShare` | trong các lần `Read` file mã nguồn (đuôi `.ts`, `.cs`, `.py`, `.rs`, ...), phần không có `offset` hay `limit`; luôn `low` vì đọc cả file đôi khi đúng (từ 2.44.0) | M |
 | `epicMembersPerCommand` | số `--member` trung bình trên mỗi lệnh `workflow --init-epic` | D |
 
 Mức đo: D thấy ngay trên dòng lệnh; R cần kết quả công cụ; M đo một phần (heuristic); K không đo được. `counters` còn có số lệnh lỗi thời (`staleCommands`: lệnh đã gỡ như `roadmap`, `--audit-ready`), `unknownSkills`, `unknownReferences`, `resultChars`, `bigResults` (kết quả trên 20.000 ký tự), `workflowMdReads`, `mainBulkReads` (file đọc bởi session chính, không phải session con) và `delegationRefLoaded` (số lần nạp `harnix skill harnix-plan --reference delegation`). Danh mục đầy đủ mọi lệnh, cờ workflow, skill và reference kèm mức đo nằm ở `scripts/audit/catalog.mjs`; `test/workflow/audit/catalog-drift.test.ts` lỗi khi thêm cờ, skill, reference hay lệnh mà quên danh mục.
@@ -113,3 +115,16 @@ Task `audit-instrument-accuracy`. Số đếm, một máy; các số trong ngo�
 | `failures` | 121/1078 (118/1033) | 42/1019 (39/543) | 215/1215 (215/1196) |
 
 Đọc kết quả: (1) Kiro không còn là agent "sửa file trước khi nạp skill" (6/40): nó tự nạp steering. (2) Review thật có xảy ra (subagent reviewer) nhưng vẫn chỉ ở 1 đến 3 trên mỗi 14 đến 16 session có finish. (3) Subagent của Kiro (71 lần) không bao giờ nhắc `repo-map`, và session con của Claude hầu như không dùng `repo-map` (6 trên 496 lần tìm kiếm). (4) Tỷ lệ lỗi `harnix` không đổi vì phần này của bộ đo không đổi. Các số này là điểm xuất phát mới cho `--since` và `--compare`; chỉ chốt cải tiến từ chỉ số có `confidence` cao hoặc trung bình.
+
+## Hình dạng tìm kiếm và hook (2026-12-10, 2.44.0, Claude Code, `--since 2026-12-10`)
+
+Task `repo-map-agent-adoption`. Bộ đo thêm `symbolSearchShare`, `wholeSourceReadShare` và bộ đếm `searchShapes`, `sourceReads`, `wholeSourceReads`, `hookReminders` (số đếm theo tên sự kiện của các record `hook_success` mà đầu ra bắt đầu bằng `Harnix`). Số mới không so trực tiếp với các bảng trên: định nghĩa `repoMapShare` không đổi nhưng mẫu khác.
+
+| Chỉ số | Giá trị | Ghi chú |
+| --- | --- | --- |
+| `repoMapShare` | 24/281 (8,5%, cao) | trước khi cài hook: 23/452 (5,1%) |
+| `symbolSearchShare` | 51/257 (19,8%, cao) | định danh đơn 20, nhiều định danh 31, đường dẫn 11, văn bản tự do 195 |
+| `wholeSourceReadShare` | 26/52 (50%, thấp) | heuristic |
+| `hookReminders` | `UserPromptSubmit` 2, `PreToolUse` 0 | hook được cài giữa session; Claude Code nạp hook khi session bắt đầu nên chưa session nào có `PreToolUse` |
+
+Đọc kết quả: (1) cỡ mẫu sau khi cài hook là 6 session Harnix, một phần lớn là session đã dùng `repo-map` có chủ ý, nên 8,5% không chứng minh hook có tác dụng; cần ít nhất 10 session mới bắt đầu sau khi cài (`PreToolUse` lớn hơn 0) rồi chạy lại cùng lệnh. (2) Chỉ khoảng một phần năm các tìm kiếm là định danh mà `--refs` trả lời được; ba phần tư còn lại là văn bản tự do mà `repo-map` không tìm theo. Mở rộng `pretoolHintFor` sang văn bản tự do sẽ nhắc sai chỗ, nên chưa có cơ sở mở rộng hook; khoảng trống nằm ở chỗ hook chưa chạy, không ở hình dạng mẫu.

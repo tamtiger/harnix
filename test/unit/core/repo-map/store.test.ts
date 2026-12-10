@@ -26,7 +26,7 @@ describe("repo map store validation", () => {
     expect(validateRepoMap(map)).toMatchObject({
       generator: "harnix",
       schemaVersion: 1,
-      extractorVersion: 2,
+      extractorVersion: 3,
     });
   });
 

@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
   impactRepoMap,
@@ -11,6 +11,8 @@ import {
   refsRepoMap,
 } from "src/core/repo-map/service.js";
 import { createRepoMap, repoMapCachePath } from "src/core/repo-map/store.js";
+import { resetGrammarLoader } from "src/core/repo-map/tree-sitter/grammar-loader.js";
+import { resetLoadedParsers } from "src/core/repo-map/tree-sitter/parser-registry.js";
 import type { RepoMapRecordV1 } from "src/core/repo-map/types.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
@@ -289,3 +291,37 @@ function record(path: string): RepoMapRecordV1 {
     path,
   };
 }
+
+describe("refresh of a repository with Rust sources", () => {
+  const grammarDir = join(process.cwd(), "node_modules", "@vscode", "tree-sitter-wasm", "wasm");
+  // Files of a worker share the parser registry (isolate: false), so each case starts and ends with none loaded.
+  beforeEach(() => {
+    resetLoadedParsers();
+    resetGrammarLoader();
+  });
+  afterEach(() => {
+    resetLoadedParsers();
+    resetGrammarLoader();
+  });
+
+  it("loads the Rust grammar itself, so the cache holds tree names", async () => {
+    const root = await temporaryRepository();
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "src", "lib.rs"), "// fn commented() {}\npub fn deposit() {}\n");
+
+    const { map } = await refreshRepoMap({ grammarDeps: { grammarDir }, root });
+
+    expect(map.records.find(({ path }) => path === "src/lib.rs")?.identifiers).toEqual(["deposit"]);
+    expect(await queryRepoMap({ query: "deposit", root })).toMatchObject({ results: [{ path: "src/lib.rs" }] });
+  });
+
+  it("still refreshes with the regex names when the grammar cannot be found", async () => {
+    const root = await temporaryRepository();
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "src", "lib.rs"), "// fn commented() {}\npub fn deposit() {}\n");
+
+    const { map } = await refreshRepoMap({ grammarDeps: { grammarDir: join(root, "missing") }, root });
+
+    expect(map.records.find(({ path }) => path === "src/lib.rs")?.identifiers).toEqual(["commented", "deposit"]);
+  });
+});

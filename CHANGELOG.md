@@ -4,6 +4,29 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.44.2] - 2026-12-10
+
+### Fixed
+
+- repo-map lập chỉ mục file .rs (language rust, tên khai báo đọc bằng tree-sitter, regex khi thiếu grammar) nên --query và --refs tìm được symbol Rust; extractorVersion 3, schemaVersion vẫn 1.
+
+## [2.44.1] - 2026-12-10
+
+### Fixed
+
+- Sửa lỗi tree-sitter: method C# trong #if không còn mất, cây có lỗi cú pháp rơi về regex, --tests/--impact/--outline Tên.Có.Dấu.Chấm nạp grammar, harnix init nhận rust/kotlin/swift/dart/cpp, audit phân loại cờ rg/grep có giá trị và bỏ Glob khỏi mẫu số.
+
+## [2.44.0] - 2026-12-10
+
+### Fixed
+
+- repo-map đọc đúng C#: type với mọi tổ hợp modifier, type lồng nhau, method interface và abstract kết thúc bằng dấu chấm phẩy, method thân biểu thức, chữ ký nhiều dòng, generic có dấu cách và ràng buộc where; các ngôn ngữ khác giữ nguyên kết quả cũ.
+
+### Added
+
+- repo-map đọc symbol của C# và Rust bằng cây cú pháp web-tree-sitter với grammar đi kèm gói (nạp khi lệnh chạy, không bao giờ trong hook), regex làm dự phòng; Rust từ 0% hàm lên đủ, C# đóng nốt phần regex còn thiếu.
+- audit-agent-usage đếm hình dạng tìm kiếm (symbol, multiSymbol, path, text), lần đọc cả file nguồn và nhắc nhở của hook Harnix; không in mẫu tìm, lệnh hay đường dẫn.
+
 ## [2.43.2] - 2026-12-09
 
 ### Changed

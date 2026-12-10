@@ -1,8 +1,8 @@
-import { readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { queryRepoMapInternal } from "src/commands/repo-map-internal.js";
+import { queryRepoMapInternal, runRepoMapCommand } from "src/commands/repo-map-internal.js";
 import { initializeProject } from "src/commands/init.js";
 import {
   diagnoseRepoMap,
@@ -67,15 +67,15 @@ describe("repo-map cache written by extractor version 1", () => {
     expect((await stat(path)).mtimeMs).toBe(before.mtime);
   });
 
-  it("is rebuilt as version 2 by refresh without reusing the old records", async () => {
+  it("is rebuilt as the current version by refresh without reusing the old records", async () => {
     const { root } = await projectWithExtractorOneCache();
     expect(await diagnoseRepoMap(root)).toBe("stale");
 
     const { map } = await refreshRepoMap({ root });
 
-    expect(map.extractorVersion).toBe(2);
+    expect(map.extractorVersion).toBe(3);
     expect(map.records.find((record) => record.path === "a.ts")?.identifiers).toEqual(["fresh"]);
-    expect(JSON.parse(await readFile(repoMapCachePath(root), "utf8"))).toMatchObject({ extractorVersion: 2 });
+    expect(JSON.parse(await readFile(repoMapCachePath(root), "utf8"))).toMatchObject({ extractorVersion: 3 });
     expect(await diagnoseRepoMap(root)).toBe("ready");
   });
 
@@ -86,6 +86,28 @@ describe("repo-map cache written by extractor version 1", () => {
     const input = await contextSelectionInput(root, join(root, ".harnix"), buildTaskV3(), manifest(), false);
 
     expect(input.inventoryFingerprint).toBe(fingerprint);
+  });
+});
+
+describe("repo-map cache written by extractor version 2 (before Rust was indexed)", () => {
+  it("is rebuilt once by a query, which then finds the Rust symbol the old cache could not hold", async () => {
+    const root = await temporaryRepository();
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "a.ts"), "export const fresh = 1;\n");
+    await initializeProject({ developer: "tam", root, yes: true });
+    const { map } = await refreshRepoMap({ root });
+    await writeFile(repoMapCachePath(root), `${JSON.stringify({ ...map, extractorVersion: 2 }, null, 2)}\n`);
+    await writeFile(join(root, "src", "lib.rs"), "pub fn deposit() {}\n");
+    expect(await diagnoseRepoMap(root)).toBe("stale");
+
+    const query = await runRepoMapCommand(root, { query: "deposit" });
+
+    expect(query).toMatchObject({ freshness: "refreshed", results: [{ path: "src/lib.rs" }] });
+    expect(JSON.parse(await readFile(repoMapCachePath(root), "utf8"))).toMatchObject({
+      schemaVersion: 1,
+      extractorVersion: 3,
+    });
+    expect(await diagnoseRepoMap(root)).toBe("ready");
   });
 });
 
@@ -123,12 +145,12 @@ describe("doctor and a repo-map cache written by extractor version 1", () => {
     ]);
   });
 
-  it("rebuilds version 2 with doctor --fix and then reports no repo-map finding", async () => {
+  it("rebuilds the current version with doctor --fix and then reports no repo-map finding", async () => {
     const { root } = await projectWithExtractorOneCache();
 
     const report = await runDoctor(await doctorOptions(root, true), doctorDeps());
 
-    expect(JSON.parse(await readFile(repoMapCachePath(root), "utf8"))).toMatchObject({ extractorVersion: 2 });
+    expect(JSON.parse(await readFile(repoMapCachePath(root), "utf8"))).toMatchObject({ extractorVersion: 3 });
     expect(report.project.findings.filter((entry) => entry.code.startsWith("repo-map"))).toEqual([]);
   });
 

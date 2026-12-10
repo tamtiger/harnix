@@ -37,6 +37,12 @@ export const rangeOf = (first, second) => {
 export const steering = () => ({ kind: "steering" });
 /** A recursive text search made by a native tool (`grep`, `glob`), which has no shell command line to read. */
 export const search = (callId, options) => ({ kind: "search", callId, ...childOf(options) });
+export { shapeOfPattern } from "./search-shape.mjs";
+/** The closed shape name of a native search's pattern (see `search-shape.mjs`); the pattern itself never leaves. */
+export const searchShape = (shape, callId, options) => ({ kind: "searchShape", shape, callId, ...childOf(options) });
+const HOOK_EVENTS = new Set(["UserPromptSubmit", "PreToolUse"]);
+/** A Harnix hook reminder the platform recorded in the transcript: only the event name leaves, never the text. */
+export const hook = (event) => (HOOK_EVENTS.has(event) ? { kind: "hook", event } : undefined);
 /**
  * A subagent call: only whether its prompt names repo-map and whether its role is a reviewer leave the adapter, never
  * the prompt or the role text.

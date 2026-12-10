@@ -17,6 +17,7 @@ import {
   type RepoMapTestsResultV1,
 } from "./tests.js";
 import { findContentTests } from "./test-content.js";
+import { prepareSymbolExtraction, type GrammarDeps } from "./tree-sitter/grammar-loader.js";
 import { refuseBody } from "./outline-body.js";
 import { findDeclaredType, resolveTypeTarget } from "./class-lookup.js";
 import { nearestPaths, withSuggestions } from "./path-hints.js";
@@ -39,6 +40,8 @@ import { isMissingPathError } from "src/utils/errno.js";
 export interface RefreshRepoMapOptions {
   root: string;
   limits?: RepoMapLimits | undefined;
+  /** Where the Rust grammar comes from; tests point it at a fixture, the default is the bundle. */
+  grammarDeps?: GrammarDeps | undefined;
 }
 
 export interface QueryRepoMapOptions {
@@ -58,6 +61,9 @@ export async function refreshRepoMap(options: RefreshRepoMapOptions): Promise<{ 
   const packageRoots = inventory.files
     .filter(({ path }) => path.endsWith("package.json"))
     .map(({ path }) => (path === "package.json" ? "" : path.slice(0, -"/package.json".length)));
+  // Rust names come from the syntax tree; load its grammar once, only when a Rust file is about to be read.
+  if (inventory.files.some(({ path }) => path.endsWith(".rs")))
+    await prepareSymbolExtraction(["rs"], options.grammarDeps);
   const extracted = (
     await mapConcurrent(
       inventory.files,

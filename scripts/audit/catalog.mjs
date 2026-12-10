@@ -117,7 +117,14 @@ const feature = (kind, name, trace, level) => ({ id: `${kind}:${name}`, kind, tr
 /** Behaviors and surfaces that are not a command: what they leave in a transcript and how well they can be told. */
 const BEHAVIORS = [
   feature("hook", "context", "injected context is not a tool call", "K"),
-  feature("hook", "repo-map-hint", "Claude PreToolUse hint is not in the transcript", "K"),
+  feature("hook", "repo-map-hint", "Claude `hook_success` attachment starting with Harnix (event name only)", "M"),
+  feature(
+    "behavior",
+    "search-shape",
+    "pattern of Grep, Glob or a shell search, reduced to symbol, multiSymbol, path or text",
+    "M",
+  ),
+  feature("behavior", "whole-source-read", "Read of a source file without offset or limit", "M"),
   feature("advisory", "transition", "notice: lines in the result of a workflow transition", "R"),
   feature("advisory", "run-check-failure", "notice: line in the result of a failed --run-check", "R"),
   feature("learning", "learned-md", "rules loaded through the hook context leave no trace", "K"),

@@ -1,8 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { join as joinPath } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { extractRepoMapRecord } from "src/core/repo-map/extract.js";
+import { prepareSymbolExtraction, resetGrammarLoader } from "src/core/repo-map/tree-sitter/grammar-loader.js";
+import { resetLoadedParsers } from "src/core/repo-map/tree-sitter/parser-registry.js";
 import type { RepoMapInventoryFile, RepoMapRecordV1 } from "src/core/repo-map/types.js";
 import { abpFiles, codeIgniterFiles, typeScriptFiles, writeFixtureFiles } from "test/support/repo-map-fixtures.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -267,5 +270,40 @@ describe("other languages keep their imports", () => {
     const record = await extract(root, "src/App.java", "import java.util.List;\npublic class App {}\n");
 
     expect(record?.importTargets).toEqual(["java.util.List"]);
+  });
+});
+
+describe("Rust records", () => {
+  const rust = "// fn commented() {}\npub struct Wallet;\nimpl Wallet {\n    pub fn deposit(&self) {}\n}\n";
+
+  it("indexes a .rs file as Rust source with its declared names, by regex when no grammar is loaded", async () => {
+    resetLoadedParsers();
+    resetGrammarLoader();
+    const root = await temporaryRepository();
+    const record = await extractRepoMapRecord(await inventoryFile(root, "src/lib.rs", rust), [""]);
+
+    expect(record).toMatchObject({ language: "rust", kind: "source", extension: "rs" });
+    expect(record?.identifiers).toEqual(["Wallet", "commented", "deposit"]);
+  });
+
+  describe("with the grammar loaded", () => {
+    beforeAll(async () => {
+      resetLoadedParsers();
+      resetGrammarLoader();
+      await prepareSymbolExtraction(["rs"], {
+        grammarDir: joinPath(process.cwd(), "node_modules", "@vscode", "tree-sitter-wasm", "wasm"),
+      });
+    });
+    afterAll(() => {
+      resetLoadedParsers();
+      resetGrammarLoader();
+    });
+
+    it("reads the names from the syntax tree, so a commented-out declaration is not indexed", async () => {
+      const root = await temporaryRepository();
+      const record = await extractRepoMapRecord(await inventoryFile(root, "src/lib.rs", rust), [""]);
+
+      expect(record?.identifiers).toEqual(["Wallet", "deposit"]);
+    });
   });
 });
