@@ -1,0 +1,179 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-182802-speckit-adaptations",
+  "title": "Tiếp thu Spec Kit: clarify taxonomy, quy tắc slice và cổng go/stop trước khi lập kế hoạch",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Gộp ba cơ chế chọn lọc của github/spec-kit vào skill Harnix hiện có (grilling, plan-critique, harnix-research) dưới dạng prose trong ngân sách token, không thêm lệnh, bề mặt hay phụ thuộc mới.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "grilling.md có bước quét mơ hồ theo taxonomy Clear/Partial/Missing, tối đa 5 câu hỏi, thứ tự ưu tiên phạm vi > bảo mật > UX > kỹ thuật, và quy tắc đoán mặc định kèm giả định ghi lại",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-speckit-refs-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "plan-critique.md yêu cầu mỗi slice nêu đường dẫn file, một kiểm thử độc lập và checkpoint, chỉ đánh [P] khi khác file và không phụ thuộc, hợp đồng ngoài có một chủ sở hữu kèm test âm",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-speckit-refs-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix-research có verdict go, clarify hoặc stop cùng chi phí của việc không làm, và nghiên cứu phải phản biện ý tưởng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-speckit-refs-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Các cổng pnpm test:gates và toàn bộ suite vẫn xanh, trần token không bị nâng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-speckit-refs",
+      "description": "Test pin nội dung ba cơ chế Spec Kit trong skill",
+      "command": "pnpm vitest run test/workflow/speckit-adaptations.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "test/workflow/speckit-adaptations.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Cổng hợp đồng nhanh: ngân sách token, nguồn skill, catalog",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-speckit-refs-1",
+      "checkId": "chk-speckit-refs",
+      "recordedAt": "2026-12-11T18:37:44.603+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/speckit-adaptations.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2735e5c2d94739489d6bf3aed3bb3392608652e06b965e3bcac89d793261c6cf",
+      "durationMs": 3201
+    },
+    {
+      "id": "ev-chk-speckit-refs-2",
+      "checkId": "chk-speckit-refs",
+      "recordedAt": "2026-12-11T18:39:55.667+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/speckit-adaptations.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6051d00bb9fc727ecceb9be416fb2db51f84bdc83f8014c5064d854f76cba272",
+      "durationMs": 2980
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-11T18:40:09.283+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0b5d1d91f25c4184aff50a566352d5cb352ca49794510dfa7f5a863526352d25",
+      "durationMs": 12827
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-11T18:42:23.948+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "023a1657ffc6ebd278042b6fe4f515786c113c2cd849b70032d9d2fd7d048f95",
+      "durationMs": 133234
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "docs/HARNESS_RESEARCH.md",
+    "docs/UPSTREAM_MAPPING.md",
+    "src/skills/harnix-plan/references/grilling.md",
+    "src/skills/harnix-plan/references/plan-critique.md",
+    "src/skills/harnix-research/SKILL.md",
+    "test/workflow/speckit-adaptations.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T18:28:02.737+07:00",
+  "updatedAt": "2026-12-11T18:42:44.306+07:00",
+  "residualRisks": [
+    {
+      "id": "r-token",
+      "text": "Trần token của grilling, plan-critique hoặc harnix-research có thể không đủ chỗ; không được nâng trần (Mitigation: Đo trước từng slice; rút gọn hoặc tách reference mới kèm pointer và catalog)",
+      "severity": "medium"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-review",
+      "text": "Review nội tuyến diff prose 35 dòng: không có finding. Chưa có reviewer độc lập; test pin chỉ chứng minh từ khóa có mặt, không chứng minh agent làm theo.",
+      "rationale": "Task chỉ đổi prose, đã qua gates và suite"
+    }
+  ],
+  "completedAt": "2026-12-11T18:42:44.306+07:00"
+}

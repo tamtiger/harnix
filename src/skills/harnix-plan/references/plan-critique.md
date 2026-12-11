@@ -10,6 +10,12 @@ An optional pass on a Full task (or an epic member that needs it) after the plan
 - **Risk:** failure, rollback, security and compatibility of what changes.
 - **Reconciliation (replan only):** the new plan still honors the frozen obligations and the evidence already recorded.
 
+Slice rules (Executability lens):
+
+- Each slice names the files it touches, one independent test that proves it alone, and a checkpoint: the state that works once it is done.
+- Mark a slice `[P]` only when it touches different files from every open slice and depends on none of them; slices on the same file run in order, and a failed non-parallel slice halts the rest.
+- A contract another party consumes (CLI output, hook protocol, file format) has one owner, consumers pin its version, and its tests include negative cases: bad input, repeats, ordering, expiry.
+
 Severity: Critical (cannot be built or breaks a contract), High (likely wrong result), Medium (gap with a workaround), Low (polish).
 
 ## Running it

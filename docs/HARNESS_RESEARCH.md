@@ -347,3 +347,12 @@ Khảo sát chỉ đọc cho technique skill `harnix-exercise` (epic `20261119-1
 4. **Bất định còn lại:** chưa ghim SHA, chưa đọc đủ danh sách skill của ECC, chưa khảo sát OpenHands/SWE-agent/Cline/Aider, chưa đo hiệu quả trên dự án thật, chưa thử trên Cursor và Kiro.
 
 Nguồn, phản biện và bảng quyết định đầy đủ: `.harnix/epics/2026-11/20261119-140811-exercise-skill/research.md`; ghi công theo `docs/UPSTREAM_MAPPING.md` mục 8.5.1a.
+
+### 3.11 Khảo sát Spec Kit 2026-12-11: tiếp thu chọn lọc vào skill hiện có
+
+Nguồn: `github/spec-kit` nhánh `main` (templates/commands `clarify`, `analyze`, `checklist`, `specify`, `tasks`, `implement`, `constitution`; docs `how-to`, `guides`). Quyết định:
+
+1. **Adapt (2.44.3):** taxonomy ambiguity và trần 5 câu hỏi của `clarify` vào `grilling`; quy tắc slice (file chạm tới, kiểm thử độc lập, checkpoint, `[P]` chỉ khi khác file, hợp đồng một chủ sở hữu có test âm) vào `plan-critique`; verdict `go`, `clarify`, `stop` kèm chi phí của việc không làm vào `harnix-research`. Chỉ là prose trong ngân sách token.
+2. **Đã có:** PRD 4 khối, Execution Slices, status/resume; `analyze` đã làm thành `task-audit` rồi gỡ ở 2.0.0 nên không thêm lại; constitution tương đương AGENTS.md, guides, `learned.md`; checklist chất lượng yêu cầu nằm trong `ready-review`.
+3. **Reject:** extensions, hooks, presets, bundles, catalogs, workflow overlays và hơn 40 integration (ranh giới AGENTS.md); test tùy chọn (trái test-first); giao việc cài đặt cho sub-agent (trái quyết định 2026-12-01).
+4. **Hoãn:** converge append-only sau implement, chính sách lưu trữ spec, ngưỡng "spec of specs" (mâu thuẫn quy tắc epic từ 3 task). Bất định: khảo sát chỉ đọc phần đầu vài trang docs how-to.

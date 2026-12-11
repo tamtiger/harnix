@@ -32,6 +32,15 @@ Deep questioning technique to challenge implicit assumptions and clarify archite
      - *Recommendation*: `-> Recommendation: Choose [Option A] because [contract preservation / testability / backward compatibility].`
      - *Impact*: Effect on acceptance criteria or validation plan.
 
+## Ambiguity scan
+
+Before the first question, scan the request once and mark each area Clear, Partial or Missing: scope and non-goals, domain and data, user flow and errors, quality limits (performance, security, privacy), integrations and failure modes, edge cases, constraints and trade-offs, terms, completion signals, placeholders. Ask only where the answer would change architecture, data, tests or operations.
+
+- Ask at most 5 questions in total, ranked by impact: scope, then security and privacy, then user experience, then technical detail.
+- Write each as a full question with one line on why it matters, a recommended answer and 2 to 5 exclusive options (or a short free answer).
+- Skip a question whose answer does not change scope or behavior: pick the reasonable default, list it in `prd.md` as `assumed` and say so in the checkpoint.
+- Record each answer with `--add-decision`, not as a new section.
+
 ## Settling decisions
 
 When the user responds or confirms an option:

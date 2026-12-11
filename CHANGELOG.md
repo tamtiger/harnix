@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.44.3] - 2026-12-11
+
+### Changed
+
+- Skill plan và research tiếp thu chọn lọc từ Spec Kit: quét mơ hồ có trần 5 câu hỏi, quy tắc slice độc lập và verdict go, clarify hoặc stop.
+
 ## [2.44.2] - 2026-12-10
 
 ### Fixed

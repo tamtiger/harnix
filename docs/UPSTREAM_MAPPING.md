@@ -390,3 +390,11 @@ No component may enter the package merely because it exists upstream.
 Mọi maintained feature dùng behavior, code hoặc content từ external harness phải đồng thời thêm/cập nhật một stable entry trong `docs/HARNESS_FEATURE_PROVENANCE.json`. Entry ghi `adopt|adapt`, lifecycle, từng source repository/HTTPS URL/immutable 40-hex ref/source date/license/evidence URL, Harnix adaptation delta và sorted concrete existing `code`/`tests`/`docs` paths. `test/workflow/provenance.test.ts` pin feature-ID set, exact allowlists, sort/uniqueness, safe path và path existence; canonical research/mapping cùng expected-ID regression phải đổi trong cùng task trước completion.
 
 Behavioral reference không đồng nghĩa copied code. Chỉ cập nhật `NOTICE` hoặc source header khi reuse/adaptation thực tế tạo nghĩa vụ license; clean-room evidence vẫn được ghi trong registry để provenance dễ nhận biết mà không overclaim nguồn sở hữu implementation.
+
+### Spec Kit, 2026-12-11 (2.44.3)
+
+| Harnix | Nguồn | Giới hạn |
+| --- | --- | --- |
+| `harnix-plan --reference grilling` (Ambiguity scan) | Spec Kit `clarify`, clean-room | Prose; không lệnh, không mục mới trong `prd.md`, trần 5 câu hỏi |
+| `harnix-plan --reference plan-critique` (Slice rules) | Spec Kit `tasks`, `implement`, contract-driven guide, clean-room | Prose; `[P]` chỉ là quy ước đọc, không phải trường dữ liệu |
+| `harnix-research` (verdict `go`/`clarify`/`stop`) | Spec Kit assessment guide, clean-room | Prose; không bước nào ghi file |
