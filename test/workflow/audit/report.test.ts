@@ -116,8 +116,8 @@ describe("rates carry their denominator", () => {
 
     const rates = report(["--home", home, "--agent", "claude"]).agents.claude!.rates;
 
-    expect(rates.briefWrites).toEqual({ n: 1, d: 2, rate: 0.5, confidence: "low" });
-    expect(rates.preflightBeforeEdit).toEqual({ n: 0, d: 0, rate: null, confidence: "low" });
+    expect(rates.briefWrites).toMatchObject({ n: 1, d: 2, rate: 0.5, confidence: "low" });
+    expect(rates.preflightBeforeEdit).toMatchObject({ n: 0, d: 0, rate: null, confidence: "low" });
     expect(rates.failures).toMatchObject({ n: 0, d: 2 });
   });
 
@@ -129,7 +129,7 @@ describe("rates carry their denominator", () => {
     const files = Object.fromEntries(calls.map((call, at) => [`s${at}`, jsonl(call)]));
     const rates = report(["--home", homeWith(files), "--agent", "claude"]).agents.claude!.rates;
 
-    expect(rates.briefWrites).toEqual({ n: 12, d: 12, rate: 1, confidence: "medium" });
+    expect(rates.briefWrites).toMatchObject({ n: 12, d: 12, rate: 1, confidence: "medium" });
     expect((rates.failures as Rate).confidence).toBe("low");
   });
 });

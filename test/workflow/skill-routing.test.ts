@@ -8,6 +8,7 @@ interface RoutingCase {
   readonly query: string;
   readonly expect: string;
   readonly shouldTrigger: boolean;
+  readonly holdout?: boolean;
 }
 
 interface RoutingFixture {
@@ -59,6 +60,16 @@ describe("skill routing eval", () => {
 
   it("does not put the named skill first for a near-miss prompt more often than the floor allows", () => {
     expect(falseTrigger).toBeLessThanOrEqual(fixture.floors.falseTrigger);
+  });
+
+  it("keeps a frozen holdout slice of both kinds, and no near-miss in it is routed to the named skill", () => {
+    const holdout = fixture.cases.filter((entry) => entry.holdout === true);
+    expect(holdout.filter((entry) => entry.shouldTrigger).length).toBeGreaterThanOrEqual(3);
+    expect(holdout.filter((entry) => !entry.shouldTrigger).length).toBeGreaterThanOrEqual(6);
+    expect(nearMisses.length).toBeGreaterThanOrEqual(11);
+    for (const entry of holdout.filter((candidate) => !candidate.shouldTrigger)) {
+      expect(top(entry.query)[0], entry.query).not.toBe(entry.expect);
+    }
   });
 
   it("suggests nothing for a prompt that has no relation to any skill", () => {

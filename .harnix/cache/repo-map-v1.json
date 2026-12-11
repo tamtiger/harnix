@@ -1,7 +1,7 @@
 {
   "extractorVersion": 3,
   "generator": "harnix",
-  "inventoryFingerprint": "8a537f0c2883bc4ef9c76605889cb05555815496987d6d0ac1ee8218f66d998a",
+  "inventoryFingerprint": "348ce81d6ce44ec427388ef487cabb6b1c3d3bd9a94b88a945993652908cd1de",
   "records": [
     {
       "byteLength": 351,
@@ -77,8 +77,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 70878,
-      "contentHash": "8909e86ce8ce3f87d7fcb81853a87e15bf4894d0b11dd56cb9ad2b4a3fb71742",
+      "byteLength": 70970,
+      "contentHash": "d297d0f29ecf6b5019d6ec2850547a6e78b57864bb520cd5419682a68be8f1b2",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -122,15 +122,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 121179,
-      "contentHash": "c757fd0d26c9bcf6d1037a128b44e9a97db36e45b67d7d1e0461b65639653166",
+      "byteLength": 121431,
+      "contentHash": "1a353784cea9805aad2217f8c2b7b10cd393e620427024b4aa7aecb7da833164",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.41.7] - 2026-12-06",
         "[2.41.8] - 2026-12-07",
         "[2.41.9] - 2026-12-07",
         "[2.42.0] - 2026-12-08",
@@ -141,7 +140,8 @@
         "[2.44.1] - 2026-12-10",
         "[2.44.2] - 2026-12-10",
         "[2.44.3] - 2026-12-11",
-        "[2.44.4] - 2026-12-11"
+        "[2.44.4] - 2026-12-11",
+        "[2.44.5] - 2026-12-11"
       ],
       "identifiers": [
         "b",
@@ -196,7 +196,7 @@
     },
     {
       "byteLength": 64156,
-      "contentHash": "610499deaf5442c28cabd782ad77e249388155a8ef2ead91115d8ae154152965",
+      "contentHash": "0b246800b733e76fd4aa77c128b91cef763aeafd7fd63428ac8a8bf20c2af957",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -225,8 +225,8 @@
       "path": "README.md"
     },
     {
-      "byteLength": 21921,
-      "contentHash": "2a9370033b7b5846fbcbc647256fde029a38f1405e599232c7fdfeb7536ad9a6",
+      "byteLength": 22283,
+      "contentHash": "dff4a49ab2a0a88c7827ebd05ce42913404da5876c3c8f7889c06b62e87686bd",
       "extension": "md",
       "headings": [
         "Audit cách agent dùng Harnix",
@@ -324,8 +324,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 124805,
-      "contentHash": "c6d9fed94bb621a8850fec4888dfd88aa252be2f17a9f77bb9e5af46d520f144",
+      "byteLength": 124870,
+      "contentHash": "eb3f7b70a5182b6c865810230bd5089ce30edee1fb3f925cacd539631248b349",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -953,7 +953,7 @@
     },
     {
       "byteLength": 3459,
-      "contentHash": "ab93cb48e5ababd79d0b05398bcb6027fb786de34f0bb536849ce438e5958294",
+      "contentHash": "203198d8cc90b81391387ce2ac20c816d8c3ed143cba5d4454cb2e6ea9fc5614",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -2132,24 +2132,33 @@
       ]
     },
     {
-      "byteLength": 3122,
-      "contentHash": "8c0d7528f5349b50f3252d624ec4d6d3a403ece8a65060161194ba2c54e6c317",
+      "byteLength": 3884,
+      "contentHash": "a3bca8165b743c1762d1e8f49522c08ba20c9c8b54662613b8cc539f05cea7fc",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
+        "NOISE_WIDTH",
+        "WILSON_Z",
         "at",
         "calls",
+        "centre",
+        "ci",
         "cliRates",
         "confidenceOf",
         "habitRates",
+        "half",
         "loads",
+        "p",
         "processRates",
         "rate",
         "ratesOf",
         "readable",
+        "round3",
         "shapes",
         "sum",
-        "triggers"
+        "triggers",
+        "wilsonInterval",
+        "z2"
       ],
       "importTargets": [],
       "kind": "source",
@@ -2159,17 +2168,22 @@
       "references": [
         "Command",
         "advisory",
+        "bounded",
+        "cannot",
         "confidence",
         "denominator",
         "edit",
         "finish",
+        "max",
         "numerator",
         "observations",
+        "out",
         "reads",
         "refs",
         "replanSaves",
         "session",
         "shape",
+        "size",
         "symbol"
       ]
     },
@@ -6277,10 +6291,10 @@
         "context",
         "details",
         "doctor",
-        "effective",
         "fallbackCwd",
         "free",
         "getPlatform",
+        "half",
         "ignored",
         "inside",
         "lead",
@@ -28635,7 +28649,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "a3b683dd8d0f0e607846824a6cdba02a4667a190eb0914a3878828d32d637336",
+      "contentHash": "0633025a4f68ac8ced393bbe1b42c5a90a0693a0f8143f0cbe54fd30afbeedec",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -28706,7 +28720,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "ffab323417f62d8f70a20cf3162bf480fe78a38d52796942d5120f66a017593c",
+      "contentHash": "997b985e2f338fe860a70a744887a7879613294b070d2b60b7d2b95d548843da",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -28745,7 +28759,7 @@
     },
     {
       "byteLength": 4893,
-      "contentHash": "a65b1f1e6df91731fd1d5133484e785cbc58d0e680f4cbb25b7f22d3167bdcd8",
+      "contentHash": "54bc7acc6461edfc4bb9e3c5a4db45ebb76d17c30ef44e74b1f9e7427ac4dac9",
       "extension": "md",
       "headings": [
         "Capture",
@@ -28823,7 +28837,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "7e6f2babe942533501ee4e21ad88f52916615b99a688d15e198da8b8e6cfb676",
+      "contentHash": "77e4147999ddca60ab45c5a15a3a8dcde65eaa82166fc6f128d515ead968b042",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -28978,7 +28992,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "93db3f013d34eeea2cbff1c6654eb7c552349c1f67642b4b6c9bb7607c515dac",
+      "contentHash": "b26abcead16233c81906d588421dc9378b41623ebb29ccae6b8563b7fd455d51",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -29023,7 +29037,7 @@
     },
     {
       "byteLength": 7636,
-      "contentHash": "db47c8d6e0e74f040b0239f87e2357823cce68e494d5e1d7a5309b156aeb206b",
+      "contentHash": "9e98483ae047359d39ba6b4ababcc0eb9b5c204d69447237977fe0c62e12e0a2",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -29049,8 +29063,8 @@
       "path": "src/skills/harnix-implement/SKILL.md"
     },
     {
-      "byteLength": 2626,
-      "contentHash": "57ab4e6ca17270b56ef49bfd6e4a2cb062e18c51b3237d622ffe339e9bfa9606",
+      "byteLength": 2839,
+      "contentHash": "ee57d944e37940c04fd9c4a5235ec80d0691e208aa6d66b0fc51a8a5d14514e5",
       "extension": "md",
       "headings": [
         "1. Respect local conventions",
@@ -29148,7 +29162,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "e449ca2b1fdcc69f266b3d6503a607348a6af59d83b94225f39a4f86711eddc8",
+      "contentHash": "aa4d4ddf8a81eb076b39f16a42d5056d7311adebdfc9e2eb01c5382c8c8fef1c",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -29191,7 +29205,7 @@
     },
     {
       "byteLength": 6790,
-      "contentHash": "dede7eb3f734461c2e256886c83299ae638e0d05a5146f033482d662f0e24248",
+      "contentHash": "257a194b00b0626c6e9024fa5abda470980c64433398beab2e3ddfa772be1bb8",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -29416,7 +29430,7 @@
     },
     {
       "byteLength": 4325,
-      "contentHash": "003928e6e77e73df06f15be746cc3e2b371edf2ba27c5ae4995e5d6052962bb9",
+      "contentHash": "63c28377e8cfecdc8459ebd02bf0ebc587508cb99aec5ea28a2b609227564116",
       "extension": "md",
       "headings": [
         "Decide",
@@ -29472,7 +29486,7 @@
     },
     {
       "byteLength": 4860,
-      "contentHash": "b89a058f4f41a9ce03263c13ac3ee809a7339f668d16c71d9971ea38603e7d83",
+      "contentHash": "96ffa4cd58096823eeb0894ee5694a34ff92f89aae843a73b16ed2b67b04913e",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -29575,7 +29589,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "ebcd2a85ba859383ceadf923fc05e0af337700d588d789e2ae0cfad78160a5fe",
+      "contentHash": "ca2222b47867ef140750edae08cc6023174fc89b98bc9dddca9073f8099b0e89",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -29617,7 +29631,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "c41962cbef1d5c552952422636141b35cef0d3cb9a27cf710012c420940548e2",
+      "contentHash": "c566ae487f805b697865f05f94cdfe7edb8d36b0847b989820fafe68c03b0dc5",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -29655,7 +29669,7 @@
     },
     {
       "byteLength": 4055,
-      "contentHash": "4e3d4162bc622eb504db07309d1476409035d7ed2f6e411af5ecd573aeb12d38",
+      "contentHash": "f9691cb3da70ab4041c55cd74d4c3b821f69549ac58e4f5814dcf3eebcec3b45",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -29690,7 +29704,7 @@
     },
     {
       "byteLength": 7216,
-      "contentHash": "e3e48893b8788178293eef40c146379633fb6445eaac7de99d8492e8a6e83e29",
+      "contentHash": "19e8374027d01f9ed4a96d860fc96cf7878a80996e35d0f1104afc92ab449533",
       "extension": "md",
       "headings": [
         "Finish",
@@ -30471,13 +30485,13 @@
         "cmd",
         "completed",
         "contains",
-        "dependencies",
         "detached",
         "does",
         "dotnet",
         "example",
         "fixed",
         "forwardInterruptsToGroup",
+        "half",
         "inside",
         "instead",
         "launcher",
@@ -31320,6 +31334,7 @@
       "path": "src/utils/safe-slice.ts",
       "language": "typescript",
       "references": [
+        "half",
         "pair",
         "slice",
         "steps",
@@ -32862,11 +32877,11 @@
         "computeInputDigest",
         "context",
         "contract",
-        "digest",
         "finish",
         "focused",
         "gate",
         "generated",
+        "half",
         "initializeProject",
         "lite",
         "met",
@@ -51760,6 +51775,7 @@
         "Lite",
         "artifact",
         "given",
+        "half",
         "initTaskWorkflow",
         "initializeUtcProject",
         "instead",
@@ -57168,6 +57184,7 @@
       "references": [
         "boundary",
         "does",
+        "half",
         "inside",
         "instead",
         "pair",
@@ -57477,8 +57494,8 @@
       ]
     },
     {
-      "byteLength": 6207,
-      "contentHash": "ff47a11ba70146e02d0931edd4f4bbba6db3da87ecd0df338a1eb7a2fdac8484",
+      "byteLength": 6441,
+      "contentHash": "e28e3c1e55935da154498692d95a176faa509c6bf678ebff00af293d6cb39868",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -57505,6 +57522,7 @@
       "references": [
         "after",
         "all",
+        "bulk",
         "call",
         "catalog",
         "cause",
@@ -57512,6 +57530,7 @@
         "disclosure",
         "does",
         "done",
+        "edit",
         "expected",
         "extra",
         "fallback",
@@ -58294,6 +58313,45 @@
       ]
     },
     {
+      "byteLength": 2005,
+      "contentHash": "5ef1ae29b6df9ebcd535eae8874c6c244107037bdd30c22a89ccc62a466527ac",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "Interval",
+        "Rate",
+        "URL",
+        "all",
+        "cases",
+        "interval",
+        "none",
+        "rates"
+      ],
+      "importTargets": [
+        "../../../scripts/audit/rates.mjs",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/audit/rates-wilson.test.ts",
+      "language": "typescript",
+      "references": [
+        "all",
+        "audit",
+        "denominator",
+        "does",
+        "inside",
+        "label",
+        "labels",
+        "none",
+        "ratesOf",
+        "reported",
+        "scripts",
+        "url",
+        "wilsonInterval"
+      ]
+    },
+    {
       "byteLength": 3819,
       "contentHash": "c9df61db3ddc39d637d55fe43d32bbe51be6c5490e52f6491e2844217d7cf0f5",
       "extension": "ts",
@@ -58360,8 +58418,8 @@
       ]
     },
     {
-      "byteLength": 6439,
-      "contentHash": "8bfa09e92e2fb970b6db8af65a6a9bc1e9254cc01aad406400014bd02b9c7c8c",
+      "byteLength": 6457,
+      "contentHash": "60858d3b1896372495b0e24b33835dff49c86314692cd01208df30e8b498e2c3",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -58490,8 +58548,8 @@
       ]
     },
     {
-      "byteLength": 5093,
-      "contentHash": "9e73ff7ac2f7dbc0a9cce8f5f7e981f05b013dd5a00afa38cade7cf56a7eb710",
+      "byteLength": 5099,
+      "contentHash": "a8cb7b10142266ed2c1b4e81c9e50cb982df090adc9bc6b27fada6575ea31370",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -62323,8 +62381,8 @@
       ]
     },
     {
-      "byteLength": 4298,
-      "contentHash": "6bdd2a94b00d1a56850b73031ebb434a9d882fa4985f7e57bceb1dc24571b34c",
+      "byteLength": 5553,
+      "contentHash": "20729890678179489fe7a118fe5b0b3121467c6d0907d5b6d86e149447b68e12",
       "extension": "json",
       "headings": [],
       "identifiers": [
@@ -62378,8 +62436,8 @@
       ]
     },
     {
-      "byteLength": 3088,
-      "contentHash": "b37a2ce85ec75bbadc7f7a075e67d1c137fe602a87750a98e9c436908ef8483f",
+      "byteLength": 3719,
+      "contentHash": "c5c2b6e395ba2848a082ef172696dfed19e81862a952a09453317e6ffdd5f486",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -62387,10 +62445,12 @@
         "RoutingFixture",
         "Set",
         "URL",
+        "entry",
         "falseTrigger",
         "fixture",
         "hit1",
         "hit3",
+        "holdout",
         "misses",
         "nearMisses",
         "query",
@@ -62426,6 +62486,7 @@
         "own",
         "query",
         "ratio",
+        "routed",
         "size",
         "slice",
         "stem",

@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.44.5] - 2026-12-11
+
+### Changed
+
+- Audit: mỗi tỷ lệ có khoảng tin cậy Wilson và nhãn withinNoise; routing thêm 6 ca near-miss và phần holdout đóng băng; brownfield nhắc xác nhận phạm vi trước khi sửa hàng loạt
+
 ## [2.44.4] - 2026-12-11
 
 ### Changed

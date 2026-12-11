@@ -18,7 +18,7 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|openco
 ## Mẫu số và độ tin cậy
 
 - Mọi chỉ số chỉ cộng trên session thuộc repo có `.harnix/config.yaml`. Claude và Kiro cho thư mục làm việc; Antigravity không có, nên script đi ngược lên từ thư mục của file đã sửa hoặc đã đọc. Chỉ kết quả (có hay không) rời khỏi hàm kiểm tra, không có đường dẫn.
-- Mỗi tỷ lệ có dạng `{ n, d, rate, confidence }`; `rate` là `null` khi `d` bằng 0. `confidence` là `high` từ 30 quan sát, `medium` từ 10, `low` dưới 10. Tỷ lệ `failures` luôn `low` khi chưa đến một nửa lệnh `harnix` có kết quả đọc được; `repeatedReads` và `advisoryFollowed` là heuristic nên luôn `low`.
+- Mỗi tỷ lệ có dạng `{ n, d, rate, confidence, ci, withinNoise }`; `rate` và `ci` là `null` khi `d` bằng 0. Từ 2.44.5 `ci` là khoảng tin cậy Wilson 95% (`{ low, high }`, `wilsonInterval` trong `scripts/audit/rates.mjs`) và `withinNoise` là `true` khi khoảng rộng hơn 0,3: hai tỷ lệ nằm trong cùng một khoảng như vậy không phân biệt được, nên không chốt cải tiến từ chênh lệch giữa chúng. `confidence` là `high` từ 30 quan sát, `medium` từ 10, `low` dưới 10. Tỷ lệ `failures` luôn `low` khi chưa đến một nửa lệnh `harnix` có kết quả đọc được; `repeatedReads` và `advisoryFollowed` là heuristic nên luôn `low`.
 - Antigravity không ghi mã gọi, nên kết quả được ghép với lệnh theo thứ tự (kết quả `GENERIC` thứ i của một lượt gọi thuộc lệnh thứ i); Claude ghép theo `tool_use_id`, Kiro theo `toolCallId`.
 - Dòng transcript hỏng hoặc lạ bị bỏ qua và đếm ở `unparsedLines`.
 - Số liệu của một người dùng trên một máy: không suy ra cho mọi người dùng Harnix.

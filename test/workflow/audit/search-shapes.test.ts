@@ -68,7 +68,7 @@ describe("search shape counters (ac-1)", () => {
   it("derives shape rates with n, d and confidence and never trusts a small sample", () => {
     const counters = measure([cmd("grep -rn PaymentService src"), cmd("rg 'free text here' src")]);
     const result = rates.ratesOf(counters);
-    expect(result.symbolSearchShare).toEqual({ n: 1, d: 2, rate: 0.5, confidence: "low" });
+    expect(result.symbolSearchShare).toMatchObject({ n: 1, d: 2, rate: 0.5, confidence: "low" });
     expect(result.wholeSourceReadShare?.confidence).toBe("low");
   });
 });

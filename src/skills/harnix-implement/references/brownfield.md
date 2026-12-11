@@ -12,7 +12,7 @@ Existing code is evidence of history, not of best practice: do not copy a patter
 
 ## 2. Minimal surgical change
 
-Confine modifications strictly to the lines and functions required to fulfill the frozen task obligation. Avoid opportunistic refactoring, sweeping renames, or unrelated cleanups that clutter git diffs and increase regression risk.
+Confine modifications strictly to the lines and functions required to fulfill the frozen task obligation. Avoid opportunistic refactoring, sweeping renames, or unrelated cleanups that clutter git diffs and increase regression risk. Before a bulk edit (a rename or replacement that touches many files), list the number of files and the paths, and confirm that scope with the user when it is wider than the task paths; then change only that list.
 
 ## 3. Understand existing invariants
 

@@ -1,0 +1,142 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-214725-audit-wilson-routing-scope",
+  "title": "Khoảng tin cậy cho audit, ca near-miss routing và dòng xác nhận phạm vi",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Làm số đo audit nói rõ mức nhiễu, tách một phần ca routing giữ lại, và nhắc xác nhận phạm vi trước khi sửa hàng loạt.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Mỗi tỷ lệ của audit (scripts/audit/rates.mjs) có khoảng tin cậy Wilson 95% và nhãn within-noise khi khoảng rộng hơn 0,3; test đơn vị ghim các giá trị 1/16, 6/17, 40/362 và d=0.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "skill-routing-cases.json có thêm ít nhất 6 ca near-miss mới (shouldTrigger false) và một phần ca đánh dấu holdout được ghi chú là không dùng khi chỉnh mô tả; test ghim số ca holdout và các mức sàn vẫn đạt.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "brownfield.md có một dòng yêu cầu xác nhận phạm vi với người dùng trước khi sửa hàng loạt (đổi tên, thay thế nhiều file), test ghim dòng đó và ngân sách token không tăng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-audit",
+      "description": "Test audit gồm khoảng Wilson",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Cổng hợp đồng gồm routing và pin brownfield",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "src/templates/harnix/**",
+        "test/workflow/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-audit-1",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-11T21:53:44.144+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f377e5d387fadeed827e6505cb61be200ac0ea739c106b1af764a9cc39eb1167",
+      "durationMs": 2920
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-11T21:53:56.526+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f44b9dd5cc6c359286342824a904034c6a2611ac15d185bff9688b5a07a915aa",
+      "durationMs": 11979
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-11T22:00:55.165+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3d5f10dc5977b89586cce53aa0c6156b13adc26a989a5187c0f528ae6542574a",
+      "durationMs": 213212
+    }
+  ],
+  "relevantPaths": [
+    "docs/AGENT_USAGE_AUDIT.md",
+    "scripts/audit/rates.mjs",
+    "src/skills/harnix-implement/references/brownfield.md",
+    "test/workflow/audit/rates.test.ts",
+    "test/workflow/skill-routing-cases.json",
+    "test/workflow/skill-routing.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T21:47:25.722+07:00",
+  "updatedAt": "2026-12-11T22:01:13.162+07:00",
+  "completedAt": "2026-12-11T22:01:13.162+07:00"
+}

@@ -3,12 +3,30 @@
 /** `high` from 30 observations, `medium` from 10, `low` below. */
 export const confidenceOf = (denominator) => (denominator >= 30 ? "high" : denominator >= 10 ? "medium" : "low");
 
+const WILSON_Z = 1.96;
+/** An interval wider than this says the rate cannot be told from its neighbours at this sample size. */
+const NOISE_WIDTH = 0.3;
+const round3 = (value) => Math.round(value * 1000) / 1000;
+
+/** Wilson 95% score interval of n out of d; null for an empty sample. Pure and bounded to 0..1. */
+export function wilsonInterval(n, d) {
+  if (d <= 0) return null;
+  const p = n / d;
+  const z2 = WILSON_Z * WILSON_Z;
+  const centre = (p + z2 / (2 * d)) / (1 + z2 / d);
+  const half = (WILSON_Z * Math.sqrt((p * (1 - p)) / d + z2 / (4 * d * d))) / (1 + z2 / d);
+  return { low: round3(Math.max(0, centre - half)), high: round3(Math.min(1, centre + half)) };
+}
+
 function rate(n, d, forceLow = false) {
+  const ci = wilsonInterval(n, d);
   return {
     n,
     d,
-    rate: d === 0 ? null : Math.round((n / d) * 1000) / 1000,
+    rate: d === 0 ? null : round3(n / d),
     confidence: forceLow ? "low" : confidenceOf(d),
+    ci,
+    withinNoise: ci !== null && ci.high - ci.low > NOISE_WIDTH,
   };
 }
 

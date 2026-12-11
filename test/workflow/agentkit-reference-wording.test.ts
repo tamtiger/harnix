@@ -172,4 +172,12 @@ describe("plan and implement reference additions", () => {
       "window",
     ]);
   });
+
+  it("confirms the scope with the user before a bulk edit", () => {
+    expectPhrases(reference("harnix-implement", "brownfield"), "brownfield", [
+      "bulk edit",
+      "number of files",
+      "confirm that scope",
+    ]);
+  });
 });
