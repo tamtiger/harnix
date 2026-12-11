@@ -34,6 +34,11 @@ export function pretoolHintFor(event: unknown): string | undefined {
   }
   const input = record.tool_input;
   if (!isRecord(input)) return undefined;
+  if ((record.tool_name === "Bash" || record.tool_name === "PowerShell") && skillCutByPipe(input.command)) {
+    return JSON.stringify({
+      hookSpecificOutput: { hookEventName: PRETOOL_EVENT_NAME, additionalContext: SKILL_PIPE_REMINDER },
+    });
+  }
   const symbol =
     record.tool_name === "Grep"
       ? grepToolSymbol(input.pattern)
@@ -49,6 +54,29 @@ export function pretoolHintFor(event: unknown): string | undefined {
       additionalContext: `Harnix: for a symbol use \`harnix repo-map --refs ${symbol}\` (call sites) or \`--outline <path> --symbol ${symbol} --body\` before Grep or grep -r; Grep stays right for text searches.`,
     },
   });
+}
+
+const SKILL_PIPE_REMINDER =
+  "Harnix: read a skill whole with `harnix skill <name> --raw` and no head, tail or sed; it ends with `-- end of skill --`, and a cut copy hides rules. Use `--reference <topic>` for one section.";
+const PIPE_CUTTERS = new Set(["head", "tail", "sed", "select-object"]);
+
+/** `harnix skill ...` whose output goes straight into head, tail, sed or Select-Object; `2>&1` is not a separator. */
+function skillCutByPipe(command: unknown): boolean {
+  if (typeof command !== "string" || command.length > 4096) return false;
+  const tokens = tokenize(command.replace(/\d*>&\d/gu, " "));
+  if (tokens === undefined) return false;
+  let segment: string[] = [];
+  let previousIsSkill = false;
+  for (const token of [...tokens, ";"]) {
+    if (!SEPARATORS.has(token)) {
+      segment.push(token);
+      continue;
+    }
+    if (previousIsSkill && PIPE_CUTTERS.has((segment[0] ?? "").toLowerCase())) return true;
+    previousIsSkill = token === "|" && segment[0] === "harnix" && segment[1] === "skill";
+    segment = [];
+  }
+  return false;
 }
 
 function grepToolSymbol(pattern: unknown): string | undefined {

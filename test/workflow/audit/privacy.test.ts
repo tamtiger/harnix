@@ -109,7 +109,7 @@ describe("the report never repeats what it read", () => {
     audit.main(["--home", home, "--agent", "claude"], (text) => (out += text));
     const claude = (JSON.parse(out) as { agents: { claude: { counters: Record<string, unknown> } } }).agents.claude;
 
-    expect(claude.counters).toMatchObject({ harnixFailures: 1, errorKinds: { other: 1 }, unknownSkills: 1 });
+    expect(claude.counters).toMatchObject({ harnixFailures: 1, errorKinds: { "cli-other": 1 }, unknownSkills: 1 });
   });
 
   it("does not echo the --compare file path or its content", () => {

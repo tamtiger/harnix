@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.44.4] - 2026-12-11
+
+### Changed
+
+- Hook PreToolUse nhắc đọc skill đầy đủ khi bị cắt bằng pipe; checklist ready nhắc pre-ready-risk cho task Full; audit có --correlate, tách lỗi chained-tool và cli-other, truncatedLoads nhận sed.
+
 ## [2.44.3] - 2026-12-11
 
 ### Changed

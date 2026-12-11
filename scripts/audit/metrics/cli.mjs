@@ -10,15 +10,15 @@ const REFERENCE_FLAG = /--reference\s+([a-z-]+)/u;
 /** The closed list of failure kinds: a message is mapped to one of these and is never kept. */
 const ERROR_KINDS = [
   ["lock-timeout", /timed out waiting for harnix lock/iu],
-  ["plan-checklist", /plan\.md checklist/iu],
-  ["check-command", /command differs/iu],
+  ["plan-checklist", /plan\.md checklist|no unchecked/iu],
+  ["check-command", /command differs|unsafe for cmd\.exe/iu],
   ["criterion-coverage", /criterion coverage|criteria without|no required .{0,20}check|no fresh passing evidence/iu],
   ["check-inputs", /verification input|inputs for check|input pattern/iu],
-  ["ready-gate", /workflow ready|cannot enter|suite check command/iu],
+  ["ready-gate", /workflow ready|cannot enter|suite check command|placeholder/iu],
   ["contract-revision", /contractRevision|cannot remove, reorder|retire|replan/iu],
   [
     "init-arguments",
-    /--slug|no project test command|does not accept operands|bounded json|--init requires|--prd-file and --plan-file require|conflicts with epic/iu,
+    /--slug|--with-check has \d+ problems|no project test command|does not accept operands|bounded json|--init requires|--prd-file and --plan-file require|conflicts with epic/iu,
   ],
   [
     "flag-combination",
@@ -28,7 +28,7 @@ const ERROR_KINDS = [
     "task-state",
     /illegal task transition|task requires|tasks require|no focused required check|valid identifier|requires an initialized|path is unsafe/iu,
   ],
-  ["not-found", /not found|not declared|no such|unknown (?:task|epic|check|id)/iu],
+  ["not-found", /not found|not declared|no such|unknown (?:task|epic|check|id|reference)/iu],
   ["validation", /validation/iu],
   ["workflow-other", /\bworkflow [a-z]/iu],
   ["timeout", /timed out/iu],
@@ -40,7 +40,20 @@ export function classifyError(text) {
   return "other";
 }
 
-const failed = (result) => result.failed || /"ok"\s*:\s*false/u.test(result.text);
+const CLI_REFUSAL = /"ok"\s*:\s*false/u;
+
+/**
+ * The kind counted for a failed result. A result the shell reported as failed but whose text holds no `"ok":false` is
+ * the output of a chained tool (pytest, a build, the JSON of a successful save), not a refusal by harnix, so it gets its
+ * own kind instead of inflating `other`; a refusal that no pattern names is `cli-other`.
+ */
+export function failureKind(text) {
+  const kind = classifyError(text);
+  if (kind !== "other") return kind;
+  return CLI_REFUSAL.test(text) ? "cli-other" : text.trim() === "" ? "other" : "chained-tool";
+}
+
+const failed = (result) => result.failed || CLI_REFUSAL.test(result.text);
 
 function staleOf(command, { SKILLS, REMOVED_COMMANDS }) {
   const counts = { staleCommands: 0, unknownSkills: 0, unknownReferences: 0 };
@@ -91,7 +104,7 @@ export function cli(events, catalog) {
       calls.delete(event.callId);
       if (failed(event)) {
         counters.harnixFailures += 1;
-        const kind = classifyError(event.text);
+        const kind = failureKind(event.text);
         counters.errorKinds[kind] = (counters.errorKinds[kind] ?? 0) + 1;
       }
     }

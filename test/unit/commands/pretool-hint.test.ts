@@ -195,3 +195,37 @@ describe("pretoolHintFor: stays silent", () => {
     expect(pretoolHintFor({ hook_event_name: "PreToolUse", tool_name: 7, tool_input: {} })).toBeUndefined();
   });
 });
+
+describe("pretoolHintFor: reminds when a skill load is cut by a pipe", () => {
+  it.each([
+    "harnix skill harnix-plan --raw | head -c 9000",
+    "cd /repo && harnix skill harnix-plan --reference ready-review --raw | tail -n 40",
+    "harnix skill harnix-verify --raw | sed -n '1,80p'",
+    "harnix skill harnix-implement --raw 2>&1 | head -50",
+  ])("Bash %s names the full-load rule", (command) => {
+    const out = parsed(pretoolHintFor(bash(command)));
+    expect(out.hookSpecificOutput.additionalContext).toContain("end of skill");
+    expect(out.hookSpecificOutput.additionalContext).not.toContain("repo-map");
+  });
+
+  it("covers PowerShell and Select-Object", () => {
+    const out = parsed(
+      pretoolHintFor({
+        hook_event_name: "PreToolUse",
+        tool_name: "PowerShell",
+        tool_input: { command: "harnix skill harnix-plan --raw | Select-Object -First 40" },
+      }),
+    );
+    expect(out.hookSpecificOutput.additionalContext).toContain("end of skill");
+  });
+
+  it.each([
+    "harnix skill harnix-plan --raw",
+    "harnix skill harnix-plan --raw | wc -c",
+    "harnix workflow --preflight | head -c 500",
+    "git log --oneline | head -5",
+    "echo 'harnix skill x | head'",
+  ])("stays silent for %s", (command) => {
+    expect(pretoolHintFor(bash(command))).toBeUndefined();
+  });
+});

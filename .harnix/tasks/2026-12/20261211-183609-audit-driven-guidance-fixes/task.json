@@ -1,0 +1,266 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-183609-audit-driven-guidance-fixes",
+  "title": "Sửa các điểm yếu từ audit: chặn cắt skill, đưa pre-ready-risk vào checklist, sửa mẫu số và thêm --correlate",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Giảm tỷ lệ skill bị cắt bằng pipe, đưa pre-ready-risk tới đúng điểm dùng, làm số đo trigger đúng mẫu số và cho phép audit so sánh session có và không nạp reference, mà không thêm lệnh public.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Hook PreToolUse của Claude in một dòng nhắc tĩnh, không chặn, khi lệnh Bash khớp harnix skill được nối qua pipe với head, tail hoặc sed, và im lặng với mọi lệnh khác",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-hook-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "reviewChecklist của workflow --transition ready/ready --dry-run cho task Full có một dòng nhắc nạp pre-ready-risk trước khi đóng băng, và số mục checklist trong tài liệu khớp",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-checklist-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "docs/AGENT_USAGE_AUDIT.md nêu rõ mẫu số của triggers.ready-review và triggers.pre-ready-risk là lần ready/ready --reviewed (cờ chỉ task Full cần), và một test ghim rằng ready/ready không có --reviewed hoặc có --dry-run không được tính; truncatedLoads nhận cả sed như hook",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "node scripts/audit-agent-usage.mjs --correlate in, cho từng reference MUST, số session có và không nạp nó cùng tổng lỗi, replanSaves trên mỗi finish và repeatedReads của mỗi nhóm, chỉ gồm số đếm, không có đường dẫn hay nội dung",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Lỗi loại other của audit được tách thành các loại đóng có tên, và loại other còn lại dưới 15% số lệnh lỗi trên fixture",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "pnpm test:gates và toàn bộ suite xanh, không nâng trần token, catalog audit khớp",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-hook",
+      "description": "Hook nhắc khi skill bị cắt bằng pipe",
+      "command": "pnpm vitest run test/unit/commands/pretool-hint.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/commands/pretool-hint.ts",
+        "test/unit/commands/pretool-hint.test.ts"
+      ]
+    },
+    {
+      "id": "chk-checklist",
+      "description": "reviewChecklist có dòng pre-ready-risk",
+      "command": "pnpm vitest run test/unit/core/workflow/ready-review.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/workflow/ready-review.ts",
+        "test/unit/core/workflow/ready-review.test.ts"
+      ]
+    },
+    {
+      "id": "chk-audit",
+      "description": "Audit: mẫu số, --correlate, tách lỗi other",
+      "command": "pnpm vitest run test/workflow/audit",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/audit-agent-usage.mjs",
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Cổng hợp đồng nhanh",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-hook-1",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-11T19:03:36.200+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/commands/pretool-hint.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b99e8ab8ea349ad3e6927fc909837cfa1abeb3f9097a21068afac2601c291a4f",
+      "durationMs": 3635
+    },
+    {
+      "id": "ev-chk-checklist-1",
+      "checkId": "chk-checklist",
+      "recordedAt": "2026-12-11T19:05:01.438+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/ready-review.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "23c48bd3e6aa7a0c07cdf346be6fdd713183b3f059d34c0079738de686804ca7",
+      "durationMs": 6504
+    },
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-11T19:05:21.608+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Điều tra cho thấy --reviewed chỉ dùng cho task Full nên mẫu số vốn đã đúng; suy ra Full từ --mode full sẽ đếm thiếu task tiếp tục từ session trước. Sửa bằng tài liệu và test ghim, không đổi cách đếm.",
+      "artifactPaths": [
+        ".harnix/tasks/20261211-183609-audit-driven-guidance-fixes/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-audit-1",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-11T19:06:05.120+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "253f91b5339e0e65f82a18681324e4fbe209cbbbe2434eb9996ca9585180c8ac",
+      "durationMs": 4299
+    },
+    {
+      "id": "ev-chk-audit-2",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-11T19:11:22.542+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d3cd0fff6cec9ce9f269ccee39c30537d950d36739fbe30f0089e7a9d5739d57",
+      "durationMs": 2959
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-11T19:11:36.064+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "af8b20a9c4349259b228459620151a91ce9ba391bad59246ffb717d1ec2e5db2",
+      "durationMs": 12554
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-11T19:13:56.328+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0b662972f1cc86f2070645dfe23b43ca84d700ce0a4ccc46a0236e8faec1c70a",
+      "durationMs": 138588
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/AGENT_USAGE_AUDIT.md",
+    "scripts/audit",
+    "src/commands/pretool-hint.ts",
+    "src/core/workflow/ready-review.ts",
+    "test/unit/commands/pretool-hint.test.ts",
+    "test/unit/core/workflow/ready-review.test.ts",
+    "test/workflow/audit"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T18:36:09.114+07:00",
+  "updatedAt": "2026-12-11T19:14:11.901+07:00",
+  "residualRisks": [
+    {
+      "id": "r-golden",
+      "text": "Thêm dòng checklist đổi golden và số mục đã ghi trong tài liệu (Mitigation: Chỉ cập nhật golden cho đúng chuỗi mới, rà mọi chỗ ghi 13 mục)",
+      "severity": "medium"
+    },
+    {
+      "id": "r-measure",
+      "text": "Số truncatedLoads mới (có sed) không so trực tiếp với số cũ; hiệu quả của hint hook và dòng checklist chưa đo, cần chạy lại audit sau vài tuần dùng",
+      "severity": "low"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-review",
+      "text": "Review nội tuyến diff code (hook, ready-review, audit): không finding. Hai điểm lệch: viết scripts/audit/metrics/correlate.mjs trước test của nó (test viết sau, vẫn kiểm nhóm loaded/notLoaded); ac-3 sửa qua replan vì --reviewed vốn chỉ dùng cho task Full. Chưa có reviewer độc lập.",
+      "rationale": "Task nhỏ, đã qua gates và suite"
+    }
+  ],
+  "completedAt": "2026-12-11T19:14:11.901+07:00"
+}

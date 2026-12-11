@@ -236,7 +236,7 @@ describe("cli use and errors", () => {
       briefWrites: 1,
       inspectCalls: 1,
     });
-    expect(counters.errorKinds).toEqual({ "flag-combination": 2, "plan-checklist": 1, other: 1 });
+    expect(counters.errorKinds).toEqual({ "flag-combination": 2, "plan-checklist": 1, "cli-other": 1 });
   });
 
   it("maps every message to one kind without keeping the message", () => {

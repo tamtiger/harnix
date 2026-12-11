@@ -133,4 +133,45 @@ describe("review findings of 2.41.8", () => {
 
     expect(metrics.isHarnixRepo([], withoutPath)).toBe(false);
   });
+  it("counts a skill load cut by sed like one cut by head or tail", () => {
+    for (const cut of ["head -c 900", "tail -n 20", "sed -n '1,80p'", "Select-Object -First 40"]) {
+      expect(count([cmd(`harnix skill harnix-plan --raw | ${cut}`)], "truncatedLoads"), cut).toBe(1);
+    }
+    expect(count([cmd("harnix skill harnix-plan --raw | wc -c")], "truncatedLoads")).toBe(0);
+  });
+
+  it("counts the ready triggers only at a reviewed, non-dry-run ready transition", () => {
+    const triggers = (command: string): unknown => metrics.measureSession([cmd(command)]).triggers;
+
+    expect(triggers("harnix workflow --transition ready/ready --brief")).toEqual({});
+    expect(triggers("harnix workflow --transition ready/ready --reviewed --dry-run")).toEqual({});
+    expect(triggers("harnix workflow --transition ready/ready --reviewed --brief")).toEqual({
+      "ready-review": { triggered: 1, loadedBefore: 0 },
+      "pre-ready-risk": { triggered: 1, loadedBefore: 0 },
+    });
+  });
+  it("names the failures that used to fall into other, and keeps other under 15% of them", () => {
+    const samples: [string, string, boolean][] = [
+      ['{"ok":false,"error":{"message":"plan.md:7 placeholder \'TODO\'"}}', "ready-gate", true],
+      ['{"ok":false,"error":{"message":"No unchecked checklist item matches"}}', "plan-checklist", true],
+      ['{"ok":false,"error":{"message":"--with-check has 8 problems: x is not key=value"}}', "init-arguments", true],
+      ["Unknown reference for harnix-exercise. Available: api, cli", "not-found", true],
+      ["A command contains characters that are unsafe for cmd.exe; run it by name", "check-command", true],
+      ['{"ok":false,"error":{"message":"Cannot do the thing"}}', "cli-other", true],
+      ['{"id":"20261207-000000-x","status":"planning","checkpoint":"planning"}', "chained-tool", true],
+      ["72 passed in 3.1s", "chained-tool", true],
+      ["password=hunter2 leaked here", "chained-tool", true], // harnix-ignore-secret: fake value on purpose
+      ["harnix said nothing useful", "other", false],
+    ];
+    const events: Event[] = samples.flatMap(([text, , failed], at) => [
+      { kind: "command", command: "harnix workflow --brief", callId: `c${at}` },
+      { kind: "result", callId: `c${at}`, length: text.length, text, failed },
+    ]);
+    const kinds = (metrics.measureSession(events).errorKinds ?? {}) as Record<string, number>;
+    const expected: Record<string, number> = {};
+    for (const [, kind, failed] of samples) if (failed) expected[kind] = (expected[kind] ?? 0) + 1;
+
+    expect(kinds).toEqual(expected);
+    expect((kinds.other ?? 0) / Object.values(kinds).reduce((sum, value) => sum + value, 0)).toBeLessThan(0.15);
+  });
 });

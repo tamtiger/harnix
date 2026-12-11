@@ -7,7 +7,7 @@ Script chạy tay, chỉ đọc, cục bộ: `node scripts/audit-agent-usage.mjs
 ```text
 node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|opencode ...] [--limit N]
   [--repo-only] [--since YYYY-MM-DD] [--compare <earlier-report.json>] [--format json|markdown] [--home <dir>]
-  [--repeats]
+  [--repeats] [--correlate]
 ```
 
 - Mặc định in đúng một dòng JSON có `schemaVersion`, mỗi agent một khối; `--format markdown` in bảng cho người đọc.
@@ -25,6 +25,10 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|openco
 
 ## Riêng tư
 
+`--correlate` (từ 2.44.4) thêm vào mỗi agent khối `correlate`: với mỗi reference MUST (`harnix-plan:ready-review`, `harnix-plan:pre-ready-risk`, `harnix-plan:delegation`, `harnix-implement:brownfield`, `harnix-verify:evidence`), hai nhóm `loaded` và `notLoaded` gồm `sessions`, `failures`, `replanSaves`, `finishes`, `repeatedReads` (chỉ số đếm cộng trên các session Harnix, không đường dẫn hay nội dung). Đây là tương quan thô trên một máy, không phải nhân quả: session có nạp reference thường dài và phức tạp hơn.
+
+Loại lỗi (`errorKinds`) từ 2.44.4: `chained-tool` là lệnh `harnix` nằm trong chuỗi lệnh shell mà công cụ báo lỗi (pytest, build) nhưng kết quả không có `"ok":false`, nên không phải CLI từ chối; `cli-other` là CLI từ chối mà không rule nào gọi tên; `other` chỉ còn kết quả rỗng. Tỷ lệ `failures` vẫn đếm cả `chained-tool`, nên cao hơn số lần CLI thật sự từ chối.
+
 `--repeats` thêm vào mỗi agent mảng `repeats`: khuôn lệnh shell lặp ở ít nhất 3 session Harnix (tối đa 10). Khuôn chỉ giữ tối đa 3 từ đầu của lệnh, mọi cờ, đường dẫn và giá trị thành `<arg>`; chuỗi nối bằng `&&`, `||`, `|`, `;` hoặc xuống dòng được tách từng đoạn, thân heredoc bị cắt, lệnh `harnix`, điều hướng, đọc thuần và cmdlet PowerShell bị bỏ qua. Đây là heuristic nên còn nhiễu; nó gợi ý việc đáng gói thành tool, và `harnix learning --suggest-tools` làm việc tương tự trên lệnh check của task. Đầu ra chỉ có số đếm (và các khuôn lệnh đã chuẩn hóa của `--repeats`). Không có đường dẫn, thư mục làm việc, nội dung lệnh, giá trị cờ, thông điệp lỗi, prompt subagent (adapter chỉ giữ một boolean "prompt có nhắc repo-map") hay tên skill ngoài danh mục. Với OpenCode, adapter mở `opencode.db` ở chế độ `readOnly` qua `node:sqlite` và chỉ đọc các cột cần thiết; không ghi, không chạy tiến trình, không mạng. Thông điệp lỗi của `harnix` được ánh xạ về một loại trong danh sách đóng (`flag-combination`, `plan-checklist`, `ready-gate`, `check-command`, `criterion-coverage`, `check-inputs`, `contract-revision`, `init-arguments`, `task-state`, `not-found`, `validation`, `lock-timeout`, `timeout`, `shell`, `workflow-other`), không khớp thì là `other`; chuỗi thô không được giữ. `test/workflow/audit/privacy.test.ts` dựng transcript có secret, đường dẫn và thông điệp lạ và khẳng định đầu ra sạch, và mã nguồn không dùng API ghi, tiến trình hay mạng.
 
 ## Chỉ số
@@ -40,8 +44,8 @@ node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex|openco
 | `failures`, `resultCoverage` | lệnh `harnix` thất bại, và tỷ lệ lệnh có kết quả đọc được | R |
 | `repoMapShare` | `harnix repo-map` so với tìm kiếm đệ quy: lệnh (`grep -r`, `rg`, `Select-String`, `git grep`) và công cụ tìm kiếm gốc (Claude `Grep`/`Glob`, Kiro `grep_search`/`file_search`, Antigravity `grep_search`) | D |
 | `repeatedReads` | lần đọc lại cùng một file với cùng dải dòng (`offset:limit` của Claude và Kiro, `StartLine:EndLine` của Antigravity); đọc phân trang khác dải không tính, và mọi session con của một session dùng chung một bộ đếm riêng, tách khỏi session chính (heuristic) | M |
-| `truncatedLoads` | lần nạp skill hoặc reference bị `head`/`tail` cắt | D |
-| `triggers.<id>` | reference "MUST" đã được nạp trước thời điểm kích hoạt (`ready-review`, `pre-ready-risk` ở `ready/ready --reviewed`; `brownfield` ở lần sửa file sản phẩm đầu; `evidence` ở `--evidence`) | M |
+| `truncatedLoads` | lần nạp skill hoặc reference bị `head`/`tail`/`sed`/`Select-Object` cắt (từ 2.44.4 thêm `sed`, nên số mới không so trực tiếp với số trước) | D |
+| `triggers.<id>` | reference "MUST" đã được nạp trước thời điểm kích hoạt (`ready-review`, `pre-ready-risk` ở `ready/ready --reviewed`; `brownfield` ở lần sửa file sản phẩm đầu; `evidence` ở `--evidence`). Mẫu số của `ready-review` và `pre-ready-risk` là lần `ready/ready --reviewed` không `--dry-run`; cờ `--reviewed` chỉ task Full cần, nên mẫu số vốn là task Full (2.44.4). | M |
 | `advisoryFollowed` | kết quả `harnix` nêu một skill và skill đó được nạp trong 5 lệnh kế tiếp (heuristic, không phải quan hệ nhân quả) | M |
 | `subagentPromptHasRepoMap` | prompt gọi subagent (`task`/`Task`/`Agent`) có nhắc `repo-map`; adapter chỉ giữ boolean, không giữ prompt | D |
 | `childRepoMapShare` | trong session con, `harnix repo-map` so với tìm kiếm đệ quy. Session con là `parent_id` của OpenCode và, từ 2.41.8, các file `<session>/subagents/agent-*.jsonl` của Claude (đọc cùng session cha; sửa file của session con không tính vào chỉ số tuân thủ). Kiro và Antigravity chưa có transcript riêng cho session con | D |

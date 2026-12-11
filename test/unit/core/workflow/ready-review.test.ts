@@ -39,6 +39,14 @@ describe("ready review checklist", () => {
     expect(premortem[0]).toMatch(/check/u);
   });
 
+  it("sends a Full or hard-to-undo plan to the pre-ready-risk reference from the premortem item", () => {
+    const premortem = READY_REVIEW_CHECKLIST.find((item) => item.startsWith("Premortem:")) ?? "";
+
+    expect(premortem).toContain("harnix-plan --reference pre-ready-risk");
+    expect(premortem).toMatch(/Full/u);
+    expect(READY_REVIEW_CHECKLIST).toHaveLength(13);
+  });
+
   it("builds a message that names --reviewed, the checklist, the issues and the advisories", () => {
     const message = reviewRequiredMessage(
       ["plan.md:2 placeholder 'TBD'"],

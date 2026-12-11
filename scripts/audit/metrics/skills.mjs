@@ -4,7 +4,7 @@ import { isProductFile } from "./compliance.mjs";
 
 const SKILL_COMMAND = /harnix\s+skill\s+(harnix-[a-z-]+)([^|&;\n]*)/u;
 const REFERENCE_FLAG = /--reference\s+([a-z-]+)/u;
-const CUT_AFTER_SKILL = /harnix\s+skill\s+[^|\n]*\|\s*(?:head|tail|Select-Object|more)\b/u;
+const CUT_AFTER_SKILL = /harnix\s+skill\s+[^|\n]*\|\s*(?:head|tail|sed|Select-Object|more)\b/u;
 const READY_REVIEWED = (command) =>
   /--transition\s+ready\/ready\b/u.test(command) && /--reviewed\b/u.test(command) && !/--dry-run\b/u.test(command);
 

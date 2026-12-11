@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads local agent transcripts and reports how agents used Harnix. Read-only, no network, no telemetry.
 // Usage: node scripts/audit-agent-usage.mjs [--agent claude|antigravity|kiro|codex ...] [--limit N] [--home <dir>]
-//        [--repo-only] [--since YYYY-MM-DD] [--compare <earlier-report.json>] [--format json|markdown]
+//        [--repeats] [--correlate] [--repo-only] [--since YYYY-MM-DD] [--compare <earlier-report.json>] [--format json|markdown]
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
@@ -53,6 +53,7 @@ function readOptions(argv) {
       limit: Number.isInteger(limit) && limit > 0 ? limit : 20,
       repoOnly: argv.includes("--repo-only"),
       repeats: argv.includes("--repeats"),
+      correlate: argv.includes("--correlate"),
       since,
       previous,
     },
