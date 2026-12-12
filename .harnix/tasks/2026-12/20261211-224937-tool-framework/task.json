@@ -1,0 +1,414 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-224937-tool-framework",
+  "title": "Khung lệnh tool, registry và ranh giới tiến trình",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Dựng lệnh harnix tool, registry dữ liệu, mô-đun tiến trình duy nhất, bộ chạy script đóng gói và đồng bộ ranh giới nới có hạn chế trong AGENTS.md, PRD và workflow.",
+  "nonGoals": [],
+  "epicId": "20261211-224936-harnix-tool-suite",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool không tham số in một dòng JSON liệt kê danh mục (name, kind builtin|script, summary, requires, args); tên tool lạ trả lỗi JSON kèm hint tên gần nhất; harnix tool <tên> --help in đối số của tool đó; chạy được ở thư mục chưa init Harnix.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-cli-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Ranh giới tiến trình và đường dẫn: chỉ src/utils/tool-process.ts bật tiến trình con (executable cộng mảng đối số, không shell, giới hạn thời gian và dung lượng output, tìm executable theo logic của check-runner); src/core/tools không import node:child_process, node:net hay fetch; đường dẫn tool nhận chỉ đọc trong thư mục làm việc, từ chối traversal, symlink và junction thoát ra.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-lint-2",
+        "ev-chk-tool-safety-1",
+        "ev-chk-typecheck-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Tool kiểu script: script .mjs nằm trong src/tools-scripts, tsup chép vào dist/tools, chạy bằng process.execPath; phụ thuộc ngoài khai báo trong requires, thiếu thì trả lỗi JSON kèm hint cài đặt do người dùng tự chạy, không cài giúp và không crash; pack:check và smoke:tarball kiểm sự có mặt của script.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-script-runner-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Bề mặt công khai đồng bộ: catalog audit, PRD, workflow, IMPLEMENTATION_PLAN, README, AGENTS.md (nới có hạn chế ranh giới tiến trình), mẫu hướng dẫn agent, NOTICE; ngân sách token không tăng quá trần; pnpm test:gates xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-tool-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "command": "pnpm test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool-cli",
+      "description": "Lệnh tool: danh mục, tool lạ, --help, chạy ngoài dự án",
+      "command": "pnpm exec vitest run test/integration/commands/tool.test.ts test/unit/core/tools/registry.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/cli-tool-command.ts",
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/integration/commands/tool.test.ts",
+        "test/unit/core/tools/**",
+        "test/unit/utils/**"
+      ]
+    },
+    {
+      "id": "chk-tool-safety",
+      "description": "Ranh giới tiến trình, đường dẫn, mạng",
+      "command": "pnpm exec vitest run test/unit/core/tools/safety.test.ts test/unit/utils/tool-process.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/cli-tool-command.ts",
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/integration/commands/tool.test.ts",
+        "test/unit/core/tools/**",
+        "test/unit/utils/**"
+      ]
+    },
+    {
+      "id": "chk-tool-script-runner",
+      "description": "Chạy script trong package, thiếu phụ thuộc",
+      "command": "pnpm exec vitest run test/unit/core/tools/script-runner.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/cli-tool-command.ts",
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/tools-scripts/**",
+        "src/utils/tool-process.ts",
+        "test/integration/commands/tool.test.ts",
+        "test/unit/core/tools/**",
+        "test/unit/utils/**",
+        "tsup.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool-gates",
+      "description": "Test hợp đồng: catalog audit, kiến trúc, docs, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "NOTICE",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-tool",
+      "description": "Exercise: chạy dist/cli.js tool thật (danh mục, tool lạ, script thiếu phụ thuộc)",
+      "command": "node scripts/exercise-tool.mjs core",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-3"
+      ],
+      "inputs": [
+        "scripts/exercise-tool.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và format",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "Typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-cli-1",
+      "checkId": "chk-tool-cli",
+      "recordedAt": "2026-12-12T08:40:19.139+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/tool.test.ts test/unit/core/tools/registry.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0df0573b3ba5a38a487ced5830e4cdcde638394d238a3dd8193350791b430691",
+      "durationMs": 6739
+    },
+    {
+      "id": "ev-chk-tool-safety-1",
+      "checkId": "chk-tool-safety",
+      "recordedAt": "2026-12-12T08:40:23.795+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/safety.test.ts test/unit/utils/tool-process.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "26f41cfdb62cee45c05c03a326ce4b69ec94318b43d3613efda28047c2d77431",
+      "durationMs": 3442
+    },
+    {
+      "id": "ev-chk-tool-script-runner-1",
+      "checkId": "chk-tool-script-runner",
+      "recordedAt": "2026-12-12T08:40:27.879+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/script-runner.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "534f9859fc10adad804f6e381348d821afdff748f3b6736c44f9195e0006e759",
+      "durationMs": 2834
+    },
+    {
+      "id": "ev-chk-tool-gates-1",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T08:40:42.153+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "63bf22366010580f8dc9a17dc83330a51d5471e023367e66fa8816bea638a451",
+      "durationMs": 12711
+    },
+    {
+      "id": "ev-chk-exercise-tool-1",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T08:40:51.332+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs core — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f335f95fcc29dc2b6d959905c0a5c3c7e24d195a23819d0c7c85e2e3faf937f8",
+      "durationMs": 7811
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T08:41:38.293+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "f366a88458a21de37a9f169e88cd7492975eddd167dfca26e497228b237a71d8",
+      "durationMs": 44367
+    },
+    {
+      "id": "ev-chk-typecheck-1",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T08:41:47.670+07:00",
+      "result": "fail",
+      "exitCode": 2,
+      "summary": "pnpm typecheck — exit 2",
+      "artifactPaths": [],
+      "inputDigest": "8543ffd25bf856986a5156f2a52f0a8d00e7caddb360e2edd77a98c0bb9ede65",
+      "durationMs": 8057
+    },
+    {
+      "id": "ev-chk-tool-gates-2",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T08:43:07.862+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bbe0e1636dc40dd5e54347455881e2cfc5e0138c6c1cde7ed2d1fe14de6ef1b7",
+      "durationMs": 12091
+    },
+    {
+      "id": "ev-chk-lint-2",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T08:43:43.639+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "cf4b8f68c7daea4c121c46a45389b7b62ca211e6e2f462547613e88d5273f9ee",
+      "durationMs": 34196
+    },
+    {
+      "id": "ev-chk-typecheck-2",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T08:43:53.933+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f51ad36c4d00efa5fb42c4cd9f57d4434c5e6d7fd9b8b369dff83aaf3836b33e",
+      "durationMs": 8984
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T08:46:51.151+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a187d451c8f9ed98932168d9d9363b8a94635c9f67ff867142109bdf5ab6f16a",
+      "durationMs": 174581
+    },
+    {
+      "id": "ev-chk-exercise-tool-2",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T08:47:03.078+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs core — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f335f95fcc29dc2b6d959905c0a5c3c7e24d195a23819d0c7c85e2e3faf937f8",
+      "durationMs": 2340
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "NOTICE",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-tool.mjs",
+    "src/cli-program.ts",
+    "src/cli-tool-command.ts",
+    "src/commands/tool.ts",
+    "src/core/tools/**",
+    "src/templates/harnix/**",
+    "src/tools-scripts/**",
+    "src/utils/tool-process.ts",
+    "test/integration/commands/tool.test.ts",
+    "test/unit/core/tools/**",
+    "test/unit/utils/tool-process.test.ts",
+    "tsup.config.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T22:49:37.355+07:00",
+  "updatedAt": "2026-12-12T08:47:36.690+07:00",
+  "decisions": [
+    {
+      "id": "d1-no-global-dir",
+      "text": "Không tạo thư mục global (~/.harnix); tool đóng gói trong package và gọi bằng harnix tool.",
+      "rationale": "AGENTS.md cấm ~/.harnix và runtime ngoài package; package đã cài global nên tool đi cùng phiên bản và hash."
+    },
+    {
+      "id": "d2-process-boundary-relaxed",
+      "text": "Nới có hạn chế (người dùng quyết định 2026-12-11): tiến trình con chỉ qua src/utils/tool-process.ts, executable cộng mảng đối số, không shell; script chỉ chạy bằng process.execPath từ dist/tools; không mạng ngầm, không tự cài phụ thuộc.",
+      "rationale": "browser, with-server, e2e-all, run-summary, port-who không làm thuần TypeScript trong tiến trình hiện tại; AGENTS.md, PRD và workflow phải sửa cùng thay đổi."
+    },
+    {
+      "id": "d3-license-provenance",
+      "text": "Mã dựa trên nguồn có giấy phép (Apache-2.0, MIT) chỉ được viết lại sau khi đọc file thô và đối chiếu LICENSE, giữ thông báo trong NOTICE; CC-BY-SA-4.0 chỉ tham khảo; không chép mã chưa xác nhận giấy phép.",
+      "rationale": "Các báo cáo web chỉ xác nhận giấy phép của một phần repo và một phần qua bản tóm tắt."
+    },
+    {
+      "id": "d4-scope-by-epic",
+      "text": "13 tool chia cho 4 member (khung, đọc-chỉ phân tích, tiến trình, dữ liệu và báo cáo); danh mục chi tiết nằm ở spec.md của Epic; tool để sau và bỏ ghi ở spec.md mục 4.",
+      "rationale": "Người dùng chốt danh sách 2026-12-11; hợp đồng chung tránh lặp giữa các member."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cổng một chiều: lệnh công khai harnix tool và danh mục tool thành hợp đồng sau phát hành; Full, đã chạy pass 2 và 3.",
+      "rationale": "Mỗi tool nằm sau một registry nên gỡ hoặc ẩn từng tool được trước khi phát hành bản minor; hợp đồng chung ở spec.md của Epic."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r1-unproven-demand",
+      "text": "Chưa có dữ liệu transcript cho thấy agent viết lại các tool này; audit --repeats chỉ cho khuôn lệnh chung (python/node 14 session). Danh sách dựa trên kho tool của người dùng và suy luận về độ hữu ích. (Mitigation: Phát hành theo từng member; chạy lại audit --repeats sau vài tuần để quyết định mở rộng hay gỡ.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r2-shared-worktree",
+      "text": "Một phiên Claude khác làm việc trên cùng cây làm việc; AGENTS.md, README.md và docs/HARNIX_PRD.md có thay đổi chưa commit trùng file Epic này sẽ sửa. (Mitigation: Kiểm tra git status trước khi sửa; đọc và giữ phần của người khác; chỉ triển khai khi phiên kia xong hoặc dùng worktree riêng.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r3-boundary-relaxation",
+      "text": "Nới ranh giới tiến trình mở thêm bề mặt thực thi (with-server chạy lệnh do người dùng truyền, run-summary chạy lệnh tùy ý, script Node với Playwright ngoài). (Mitigation: Một module duy nhất bật tiến trình; test chặn import child_process ở src/core/tools; danh sách tool là dữ liệu; không shell; with-server luôn dọn server.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r4-stale-exercise-build",
+      "text": "check exercise chạy dist cũ nên xanh giả. Tripwire: dist/cli.js cũ hơn src. Mitigation: exercise-tool.mjs tự build khi dist cũ hơn nguồn, test của script kiểm điều đó. Stop condition: evidence exercise không ghi mode thì bị coi là code-only.",
+      "severity": "medium"
+    },
+    {
+      "id": "r5-exercise-partial",
+      "text": "Exercise ac-3 chạy mode partial: registry chưa có tool kiểu script nên đường chạy script thật qua dist chỉ được test đơn vị bằng fixture. Tripwire: member 3 thêm browser mà exercise nhóm process không chạy script đóng gói. Mitigation: nhóm process của exercise-tool.mjs chạy browser --help và thiếu playwright qua dist. Stop condition: chưa có evidence full trước khi đóng Epic thì ghi lại ở review Epic.",
+      "severity": "low"
+    },
+    {
+      "id": "r6-smoke-tarball-not-run",
+      "text": "pack:check xanh nhưng smoke:tarball (cần npm install từ registry) chưa chạy cho member 1. Tripwire: smoke:tarball đỏ ở bước assertToolCommand. Mitigation: chạy một lần ở verify của member cuối trước khi đóng Epic. Stop condition: đỏ thì không đóng Epic.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-12T08:47:36.690+07:00"
+}

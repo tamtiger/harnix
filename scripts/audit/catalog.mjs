@@ -21,6 +21,7 @@ export const COMMANDS = [
   "skill",
   "status",
   "tasks",
+  "tool",
   "uninstall",
   "update",
   "upgrade",

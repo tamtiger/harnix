@@ -1,0 +1,602 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-224938-tool-readonly-checks",
+  "title": "Nhóm tool phân tích chỉ đọc",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Thêm năm tool phân tích chỉ đọc thuần TypeScript: precommit, guard (shell và sql), env-check, text-check, redact, không bao giờ in giá trị secret.",
+  "nonGoals": [],
+  "epicId": "20261211-224936-harnix-tool-suite",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool precommit [path...] chạy các bước chỉ đọc (dấu xung đột merge, secret theo mẫu có tiền tố nhà cung cấp, nguồn lockfile ngoài registry) và in JSON từng bước pass/fail kèm file:line; không bao giờ in giá trị secret; mã khác 0 khi có bước fail.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-precommit-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool guard --command \"<lệnh>\" in JSON allow hoặc deny kèm tên rule cho lệnh phá hoại (xóa đệ quy gốc hoặc home, git push --force, git reset --hard...); với --kind sql bắt DROP, TRUNCATE, DELETE hoặc UPDATE không có WHERE, ALTER phá hoại; không bao giờ thực thi lệnh; mã khác 0 khi deny.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-guard-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix tool env-check [--env .env] [--example .env.example] báo khóa thiếu, thừa và giá trị rỗng, không bao giờ in giá trị; mã khác 0 khi thiếu khóa.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-env-check-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix tool text-check <path...> báo file:line cho lỗi mã hóa tiếng Việt (mojibake), U+FFFD, BOM, trộn CRLF và LF, ký tự điều khiển lạ; chỉ đọc; tái dùng logic của text-integrity.ts.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-text-check-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "harnix tool redact [file] đọc stdin hoặc file và in văn bản đã che secret, đường dẫn máy, token, kèm số lần che theo loại; tái dùng logic che có sẵn của check-log và run-check; không ghi file.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-redact-3"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Bề mặt đồng bộ cho năm tool: catalog audit, README, mẫu hướng dẫn agent, ngân sách token; pnpm test:gates xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-lint-3",
+        "ev-chk-tool-gates-3",
+        "ev-chk-typecheck-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "command": "pnpm test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool-precommit",
+      "description": "Tool precommit",
+      "command": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-guard",
+      "description": "Tool guard (shell và sql)",
+      "command": "pnpm exec vitest run test/unit/core/tools/guard.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-env-check",
+      "description": "Tool env-check",
+      "command": "pnpm exec vitest run test/unit/core/tools/env-check.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-text-check",
+      "description": "Tool text-check",
+      "command": "pnpm exec vitest run test/unit/core/tools/text-check.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-redact",
+      "description": "Tool redact",
+      "command": "pnpm exec vitest run test/unit/core/tools/redact.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-gates",
+      "description": "Test hợp đồng: catalog audit, docs, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-tool",
+      "description": "Exercise: chạy dist/cli.js tool thật cho năm tool trên repo mẫu tạm",
+      "command": "node scripts/exercise-tool.mjs readonly",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/exercise-tool.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và format",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "Typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-precommit-1",
+      "checkId": "chk-tool-precommit",
+      "recordedAt": "2026-12-12T08:51:36.463+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d64f08b662da28ffc6b2971fa5833b127a276c7b9de4dd4e8477f5b7e0bbf1ef",
+      "durationMs": 2928
+    },
+    {
+      "id": "ev-chk-tool-guard-1",
+      "checkId": "chk-tool-guard",
+      "recordedAt": "2026-12-12T08:51:40.117+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/guard.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7411bf885936fabf2d08ed9416cec03924fa91a3999c51ab0d27fa4095172717",
+      "durationMs": 2763
+    },
+    {
+      "id": "ev-chk-tool-env-check-1",
+      "checkId": "chk-tool-env-check",
+      "recordedAt": "2026-12-12T08:51:43.971+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/env-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "aa3d06d31ce57fa8cc95705368af08f1802c45751b9fdd9f53c3c6e390f75d8c",
+      "durationMs": 2937
+    },
+    {
+      "id": "ev-chk-tool-text-check-1",
+      "checkId": "chk-tool-text-check",
+      "recordedAt": "2026-12-12T08:51:47.558+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/text-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "27ceb487565252d206c765c16f5daa62b94ac551edbccc174a3e01b3754df58f",
+      "durationMs": 2600
+    },
+    {
+      "id": "ev-chk-tool-redact-1",
+      "checkId": "chk-tool-redact",
+      "recordedAt": "2026-12-12T08:51:51.145+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/redact.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "aba99827bf897213d2023543d8283c2ea610dba62a76bb42e96c61305696715c",
+      "durationMs": 2743
+    },
+    {
+      "id": "ev-chk-tool-gates-1",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T08:52:04.491+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "28640a7cf657e63cf1999929836a2aedce9bb557c4bf0b7598b2fd023dc085a5",
+      "durationMs": 11936
+    },
+    {
+      "id": "ev-chk-exercise-tool-1",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T08:52:08.170+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs readonly — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c6670bd0447e6d7e217f3be0f6362a03f2f38e3475a64b3604e48e1fb7e0ca22",
+      "durationMs": 2529
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T08:52:42.632+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "38226d66af08044d9a4b01040b4e67bbe119df2fe9108ba0c98f47c62a637702",
+      "durationMs": 33208
+    },
+    {
+      "id": "ev-chk-typecheck-1",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T08:52:51.579+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6e14569982b8489a7668c2fe8046681c8b20c7f712f5c477f185964c4ef2dd1b",
+      "durationMs": 7599
+    },
+    {
+      "id": "ev-chk-tool-precommit-2",
+      "checkId": "chk-tool-precommit",
+      "recordedAt": "2026-12-12T08:53:47.572+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f3aeaf2ac52a885961e4d0b4943c4ceb953ace0fac29eff1eaad53a6a888df56",
+      "durationMs": 2936
+    },
+    {
+      "id": "ev-chk-tool-guard-2",
+      "checkId": "chk-tool-guard",
+      "recordedAt": "2026-12-12T08:53:51.621+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/guard.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "90a858d11d05869b48378728e08ebe3666ca64f6e905ea59d1b28d90983160bc",
+      "durationMs": 3098
+    },
+    {
+      "id": "ev-chk-tool-env-check-2",
+      "checkId": "chk-tool-env-check",
+      "recordedAt": "2026-12-12T08:53:55.485+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/env-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d17f4afc6bf4edfedc859ca5ac338506044f1340901a87b208725701561b6bcf",
+      "durationMs": 2975
+    },
+    {
+      "id": "ev-chk-tool-text-check-2",
+      "checkId": "chk-tool-text-check",
+      "recordedAt": "2026-12-12T08:53:59.556+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/text-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "16c6c473439d905c474e73c9c84e701be747ced97699cda0bf410ed9b0c1c3e5",
+      "durationMs": 3141
+    },
+    {
+      "id": "ev-chk-tool-redact-2",
+      "checkId": "chk-tool-redact",
+      "recordedAt": "2026-12-12T08:54:03.194+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/redact.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8c388573ba550bbc17a70c09f300620b27280ee8e254087bf09c1c5a6951c714",
+      "durationMs": 2752
+    },
+    {
+      "id": "ev-chk-tool-gates-2",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T08:54:20.030+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c213db4033b1a4d21f360756ca82e2bc6b84b4d638132e8c162dfa126946313f",
+      "durationMs": 15534
+    },
+    {
+      "id": "ev-chk-exercise-tool-2",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T08:54:32.193+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs readonly — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7b262e2089b6df3b26e6da34eb268b690cb12ea67af7afa46e42045aa26771ed",
+      "durationMs": 10891
+    },
+    {
+      "id": "ev-chk-lint-2",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T08:55:10.462+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "17e838d39d88b672c50d91d35a70b1a05426e77cdbb17ef381ea8225696011ad",
+      "durationMs": 36808
+    },
+    {
+      "id": "ev-chk-typecheck-2",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T08:55:20.390+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8680288eae9fb234562cf03c9376bfcff25a92a8781ca835f5788222ebe48522",
+      "durationMs": 8509
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T08:58:22.474+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "1d487ac22019e18f11e24b743f95f1ecc04bd86246e3ea8b496b8b902dbba1a1",
+      "durationMs": 179841
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T09:01:12.052+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "1d487ac22019e18f11e24b743f95f1ecc04bd86246e3ea8b496b8b902dbba1a1",
+      "durationMs": 10529
+    },
+    {
+      "id": "ev-chk-tool-redact-3",
+      "checkId": "chk-tool-redact",
+      "recordedAt": "2026-12-12T09:04:43.203+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/redact.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f35ca388aaca7808b2d2b6f40ea3780f61435e2c19cab060ce2824406e62da46",
+      "durationMs": 3227
+    },
+    {
+      "id": "ev-chk-tool-precommit-3",
+      "checkId": "chk-tool-precommit",
+      "recordedAt": "2026-12-12T09:04:46.819+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "86b63edb84c073f7f3521bd1c8e5c40f65609e487be96b43271acf757a1a3368",
+      "durationMs": 3180
+    },
+    {
+      "id": "ev-chk-tool-env-check-3",
+      "checkId": "chk-tool-env-check",
+      "recordedAt": "2026-12-12T09:04:50.496+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/env-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2abf4b7f7839a4a08e6494a24b543de0bb2f614ceea6c4bb37dcc44c20b5de60",
+      "durationMs": 3289
+    },
+    {
+      "id": "ev-chk-tool-guard-3",
+      "checkId": "chk-tool-guard",
+      "recordedAt": "2026-12-12T09:04:54.006+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/guard.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6183f1c3d8de8682d774fb2046d6d06ae369f646281ccadac13a853188ef0446",
+      "durationMs": 3090
+    },
+    {
+      "id": "ev-chk-tool-text-check-3",
+      "checkId": "chk-tool-text-check",
+      "recordedAt": "2026-12-12T09:04:57.387+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/text-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5efc99d8577db0def96c96aefac96b9801601f06b8b27c14326936b5506447c4",
+      "durationMs": 2943
+    },
+    {
+      "id": "ev-chk-tool-gates-3",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T09:05:12.275+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0f4cb0d95a26afb3c614a2c870b55887177b18dc390225abffdf4504f692eb6c",
+      "durationMs": 13821
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T09:07:31.860+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0b31dc3559446fa391e3d10c15e38f226cde8ffb91510c6dc82f43bd7c8472e9",
+      "durationMs": 138366
+    },
+    {
+      "id": "ev-chk-lint-3",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T09:08:11.345+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "eea6f4302753a6b29757d59ace32764c1e58363bd5a01cccd9dbbf5b4ad3dab9",
+      "durationMs": 38518
+    },
+    {
+      "id": "ev-chk-typecheck-3",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T09:08:19.785+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e34ce7cd1e1f1ae159d151db694d79e4dd5a18883152e9bd3b55f1e2684dc8f3",
+      "durationMs": 7704
+    }
+  ],
+  "relevantPaths": [
+    "README.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-tool.mjs",
+    "src/commands/tool.ts",
+    "src/core/tools/**",
+    "src/core/workflow/check-log.ts",
+    "src/core/workflow/text-integrity.ts",
+    "src/templates/harnix/**",
+    "test/unit/core/tools/**"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T22:49:38.355+07:00",
+  "updatedAt": "2026-12-12T09:08:43.726+07:00",
+  "decisions": [
+    {
+      "id": "d1-secret-values-never-printed",
+      "text": "precommit, env-check và redact không bao giờ in giá trị secret trong kết quả, lỗi hay log; chỉ in file, dòng, loại và số lần.",
+      "rationale": "Hợp đồng chung của Epic và quy tắc secrets của AGENTS.md."
+    },
+    {
+      "id": "d2-no-typescript-runtime-dep",
+      "text": "precommit không import typescript (devDependency): dùng mẫu có tiền tố nhà cung cấp, nguồn tham khảo key_scan.py (Apache-2.0), và mẫu gán chung chỉ khi giá trị là chuỗi có nháy.",
+      "rationale": "Package không có typescript lúc chạy; script gốc dùng nó để loại tham chiếu kiểu."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cổng một chiều: lệnh công khai harnix tool và danh mục tool thành hợp đồng sau phát hành; Full, đã chạy pass 2 và 3.",
+      "rationale": "Mỗi tool nằm sau một registry nên gỡ hoặc ẩn từng tool được trước khi phát hành bản minor; hợp đồng chung ở spec.md của Epic."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r1-guard-false-safety",
+      "text": "guard hoặc precommit bị tin là rào chắn bảo mật nên bỏ sót lệnh hay secret. Tripwire: fixture lệnh phá hoại viết lại hoặc secret lạ qua mặt rule. Mitigation: tài liệu và mô tả tool nói đây là bộ lọc gợi ý, kèm danh sách rule. Stop condition: một fixture nghiêm trọng bị allow thì dừng và thiết kế lại rule.",
+      "severity": "medium"
+    },
+    {
+      "id": "r2-secret-leak-in-output",
+      "text": "Đầu ra của precommit, env-check hoặc redact in lại giá trị secret. Tripwire: test d1 tìm chuỗi secret trong stdout thấy khớp. Mitigation: chỉ in tên rule, file:line, độ dài. Stop condition: còn một đường in giá trị thì không chuyển verifying.",
+      "severity": "high"
+    },
+    {
+      "id": "r3-suite-worker-oom",
+      "text": "Lần chạy check-suite đầu của member 2 hai lần liền chết vì V8 hết bộ nhớ vùng (Zone Allocation failed) ở một worker vitest, trong khi chạy trực tiếp pnpm exec vitest run --coverage qua 524 file. Tripwire: ERR_IPC_CHANNEL_CLOSED trong log. Mitigation: không tái hiện được và không có test hỏng; digest đổi sau khi bổ sung một test thật nên chạy lại xanh. Stop condition: gặp lại thì tìm test gây ra bằng vitest --reporter verbose trước khi chạy lại.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-12T09:08:43.726+07:00"
+}

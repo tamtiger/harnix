@@ -1,6 +1,6 @@
 import { defineConfig } from "tsup";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 
 const packageVersion = (
   JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as { version: string }
@@ -30,6 +30,16 @@ function copyGrammars(): void {
   for (const file of grammarFiles) copyFileSync(new URL(file, from), new URL(file, to));
 }
 
+/** Copies the packaged script tools (src/tools-scripts/*.mjs) to dist/tools, where `harnix tool` runs them with this Node. */
+function copyToolScripts(): void {
+  const from = new URL("./src/tools-scripts/", import.meta.url);
+  const to = new URL("./dist/tools/", import.meta.url);
+  mkdirSync(to, { recursive: true });
+  if (!existsSync(from)) return;
+  for (const file of readdirSync(from).filter((name) => name.endsWith(".mjs")))
+    copyFileSync(new URL(file, from), new URL(file, to));
+}
+
 export default defineConfig({
   entry: ["src/index.ts", "src/cli.ts"],
   format: ["esm"],
@@ -41,6 +51,7 @@ export default defineConfig({
   loader: { ".md": "text" },
   onSuccess: () => {
     copyGrammars();
+    copyToolScripts();
     return Promise.resolve();
   },
   define: {

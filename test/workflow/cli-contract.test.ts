@@ -10,7 +10,7 @@ import { implementingTaskV3 } from "test/support/workflow-fixtures.js";
 afterEach(() => vi.restoreAllMocks());
 
 describe("CLI command contract", () => {
-  it("exposes eighteen supported commands without exposing hidden/internal commands", () => {
+  it("exposes nineteen supported commands without exposing hidden/internal commands", () => {
     expect(
       createProgram()
         .commands.filter((command) => !(command as { _hidden?: boolean })._hidden)
@@ -34,6 +34,7 @@ describe("CLI command contract", () => {
       "repo-map",
       "verify-plan",
       "archive",
+      "tool",
     ]);
   });
 

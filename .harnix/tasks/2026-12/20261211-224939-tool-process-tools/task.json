@@ -1,0 +1,494 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-224939-tool-process-tools",
+  "title": "Nhóm tool chạy tiến trình",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Thêm năm tool bật tiến trình trong ranh giới đã nới: run-summary, with-server, port-who và hai script browser, e2e-all chuyển từ kho tool của người dùng.",
+  "nonGoals": [],
+  "epicId": "20261211-224936-harnix-tool-suite",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool run-summary [--max-lines <n>] -- <exe> [args] chạy lệnh bằng executable cộng mảng đối số (không shell) và in JSON: exitCode, durationMs, tối đa n dòng lỗi hoặc thất bại, đuôi output; log đầy đủ đã che secret ghi vào .harnix/tmp/tool-logs khi dự án đã init (logPath), không ghi khi chưa init; mã thoát của tool phản ánh mã của lệnh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-run-summary-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool with-server --server \"<lệnh>\" --port <n> [--timeout <giây>] -- <lệnh> khởi động server, chờ cổng mở, chạy lệnh, luôn dừng server kể cả khi lệnh hoặc việc chờ thất bại; mã thoát là của lệnh; hết hạn chờ trả lỗi JSON rõ ràng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-with-server-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix tool port-who <cổng> in JSON tiến trình đang giữ cổng (pid, tên, lệnh nếu đọc được) trên Windows và Linux, chỉ đọc, không bao giờ kết thúc tiến trình; cổng trống trả kết quả rỗng rõ ràng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-port-who-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix tool browser (login, text, shot, eval) chạy script .mjs đóng gói, bỏ phần gắn cứng của dự án gốc; chỉ nhận URL http(s); che dữ liệu nhạy cảm trong output; thiếu playwright thì lỗi JSON kèm hint, không crash; profile đăng nhập chỉ nằm trong thư mục làm việc.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-browser-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "harnix tool e2e-all [--only a,b] chạy mọi script e2e trong một thư mục qua browser, tóm tắt pass/fail bằng JSON, thư mục và tên helper là tham số thay vì gắn cứng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-e2e-all-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Bề mặt đồng bộ cho năm tool: catalog audit, README, mẫu hướng dẫn agent, ngân sách token; pnpm test:gates xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-lint-2",
+        "ev-chk-tool-gates-2",
+        "ev-chk-typecheck-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "command": "pnpm test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool-run-summary",
+      "description": "Tool run-summary",
+      "command": "pnpm exec vitest run test/unit/core/tools/run-summary.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-with-server",
+      "description": "Tool with-server",
+      "command": "pnpm exec vitest run test/unit/core/tools/with-server.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-port-who",
+      "description": "Tool port-who",
+      "command": "pnpm exec vitest run test/unit/core/tools/port-who.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-browser",
+      "description": "Tool browser (script)",
+      "command": "pnpm exec vitest run test/unit/core/tools/browser.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/tools-scripts/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-e2e-all",
+      "description": "Tool e2e-all (script)",
+      "command": "pnpm exec vitest run test/unit/core/tools/e2e-all.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "src/tools-scripts/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-gates",
+      "description": "Test hợp đồng: catalog audit, docs, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-tool",
+      "description": "Exercise: chạy dist/cli.js tool thật cho năm tool (server giả, cổng thật, playwright thiếu)",
+      "command": "node scripts/exercise-tool.mjs process",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/exercise-tool.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và format",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "Typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-run-summary-1",
+      "checkId": "chk-tool-run-summary",
+      "recordedAt": "2026-12-12T09:16:44.468+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/run-summary.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3f4f1b65fb57504f2bd535a72c37e43bcff4f9311dd93aefbb470f2313eea3de",
+      "durationMs": 2960
+    },
+    {
+      "id": "ev-chk-tool-with-server-1",
+      "checkId": "chk-tool-with-server",
+      "recordedAt": "2026-12-12T09:16:49.029+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/with-server.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "63f2b85d8bea0d07362ee35e219e436ce6cd56ecc20b91c7e1feeefebf7eefad",
+      "durationMs": 4154
+    },
+    {
+      "id": "ev-chk-tool-port-who-1",
+      "checkId": "chk-tool-port-who",
+      "recordedAt": "2026-12-12T09:16:52.149+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/port-who.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "32a216e053a5ca405a97ee93d5c47330ed47fc40ef989feab3f7c4e5a570f970",
+      "durationMs": 2731
+    },
+    {
+      "id": "ev-chk-tool-browser-1",
+      "checkId": "chk-tool-browser",
+      "recordedAt": "2026-12-12T09:16:54.986+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/browser.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "57e7b5243b0f2c325cb3d64c97818e503203de634dd145c4838d4f1f5cb1b970",
+      "durationMs": 2418
+    },
+    {
+      "id": "ev-chk-tool-e2e-all-1",
+      "checkId": "chk-tool-e2e-all",
+      "recordedAt": "2026-12-12T09:16:58.869+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/e2e-all.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ce1c1375dab864b0c77adb5095c0738325de7a2a803c8f6b1a4180af5b38cea9",
+      "durationMs": 3413
+    },
+    {
+      "id": "ev-chk-tool-gates-1",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T09:17:11.310+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "ed46bc53be41763d41b76b153bd22fe54357a974070998fae45ec5627dec9d7b",
+      "durationMs": 11625
+    },
+    {
+      "id": "ev-chk-tool-run-summary-2",
+      "checkId": "chk-tool-run-summary",
+      "recordedAt": "2026-12-12T09:17:43.656+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/run-summary.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "edfb5fd62f0c104e3e9e83e2f5fc65a764bdd2c00caaa1a4168498cb5d485fb6",
+      "durationMs": 3070
+    },
+    {
+      "id": "ev-chk-tool-with-server-2",
+      "checkId": "chk-tool-with-server",
+      "recordedAt": "2026-12-12T09:17:48.246+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/with-server.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "afd57b8f48de7789fa7401568cf0712f64c8ab1d55b1d2685e45423522cd03be",
+      "durationMs": 4156
+    },
+    {
+      "id": "ev-chk-tool-port-who-2",
+      "checkId": "chk-tool-port-who",
+      "recordedAt": "2026-12-12T09:17:51.389+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/port-who.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0c7508d0ba9e32cb2086fd4fb55e68d0d8636030ca9fb278242a948502ba9382",
+      "durationMs": 2754
+    },
+    {
+      "id": "ev-chk-tool-browser-2",
+      "checkId": "chk-tool-browser",
+      "recordedAt": "2026-12-12T09:17:54.468+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/browser.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "030d9099b0558f5856207e460e237fc2d0f34bdef5b75447fc75ab421af3808e",
+      "durationMs": 2559
+    },
+    {
+      "id": "ev-chk-tool-e2e-all-2",
+      "checkId": "chk-tool-e2e-all",
+      "recordedAt": "2026-12-12T09:17:58.735+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/e2e-all.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "44c13f1fe2f89c10c4b33f9a3d05f528ad04208a962410c0e149093aced7a9ac",
+      "durationMs": 3786
+    },
+    {
+      "id": "ev-chk-tool-gates-2",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T09:18:11.278+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "868ca1353b3e84bc996453fc6fe34cfc0f4d8862e0e93b6a0eb4534bf4806f85",
+      "durationMs": 11548
+    },
+    {
+      "id": "ev-chk-exercise-tool-1",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T09:18:20.917+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs process — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f8fdc1bc1464b86aadfdcdaadf1244d24af910596d86d38ae09f132194e2048b",
+      "durationMs": 8954
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T09:20:34.599+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a7a9c3483d09622aad524a2e66c260c39b21464848da746a07d1e23e3178bf68",
+      "durationMs": 132645
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T09:21:08.123+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "fede8a86f07245b5bee33a05d46e37a93f045dd9273bb8ce54155797a14bbadf",
+      "durationMs": 32324
+    },
+    {
+      "id": "ev-chk-exercise-tool-2",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T09:21:34.173+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs process — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ab188c8859aabba0b1631ca330403efa0a39630180b81a5d604b162de8442e07",
+      "durationMs": 2851
+    },
+    {
+      "id": "ev-chk-lint-2",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T09:22:08.368+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "26b07771bba58276298f7514fb8497ab09e15d59889570e0e9e0b76912f84868",
+      "durationMs": 33442
+    },
+    {
+      "id": "ev-chk-typecheck-1",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T09:22:16.675+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "edbf8952275c62d1279577f5789067122738511e0a0262115dd21f88c53d6b8e",
+      "durationMs": 7528
+    }
+  ],
+  "relevantPaths": [
+    "README.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-tool.mjs",
+    "src/commands/tool.ts",
+    "src/core/tools/**",
+    "src/templates/harnix/**",
+    "src/tools-scripts/**",
+    "src/utils/check-runner.ts",
+    "src/utils/tool-process.ts",
+    "test/unit/core/tools/**"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T22:49:39.355+07:00",
+  "updatedAt": "2026-12-12T09:22:32.870+07:00",
+  "decisions": [
+    {
+      "id": "d1-browser-subset",
+      "text": "browser v1 chỉ có login, text, shot, eval; lệnh run (chạy script tùy ý của người dùng trong trang) để sau.",
+      "rationale": "run thực thi mã tùy ý trong trình duyệt đã đăng nhập; chưa có nhu cầu đủ chắc để mở bề mặt này."
+    },
+    {
+      "id": "d2-run-summary-log",
+      "text": "run-summary chỉ ghi log vào .harnix/tmp/tool-logs khi dự án đã init (thư mục git-ignored); chưa init thì không ghi và trả phần tóm tắt.",
+      "rationale": "Tool không được ghi ngoài thư mục làm việc và không tạo trạng thái ngoài ý muốn."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cổng một chiều: lệnh công khai harnix tool và danh mục tool thành hợp đồng sau phát hành; Full, đã chạy pass 2 và 3.",
+      "rationale": "Mỗi tool nằm sau một registry nên gỡ hoặc ẩn từng tool được trước khi phát hành bản minor; hợp đồng chung ở spec.md của Epic."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r1-arbitrary-command",
+      "text": "run-summary và with-server chạy lệnh do người dùng hoặc agent truyền vào. (Mitigation: Không shell, giới hạn thời gian và dung lượng output, che secret trong log; khuyến nghị dùng guard trước; ghi rõ trong tài liệu tool.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r2-orphan-server",
+      "text": "with-server để lại tiến trình server mồ côi trên Windows. Tripwire: sau test, cổng fixture vẫn mở. Mitigation: dừng cả cây tiến trình trong finally, test kiểm cổng đóng. Stop condition: không dừng được cây tiến trình ổn định thì cắt with-server khỏi phạm vi và replan.",
+      "severity": "medium"
+    },
+    {
+      "id": "r3-exercise-partial",
+      "text": "browser và e2e-all chỉ được chạy thật tới câu trả lời thiếu Playwright; chưa có trình duyệt thật nào được điều khiển trong phiên này. Tripwire: người dùng chạy browser login và gặp lỗi launch. Mitigation: hàm thuần (URL, cookie, che dữ liệu, tham số) có test; launch giữ đúng logic của script gốc. Stop condition: không phát hành bản minor mà chưa có một lần chạy browser text thật do người dùng xác nhận.",
+      "severity": "medium"
+    },
+    {
+      "id": "r4-port-who-linux-unverified",
+      "text": "port-who chỉ kiểm bằng đầu ra mẫu của ss và lsof, chưa chạy trên Linux hay macOS thật. Tripwire: ss đổi định dạng cột. Mitigation: parser chỉ đọc cột địa chỉ cục bộ và chuỗi users:; lsof là đường dự phòng. Stop condition: trả supported:false thay vì đoán.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-12T09:22:32.870+07:00"
+}

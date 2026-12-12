@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { readFile, readdir, rm } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 
@@ -31,6 +32,10 @@ for (const required of [
   "package/dist/grammars/tree-sitter-rust.wasm",
 ])
   if (!files.includes(required)) throw new Error(`Tarball is missing ${required}.`);
+for (const script of readdirSync(new URL("../src/tools-scripts/", import.meta.url)).filter((name) =>
+  name.endsWith(".mjs"),
+))
+  if (!files.includes(`package/dist/tools/${script}`)) throw new Error(`Tarball is missing the tool script ${script}.`);
 if (
   files.some((path) => path.includes("node_modules/") || path.startsWith("package/src/") || path.includes(".artifacts"))
 )

@@ -1,0 +1,303 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-215539-harnix-tool-command",
+  "title": "Lệnh harnix tool: kho công cụ dựng sẵn trong package",
+  "mode": "full",
+  "status": "cancelled",
+  "checkpoint": "cancelling",
+  "goal": "Thêm lệnh công khai harnix tool để agent liệt kê và chạy các công cụ dựng sẵn đóng gói trong package, không thêm thư mục global.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool không tham số in đúng một dòng JSON liệt kê danh mục (name, kind builtin|script, summary, requires); tên tool lạ trả lỗi JSON kèm hint tên gần nhất; chạy được ở thư mục chưa init Harnix.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool precommit [path...] chạy các bước chỉ đọc (dấu xung đột merge, secret theo mẫu có tiền tố nhà cung cấp, nguồn lockfile ngoài registry) và in JSON từng bước pass/fail kèm file:line; không bao giờ in giá trị secret; mã khác 0 khi có bước fail.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix tool guard --command \"<lệnh>\" in JSON allow hoặc deny kèm tên rule cho lệnh phá hoại (xóa đệ quy gốc hoặc home, git push --force, git reset --hard, DROP/TRUNCATE...), không bao giờ thực thi lệnh; mã khác 0 khi deny.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix tool with-server --server \"<lệnh>\" --port <n> [--timeout <giây>] -- <lệnh> khởi động server, chờ cổng mở, chạy lệnh, luôn dừng server kể cả khi lệnh hoặc chờ thất bại; mã thoát là của lệnh; hết hạn chờ trả lỗi JSON rõ ràng.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Ranh giới tiến trình: chỉ module src/utils/tool-process.ts bật tiến trình con, bằng executable cộng mảng đối số, không shell; tool kiểu script chỉ chạy script có sẵn trong package bằng process.execPath; tool nhận đường dẫn chỉ đọc trong thư mục làm việc (từ chối traversal, symlink hoặc junction thoát ra); không tool nào tự dùng mạng, cài đặt hay ghi ngoài thư mục làm việc.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Bề mặt công khai đồng bộ: catalog audit, PRD, workflow, README, AGENTS.md, mẫu hướng dẫn agent; pnpm test:gates xanh.",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "harnix tool browser và harnix tool e2e-all chạy script .mjs có sẵn trong package (đã bỏ phần gắn cứng của dự án gốc); thiếu playwright thì trả lỗi JSON kèm hint cài đặt do người dùng tự chạy, không cài giúp và không bị crash.",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-tool-cli",
+      "description": "Lệnh tool: danh mục, tool lạ, chạy ngoài dự án",
+      "command": "pnpm exec vitest run test/integration/commands/tool.test.ts test/unit/core/tools/registry.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/cli-tool-command.ts",
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/integration/commands/tool.test.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-safety",
+      "description": "Ranh giới tiến trình, đường dẫn, mạng",
+      "command": "pnpm exec vitest run test/unit/core/tools/safety.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/tools-scripts/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-gates",
+      "description": "Test hợp đồng: catalog audit, kiến trúc, docs, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-tool",
+      "description": "Exercise: chạy dist/cli.js tool thật, các tool và ca lỗi",
+      "command": "node scripts/exercise-tool.mjs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-7"
+      ],
+      "inputs": [
+        "scripts/exercise-tool.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và format",
+      "command": "pnpm lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "Typecheck",
+      "command": "pnpm typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-tool-precommit",
+      "description": "Tool precommit",
+      "command": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-guard",
+      "description": "Tool guard",
+      "command": "pnpm exec vitest run test/unit/core/tools/guard.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-server",
+      "description": "Tool with-server",
+      "command": "pnpm exec vitest run test/unit/core/tools/with-server.test.ts test/unit/utils/tool-process.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**",
+        "test/unit/utils/**"
+      ]
+    },
+    {
+      "id": "chk-tool-script",
+      "description": "Tool kiểu script: browser, e2e-all, thiếu playwright",
+      "command": "pnpm exec vitest run test/unit/core/tools/script-tools.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/tools-scripts/**",
+        "src/utils/tool-process.ts",
+        "test/unit/core/tools/**"
+      ]
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "AGENTS.md",
+    "NOTICE",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-tool.mjs",
+    "src/cli-program.ts",
+    "src/cli-tool-command.ts",
+    "src/commands/tool.ts",
+    "src/core/tools/**",
+    "src/tools-scripts/**",
+    "src/utils/tool-process.ts",
+    "test/integration/commands/tool.test.ts",
+    "test/unit/core/tools/**",
+    "test/unit/utils/tool-process.test.ts",
+    "tsup.config.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T21:55:39.788+07:00",
+  "updatedAt": "2026-12-11T22:49:21.718+07:00",
+  "decisions": [
+    {
+      "id": "d1-no-global-dir",
+      "text": "Không tạo thư mục global (~/.harnix); tool đóng gói trong package và gọi bằng harnix tool.",
+      "rationale": "AGENTS.md cấm ~/.harnix và runtime ngoài package; package đã cài global nên tool đi cùng phiên bản và hash."
+    },
+    {
+      "id": "d2-v1-five-tools",
+      "text": "v1 gồm precommit, guard, browser, with-server, e2e-all; secrets, lockfile, bundle-size không còn là tool riêng (secrets và lockfile gộp vào precommit, bundle-size bỏ).",
+      "rationale": "Nguồn là kho tool thật của người dùng (retails/tools, his/tools/dev) và nhóm tool lặp lại ở nhiều bộ plugin (guard, trình duyệt, chạy server cho e2e); bằng chứng từ research/tool-shortlist.md."
+    },
+    {
+      "id": "d3-process-boundary-relaxed",
+      "text": "Nới có hạn chế (người dùng quyết định 2026-12-11): harnix tool được bật tiến trình con chỉ qua src/utils/tool-process.ts, executable cộng mảng đối số, không shell; tool kiểu script chỉ chạy script có sẵn trong package bằng process.execPath; with-server chạy lệnh do người dùng truyền rõ ràng; không mạng ngầm, không tự cài phụ thuộc.",
+      "rationale": "browser, with-server và e2e-all không thể làm thuần TypeScript trong tiến trình hiện tại; AGENTS.md phải sửa cùng PRD và workflow trong cùng thay đổi."
+    },
+    {
+      "id": "d4-license-and-provenance",
+      "text": "with-server và guard dựa trên mẫu Apache-2.0 (anthropics/skills webapp-testing) và MIT (ag-kit): viết lại bằng TypeScript sau khi đọc file thô, giữ thông báo trong NOTICE; script của người dùng dùng tự do; không copy mã chưa xác nhận giấy phép.",
+      "rationale": "Báo cáo web chỉ xác nhận giấy phép của vài skill, một phần qua bản tóm tắt; phải đối chiếu LICENSE thô trước khi chép."
+    },
+    {
+      "id": "d5-deferred",
+      "text": "Để sau v1: docmd (Python, thư viện nặng, OCR tiếng Việt), xlsx recalc (LibreOffice), chuyển pdf/docx, diff-pack, env-check, line-endings, json-get, bundle-size.",
+      "rationale": "Cần runtime hoặc phụ thuộc ngoài Node; chưa có dữ liệu agent lặp lại; thêm khi audit --repeats cho thấy lặp từ 3 task."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r1-unproven-demand",
+      "text": "Chưa có dữ liệu transcript cho thấy agent viết lại secrets/lockfile/bundle-size; audit --repeats chỉ cho khuôn lệnh chung (python/node 14 session). (Mitigation: v1 nhỏ; chạy lại audit --repeats sau vài tuần để quyết định mở rộng hay gỡ.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r2-shared-worktree",
+      "text": "Một phiên Claude khác đang làm task audit-wilson-routing-scope trên cùng cây làm việc; AGENTS.md, README.md và docs/HARNIX_PRD.md đã đổi chưa commit, trùng file task này sẽ sửa. (Mitigation: Chỉ triển khai khi phiên kia xong hoặc dùng worktree riêng; kiểm tra git status trước khi sửa; không ghi đè thay đổi của người khác.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r3-boundary-relaxation",
+      "text": "Nới ranh giới tiến trình mở thêm bề mặt thực thi (with-server chạy lệnh do người dùng truyền, tool script chạy Node với Playwright ngoài). (Mitigation: Một module duy nhất bật tiến trình, test chặn import child_process ở nơi khác trong src/core/tools, danh sách tool là dữ liệu, with-server không chạy shell và luôn dọn server.)",
+      "severity": "medium"
+    }
+  ],
+  "cancellation": {
+    "reason": "Thay bằng Epic harnix-tool-suite: danh sách tool mở rộng lên 13 và chia thành 4 member; tài liệu research và quyết định được chuyển sang Epic.",
+    "authorizedBy": "user"
+  },
+  "cancelledAt": "2026-12-11T22:49:21.718+07:00"
+}

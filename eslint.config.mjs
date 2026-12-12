@@ -62,8 +62,15 @@ export default tseslint.config(
   },
   {
     // Plain Node scripts and config files are outside tsconfig, so they get no type information.
-    files: ["scripts/**/*.mjs", "eslint.config.mjs", ".pnpmfile.mjs"],
+    files: ["scripts/**/*.mjs", "src/tools-scripts/**/*.mjs", "eslint.config.mjs", ".pnpmfile.mjs"],
     extends: [tseslint.configs.disableTypeChecked],
+  },
+  {
+    // Packaged tool scripts run in plain Node; `document` appears only inside a function Playwright runs in the page.
+    files: ["src/tools-scripts/**/*.mjs"],
+    languageOptions: {
+      globals: { setTimeout: "readonly", setInterval: "readonly", clearInterval: "readonly", document: "readonly" },
+    },
   },
   {
     // Tests inject async fakes, spy on unbound methods and read untyped JSON on purpose; these relaxations are a

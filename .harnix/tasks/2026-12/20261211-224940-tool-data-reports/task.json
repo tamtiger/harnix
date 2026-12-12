@@ -1,0 +1,395 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261211-224940-tool-data-reports",
+  "title": "Nhóm tool đọc dữ liệu và báo cáo",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Thêm ba tool đọc dữ liệu: peek, office-text (docx, xlsx bằng node:zlib) và session-report có ma trận hỗ trợ trung thực theo từng nền tảng Harnix.",
+  "nonGoals": [],
+  "epicId": "20261211-224936-harnix-tool-suite",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool peek <file> [--rows <n>] in JSON cấu trúc của file JSON, NDJSON, CSV hoặc log lớn (loại, số dòng hoặc bản ghi, khóa hoặc cột phổ biến kèm kiểu, tối đa n mẫu đã cắt gọn); không đọc cả file vào bộ nhớ khi vượt giới hạn; chỉ đọc.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-peek-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool office-text <file> đọc .docx (đoạn, tiêu đề, bảng) và .xlsx (tên sheet, ô theo bảng, giới hạn hàng) ra Markdown bằng node:zlib, không thêm thư viện; từ chối file vượt giới hạn giải nén (chống zip bomb), bỏ qua macro và liên kết ngoài; .pdf trả lỗi rõ ràng là chưa hỗ trợ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-office-text-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix tool session-report [--platform <tên>] [--since <ngày>] báo cáo dùng agent từ transcript cục bộ (số phiên, lệnh, lỗi, lần nạp skill, và token chỉ ở nền tảng có ghi) cho từng nền tảng Harnix hỗ trợ (claude, codex, kiro, antigravity, opencode, cursor); nền tảng không có dữ liệu hoặc chưa đọc được trả supported:false kèm lý do, không bao giờ đoán số; chỉ đọc, không in prompt, đường dẫn máy hay nội dung tin nhắn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-tool-2",
+        "ev-chk-tool-session-report-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Bề mặt đồng bộ cho ba tool: catalog audit, README, mẫu hướng dẫn agent, ngân sách token, tài liệu nói rõ phạm vi hỗ trợ của session-report; pnpm test:gates xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-lint-1",
+        "ev-chk-tool-gates-2",
+        "ev-chk-typecheck-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "command": "pnpm test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool-peek",
+      "description": "Tool peek",
+      "command": "pnpm exec vitest run test/unit/core/tools/peek.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-office-text",
+      "description": "Tool office-text",
+      "command": "pnpm exec vitest run test/unit/core/tools/office-text.test.ts test/unit/core/tools/zip-reader.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-session-report",
+      "description": "Tool session-report: từng nền tảng, nền tảng thiếu dữ liệu",
+      "command": "pnpm exec vitest run test/unit/core/tools/session-report.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/tool.ts",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-tool-gates",
+      "description": "Test hợp đồng: catalog audit, docs, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-tool",
+      "description": "Exercise: chạy dist/cli.js tool thật cho ba tool trên dữ liệu mẫu tạm",
+      "command": "node scripts/exercise-tool.mjs data",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "scripts/exercise-tool.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và format",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "Typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-peek-1",
+      "checkId": "chk-tool-peek",
+      "recordedAt": "2026-12-12T09:31:46.933+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/peek.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b9e8e42bfee6adce1700e7dbfb88c5a18b17dd7a6e0c531b3545b1c5fd73324d",
+      "durationMs": 3235
+    },
+    {
+      "id": "ev-chk-tool-office-text-1",
+      "checkId": "chk-tool-office-text",
+      "recordedAt": "2026-12-12T09:31:50.924+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/office-text.test.ts test/unit/core/tools/zip-reader.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "43ad9253ad255b7aff958dacb5e005c052a7e50d5111ef4bd47f46084d1b04c3",
+      "durationMs": 3527
+    },
+    {
+      "id": "ev-chk-tool-session-report-1",
+      "checkId": "chk-tool-session-report",
+      "recordedAt": "2026-12-12T09:31:54.567+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/session-report.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ce9bbbf4313e1e04ba9eaad4625d36397e6867790484f569f9e307a309cbbccc",
+      "durationMs": 3219
+    },
+    {
+      "id": "ev-chk-tool-gates-1",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T09:32:07.921+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2c00acd4dd3eb89106cf87b5a5e814fdc791c913cffb6a1d85f011ce956e9f1c",
+      "durationMs": 12466
+    },
+    {
+      "id": "ev-chk-exercise-tool-1",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T09:32:17.768+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs data — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a10e6081bfdc91e74c25d1a7d8cbc26a00ba84cf61e05be88640d33c3310d7dc",
+      "durationMs": 9064
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T09:35:03.473+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "6a76b657fdd80453eea4a038d3e9becc2356f817e051ad3d607005c66967dda0",
+      "durationMs": 164425
+    },
+    {
+      "id": "ev-chk-tool-session-report-2",
+      "checkId": "chk-tool-session-report",
+      "recordedAt": "2026-12-12T09:38:15.027+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/session-report.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "da35f26360c1e0ec8f7f782daedbd25be600c744bcbd96dc4418830e078d0f1e",
+      "durationMs": 3905
+    },
+    {
+      "id": "ev-chk-tool-peek-2",
+      "checkId": "chk-tool-peek",
+      "recordedAt": "2026-12-12T09:38:18.592+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/peek.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "49fe5bbfbaf62f30ad21bb3c8363f3cfa0bde90cce4f4617600ed05c37be041c",
+      "durationMs": 3100
+    },
+    {
+      "id": "ev-chk-tool-office-text-2",
+      "checkId": "chk-tool-office-text",
+      "recordedAt": "2026-12-12T09:38:22.534+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/office-text.test.ts test/unit/core/tools/zip-reader.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d595f275972ef1c7ad325f76953f9cb4aa4bdc9c6ebb8e021c4819d0072dd8d4",
+      "durationMs": 3546
+    },
+    {
+      "id": "ev-chk-exercise-tool-2",
+      "checkId": "chk-exercise-tool",
+      "recordedAt": "2026-12-12T09:38:32.275+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-tool.mjs data — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9bcef6ec8df687359ea47c8f2e99dd3084c8b079ef2ca3bde23499a457d7a20b",
+      "durationMs": 9212
+    },
+    {
+      "id": "ev-chk-tool-gates-2",
+      "checkId": "chk-tool-gates",
+      "recordedAt": "2026-12-12T09:38:46.318+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "37b01623dd0067df140cc5c5bca6584443aced6e38a5b88109446b15ba4ac4a0",
+      "durationMs": 13035
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-12T09:41:05.956+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a5b5cb02acd0d4ab01ed70948058b9926039ee9ec4d740e0df4f33654cc547bc",
+      "durationMs": 138439
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-12T09:41:44.299+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3de642e0476cef1f071a85bd2f600483f7e15657a17ae55e3f0557fa10f51859",
+      "durationMs": 37318
+    },
+    {
+      "id": "ev-chk-typecheck-1",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-12T09:41:53.403+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9f313b6ec4335153eff7b4aa5b62351fe3e4a8c59388aa05631e7e22bb19f8e3",
+      "durationMs": 8308
+    }
+  ],
+  "relevantPaths": [
+    "README.md",
+    "scripts/audit/adapters/antigravity.mjs",
+    "scripts/audit/adapters/claude.mjs",
+    "scripts/audit/adapters/codex.mjs",
+    "scripts/audit/adapters/kiro.mjs",
+    "scripts/audit/adapters/opencode.mjs",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-tool.mjs",
+    "src/commands/tool.ts",
+    "src/core/tools/**",
+    "src/templates/harnix/**",
+    "test/unit/core/tools/**"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-11T22:49:40.355+07:00",
+  "updatedAt": "2026-12-12T09:42:13.324+07:00",
+  "decisions": [
+    {
+      "id": "d1-session-report-honest-matrix",
+      "text": "session-report chỉ báo token và chi phí ở nền tảng có ghi dữ liệu đó; mỗi nền tảng có supported true hoặc false kèm lý do; slice đầu của member là khảo sát định dạng transcript từng nền tảng trước khi viết đọc.",
+      "rationale": "Các adapter của scripts/audit chỉ đếm sự kiện và số ký tự; chưa có adapter nào đọc token và Cursor chưa có adapter."
+    },
+    {
+      "id": "d2-office-text-no-new-dependency",
+      "text": "office-text đọc zip bằng node:zlib và phân tích XML bằng mã tự viết, không thêm runtime dependency; pdf để sau.",
+      "rationale": "Package chỉ cho phép web-tree-sitter là runtime dependency thêm; docx và xlsx là zip cộng XML."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cổng một chiều: lệnh công khai harnix tool và danh mục tool thành hợp đồng sau phát hành; Full, đã chạy pass 2 và 3.",
+      "rationale": "Mỗi tool nằm sau một registry nên gỡ hoặc ẩn từng tool được trước khi phát hành bản minor; hợp đồng chung ở spec.md của Epic."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r1-transcript-format-drift",
+      "text": "Định dạng transcript của từng nền tảng không có tài liệu công khai và có thể đổi; session-report có thể hỏng khi nền tảng cập nhật. (Mitigation: Đọc phòng thủ, bỏ qua dòng lạ, trả supported:false thay vì đoán; test bằng fixture; ghi phiên bản đã khảo sát.)",
+      "severity": "medium"
+    },
+    {
+      "id": "r2-privacy",
+      "text": "Transcript chứa prompt, đường dẫn và có thể có secret. (Mitigation: Chỉ trả số đếm, không bao giờ in prompt, nội dung tin nhắn, đường dẫn máy hay tên ngoài danh mục; test quyền riêng tư như test/workflow/audit/privacy.test.ts.)",
+      "severity": "high"
+    },
+    {
+      "id": "r1-session-report-unverified",
+      "text": "session-report: Codex lệnh shell và token, Kiro, Antigravity và OpenCode chỉ kiểm bằng fixture và khảo sát tên trường trên máy này; Cursor không có định dạng đã kiểm nên trả supported:false; số liệu có thể lệch khi nền tảng đổi định dạng.",
+      "severity": "low"
+    },
+    {
+      "id": "r2-smoke-tarball-not-run",
+      "text": "smoke:tarball chưa chạy cho cả Epic vì cần registry; pack:check đã qua một lần ở member 1. Cần chạy trước khi phát hành.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-12T09:42:13.324+07:00"
+}

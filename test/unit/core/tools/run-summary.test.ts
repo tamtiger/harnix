@@ -1,0 +1,63 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { TOOL_LOG_PATH } from "src/core/tools/run-summary.js";
+import { runToolProcess } from "src/utils/tool-process.js";
+import { useToolWorkspace } from "test/support/tool-run.js";
+
+const workspace = useToolWorkspace();
+const real = (exe: string, args: readonly string[], options: Parameters<typeof runToolProcess>[2]) =>
+  runToolProcess(exe, args, options);
+const node = (code: string): string[] => ["run-summary", "--", process.execPath, "-e", code];
+
+describe("harnix tool run-summary", () => {
+  it("reports exit code 0 for a passing command and keeps the tail", async () => {
+    const ws = workspace();
+    const { output, exitCode } = await ws.run(node("console.log('one'); console.log('two')"), { runProcess: real });
+    expect(exitCode).toBe(0);
+    expect(output).toMatchObject({ ok: true, exitCode: 0, timedOut: false, problemCount: 0 });
+    expect(output.tail).toContain("two");
+  });
+
+  it("returns the exit code of the command and its problem lines, capped by --max-lines", async () => {
+    const ws = workspace();
+    const code = "for (let i = 0; i < 5; i++) console.error('Error number ' + i); console.log('fine'); process.exit(7)";
+    const { output, exitCode } = await ws.run(["run-summary", "--max-lines", "2", "--", process.execPath, "-e", code], {
+      runProcess: real,
+    });
+    expect(exitCode).toBe(7);
+    expect(output).toMatchObject({ ok: false, exitCode: 7, problemCount: 5 });
+    expect(output.problemLines).toHaveLength(2);
+  });
+
+  it("keeps only the tail of a very long output and masks a secret in it", async () => {
+    const ws = workspace();
+    const token = `ghp_${"b".repeat(36)}`;
+    const code = `for (let i = 0; i < 3000; i++) console.log('line ' + i); console.log('${token}')`;
+    const { output } = await ws.run(["run-summary", "--tail", "3", "--", process.execPath, "-e", code], {
+      runProcess: real,
+    });
+    expect(output.tail).toHaveLength(3);
+    expect(JSON.stringify(output)).not.toContain(token);
+  });
+
+  it("writes the redacted log only when the project is initialised", async () => {
+    const ws = workspace();
+    await ws.run(node("console.log('x')"), { runProcess: real });
+    expect(existsSync(join(ws.cwd, TOOL_LOG_PATH))).toBe(false);
+    ws.write(".harnix/config.yaml", "x: 1\n");
+    const token = `ghp_${"c".repeat(36)}`;
+    const { output } = await ws.run(node(`console.log('${token}')`), { runProcess: real });
+    expect(output.logPath).toBe(TOOL_LOG_PATH);
+    const log = readFileSync(join(ws.cwd, TOOL_LOG_PATH), "utf8");
+    expect(log).toContain("<redacted>");
+    expect(log).not.toContain(token);
+  });
+
+  it("needs a command and rejects bad limits with a hint", async () => {
+    const ws = workspace();
+    await expect(ws.run(["run-summary"])).rejects.toThrow(/needs a command after --/u);
+    await expect(ws.run(["run-summary", "--tail", "0", "--", "x"])).rejects.toThrow(/--tail must be an integer/u);
+  });
+});

@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261211-224936-harnix-tool-suite",
+  "title": "Lệnh harnix tool: kho công cụ dựng sẵn cho agent",
+  "goal": "Thêm lệnh công khai harnix tool đóng gói 13 công cụ dựng sẵn trong package, không thêm thư mục global, với ranh giới tiến trình hẹp và có kiểm chứng.",
+  "createdAt": "2026-12-11T22:49:36.355+07:00",
+  "updatedAt": "2026-12-11T22:49:36.355+07:00"
+}

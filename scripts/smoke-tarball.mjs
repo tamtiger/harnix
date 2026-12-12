@@ -1,6 +1,7 @@
 import { access, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -48,6 +49,7 @@ for (const platforms of [
       await assertTreeSitterOutline(cli, project, environment);
       outlineChecked = true;
     }
+    assertToolCommand(cli, project, environment);
     const setup = run(process.execPath, [cli, "setup", ...platforms], project, environment, [0, 1]);
     assertGlobalSetupResult(setup, platforms, home);
     await assertNoProjectLocalPlatformSurfaces(project);
@@ -70,6 +72,19 @@ function run(executable, args, cwd, env, expectedStatuses = [0]) {
     );
   }
   return result;
+}
+
+/** The installed package lists its tools, and every script tool has its packaged .mjs beside the bundle. */
+function assertToolCommand(cli, project, environment) {
+  const catalog = JSON.parse(run(process.execPath, [cli, "tool"], project, environment).stdout);
+  if (catalog.ok !== true || !Array.isArray(catalog.tools))
+    throw new Error(`harnix tool did not list its tools: ${JSON.stringify(catalog)}`);
+  for (const tool of catalog.tools.filter((entry) => entry.kind === "script")) {
+    if (!existsSync(join(dirname(cli), "tools", `${tool.name}.mjs`)))
+      throw new Error(`The script of tool ${tool.name} is missing from the package.`);
+  }
+  const unknown = run(process.execPath, [cli, "tool", "no-such-tool"], project, environment, [2]);
+  if (!/Gợi ý|hint/u.test(unknown.stdout)) throw new Error("An unknown tool must answer with a hint.");
 }
 
 /** The installed package reads C# with its bundled grammar: an explicit interface method is invisible to the regex fallback. */

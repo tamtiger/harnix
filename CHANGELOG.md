@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.45.0] - 2026-12-12
+
+### Added
+
+- Lệnh công khai harnix tool: khung registry, ranh giới tiến trình nới có hạn chế (src/utils/tool-process.ts), bộ chạy script đóng gói dist/tools
+- Năm tool chỉ đọc cho harnix tool: precommit, guard (shell và sql), env-check, text-check, redact
+- Năm tool chạy tiến trình: run-summary, with-server, port-who và hai script browser, e2e-all
+
+### Changed
+
+- Nhóm tool đọc dữ liệu: peek, office-text và session-report (đọc transcript theo từng nền tảng Harnix hỗ trợ).
+
 ## [2.44.5] - 2026-12-11
 
 ### Changed

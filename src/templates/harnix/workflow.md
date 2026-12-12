@@ -76,3 +76,5 @@ harnix workflow --finish --brief
 ```
 
 `--run-check` runs one executable with an argument array (for `a && b` use `-- bash -c "a && b"`); never pipe `harnix` into a nested `pwsh -Command`. Rarer forms (`--tick`, `--evidence`, `--set-title`, `--set-goal`, `--set-paths`, `--epic-order`, `--remove-risk`, `repo-map`) and every flag: `cookbook-commands`, `harnix workflow --schema --full`.
+
+Packaged tools: `harnix tool` lists them (`guard`, `precommit`, `redact`, `run-summary`, `peek`, ...); `harnix tool <name> --help`.
