@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { TOOLS } from "src/core/tools/registry.js";
 import { WORKFLOW_ACTIONS, actionFlagName } from "src/core/workflow/actions.js";
 
 interface Feature {
@@ -54,12 +55,13 @@ const expected = (): Record<string, string[]> => ({
   "workflow-flag": WORKFLOW_ACTIONS.map((action) => actionFlagName(action.name)),
   skill: skillsAndReferences().skills,
   reference: skillsAndReferences().references,
+  tool: TOOLS.map((tool) => tool.name),
 });
 
 const sorted = (values: string[]) => [...values].sort();
 
 describe("feature catalog drift", () => {
-  it.each(["command", "workflow-flag", "skill", "reference"])(
+  it.each(["command", "workflow-flag", "skill", "reference", "tool"])(
     "lists every %s of the repository and no other",
     (kind) => {
       expect(sorted(idsOf(kind))).toEqual(sorted(expected()[kind]!));

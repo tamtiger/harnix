@@ -1,0 +1,138 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261212-215807-audit-command-use",
+  "title": "Audit đo mức dùng từng lệnh, cờ và tool; sửa ci và cảnh báo correlate",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Báo cáo audit cho biết lệnh, cờ workflow và tool nào đã được gọi hay chưa, và bỏ hai điểm dễ đọc sai của khoảng ci và --correlate.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Báo cáo của mỗi agent có khối use gồm số lần gọi theo từng lệnh public, từng cờ workflow và từng tool của harnix tool (tên lấy từ danh mục đóng scripts/audit/catalog.mjs, mục chưa dùng vẫn hiện số 0), kèm danh sách unused; chỉ có số đếm, không có lệnh, đường dẫn hay tham số.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Danh mục catalog.mjs liệt kê đủ 13 tool của harnix tool và test catalog-drift chặn khi danh sách lệch với registry; test privacy xác nhận khối use không chứa chuỗi ngoài danh mục.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "wilsonInterval trả null khi n lớn hơn d nên replanSavesPerFinish và epicMembersPerCommand có ci null và withinNoise false; test ghim 32/7 và 14/4.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Mỗi reference trong correlate có mảng warnings nêu nhóm dưới 5 session hoặc hai nhóm loaded trùng hoàn toàn, và AGENT_USAGE_AUDIT.md nêu rằng correlate chỉ là tương quan.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-audit-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-audit",
+      "description": "Test audit gồm use, catalog, ci và correlate",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/workflow/audit",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/audit/**",
+        "src/core/tools/**",
+        "test/workflow/audit/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-audit-1",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-13T20:24:22.015+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ece999481a69253374fdd7491902bfd072c8242aad4c60b98e381e92813e35bd",
+      "durationMs": 3727
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-13T20:27:32.290+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "970c0a72446152b08ecbfc032449fc4624b1341364d329f3ead0b6231d851d65",
+      "durationMs": 188932
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "docs/AGENT_USAGE_AUDIT.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/audit/metrics/cli.mjs",
+    "scripts/audit/metrics/correlate.mjs",
+    "scripts/audit/rates.mjs",
+    "scripts/audit/run.mjs",
+    "test/workflow/audit/catalog-drift.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-12T21:58:07.572+07:00",
+  "updatedAt": "2026-12-13T20:28:11.390+07:00",
+  "decisions": [
+    {
+      "id": "d-scope",
+      "text": "Đếm theo danh mục đóng, không in lệnh hay tham số; 0 lần dùng trong mẫu nhỏ không có nghĩa là vô dụng, chỉ có ý nghĩa sau vài chục session.",
+      "rationale": "Giữ nguyên tắc riêng tư của audit và tránh kết luận từ mẫu nhỏ."
+    }
+  ],
+  "completedAt": "2026-12-13T20:28:11.390+07:00"
+}

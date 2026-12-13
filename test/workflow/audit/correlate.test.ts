@@ -15,7 +15,7 @@ interface Group {
   repeatedReads: number;
 }
 interface Report {
-  agents: Record<string, { correlate?: Record<string, { loaded: Group; notLoaded: Group }> }>;
+  agents: Record<string, { correlate?: Record<string, { loaded: Group; notLoaded: Group; warnings: string[] }> }>;
 }
 
 const directories: string[] = [];
@@ -96,6 +96,39 @@ describe("--correlate", () => {
 
     expect(text).not.toContain("secret-check-name");
     expect(text).not.toContain("boom");
+  });
+
+  it("warns when a group has fewer than 5 sessions", () => {
+    const { report } = run([[{ command: review }], [{ command: "harnix workflow --preflight" }]], ["--correlate"]);
+    const entry = report.agents.claude?.correlate?.["harnix-plan:ready-review"];
+
+    expect(entry?.warnings).toEqual(
+      expect.arrayContaining(["loaded-group-under-5-sessions", "not-loaded-group-under-5-sessions"]),
+    );
+  });
+
+  it("warns when two references have the very same loaded group, and names the other one", () => {
+    const both = [{ command: review }, { command: "harnix skill harnix-implement --reference brownfield --raw" }];
+    const { report } = run(
+      Array.from({ length: 5 }, () => both),
+      ["--correlate"],
+    );
+    const correlate = report.agents.claude?.correlate ?? {};
+
+    expect(correlate["harnix-plan:ready-review"]?.warnings).toContain(
+      "loaded-identical-to:harnix-implement:brownfield",
+    );
+    expect(correlate["harnix-implement:brownfield"]?.warnings).toContain(
+      "loaded-identical-to:harnix-plan:ready-review",
+    );
+    expect(correlate["harnix-plan:ready-review"]?.warnings).not.toContain("loaded-group-under-5-sessions");
+  });
+
+  it("gives every reference a warnings array, empty groups included", () => {
+    const { report } = run([[{ command: "harnix workflow --preflight" }]], ["--correlate"]);
+
+    for (const entry of Object.values(report.agents.claude?.correlate ?? {}))
+      expect(Array.isArray(entry.warnings)).toBe(true);
   });
 
   it("adds no correlate field without the flag", () => {

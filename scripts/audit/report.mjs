@@ -40,6 +40,20 @@ function rows(rates) {
   return lines;
 }
 
+/** The use block as Markdown: how many catalog entries were called, then the names that never were. */
+function useLines(use) {
+  if (use === undefined) return [];
+  const lines = [];
+  for (const kind of ["commands", "flags", "tools"]) {
+    const total = Object.keys(use[kind]).length;
+    const unused = use.unused[kind];
+    lines.push(
+      `Use ${kind}: ${total - unused.length}/${total} called. Unused: ${unused.length === 0 ? "none" : unused.join(", ")}.`,
+    );
+  }
+  return [...lines, ""];
+}
+
 export function renderMarkdown(report) {
   const out = [`# Agent usage audit (schema ${report.schemaVersion})`, ""];
   for (const [agent, block] of Object.entries(report.agents)) {
@@ -52,6 +66,7 @@ export function renderMarkdown(report) {
       "| --- | --- | --- | --- |",
       ...rows(block.rates),
       "",
+      ...useLines(block.use),
     );
   }
   if (report.unverified !== undefined) out.push(`Unverified: ${report.unverified.join(", ")}.`, "");

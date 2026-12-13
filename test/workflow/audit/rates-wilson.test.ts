@@ -34,6 +34,11 @@ describe("wilsonInterval", () => {
     }
   });
 
+  it("returns null when the numerator is larger than the denominator (a per-session count, not a proportion)", () => {
+    expect(wilsonInterval(32, 7)).toBeNull();
+    expect(wilsonInterval(14, 4)).toBeNull();
+  });
+
   it("keeps the bounds inside 0 and 1 at the extremes", () => {
     const none = wilsonInterval(0, 20) as Interval;
     const all = wilsonInterval(20, 20) as Interval;
@@ -53,6 +58,15 @@ describe("rates carry an interval and a noise label", () => {
   it("labels a wide interval as within noise", () => {
     expect(rates.reviewBeforeFinish?.ci).toEqual({ low: expect.any(Number), high: expect.any(Number) });
     expect(rates.reviewBeforeFinish?.withinNoise).toBe(true);
+  });
+
+  it("gives the per-session counts no interval and no noise label", () => {
+    const counts = ratesOf({ replanSaves: 32, sessionsFinished: 7, initEpicMembers: 14, initEpicCommands: 4 });
+
+    for (const name of ["replanSavesPerFinish", "epicMembersPerCommand"]) {
+      expect(counts[name]?.ci).toBeNull();
+      expect(counts[name]?.withinNoise).toBe(false);
+    }
   });
 
   it("does not label a narrow interval", () => {

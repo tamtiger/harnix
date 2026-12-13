@@ -72,8 +72,30 @@ function staleOf(command, { SKILLS, REMOVED_COMMANDS }) {
   return counts;
 }
 
+const COMMAND_WORD = /\bharnix\s+([a-z][a-z-]*)/gu;
+const TOOL_NAME = /\bharnix\s+tool\s+([a-z][a-z0-9-]*)/gu;
+
+/** A flag counts by its whole name: `--init` is not found inside `--init-epic`. */
+const flagPattern = (flag) => new RegExp(`(?<![\\w-])${flag}(?![\\w-])`, "u");
+
+/** Adds one call to the use counts; a name outside the catalog is never kept, not even as a key. */
+function countUse(use, command, lists) {
+  for (const match of command.matchAll(COMMAND_WORD))
+    if (lists.commands.has(match[1])) use.commands[match[1]] = (use.commands[match[1]] ?? 0) + 1;
+  for (const match of command.matchAll(TOOL_NAME))
+    if (lists.tools.has(match[1])) use.tools[match[1]] = (use.tools[match[1]] ?? 0) + 1;
+  if (WORKFLOW_CALL.test(command))
+    for (const [flag, pattern] of lists.flags) if (pattern.test(command)) use.flags[flag] = (use.flags[flag] ?? 0) + 1;
+}
+
 export function cli(events, catalog) {
+  const lists = {
+    commands: new Set(catalog.COMMANDS ?? []),
+    tools: new Set(catalog.TOOLS ?? []),
+    flags: (catalog.WORKFLOW_FLAGS ?? []).map((flag) => [flag, flagPattern(flag)]),
+  };
   const counters = {
+    use: { commands: {}, flags: {}, tools: {} },
     harnixCalls: 0,
     harnixResults: 0,
     harnixFailures: 0,
@@ -89,6 +111,7 @@ export function cli(events, catalog) {
   for (const event of events) {
     if (event.kind === "command" && HARNIX_CALL.test(event.command)) {
       counters.harnixCalls += 1;
+      countUse(counters.use, event.command, lists);
       if (event.callId !== undefined) calls.set(event.callId, event.command);
       const stale = staleOf(event.command, catalog);
       for (const key of Object.keys(stale)) counters[key] += stale[key];

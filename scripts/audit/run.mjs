@@ -1,11 +1,13 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 
 import { AGENTS, UNSUPPORTED, UNVERIFIED } from "./agents.mjs";
+import * as catalog from "./catalog.mjs";
 import { isHarnixRepo, measureSession, mergeCounters } from "./metrics.mjs";
-import { addSession, newCorrelation } from "./metrics/correlate.mjs";
+import { addSession, newCorrelation, withWarnings } from "./metrics/correlate.mjs";
 import { sessionShapes, tallyShapes, topRepeats } from "./metrics/repeats.mjs";
 import { confidenceOf, ratesOf } from "./rates.mjs";
 import { compareRates } from "./report.mjs";
+import { buildUse } from "./use.mjs";
 
 export const SCHEMA_VERSION = 1;
 const MAX_FILES_PER_AGENT = 2000;
@@ -47,6 +49,7 @@ function emptyReport() {
     sessionsWithoutAnySkill: 0,
     counters: {},
     rates: {},
+    use: buildUse({}, catalog),
   };
 }
 
@@ -79,12 +82,13 @@ function auditAgent(agent, root, options) {
       report.sessionsEditingWithoutPreflight += counters.sessionsEditing - counters.editingWithPreflight;
       mergeCounters(total, counters);
     }
-    const { skillLoads = {}, referenceLoads = {}, truncatedLoads = 0, ...rest } = total;
+    const { skillLoads = {}, referenceLoads = {}, truncatedLoads = 0, use, ...rest } = total;
     Object.assign(report, { skillLoads, referenceLoads, truncatedLoads, counters: rest });
+    report.use = buildUse(use, catalog);
     report.rates = ratesOf(total);
   }
   if (options.repeats) report.repeats = topRepeats(repeatTally);
-  if (options.correlate) report.correlate = correlation;
+  if (options.correlate) report.correlate = withWarnings(correlation);
   report.sampleSize = report.harnixSessions;
   report.confidence = confidenceOf(report.sampleSize);
   return report;

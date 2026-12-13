@@ -8,9 +8,12 @@ const WILSON_Z = 1.96;
 const NOISE_WIDTH = 0.3;
 const round3 = (value) => Math.round(value * 1000) / 1000;
 
-/** Wilson 95% score interval of n out of d; null for an empty sample. Pure and bounded to 0..1. */
+/**
+ * Wilson 95% score interval of n out of d; null for an empty sample or when n is larger than d (a per-session count such
+ * as `replanSavesPerFinish`, not a proportion, so a proportion interval would be false). Pure and bounded to 0..1.
+ */
 export function wilsonInterval(n, d) {
-  if (d <= 0) return null;
+  if (d <= 0 || n > d) return null;
   const p = n / d;
   const z2 = WILSON_Z * WILSON_Z;
   const centre = (p + z2 / (2 * d)) / (1 + z2 / d);

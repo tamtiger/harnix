@@ -68,6 +68,23 @@ export const WORKFLOW_FLAGS = [
   "--learn",
 ];
 
+/** The packaged tools of `harnix tool <name>`; a test compares this list with the registry. */
+export const TOOLS = [
+  "precommit",
+  "guard",
+  "env-check",
+  "text-check",
+  "redact",
+  "run-summary",
+  "with-server",
+  "port-who",
+  "browser",
+  "e2e-all",
+  "peek",
+  "office-text",
+  "session-report",
+];
+
 /** Skill name to its `--reference` topics. */
 export const SKILLS = {
   "harnix-arch-review": ["domain-briefs", "domain-briefs-operations", "wbs-consolidation"],
@@ -139,6 +156,7 @@ const BEHAVIORS = [
 export const FEATURES = [
   ...COMMANDS.map((name) => feature("command", name, "command line", "D")),
   ...WORKFLOW_FLAGS.map((name) => feature("workflow-flag", name, "command line flag", "D")),
+  ...TOOLS.map((name) => feature("tool", name, "harnix tool command", "D")),
   ...Object.keys(SKILLS).map((name) => feature("skill", name, "harnix skill command or the Skill tool", "D")),
   ...Object.entries(SKILLS).flatMap(([skill, topics]) =>
     topics.map((topic) => feature("reference", `${skill}:${topic}`, "harnix skill --reference command", "D")),

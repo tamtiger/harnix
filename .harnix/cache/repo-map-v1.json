@@ -1,7 +1,7 @@
 {
   "extractorVersion": 3,
   "generator": "harnix",
-  "inventoryFingerprint": "fd977e1056d9597b3a3ee23ac147c732c55b4134fec1de491a8cdbe456e7f5df",
+  "inventoryFingerprint": "f9a6c04064ed76b9ef5928597c49058b9b9e73cdc529ad19c0b9da87fe3aa615",
   "records": [
     {
       "byteLength": 351,
@@ -78,8 +78,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 72160,
-      "contentHash": "11d72a3f4c102aa162a1134188f0b29c26a761db1333bcdb56c3662a7a6b6d78",
+      "byteLength": 72644,
+      "contentHash": "293c2d32b758b00a1563dcc8102fe527c8b6b21f3e6b16cfff6f1709849f7345",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -123,15 +123,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 121992,
-      "contentHash": "9d1f9f4d3e9b330679c6dfd09b58ddb028900bf181bfcc7e8cf5cbd94f319a12",
+      "byteLength": 122159,
+      "contentHash": "0eaacd46d514cb83739041d0923610870ab5c0ad1ae0ee03bcd3932896892640",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.41.9] - 2026-12-07",
         "[2.42.0] - 2026-12-08",
         "[2.43.0] - 2026-12-08",
         "[2.43.1] - 2026-12-09",
@@ -142,7 +141,8 @@
         "[2.44.3] - 2026-12-11",
         "[2.44.4] - 2026-12-11",
         "[2.44.5] - 2026-12-11",
-        "[2.45.0] - 2026-12-12"
+        "[2.45.0] - 2026-12-12",
+        "[2.45.1] - 2026-12-13"
       ],
       "identifiers": [
         "b",
@@ -197,7 +197,7 @@
     },
     {
       "byteLength": 78212,
-      "contentHash": "0e32cc43226350e0e03f78fc1ebc47071f90e10f3029eaf8d8c6b33ea63ba9a3",
+      "contentHash": "0fa9388892bdbca8e64a8cf7ec2c7c504436a14c35c81d6204c293c695f982a8",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -226,8 +226,8 @@
       "path": "README.md"
     },
     {
-      "byteLength": 22283,
-      "contentHash": "dff4a49ab2a0a88c7827ebd05ce42913404da5876c3c8f7889c06b62e87686bd",
+      "byteLength": 24042,
+      "contentHash": "86529ca2f6d1c022f2e65df370f9e85ed43e93159b8f27fe131e073a0105e303",
       "extension": "md",
       "headings": [
         "Audit cách agent dùng Harnix",
@@ -325,8 +325,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 128058,
-      "contentHash": "cb2a093248d95489f3749162771000c1add337d9c08a235dcabf159c7a6d820c",
+      "byteLength": 128268,
+      "contentHash": "b801c1da66617ef77366d481b35cdccc6cb4d93d9813f12eeb0ab40e335f42a2",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -951,6 +951,7 @@
         "scripts",
         "together",
         "tool",
+        "tools",
         "unit",
         "unsafe",
         "untracked"
@@ -958,7 +959,7 @@
     },
     {
       "byteLength": 3459,
-      "contentHash": "ce1466e8d41c81bba06a9ab96cd3a45c86716ef049746cbd99b489ad32541fbc",
+      "contentHash": "cb0d9b17aa848e313bdbd894c995ca2e37e3d4e09e783279d67f428439629b34",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -1138,6 +1139,7 @@
         "imports",
         "isReviewerName",
         "jsonl",
+        "lists",
         "passed",
         "per",
         "position",
@@ -1209,6 +1211,7 @@
         "imports",
         "isReviewerName",
         "jsonl",
+        "lists",
         "loads",
         "none",
         "offset",
@@ -1321,6 +1324,7 @@
         "isReviewerName",
         "jsonl",
         "kiro",
+        "lists",
         "messages",
         "offset",
         "pairs",
@@ -1483,8 +1487,8 @@
       ]
     },
     {
-      "byteLength": 5550,
-      "contentHash": "ef81c1c7fabb4065daa147c0146b6151495c019f2b23d3d95ad1e9466318853d",
+      "byteLength": 5940,
+      "contentHash": "60f33768f675053cf0ccf89bef327f66b8f60f7cdaf7be2895e4535f85fd6ef3",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -1495,6 +1499,7 @@
         "REMOVED_COMMANDS",
         "SKILLS",
         "Set",
+        "TOOLS",
         "WORKFLOW_FLAGS",
         "diffCatalog",
         "feature",
@@ -1511,12 +1516,10 @@
         "advisory",
         "agent",
         "attachment",
-        "audit",
+        "browser",
         "call",
         "catalog",
         "cause",
-        "context",
-        "decision",
         "delegation",
         "detection",
         "disclosure",
@@ -1525,7 +1528,6 @@
         "dotnet",
         "edit",
         "exercise",
-        "expected",
         "finish",
         "gate",
         "goal",
@@ -1533,15 +1535,19 @@
         "inspect",
         "keys",
         "learned",
+        "lists",
         "load",
         "measure",
         "needs",
         "notes",
         "notice",
+        "port",
         "preflight",
         "preserve",
         "ready",
+        "redact",
         "reference",
+        "registry",
         "replan",
         "review",
         "roadmap",
@@ -1551,9 +1557,8 @@
         "session",
         "set",
         "slice",
-        "stale",
+        "tools",
         "transition",
-        "tree",
         "whole",
         "write"
       ]
@@ -1621,6 +1626,7 @@
         "ends",
         "glob",
         "inside",
+        "lists",
         "module",
         "native",
         "offset",
@@ -1719,29 +1725,37 @@
       ]
     },
     {
-      "byteLength": 5081,
-      "contentHash": "56d5dcedac456e39b03602e9033c71407877244cad6205747e5a3741f12c50fd",
+      "byteLength": 6245,
+      "contentHash": "6ac7b32c5705fe9f8ed4d8daca2b76eeb43ffa5eb871c25a10a1f9f008d0fb87",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
         "CLI_REFUSAL",
+        "COMMAND_WORD",
         "ERROR_KINDS",
         "HARNIX_CALL",
         "Map",
         "NOT_A_WRITE",
         "REFERENCE_FLAG",
+        "RegExp",
         "SKILL_CALL",
+        "Set",
+        "TOOL_NAME",
         "WORKFLOW_CALL",
         "calls",
         "classifyError",
         "cli",
+        "countUse",
         "counters",
         "counts",
         "event",
         "failed",
         "failureKind",
+        "flagPattern",
         "key",
         "kind",
+        "lists",
+        "match",
         "reference",
         "skill",
         "stale",
@@ -1755,12 +1769,15 @@
       "path": "scripts/audit/metrics/cli.mjs",
       "language": "javascript",
       "references": [
+        "COMMANDS",
         "REMOVED_COMMANDS",
         "SKILLS",
-        "audit",
+        "TOOLS",
+        "WORKFLOW_FLAGS",
         "bounded",
         "brief",
         "build",
+        "call",
         "callId",
         "cannot",
         "catalog",
@@ -1773,14 +1790,13 @@
         "fresh",
         "gate",
         "imports",
+        "inside",
         "inspect",
         "instead",
         "keys",
-        "kinds",
         "lock",
         "mapped",
         "option",
-        "other",
         "passed",
         "prd",
         "preflight",
@@ -1789,7 +1805,6 @@
         "replan",
         "reported",
         "require",
-        "scripts",
         "session",
         "set",
         "slug",
@@ -1797,11 +1812,10 @@
         "style",
         "suite",
         "together",
-        "tool",
+        "tools",
         "transition",
         "unsafe",
-        "used",
-        "waiting",
+        "whole",
         "write"
       ]
     },
@@ -1846,20 +1860,26 @@
       ]
     },
     {
-      "byteLength": 1373,
-      "contentHash": "f5b1630f4d980db8a93594556b719ff936feb4e780d25f421e1058cf8e17e7e6",
+      "byteLength": 2592,
+      "contentHash": "825cd602cad781c4037cfb344a05b77639dc5e5a3f90f4e75a2c171479321064",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
         "CORRELATED_REFERENCES",
+        "MIN_GROUP_SESSIONS",
         "addSession",
         "count",
         "emptyGroup",
         "group",
         "name",
+        "names",
         "newCorrelation",
+        "other",
+        "sameGroup",
         "total",
-        "value"
+        "value",
+        "warnings",
+        "withWarnings"
       ],
       "importTargets": [],
       "kind": "source",
@@ -1868,8 +1888,14 @@
       "language": "javascript",
       "references": [
         "agent",
+        "array",
         "correlation",
         "delegation",
+        "equals",
+        "keys",
+        "labels",
+        "left",
+        "load",
         "measureSession",
         "module",
         "outcome",
@@ -1878,9 +1904,11 @@
         "reference",
         "replanSaves",
         "review",
+        "right",
         "risk",
         "session",
-        "sessions"
+        "sessions",
+        "split"
       ]
     },
     {
@@ -2020,6 +2048,7 @@
         "tail",
         "tally",
         "tool",
+        "tools",
         "turn",
         "word"
       ]
@@ -2108,7 +2137,6 @@
         "isProductFile",
         "load",
         "more",
-        "other",
         "passed",
         "per",
         "ready",
@@ -2151,8 +2179,8 @@
       ]
     },
     {
-      "byteLength": 3884,
-      "contentHash": "a3bca8165b743c1762d1e8f49522c08ba20c9c8b54662613b8cc539f05cea7fc",
+      "byteLength": 4039,
+      "contentHash": "940425f5b9468d9c89ddd3efbdf1225fe29ea0e966c26cadcd0a5f910ea02999",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -2197,6 +2225,7 @@
         "numerator",
         "observations",
         "out",
+        "per",
         "reads",
         "refs",
         "replanSaves",
@@ -2208,8 +2237,8 @@
       ]
     },
     {
-      "byteLength": 2476,
-      "contentHash": "1214c2094eafb39390a4cd0d22511e9a5a78cba3f23ed5d08a3142aae5bfcd0f",
+      "byteLength": 3012,
+      "contentHash": "a60ab95c37a4f0ce16b35b2536cbe737c5c99896f8e37d90432dd823152c645b",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -2221,12 +2250,16 @@
         "delta",
         "flat",
         "flatten",
+        "kind",
         "lines",
         "name",
         "numberOrNull",
         "out",
         "renderMarkdown",
         "rows",
+        "total",
+        "unused",
+        "useLines",
         "value"
       ],
       "importTargets": [],
@@ -2239,23 +2272,26 @@
         "agents",
         "audit",
         "block",
+        "catalog",
         "confidence",
         "difference",
         "earlier",
         "inner",
         "keys",
+        "none",
         "rate",
         "sessions",
         "since",
         "table",
+        "tools",
         "unsupported",
         "unverified",
         "usage"
       ]
     },
     {
-      "byteLength": 4734,
-      "contentHash": "72a0c005c8506e46bb7bd9342e978ab5c697c6d447fdb933855159fc23f54aa8",
+      "byteLength": 4920,
+      "contentHash": "2fb3e738af0292089b7c498147bd807d37870b85dd4567b612e1871dcbedad33",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -2288,11 +2324,13 @@
       ],
       "importTargets": [
         "./agents.mjs",
+        "./catalog.mjs",
         "./metrics.mjs",
         "./metrics/correlate.mjs",
         "./metrics/repeats.mjs",
         "./rates.mjs",
         "./report.mjs",
+        "./use.mjs",
         "node:fs"
       ],
       "kind": "source",
@@ -2304,6 +2342,8 @@
         "UNSUPPORTED",
         "UNVERIFIED",
         "addSession",
+        "buildUse",
+        "catalog",
         "compare",
         "compareRates",
         "confidence",
@@ -2335,6 +2375,7 @@
         "topRepeats",
         "unavailable",
         "unparsedLines",
+        "withWarnings",
         "workdirs"
       ]
     },
@@ -2388,6 +2429,38 @@
         "slice",
         "split",
         "symbol"
+      ]
+    },
+    {
+      "byteLength": 948,
+      "contentHash": "75ae82f37eabcc41896c38f1ee979f497111d6c25513cd7aaf54254013d7e92f",
+      "extension": "mjs",
+      "headings": [],
+      "identifiers": [
+        "buildUse",
+        "commands",
+        "countsOf",
+        "flags",
+        "tools",
+        "unusedOf"
+      ],
+      "importTargets": [],
+      "kind": "source",
+      "packagePath": "",
+      "path": "scripts/audit/use.mjs",
+      "language": "javascript",
+      "references": [
+        "COMMANDS",
+        "TOOLS",
+        "WORKFLOW_FLAGS",
+        "agent",
+        "block",
+        "catalog",
+        "session",
+        "sessions",
+        "tool",
+        "unused",
+        "used"
       ]
     },
     {
@@ -2483,7 +2556,6 @@
         "more",
         "numerator",
         "open",
-        "other",
         "out",
         "pairs",
         "range",
@@ -2899,6 +2971,7 @@
         "exitCode",
         "find",
         "focused",
+        "lists",
         "lite",
         "plus",
         "resolve",
@@ -3482,11 +3555,11 @@
         "runs",
         "script",
         "session",
-        "sessions",
         "split",
         "stdout",
         "tail",
         "time",
+        "tools",
         "unsupported",
         "val",
         "write"
@@ -3829,6 +3902,7 @@
         "tarball",
         "time",
         "tool",
+        "tools",
         "tree",
         "url"
       ]
@@ -4429,6 +4503,7 @@
         "ignore",
         "installed",
         "kiro",
+        "lists",
         "local",
         "managed",
         "notice",
@@ -4449,6 +4524,7 @@
         "stdout",
         "steering",
         "surface",
+        "tools",
         "unexpected",
         "url",
         "write"
@@ -4564,6 +4640,7 @@
         "isDirectory",
         "left",
         "listing",
+        "lists",
         "measure",
         "nearest",
         "plus",
@@ -5284,6 +5361,7 @@
         "help",
         "inspect",
         "instead",
+        "lists",
         "mapped",
         "moved",
         "none",
@@ -5513,6 +5591,7 @@
         "dependencies",
         "exitCode",
         "help",
+        "lists",
         "program",
         "rest",
         "stdout",
@@ -6615,7 +6694,6 @@
         "dry",
         "effectiveLearningStatus",
         "find",
-        "findInitializedProject",
         "findLowValueLearning",
         "fixed",
         "integer",
@@ -6645,6 +6723,7 @@
         "suggestRulesForProject",
         "suggestTools",
         "suggestToolsForProject",
+        "tools",
         "turn",
         "unchanged",
         "workspace",
@@ -7072,7 +7151,6 @@
         "after",
         "findInitializedProject",
         "missingProjectError",
-        "other",
         "out",
         "readConfig",
         "ready",
@@ -7126,7 +7204,6 @@
         "lock",
         "missingProjectError",
         "nextTask",
-        "other",
         "pointer",
         "readConfig",
         "ready",
@@ -7341,6 +7418,7 @@
         "installed",
         "keys",
         "legacySkillAliases",
+        "lists",
         "marker",
         "note",
         "owners",
@@ -7601,6 +7679,7 @@
         "scripts",
         "startToolProcess",
         "tool",
+        "tools",
         "url"
       ]
     },
@@ -8108,7 +8187,6 @@
         "more",
         "needs",
         "note",
-        "other",
         "prd",
         "preflight",
         "rationale",
@@ -8582,7 +8660,6 @@
         "marked",
         "matcher",
         "more",
-        "other",
         "part",
         "pointer",
         "prompt",
@@ -9525,7 +9602,6 @@
         "hook",
         "host",
         "named",
-        "other",
         "per",
         "pruning",
         "removed",
@@ -9768,7 +9844,6 @@
         "isMissingPathError",
         "logicalPath",
         "managed",
-        "other",
         "partial",
         "per",
         "preserve",
@@ -10180,7 +10255,6 @@
         "link",
         "linked",
         "managed",
-        "other",
         "resolveSafeGlobalPath",
         "shared",
         "skipped",
@@ -10694,7 +10768,6 @@
         "finding",
         "have",
         "lookup",
-        "other",
         "out",
         "per",
         "pointer",
@@ -11723,6 +11796,7 @@
         "find",
         "ignored",
         "left",
+        "lists",
         "more",
         "rest",
         "right",
@@ -11981,7 +12055,6 @@
         "layout",
         "managed",
         "offset",
-        "other",
         "parseCanonicalJsonPointer",
         "parseJsonText",
         "pointer",
@@ -12047,7 +12120,6 @@
         "live",
         "lock",
         "managed",
-        "other",
         "others",
         "preflightOutcomes",
         "preserveUnownedRoot",
@@ -13971,6 +14043,7 @@
         "instead",
         "learning",
         "link",
+        "lists",
         "local",
         "located",
         "mitigation",
@@ -14020,7 +14093,6 @@
         "area",
         "contains",
         "left",
-        "other",
         "part",
         "right",
         "segment",
@@ -14486,7 +14558,6 @@
         "note",
         "observation",
         "observed",
-        "other",
         "promoted",
         "reads",
         "recordedAt",
@@ -14604,6 +14675,7 @@
         "guides",
         "hints",
         "link",
+        "lists",
         "locks",
         "log",
         "newest",
@@ -14779,7 +14851,8 @@
         "suggestions",
         "taskFilePath",
         "taskId",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -15881,7 +15954,6 @@
         "max",
         "mod",
         "named",
-        "other",
         "packagePath",
         "packageRoots",
         "pnpm",
@@ -16744,7 +16816,6 @@
         "link",
         "links",
         "more",
-        "other",
         "position",
         "refresh",
         "repoMapRecordLimits",
@@ -16893,6 +16964,7 @@
         "invalid",
         "isFile",
         "language",
+        "lists",
         "load",
         "log",
         "maxDepth",
@@ -17268,7 +17340,6 @@
         "max",
         "normalizeRepositoryPath",
         "older",
-        "other",
         "outline",
         "packagePath",
         "readable",
@@ -17336,6 +17407,7 @@
         "exact",
         "extractFileSymbols",
         "indexes",
+        "lists",
         "max",
         "none",
         "normalizeTerm",
@@ -17840,13 +17912,13 @@
         "inventoryFingerprint",
         "judge",
         "language",
+        "lists",
         "maxFiles",
         "method",
         "more",
         "needs",
         "none",
         "offset",
-        "other",
         "out",
         "outline",
         "packagePath",
@@ -18062,7 +18134,8 @@
         "runbook",
         "runs",
         "split",
-        "stat"
+        "stat",
+        "tools"
       ]
     },
     {
@@ -18554,7 +18627,8 @@
         "obj",
         "plus",
         "skip",
-        "sources"
+        "sources",
+        "tools"
       ]
     },
     {
@@ -19208,7 +19282,6 @@
         "cancelled",
         "cause",
         "completed",
-        "days",
         "directoryExists",
         "dry",
         "epicFolder",
@@ -19223,6 +19296,7 @@
         "legacy",
         "listEpicIds",
         "listTaskIds",
+        "lists",
         "loadTask",
         "locateEpicFile",
         "locateTask",
@@ -20141,7 +20215,6 @@
         "cancelled",
         "completed",
         "contract",
-        "criterionIds",
         "data",
         "decision",
         "digest",
@@ -20156,6 +20229,7 @@
         "goal",
         "here",
         "inputDigest",
+        "lists",
         "lite",
         "literal",
         "met",
@@ -20400,7 +20474,6 @@
         "keys",
         "normalizeCheckCwd",
         "optional",
-        "other",
         "validate"
       ]
     },
@@ -20963,11 +21036,13 @@
         "argv",
         "find",
         "help",
+        "lists",
         "needs",
         "option",
         "slice",
         "specs",
         "tool",
+        "tools",
         "usage"
       ]
     },
@@ -21013,6 +21088,7 @@
         "shot",
         "timeoutMs",
         "tool",
+        "tools",
         "wait",
         "window",
         "write"
@@ -21042,7 +21118,8 @@
       "references": [
         "after",
         "program",
-        "starts"
+        "starts",
+        "tools"
       ]
     },
     {
@@ -21074,7 +21151,8 @@
         "scripts",
         "skip",
         "timeoutMs",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -21123,7 +21201,8 @@
         "set",
         "slice",
         "split",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -21213,7 +21292,8 @@
         "segment",
         "segmentsOf",
         "statement",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -21370,6 +21450,7 @@
         "tag",
         "time",
         "tool",
+        "tools",
         "val",
         "whole",
         "word"
@@ -21476,7 +21557,6 @@
         "isFile",
         "jsonl",
         "log",
-        "other",
         "partial",
         "positional",
         "positionals",
@@ -21489,7 +21569,8 @@
         "set",
         "shape",
         "slice",
-        "split"
+        "split",
+        "tools"
       ]
     },
     {
@@ -21553,6 +21634,7 @@
         "split",
         "timeoutMs",
         "tool",
+        "tools",
         "users"
       ]
     },
@@ -21651,7 +21733,8 @@
         "split",
         "step",
         "timeoutMs",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -21696,7 +21779,8 @@
         "scrubCheckOutput",
         "slice",
         "split",
-        "terminal"
+        "terminal",
+        "tools"
       ]
     },
     {
@@ -21753,7 +21837,8 @@
         "scripts",
         "server",
         "session",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -21818,6 +21903,7 @@
         "timedOut",
         "timeoutMs",
         "tool",
+        "tools",
         "write"
       ]
     },
@@ -21862,6 +21948,7 @@
         "contract",
         "exitCode",
         "help",
+        "lists",
         "parseToolArgs",
         "problems",
         "ran",
@@ -21869,7 +21956,8 @@
         "runScriptTool",
         "runner",
         "runs",
-        "script"
+        "script",
+        "tools"
       ]
     },
     {
@@ -21900,7 +21988,8 @@
       "references": [
         "inside",
         "invalid",
-        "resolve"
+        "resolve",
+        "tools"
       ]
     },
     {
@@ -21955,7 +22044,8 @@
         "split",
         "timedOut",
         "timeoutMs",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -22024,7 +22114,8 @@
         "session",
         "sessions",
         "time",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -22068,7 +22159,8 @@
         "recorded",
         "reportFromFiles",
         "session",
-        "since"
+        "since",
+        "tools"
       ]
     },
     {
@@ -22124,7 +22216,8 @@
         "session",
         "set",
         "since",
-        "sum"
+        "sum",
+        "tools"
       ]
     },
     {
@@ -22179,7 +22272,8 @@
         "since",
         "skillLoads",
         "tool",
-        "toolErrors"
+        "toolErrors",
+        "tools"
       ]
     },
     {
@@ -22203,7 +22297,8 @@
         "cursor",
         "format",
         "readable",
-        "session"
+        "session",
+        "tools"
       ]
     },
     {
@@ -22246,7 +22341,8 @@
         "session",
         "sessions",
         "since",
-        "toolName"
+        "toolName",
+        "tools"
       ]
     },
     {
@@ -22314,6 +22410,7 @@
         "skippedLarge",
         "subagent",
         "tool",
+        "tools",
         "top",
         "variable",
         "where",
@@ -22441,7 +22538,8 @@
         "readTextFile",
         "resolve",
         "slice",
-        "split"
+        "split",
+        "tools"
       ]
     },
     {
@@ -22470,7 +22568,8 @@
       "references": [
         "byte",
         "isFile",
-        "resolveInsideCwd"
+        "resolveInsideCwd",
+        "tools"
       ]
     },
     {
@@ -22520,7 +22619,8 @@
         "scripts",
         "server",
         "timeoutMs",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -22583,7 +22683,8 @@
         "tail",
         "timedOut",
         "timeoutMs",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -22628,6 +22729,7 @@
         "held",
         "keys",
         "limits",
+        "lists",
         "local",
         "max",
         "maxEntries",
@@ -22883,7 +22985,6 @@
         "cmd",
         "digest",
         "instead",
-        "other",
         "out",
         "slice",
         "split"
@@ -23147,6 +23248,7 @@
         "here",
         "hints",
         "inspect",
+        "lists",
         "option",
         "plus",
         "preflight",
@@ -23417,7 +23519,6 @@
         "find",
         "focused",
         "notes",
-        "other",
         "pending",
         "rationale",
         "reference",
@@ -25489,7 +25590,6 @@
         "expected",
         "form",
         "free",
-        "other",
         "out",
         "reads",
         "skipped"
@@ -25702,7 +25802,6 @@
         "layout",
         "lock",
         "mod",
-        "other",
         "overrides",
         "pnpm",
         "pyproject",
@@ -25994,6 +26093,7 @@
         "focused",
         "glob",
         "issue",
+        "lists",
         "pairs",
         "plus",
         "set",
@@ -26377,7 +26477,6 @@
         "exact",
         "finished",
         "left",
-        "other",
         "preserve",
         "retired",
         "right",
@@ -26813,7 +26912,6 @@
         "left",
         "note",
         "notes",
-        "other",
         "out",
         "planning",
         "removed",
@@ -27239,7 +27337,6 @@
         "focused",
         "form",
         "gate",
-        "other",
         "plus",
         "prd",
         "preserved",
@@ -27480,7 +27577,6 @@
         "free",
         "have",
         "needs",
-        "other",
         "planning",
         "recorded",
         "removed",
@@ -28195,7 +28291,6 @@
         "edit",
         "laterTimestamp",
         "location",
-        "other",
         "planning",
         "prd",
         "refusal",
@@ -28284,11 +28379,11 @@
         "inspect",
         "launcher",
         "layout",
+        "lists",
         "lite",
         "load",
         "log",
-        "logPath",
-        "manifests"
+        "logPath"
       ]
     },
     {
@@ -28790,10 +28885,10 @@
         "isSolutionFile",
         "issue",
         "link",
+        "lists",
         "location",
         "normalizeCheckCwd",
         "option",
-        "other",
         "out",
         "parser",
         "part",
@@ -29135,7 +29230,6 @@
         "newest",
         "notice",
         "observationTokens",
-        "other",
         "part",
         "resolveSafeHarnixPath",
         "right",
@@ -29225,7 +29319,6 @@
         "legacy",
         "literal",
         "more",
-        "other",
         "page",
         "partial",
         "persisted",
@@ -29296,6 +29389,7 @@
         "implementingSkillHints",
         "inside",
         "lint",
+        "lists",
         "notice",
         "oversized",
         "partial",
@@ -29567,7 +29661,6 @@
         "invocation",
         "locks",
         "optional",
-        "other",
         "out",
         "porcelain",
         "runs",
@@ -30462,7 +30555,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "13d805fac776ffb3be75796677366e5517e6d1707544dd4c1a2fb20baa92b8ac",
+      "contentHash": "54e2d7221739aa876bc3378cb6a2c1bf960851548b1586c91c449e6889833970",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -30533,7 +30626,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "5b5957be086167b10e5f609b0c17db09f7cf31c90c3a04549302318e558572e9",
+      "contentHash": "58422e743a2680fb77e27ac00d24df3403d47860c721350269ed2347147facd7",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -30572,7 +30665,7 @@
     },
     {
       "byteLength": 4893,
-      "contentHash": "514a8c8dc5cacc55056590aeec246ac05774b55cb9bdbf8f0ff68d865935ac01",
+      "contentHash": "d72178dcbda0668a13fbe2ceb2128bbd9fa4aacf87ea63b08f7e7a5dfb535ff4",
       "extension": "md",
       "headings": [
         "Capture",
@@ -30650,7 +30743,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "3506ac0f7857d9bed962a8fdab6cf52dd2df30db3f21e5ec0146c48cdb7ddbe8",
+      "contentHash": "4ad4a655b3c0ad31d5c771f3f394f85bfc45f1fd4faf3f58ce13c8ea29e17e3b",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -30805,7 +30898,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "a3421c08bb2a91ce46e94db27ab4b1a7a59af2506458a0f8667900d330b213d3",
+      "contentHash": "bee9e39822240fe7fe197ba104c39b673ae58cefc38d8c79d1a31666474e6919",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -30850,7 +30943,7 @@
     },
     {
       "byteLength": 7636,
-      "contentHash": "5c4b56b9e75a000d2fd2a7ed4eb83d381d5917cc4602e08b4848c74dec163e24",
+      "contentHash": "2b7aa234e1fe1460e48b1ef01f08e0ae081793ff632f34cb3b2a2bf2bbc1872f",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -30975,7 +31068,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "ab1bf06767eb54706e4645966d4605a023665fafa3676ac1f7c81665d49f8f1c",
+      "contentHash": "1f4bb8fdfff475516f92e9f64bd88acaeb642b9d4c1c8bfabc00d8b1aa1acea8",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31018,7 +31111,7 @@
     },
     {
       "byteLength": 6790,
-      "contentHash": "198536125d96355e156cc1cd0491015fb000b50c415b9571ca22229bf19c81dd",
+      "contentHash": "eab6f870973a52996503b9efaa61c35299ee607b580dc9b2988a11700ba3979f",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -31243,7 +31336,7 @@
     },
     {
       "byteLength": 4325,
-      "contentHash": "adbae9fbedcbc439183641ee8dd25225e75055e74e3188306b0c7a80913d03de",
+      "contentHash": "062ae6c72e2e270df6f6bee43a4236c871aae6c4ef9065aca01a4afcaf9b1312",
       "extension": "md",
       "headings": [
         "Decide",
@@ -31299,7 +31392,7 @@
     },
     {
       "byteLength": 4860,
-      "contentHash": "99f1bcdf8bdf150d83f6436bbb7adceb888daf645e06f516a88574029d73d2b5",
+      "contentHash": "7a6cf8557071a813812b80abb0803256205adfafac46107953ea5421d3b32edb",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -31402,7 +31495,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "ba7b5519ec7eefd2474bcb70400a68c7d41ca9c9c82b64abe5d3649372cf543d",
+      "contentHash": "c306a33c568ed65b73e85900598153e7791122aa2f3478ec3fa62ffa69d0cb36",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -31444,7 +31537,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "a038c41099a7f55f90923e7754ba1c28a9cfaae7303ddd287a3ca07868be075e",
+      "contentHash": "b0875b45f53e02e5990669f6ab9d6e82656ba39af2bdca90f1cd663cf547e569",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31482,7 +31575,7 @@
     },
     {
       "byteLength": 4055,
-      "contentHash": "9cdd4c232e25a00a7086f8c1c55e8c4cd6a368df172ec7e1ddb4e033a572c81a",
+      "contentHash": "89f100f28a1bb40776b6e611197c62aaceb46de7e2bdd80bf2e1ab10802fd5a3",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -31517,7 +31610,7 @@
     },
     {
       "byteLength": 7216,
-      "contentHash": "32a73074475b9d0c60d40cc47186161d32c49b5e76649cee9af1cefddf769ab5",
+      "contentHash": "3fae6ad4bdffc4654998b53e333d6208baa27871f3eef3d760152491a622f9a9",
       "extension": "md",
       "headings": [
         "Finish",
@@ -31824,6 +31917,7 @@
         "inspect",
         "instead",
         "keep",
+        "lists",
         "literal",
         "load",
         "needs",
@@ -31847,14 +31941,13 @@
         "steering",
         "suite",
         "tail",
+        "tools",
         "transition",
         "unchanged",
         "unsafe",
         "wait",
         "whole",
-        "work",
-        "workspace",
-        "write"
+        "work"
       ]
     },
     {
@@ -31945,6 +32038,7 @@
         "out",
         "per",
         "pointer",
+        "tools",
         "tracked",
         "version",
         "workspace"
@@ -32016,6 +32110,7 @@
         "context",
         "fullPath",
         "host",
+        "lists",
         "lower",
         "measure",
         "plus",
@@ -32932,7 +33027,6 @@
         "filesystem",
         "inspect",
         "isMissingPathError",
-        "other",
         "size",
         "stat",
         "visible"
@@ -33342,7 +33436,6 @@
         "instead",
         "literal",
         "optional",
-        "other",
         "set",
         "size",
         "time"
@@ -33443,7 +33536,6 @@
         "max",
         "more",
         "none",
-        "other",
         "right",
         "slice"
       ]
@@ -33533,7 +33625,6 @@
         "host",
         "local",
         "open",
-        "other",
         "port",
         "resolve",
         "timeoutMs"
@@ -33607,7 +33698,6 @@
         "lookup",
         "max",
         "needs",
-        "other",
         "out",
         "pid",
         "printed",
@@ -33732,11 +33822,11 @@
         "invalid",
         "left",
         "listTaskIds",
+        "lists",
         "locateTask",
         "location",
         "old",
         "openTask",
-        "other",
         "program",
         "recent",
         "restore",
@@ -34190,6 +34280,7 @@
         "exitCode",
         "goal",
         "initializeProject",
+        "lists",
         "live",
         "newest",
         "nextTask",
@@ -34269,7 +34360,6 @@
         "lookup",
         "managed",
         "opencode",
-        "other",
         "override",
         "pending",
         "resolveUserPlatformRoots",
@@ -34347,7 +34437,6 @@
         "legacy",
         "local",
         "nextStage",
-        "other",
         "override",
         "planned",
         "preflight",
@@ -34425,10 +34514,8 @@
       "references": [
         "Candidate",
         "accepts",
-        "action",
         "apply",
         "archived",
-        "block",
         "blocks",
         "buildCheck",
         "buildLearningEntry",
@@ -34448,6 +34535,7 @@
         "jsonl",
         "learned",
         "listing",
+        "lists",
         "near",
         "note",
         "option",
@@ -34467,6 +34555,7 @@
         "specific",
         "stable",
         "stdout",
+        "tools",
         "unit",
         "workspace",
         "write",
@@ -35053,6 +35142,7 @@
         "half",
         "initializeProject",
         "inputDigest",
+        "lists",
         "lite",
         "met",
         "nested",
@@ -35060,7 +35150,6 @@
         "old",
         "option",
         "orders",
-        "page",
         "passed",
         "pnpm",
         "program",
@@ -35145,6 +35234,7 @@
         "initializeProject",
         "invalid",
         "limits",
+        "lists",
         "live",
         "malformed",
         "nested",
@@ -35200,9 +35290,11 @@
         "chunk",
         "exitCode",
         "instead",
+        "lists",
         "program",
         "stdout",
         "tool",
+        "tools",
         "write"
       ]
     },
@@ -35594,6 +35686,7 @@
         "instead",
         "keys",
         "legacyTask",
+        "lists",
         "loads",
         "met",
         "migrated",
@@ -35607,7 +35700,6 @@
         "preflight",
         "program",
         "runs",
-        "saveTask",
         "set",
         "setActiveTask",
         "split",
@@ -35830,6 +35922,7 @@
         "fixture",
         "focused",
         "implementingTaskV3",
+        "lists",
         "out",
         "pnpm",
         "program",
@@ -37323,6 +37416,7 @@
         "call",
         "calls",
         "initializeProject",
+        "lists",
         "offset",
         "program",
         "query",
@@ -37475,6 +37569,7 @@
         "initializeProject",
         "keep",
         "listTaskIds",
+        "lists",
         "location",
         "program",
         "ready",
@@ -37582,7 +37677,6 @@
         "initializeProject",
         "malformed",
         "nearest",
-        "other",
         "pointer",
         "program",
         "reads",
@@ -37722,7 +37816,6 @@
       "references": [
         "assertCommandShape",
         "brief",
-        "other",
         "risk",
         "set",
         "slot"
@@ -38237,7 +38330,6 @@
         "matchesClaudeGlobalContextHookGroup",
         "matchesClaudeGlobalPretoolHookGroup",
         "older",
-        "other",
         "removes",
         "settings",
         "setup",
@@ -38367,6 +38459,7 @@
         "hooks",
         "install",
         "installed",
+        "lists",
         "packageVersion",
         "plans",
         "preflight",
@@ -38779,6 +38872,7 @@
         "hooks",
         "install",
         "installed",
+        "lists",
         "managed",
         "marked",
         "notice",
@@ -38863,7 +38957,6 @@
         "matcher",
         "memberMatchers",
         "none",
-        "other",
         "out",
         "preserved",
         "ratio",
@@ -39489,7 +39582,6 @@
         "link",
         "logicalPath",
         "opencode",
-        "other",
         "resolve",
         "resolveSafeUserPath",
         "resolveUserPlatformRoots",
@@ -40156,7 +40248,6 @@
         "fixtureRecord",
         "generateAutoKeyM01ReceiptCode",
         "holder",
-        "other",
         "query",
         "queryRepoMapInternal",
         "session",
@@ -40483,6 +40574,7 @@
         "splice",
         "starts",
         "tool",
+        "tools",
         "write"
       ]
     },
@@ -40812,7 +40904,6 @@
         "bad",
         "cannot",
         "contains",
-        "data",
         "defaultDeveloperId",
         "dotnet",
         "exact",
@@ -40821,6 +40912,7 @@
         "integer",
         "kiro",
         "limits",
+        "lists",
         "messages",
         "modes",
         "opt",
@@ -40892,7 +40984,6 @@
         "inspect",
         "nearest",
         "option",
-        "other",
         "pnpm",
         "program",
         "right",
@@ -41025,7 +41116,6 @@
         "find",
         "help",
         "option",
-        "other",
         "program",
         "refresh",
         "registerWorkflowCliCommands",
@@ -41371,7 +41461,6 @@
         "malformed",
         "named",
         "needs",
-        "other",
         "out",
         "preflight",
         "pretoolHintFor",
@@ -41389,6 +41478,7 @@
         "symbol",
         "tail",
         "tool",
+        "tools",
         "unchanged"
       ]
     },
@@ -41497,12 +41587,12 @@
         "inspectProjectStatus",
         "invalid",
         "listProjectChecks",
+        "lists",
         "modes",
         "nextAction",
         "nextTask",
         "noActive",
         "old",
-        "other",
         "out",
         "pending",
         "planning",
@@ -41888,6 +41978,7 @@
         "evidenceId",
         "handler",
         "handlers",
+        "lists",
         "plus",
         "presentTask",
         "readInput",
@@ -42233,6 +42324,7 @@
         "dotnet",
         "ignores",
         "keep",
+        "lists",
         "mergeDetectedConfig",
         "merged",
         "needs",
@@ -42499,7 +42591,6 @@
         "here",
         "more",
         "neutralizeContextMarkers",
-        "other",
         "safe",
         "splitEntries",
         "unchanged"
@@ -42681,8 +42772,8 @@
         "ignores",
         "info",
         "inspectConfigDrift",
+        "lists",
         "more",
-        "other",
         "resolve",
         "rest",
         "severity",
@@ -42922,6 +43013,7 @@
         "invalid",
         "isFile",
         "legacy",
+        "lists",
         "literal",
         "managed",
         "module",
@@ -43649,6 +43741,7 @@
         "installed",
         "invalid",
         "learning",
+        "lists",
         "malformed",
         "max",
         "none",
@@ -43867,6 +43960,7 @@
         "severity",
         "span",
         "title",
+        "unused",
         "warning"
       ]
     },
@@ -43917,6 +44011,7 @@
         "layout",
         "legacy",
         "listEpicIds",
+        "lists",
         "live",
         "locateEpicFile",
         "location",
@@ -44009,6 +44104,7 @@
         "initializeProject",
         "invalid",
         "jsonContent",
+        "lists",
         "lite",
         "markdown",
         "nextTask",
@@ -44088,7 +44184,6 @@
         "location",
         "month",
         "old",
-        "other",
         "others",
         "plain",
         "reads",
@@ -44326,7 +44421,6 @@
         "insertArrayMember",
         "isEmptyJsonRoot",
         "keys",
-        "other",
         "out",
         "pointer",
         "removeArrayMember",
@@ -44518,7 +44612,6 @@
         "marker",
         "markerTokensOverlap",
         "markersOverlap",
-        "other",
         "overlaps",
         "renderManagedBlock",
         "selector",
@@ -44604,7 +44697,8 @@
         "removeObsoleteEntry",
         "removed",
         "removes",
-        "unchanged"
+        "unchanged",
+        "unused"
       ]
     },
     {
@@ -44659,6 +44753,7 @@
         "unchanged",
         "unique",
         "untracked",
+        "unused",
         "updated",
         "whole"
       ]
@@ -44795,7 +44890,6 @@
         "matcher",
         "nested",
         "note",
-        "other",
         "quoted",
         "requested",
         "settings",
@@ -44925,6 +45019,7 @@
         "installed",
         "kiro",
         "linked",
+        "lists",
         "lock",
         "memberMatchers",
         "plans",
@@ -45204,8 +45299,8 @@
         "hook",
         "learned",
         "learnedOverlaps",
+        "lists",
         "note",
-        "other",
         "promoted",
         "rules",
         "statement"
@@ -46226,6 +46321,7 @@
         "drafts",
         "guide",
         "guides",
+        "lists",
         "log",
         "out",
         "promoted",
@@ -46381,7 +46477,6 @@
         "lint",
         "login",
         "orders",
-        "other",
         "out",
         "pnpm",
         "script",
@@ -46719,6 +46814,7 @@
       "references": [
         "findDeclaredType",
         "invalid",
+        "lists",
         "lookup",
         "named",
         "none",
@@ -46799,9 +46895,9 @@
         "formatQueryResults",
         "formatted",
         "headings",
-        "impact",
         "language",
         "lexical",
+        "lists",
         "markdown",
         "outline",
         "packagePath",
@@ -47128,7 +47224,6 @@
         "local",
         "named",
         "orders",
-        "other",
         "out",
         "reads",
         "selectNames",
@@ -47241,7 +47336,6 @@
         "markdown",
         "modules",
         "nested",
-        "notes",
         "outline",
         "packagePath",
         "parser",
@@ -47252,6 +47346,7 @@
         "resetLoadedParsers",
         "selection",
         "strings",
+        "tools",
         "turn",
         "typeScriptFiles",
         "writeFixtureFiles"
@@ -47397,6 +47492,7 @@
         "fixtureRecord",
         "impact",
         "links",
+        "lists",
         "loads",
         "modules",
         "out",
@@ -47580,6 +47676,7 @@
         "inventoryRepository",
         "keys",
         "limits",
+        "lists",
         "maxFiles",
         "module",
         "notes",
@@ -47666,7 +47763,6 @@
         "nearest",
         "none",
         "option",
-        "other",
         "out",
         "outline",
         "outlineRepoMap",
@@ -47681,6 +47777,7 @@
         "skipped",
         "store",
         "suggestions",
+        "symbol",
         "unchanged",
         "unquoted",
         "url",
@@ -47746,7 +47843,6 @@
         "load",
         "method",
         "nested",
-        "other",
         "outline",
         "partial",
         "profile",
@@ -47825,6 +47921,7 @@
         "extractMarkdownSymbols",
         "heading",
         "headings",
+        "lists",
         "markdown",
         "outline",
         "span",
@@ -47990,7 +48087,6 @@
         "here",
         "ignores",
         "more",
-        "other",
         "slice",
         "tests",
         "used",
@@ -48018,6 +48114,7 @@
         "Array",
         "env",
         "instead",
+        "lists",
         "marker",
         "readme",
         "refresh",
@@ -48096,7 +48193,6 @@
         "log",
         "method",
         "offset",
-        "other",
         "partial",
         "query",
         "quoted",
@@ -48135,6 +48231,7 @@
         "cache",
         "expected",
         "fixtureRecord",
+        "lists",
         "lower",
         "max",
         "normalizeTerm",
@@ -48188,7 +48285,6 @@
         "instead",
         "manifests",
         "note",
-        "other",
         "out",
         "query",
         "queryCorpus",
@@ -48396,10 +48492,10 @@
         "exactSymbolBonus",
         "headings",
         "inside",
+        "lists",
         "lower",
         "matchSymbols",
         "method",
-        "other",
         "outline",
         "packagePath",
         "query",
@@ -48435,6 +48531,7 @@
       "language": "typescript",
       "references": [
         "findContentTests",
+        "lists",
         "load",
         "refreshRepoMap",
         "tests"
@@ -48469,7 +48566,6 @@
         "fixtureRecord",
         "ignores",
         "nested",
-        "other",
         "pair",
         "pairs",
         "plain",
@@ -48658,7 +48754,8 @@
         "symbols",
         "tables",
         "tests",
-        "tree"
+        "tree",
+        "unused"
       ]
     },
     {
@@ -48807,7 +48904,6 @@
         "module",
         "modules",
         "nested",
-        "other",
         "out",
         "outline",
         "parser",
@@ -48950,7 +49046,6 @@
         "buildVerifyPlan",
         "exercise",
         "findExerciseRunbook",
-        "other",
         "port",
         "reported",
         "runbook",
@@ -48997,6 +49092,7 @@
         "hasTests",
         "left",
         "lint",
+        "lists",
         "more",
         "none",
         "out",
@@ -49182,6 +49278,7 @@
         "language",
         "linked",
         "lint",
+        "lists",
         "live",
         "lock",
         "manifests",
@@ -49199,9 +49296,8 @@
         "split",
         "technologies",
         "together",
-        "tool",
+        "tools",
         "trees",
-        "version",
         "workspace"
       ]
     },
@@ -49249,6 +49345,7 @@
         "isDotnetProjectFile",
         "isDotnetTestProject",
         "isSolutionFile",
+        "lists",
         "nested",
         "plain",
         "solution",
@@ -49289,7 +49386,8 @@
         "parseHarnixIgnore",
         "script",
         "sub",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -49318,6 +49416,7 @@
         "cursor",
         "dependency",
         "ignored",
+        "lists",
         "size",
         "tool",
         "unit"
@@ -49390,12 +49489,12 @@
         "inside",
         "marker",
         "mod",
-        "other",
         "pyproject",
         "readme",
         "resolve",
         "solution",
-        "starts"
+        "starts",
+        "tools"
       ]
     },
     {
@@ -49418,6 +49517,7 @@
         "language",
         "legacy",
         "legacyStackIds",
+        "lists",
         "normalizeLegacyStackIds",
         "technologies"
       ]
@@ -49488,6 +49588,7 @@
         "split",
         "tests",
         "tool",
+        "tools",
         "version"
       ]
     },
@@ -49557,7 +49658,6 @@
         "marker",
         "nested",
         "option",
-        "other",
         "pnpm",
         "program",
         "ran",
@@ -49629,6 +49729,7 @@
         "hasTests",
         "ignores",
         "lint",
+        "lists",
         "lock",
         "manifests",
         "mod",
@@ -49636,7 +49737,6 @@
         "modules",
         "nearest",
         "nested",
-        "other",
         "per",
         "pnpm",
         "scripts",
@@ -49647,6 +49747,7 @@
         "split",
         "sub",
         "tool",
+        "tools",
         "work",
         "workspace"
       ]
@@ -49847,7 +49948,6 @@
       "references": [
         "expected",
         "normalizeCheckCwd",
-        "other",
         "server",
         "unsafe"
       ]
@@ -49900,7 +50000,6 @@
         "locks",
         "old",
         "optional",
-        "other",
         "parseNumstat",
         "parsePorcelainV2",
         "part",
@@ -49948,7 +50047,6 @@
         "done",
         "noteTaskRead",
         "noteTaskWritten",
-        "other",
         "retryOnTaskConflict",
         "section",
         "trackTaskReads",
@@ -50127,6 +50225,7 @@
         "inside",
         "keys",
         "linked",
+        "lists",
         "live",
         "loads",
         "malformed",
@@ -50141,12 +50240,11 @@
         "planning",
         "pointer",
         "reads",
-        "ready",
         "resolve",
         "resultTruncated",
-        "running",
         "unavailable",
-        "unsafe"
+        "unsafe",
+        "unused"
       ]
     },
     {
@@ -50193,6 +50291,7 @@
         "layout",
         "legacy",
         "listTaskIds",
+        "lists",
         "live",
         "locateTask",
         "location",
@@ -50296,6 +50395,7 @@
         "terminalTask",
         "title",
         "unavailable",
+        "unused",
         "updatedAt",
         "waived",
         "where"
@@ -50351,7 +50451,6 @@
         "gate",
         "goal",
         "obsolete",
-        "other",
         "outcome",
         "planning",
         "pnpm",
@@ -50363,6 +50462,7 @@
         "terminalTask",
         "title",
         "unit",
+        "unused",
         "updatedAt",
         "waived",
         "warning"
@@ -50448,7 +50548,6 @@
         "example",
         "extractCodeImpactSection",
         "fail",
-        "finished",
         "finishing",
         "followUpOf",
         "formatDisplay",
@@ -50477,6 +50576,7 @@
         "split",
         "systemTimezone",
         "taskMonth",
+        "unused",
         "verdict"
       ]
     },
@@ -50594,7 +50694,6 @@
         "learning",
         "legal",
         "nextAction",
-        "other",
         "planning",
         "promotionProposal",
         "ready",
@@ -50727,7 +50826,6 @@
         "field",
         "invalid",
         "keys",
-        "other",
         "unit",
         "unsafe",
         "validate"
@@ -50864,7 +50962,6 @@
         "met",
         "nextAction",
         "optional",
-        "other",
         "out",
         "pending",
         "planning",
@@ -50935,7 +51032,6 @@
         "malformed",
         "met",
         "nextAction",
-        "other",
         "pending",
         "planning",
         "rationale",
@@ -51022,7 +51118,6 @@
         "lite",
         "malformed",
         "optional",
-        "other",
         "overrides",
         "pending",
         "pnpm",
@@ -51036,6 +51131,7 @@
         "suite",
         "taskRecordFieldManifest",
         "tests",
+        "title",
         "unchanged",
         "unsafe",
         "updatedAt",
@@ -51133,7 +51229,6 @@
         "laterTimestamp",
         "learning",
         "left",
-        "other",
         "planHasChecklistItem",
         "prose",
         "ready",
@@ -51174,7 +51269,8 @@
         "parseToolArgs",
         "positionals",
         "rest",
-        "specs"
+        "specs",
+        "tools"
       ]
     },
     {
@@ -51266,7 +51362,7 @@
         "session",
         "settings",
         "splice",
-        "url"
+        "tools"
       ]
     },
     {
@@ -51286,7 +51382,8 @@
       "references": [
         "groups",
         "quoted",
-        "splitCommandLine"
+        "splitCommandLine",
+        "tools"
       ]
     },
     {
@@ -51326,6 +51423,7 @@
         "fail",
         "fixture",
         "listE2eScripts",
+        "lists",
         "needs",
         "notes",
         "option",
@@ -51340,6 +51438,7 @@
         "splice",
         "sub",
         "tool",
+        "tools",
         "url"
       ]
     },
@@ -51373,6 +51472,7 @@
         "note",
         "parseEnv",
         "tool",
+        "tools",
         "useToolWorkspace",
         "workspace",
         "write"
@@ -51403,7 +51503,8 @@
         "segmentsOf",
         "select",
         "size",
-        "table"
+        "table",
+        "tools"
       ]
     },
     {
@@ -51479,6 +51580,7 @@
         "sources",
         "specs",
         "tarball",
+        "tools",
         "url"
       ]
     },
@@ -51523,8 +51625,8 @@
         "invalid",
         "limits",
         "links",
+        "lists",
         "markdown",
-        "other",
         "oversized",
         "preserve",
         "reads",
@@ -51539,6 +51641,7 @@
         "style",
         "tables",
         "tool",
+        "tools",
         "unsupported",
         "useToolWorkspace",
         "val",
@@ -51592,7 +51695,6 @@
         "levels",
         "log",
         "none",
-        "other",
         "out",
         "pad",
         "parseDelimited",
@@ -51605,6 +51707,7 @@
         "shape",
         "sub",
         "tool",
+        "tools",
         "top",
         "topLevelItems",
         "useToolWorkspace",
@@ -51657,7 +51760,6 @@
         "needs",
         "netstat",
         "none",
-        "other",
         "parseLsof",
         "parseNetstat",
         "parseSs",
@@ -51668,6 +51770,7 @@
         "server",
         "timedOut",
         "tool",
+        "tools",
         "unsupported",
         "useToolWorkspace",
         "users",
@@ -51699,6 +51802,7 @@
         "conflict",
         "rules",
         "size",
+        "tools",
         "unique"
       ]
     },
@@ -51801,6 +51905,7 @@
         "redact",
         "redactText",
         "tool",
+        "tools",
         "useToolWorkspace",
         "workspace",
         "write"
@@ -51844,6 +51949,7 @@
         "exitCode",
         "help",
         "keys",
+        "lists",
         "nearest",
         "needs",
         "option",
@@ -51858,6 +51964,7 @@
         "running",
         "size",
         "tool",
+        "tools",
         "unique"
       ]
     },
@@ -51907,6 +52014,7 @@
         "tail",
         "timedOut",
         "tool",
+        "tools",
         "useToolWorkspace",
         "workspace",
         "write"
@@ -51948,14 +52056,14 @@
         "invalid",
         "isDirectory",
         "link",
-        "other",
         "out",
         "resolveInsideCwd",
         "safe",
         "sources",
         "splice",
         "sub",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -52011,7 +52119,8 @@
         "script",
         "slice",
         "splice",
-        "tool"
+        "tool",
+        "tools"
       ]
     },
     {
@@ -52091,6 +52200,7 @@
         "since",
         "skillLoads",
         "toolErrors",
+        "tools",
         "useDisposableHome",
         "write"
       ]
@@ -52134,6 +52244,7 @@
         "subagent",
         "tool",
         "toolErrors",
+        "tools",
         "usage",
         "useDisposableHome",
         "write"
@@ -52168,7 +52279,6 @@
         "info",
         "jsonl",
         "kinds",
-        "other",
         "readCodex",
         "reads",
         "running",
@@ -52177,6 +52287,7 @@
         "since",
         "skillLoads",
         "toolErrors",
+        "tools",
         "useDisposableHome",
         "write"
       ]
@@ -52204,6 +52315,7 @@
         "readable",
         "reported",
         "session",
+        "tools",
         "unsupported"
       ]
     },
@@ -52239,6 +52351,7 @@
         "skillLoads",
         "toolErrors",
         "toolName",
+        "tools",
         "useDisposableHome",
         "write"
       ]
@@ -52288,6 +52401,7 @@
         "table",
         "tool",
         "toolErrors",
+        "tools",
         "useDisposableHome",
         "write"
       ]
@@ -52329,7 +52443,6 @@
         "linked",
         "newest",
         "old",
-        "other",
         "recorded",
         "session",
         "since",
@@ -52338,6 +52451,7 @@
         "sub",
         "sumStats",
         "toolErrors",
+        "tools",
         "useDisposableHome",
         "write"
       ]
@@ -52405,6 +52519,7 @@
         "readTextFile",
         "reads",
         "tool",
+        "tools",
         "useToolWorkspace",
         "workspace",
         "write"
@@ -52429,7 +52544,8 @@
       "references": [
         "after",
         "bad",
-        "marker"
+        "marker",
+        "tools"
       ]
     },
     {
@@ -52520,12 +52636,14 @@
         "buildZip",
         "data",
         "limits",
+        "lists",
         "maxEntries",
         "method",
         "more",
         "reads",
         "size",
         "stored",
+        "tools",
         "unsafe",
         "zip"
       ]
@@ -52612,6 +52730,7 @@
         "unavailable",
         "unchanged",
         "unit",
+        "unused",
         "updatedAt",
         "usage"
       ]
@@ -52719,7 +52838,7 @@
         "split",
         "taskContractHash",
         "taskFixture",
-        "tests",
+        "tools",
         "unchanged",
         "whole",
         "workspace"
@@ -52846,6 +52965,7 @@
         "taskFixture",
         "tied",
         "title",
+        "tools",
         "unchanged",
         "unit",
         "untouched",
@@ -52949,11 +53069,11 @@
         "lower",
         "marker",
         "obj",
-        "other",
         "out",
         "rules",
         "targeted",
         "targetedSegments",
+        "tools",
         "updated"
       ]
     },
@@ -53069,6 +53189,7 @@
         "inspect",
         "keys",
         "listFlags",
+        "lists",
         "messages",
         "option",
         "preflight",
@@ -53387,7 +53508,6 @@
         "ignores",
         "lint",
         "merged",
-        "other",
         "pending",
         "planning",
         "pnpm",
@@ -53690,6 +53810,7 @@
         "exitCode",
         "fail",
         "have",
+        "lists",
         "passed",
         "proven",
         "provenCheckIds",
@@ -53724,7 +53845,6 @@
         "ignores",
         "latestPassDurationMs",
         "newest",
-        "other",
         "recorded",
         "recordedAt",
         "runs"
@@ -53756,6 +53876,7 @@
         "criterionIds",
         "edit",
         "focused",
+        "lists",
         "optional",
         "pnpm"
       ]
@@ -53919,6 +54040,7 @@
         "ignores",
         "launcher",
         "launcherFailure",
+        "lists",
         "noTestsRan",
         "passed",
         "plain",
@@ -54011,7 +54133,6 @@
         "module",
         "normalizeCommand",
         "opt",
-        "other",
         "pnpm",
         "runner",
         "running",
@@ -54021,6 +54142,7 @@
         "splitCommand",
         "subcommand",
         "tool",
+        "tools",
         "word"
       ]
     },
@@ -54527,7 +54649,6 @@
         "initializeUtcProject",
         "inside",
         "more",
-        "other",
         "overrides",
         "persisted",
         "planning",
@@ -54634,7 +54755,6 @@
         "goal",
         "initializeProject",
         "loadEpicOrThrow",
-        "other",
         "page",
         "saveTask",
         "selectAction",
@@ -54959,7 +55079,6 @@
         "notes",
         "optional",
         "orders",
-        "other",
         "page",
         "plain",
         "program",
@@ -55056,6 +55175,7 @@
         "finish",
         "finishCommitAdvice",
         "inside",
+        "lists",
         "runner",
         "slice",
         "title"
@@ -55199,6 +55319,7 @@
       "language": "typescript",
       "references": [
         "flagIssueError",
+        "lists",
         "problem",
         "problems",
         "set"
@@ -55305,7 +55426,6 @@
         "calls",
         "gitSkipReason",
         "gitSkippedAdvisory",
-        "other",
         "out",
         "size",
         "skip",
@@ -55445,6 +55565,7 @@
         "duplicate",
         "focused",
         "generated",
+        "lists",
         "notice",
         "pnpm",
         "runs",
@@ -55648,7 +55769,6 @@
         "followUpOf",
         "initializeUtcProject",
         "lineage",
-        "other",
         "planning",
         "requested",
         "resolveLineage",
@@ -55715,6 +55835,7 @@
         "scripts",
         "suite",
         "title",
+        "tools",
         "workspace",
         "write"
       ]
@@ -55747,6 +55868,7 @@
         "equals",
         "focused",
         "inside",
+        "lists",
         "optional",
         "out",
         "parseCheckSpec",
@@ -56024,6 +56146,7 @@
         "initializeUtcProject",
         "legacy",
         "legacyTask",
+        "lists",
         "malformed",
         "met",
         "migrateToV3Workflow",
@@ -56100,7 +56223,6 @@
         "legacy",
         "legacyTask",
         "migrated",
-        "other",
         "overrides",
         "planning",
         "preserve",
@@ -56437,6 +56559,7 @@
         "ignores",
         "implementingTaskV3",
         "initializeUtcProject",
+        "lists",
         "mitigation",
         "passed",
         "pnpm",
@@ -56463,8 +56586,7 @@
         "unit",
         "unsafe",
         "whole",
-        "write",
-        "writeProjectSource"
+        "write"
       ]
     },
     {
@@ -56599,7 +56721,6 @@
         "inside",
         "instead",
         "lock",
-        "other",
         "out",
         "parser",
         "planPath",
@@ -56855,10 +56976,10 @@
         "here",
         "ignores",
         "inside",
+        "lists",
         "missingCriteriaInPlan",
         "opt",
         "optional",
-        "other",
         "overrides",
         "part",
         "plain",
@@ -56938,8 +57059,8 @@
         "focused",
         "given",
         "initializeUtcProject",
+        "lists",
         "lite",
-        "other",
         "planPath",
         "planned",
         "planning",
@@ -57040,6 +57161,7 @@
         "inspect",
         "inspectReadyConditions",
         "issue",
+        "lists",
         "more",
         "mutated",
         "needs",
@@ -57064,7 +57186,6 @@
         "transition",
         "unbaselined",
         "unbaselinedChecks",
-        "updatedAt",
         "waived",
         "waiver",
         "work",
@@ -57099,6 +57220,7 @@
         "after",
         "goal",
         "keys",
+        "lists",
         "optional",
         "planning",
         "reasonConstraints",
@@ -57140,6 +57262,7 @@
         "dot",
         "expandBraces",
         "groups",
+        "lists",
         "negated",
         "nested",
         "relevant",
@@ -57256,7 +57379,6 @@
         "lint",
         "newCheck",
         "oldCheck",
-        "other",
         "passed",
         "pnpm",
         "recordedAt",
@@ -57334,7 +57456,6 @@
         "focused",
         "implementingTaskV3",
         "inputDigest",
-        "other",
         "passed",
         "pnpm",
         "recordedAt",
@@ -57592,6 +57713,7 @@
         "fresh",
         "initializeUtcProject",
         "left",
+        "lists",
         "log",
         "logPath",
         "planning",
@@ -57943,6 +58065,7 @@
         "instead",
         "keep",
         "keys",
+        "lists",
         "lite",
         "measure",
         "met",
@@ -57950,7 +58073,6 @@
         "pending",
         "plus",
         "prose",
-        "ready",
         "replan",
         "residualRiskKeys",
         "residualRisks",
@@ -58071,11 +58193,11 @@
         "inside",
         "learning",
         "link",
+        "lists",
         "literal",
         "log",
         "note",
         "old",
-        "other",
         "out",
         "overrides",
         "relevant",
@@ -58437,7 +58559,6 @@
         "linked",
         "normalizeSuiteCwd",
         "option",
-        "other",
         "plain",
         "pnpm",
         "safe",
@@ -58736,12 +58857,12 @@
         "initTaskWorkflow",
         "initializeUtcProject",
         "inside",
+        "lists",
         "loadTaskCluster",
         "loads",
         "needs",
         "notice",
         "old",
-        "other",
         "overrides",
         "planning",
         "recent",
@@ -58918,7 +59039,6 @@
         "met",
         "more",
         "none",
-        "other",
         "page",
         "planning",
         "pnpm",
@@ -58970,6 +59090,7 @@
         "implementingTaskV3",
         "invalid",
         "invalidStatusError",
+        "lists",
         "planning",
         "position",
         "ready",
@@ -59104,6 +59225,7 @@
         "buildCriterion",
         "buildTaskV3",
         "errors",
+        "lists",
         "pnpm",
         "ready",
         "reference",
@@ -59257,7 +59379,6 @@
         "max",
         "old",
         "optional",
-        "other",
         "out",
         "parseGitStatusV2",
         "porcelain",
@@ -59343,6 +59464,7 @@
         "hooks",
         "kiro",
         "limits",
+        "lists",
         "opencode",
         "program",
         "rules",
@@ -59399,6 +59521,7 @@
         "guideSources",
         "guides",
         "language",
+        "lists",
         "markdown",
         "old",
         "orders",
@@ -59615,6 +59738,7 @@
         "discovered",
         "facts",
         "guides",
+        "lists",
         "profile",
         "renderAgentsTemplate",
         "rules",
@@ -60055,7 +60179,6 @@
         "pid",
         "plain",
         "pnpm",
-        "posix",
         "program",
         "resolve",
         "resolveInvocation",
@@ -60068,6 +60191,7 @@
         "spawner",
         "starts",
         "stdout",
+        "tools",
         "unsafe",
         "untouched",
         "whole"
@@ -60375,6 +60499,7 @@
         "call",
         "isFile",
         "keys",
+        "lists",
         "note",
         "reads",
         "removes",
@@ -60505,6 +60630,7 @@
         "lookupHarnixLauncher",
         "pathKey",
         "runner",
+        "tools",
         "useTemporaryUserHomes",
         "version"
       ]
@@ -60805,6 +60931,7 @@
         "Check",
         "closestMatch",
         "glob",
+        "lists",
         "lock",
         "nearest",
         "none",
@@ -61007,6 +61134,7 @@
         "cannot",
         "contract",
         "handlers",
+        "lists",
         "owners",
         "rest",
         "section",
@@ -61203,6 +61331,7 @@
         "generic",
         "keys",
         "labels",
+        "lists",
         "lower",
         "outcomes",
         "pending",
@@ -61316,7 +61445,6 @@
         "managed",
         "moduleSpecifiers",
         "modules",
-        "other",
         "out",
         "oversized",
         "refresh",
@@ -61407,18 +61535,18 @@
         "split",
         "subagent",
         "tool",
+        "tools",
         "unparsedLines",
         "unverified",
         "url",
         "usage",
         "version",
-        "work",
-        "workdirs"
+        "work"
       ]
     },
     {
-      "byteLength": 3767,
-      "contentHash": "9c3bbefe4c899d53c2ec49bd5b008725b78a164762d105b10ca86967d0819e48",
+      "byteLength": 3867,
+      "contentHash": "dd9e8e9b9af9b4709b00d6582ad0dc75a958f972961d1fb3724733561493e419",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -61448,6 +61576,7 @@
         "../../../scripts/audit/catalog.mjs",
         "node:fs",
         "node:path",
+        "src/core/tools/registry.js",
         "src/core/workflow/actions.js",
         "vitest"
       ],
@@ -61459,6 +61588,7 @@
         "FEATURES",
         "LEVELS",
         "REMOVED_COMMANDS",
+        "TOOLS",
         "WORKFLOW_ACTIONS",
         "action",
         "actionFlagName",
@@ -61470,10 +61600,11 @@
         "expected",
         "feature",
         "levels",
+        "lists",
         "measurement",
-        "other",
         "ready",
         "reference",
+        "registry",
         "removed",
         "roadmap",
         "scripts",
@@ -61481,18 +61612,21 @@
         "skillsDirectory",
         "slice",
         "stale",
+        "tool",
+        "tools",
         "topic",
         "url"
       ]
     },
     {
-      "byteLength": 3801,
-      "contentHash": "04b492cdd62a6c949e1724437997f2d61b9e0b803541b296d5a8c9aa7c2dee27",
+      "byteLength": 5310,
+      "contentHash": "03c7cbd45a3f3f00c99ce5154d51e88550a731c581e8590ca258bbb99d8119c0",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Group",
         "Report",
+        "both",
         "correlate",
         "directories",
         "directory",
@@ -61520,8 +61654,10 @@
       "path": "test/workflow/audit/correlate.test.ts",
       "language": "typescript",
       "references": [
+        "Array",
         "agent",
         "agents",
+        "array",
         "audit",
         "chunk",
         "claude",
@@ -61531,8 +61667,11 @@
         "extra",
         "field",
         "groups",
+        "have",
+        "included",
         "jsonl",
         "keys",
+        "lists",
         "makeHome",
         "modules",
         "out",
@@ -61787,7 +61926,6 @@
         "modules",
         "native",
         "offset",
-        "other",
         "out",
         "prompt",
         "query",
@@ -61800,7 +61938,8 @@
         "shape",
         "splice",
         "steering",
-        "subagent"
+        "subagent",
+        "tools"
       ]
     },
     {
@@ -61860,7 +61999,6 @@
         "makeHome",
         "modules",
         "opencode",
-        "other",
         "out",
         "parentId",
         "plain",
@@ -61954,7 +62092,6 @@
         "markdown",
         "messages",
         "modules",
-        "other",
         "out",
         "rate",
         "reads",
@@ -61973,8 +62110,8 @@
       ]
     },
     {
-      "byteLength": 2005,
-      "contentHash": "5ef1ae29b6df9ebcd535eae8874c6c244107037bdd30c22a89ccc62a466527ac",
+      "byteLength": 2597,
+      "contentHash": "e12ce41e3e48d07e03bcbfd5c0da3dd0d15386f4a67a7c79aecc68ce93bf01b2",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -61983,7 +62120,9 @@
         "URL",
         "all",
         "cases",
+        "counts",
         "interval",
+        "name",
         "none",
         "rates"
       ],
@@ -62002,9 +62141,13 @@
         "inside",
         "labels",
         "none",
+        "numerator",
+        "per",
         "ratesOf",
+        "replanSaves",
         "reported",
         "scripts",
+        "session",
         "url",
         "wilsonInterval"
       ]
@@ -62058,6 +62201,7 @@
         "jsonl",
         "keep",
         "lint",
+        "lists",
         "login",
         "makeHome",
         "modules",
@@ -62264,7 +62408,6 @@
         "measureSession",
         "modules",
         "open",
-        "other",
         "out",
         "range",
         "rate",
@@ -62283,6 +62426,81 @@
         "url",
         "whole",
         "work"
+      ]
+    },
+    {
+      "byteLength": 4784,
+      "contentHash": "48fb1db032f585d6267fd99cf893de3cc7845cf4eace3bde6e6e0713183c84ad",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "Report",
+        "Use",
+        "directories",
+        "directory",
+        "empty",
+        "group",
+        "harnixRepo",
+        "home",
+        "lines",
+        "repo",
+        "run",
+        "text",
+        "use",
+        "value"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "src/core/tools/registry.js",
+        "test/support/audit-fixtures.js",
+        "test/support/audit-modules.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/audit/use-block.test.ts",
+      "language": "typescript",
+      "references": [
+        "TOOLS",
+        "agent",
+        "agents",
+        "audit",
+        "block",
+        "brief",
+        "browser",
+        "catalog",
+        "chunk",
+        "claude",
+        "claudeResult",
+        "claudeTool",
+        "counted",
+        "doctor",
+        "finish",
+        "format",
+        "inside",
+        "jsonl",
+        "keys",
+        "lists",
+        "makeHome",
+        "markdown",
+        "modules",
+        "notes",
+        "out",
+        "preflight",
+        "redact",
+        "registry",
+        "relevant",
+        "session",
+        "set",
+        "splice",
+        "title",
+        "tool",
+        "tools",
+        "unused",
+        "version",
+        "whole"
       ]
     },
     {
@@ -62387,7 +62605,6 @@
         "finishWorkflow",
         "finishing",
         "focused",
-        "format",
         "formatGolden",
         "generated",
         "initializeProject",
@@ -62396,6 +62613,7 @@
         "inspectWorkflow",
         "listProjectTasks",
         "listPublicEpics",
+        "lists",
         "lite",
         "log",
         "met",
@@ -62444,7 +62662,6 @@
         "completed",
         "evidenceIds",
         "met",
-        "other",
         "override",
         "validateTask"
       ]
@@ -62527,7 +62744,6 @@
         "find",
         "implementingTaskV3",
         "needs",
-        "other",
         "passed",
         "pnpm",
         "refused",
@@ -62644,6 +62860,7 @@
         "inside",
         "inspect",
         "lint",
+        "lists",
         "met",
         "mitigation",
         "nested",
@@ -62662,7 +62879,6 @@
         "refs",
         "relevant",
         "repoMap",
-        "risks",
         "set",
         "sheet",
         "stdout",
@@ -62935,7 +63151,6 @@
         "bounded",
         "capture",
         "changelog",
-        "clock",
         "compare",
         "contract",
         "definition",
@@ -62949,6 +63164,7 @@
         "host",
         "instead",
         "layout",
+        "lists",
         "locateEpicFile",
         "location",
         "pnpm",
@@ -63102,7 +63318,6 @@
         "managed",
         "manifestFile",
         "memberMatchers",
-        "other",
         "plans",
         "reconciled",
         "reconciliation",
@@ -63186,7 +63401,6 @@
         "met",
         "near",
         "note",
-        "other",
         "planning",
         "pointer",
         "prd",
@@ -63304,7 +63518,6 @@
         "implementingTaskV3",
         "initializeUtcProject",
         "met",
-        "other",
         "passed",
         "pending",
         "persisted",
@@ -63564,7 +63777,6 @@
         "inside",
         "keep",
         "managed",
-        "other",
         "per",
         "plain",
         "preserved",
@@ -63705,6 +63917,7 @@
         "keep",
         "language",
         "layout",
+        "lists",
         "rows",
         "rules",
         "section",
@@ -63817,7 +64030,7 @@
         "extra",
         "initTaskWorkflow",
         "initializeUtcProject",
-        "other",
+        "lists",
         "parseCheckSpec",
         "pnpm",
         "problem",
@@ -64083,7 +64296,6 @@
         "invocationNum",
         "kiro",
         "omitted",
-        "other",
         "out",
         "pointer",
         "prefixes",
@@ -64093,6 +64305,7 @@
         "session",
         "setActiveTask",
         "sha256",
+        "title",
         "unavailable",
         "unchanged",
         "unsafe",
@@ -64446,6 +64659,7 @@
         "listProjectTasks",
         "listPublicEpics",
         "listTaskIds",
+        "lists",
         "loadTask",
         "loads",
         "location",
@@ -64658,6 +64872,7 @@
         "language",
         "learningTokens",
         "listingUsage",
+        "lists",
         "loadTokenBudgets",
         "measure",
         "measureGuides",
@@ -64675,7 +64890,6 @@
         "plus",
         "preflight",
         "reads",
-        "ready",
         "reference",
         "review",
         "runs",
@@ -65289,7 +65503,6 @@
         "none",
         "notes",
         "notice",
-        "other",
         "phrase",
         "pointer",
         "reads",
@@ -66395,6 +66608,7 @@
         "finishing",
         "legal",
         "legalCheckpoints",
+        "lists",
         "planning",
         "plus",
         "ready",
@@ -66757,6 +66971,7 @@
         "cannot",
         "exercise",
         "gate",
+        "lists",
         "repositoryRoot",
         "resolve",
         "runs",
@@ -66811,6 +67026,7 @@
         "splice",
         "stdout",
         "tool",
+        "tools",
         "url"
       ]
     },
@@ -66970,6 +67186,7 @@
         "tables",
         "time",
         "tool",
+        "tools",
         "tree",
         "unavailable",
         "url",

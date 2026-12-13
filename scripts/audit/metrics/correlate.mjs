@@ -16,6 +16,30 @@ export function newCorrelation() {
   );
 }
 
+const MIN_GROUP_SESSIONS = 5;
+const sameGroup = (left, right) => Object.keys(left).every((key) => left[key] === right[key]);
+
+/**
+ * Adds a `warnings` array to every reference. It is a closed list of labels, never text of a session: a group with fewer
+ * than 5 sessions is too small to read, and a loaded group that equals the loaded group of another reference (same five
+ * counters, so very likely the same sessions) does not say which of the two references matters. The split is a
+ * correlation: the sessions that load a reference are often the longer, harder ones.
+ */
+export function withWarnings(correlation) {
+  const names = Object.keys(correlation);
+  for (const name of names) {
+    const { loaded, notLoaded } = correlation[name];
+    const warnings = [];
+    if (loaded.sessions < MIN_GROUP_SESSIONS) warnings.push("loaded-group-under-5-sessions");
+    if (notLoaded.sessions < MIN_GROUP_SESSIONS) warnings.push("not-loaded-group-under-5-sessions");
+    for (const other of names)
+      if (other !== name && loaded.sessions > 0 && sameGroup(loaded, correlation[other].loaded))
+        warnings.push(`loaded-identical-to:${other}`);
+    correlation[name].warnings = warnings;
+  }
+  return correlation;
+}
+
 const count = (value) => (typeof value === "number" && Number.isFinite(value) ? value : 0);
 
 /** Adds the counters of one Harnix session (`measureSession`) to `correlation`. */
