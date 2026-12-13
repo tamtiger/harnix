@@ -113,11 +113,15 @@ export function loadSession(profileDir, nowSec = Date.now() / 1000) {
   }
 }
 
-/** Playwright is the user's own dependency: it is looked up from the working directory, never installed here. */
-export async function loadChromium(cwd = process.cwd()) {
-  let resolved;
+/**
+ * Playwright is the user's own dependency, never installed here. `harnix tool` looked it up (working directory, then
+ * PLAYWRIGHT_MODULE_PATH, NODE_PATH and the npm global folder) and passes the entry in HARNIX_TOOL_DEP_PLAYWRIGHT;
+ * without that variable the working directory is searched as before.
+ */
+export async function loadChromium(cwd = process.cwd(), env = process.env) {
+  let resolved = env.HARNIX_TOOL_DEP_PLAYWRIGHT;
   try {
-    resolved = createRequire(path.join(cwd, "noop.js")).resolve("playwright");
+    resolved ||= createRequire(path.join(cwd, "noop.js")).resolve("playwright");
   } catch {
     throw new Error("Playwright is not installed in this project. Install it yourself: npm install --save-dev playwright");
   }

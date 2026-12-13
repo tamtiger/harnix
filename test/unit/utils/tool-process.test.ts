@@ -14,6 +14,15 @@ describe("runToolProcess", () => {
     expect(result.durationMs).toBeGreaterThanOrEqual(0);
   });
 
+  it("merges an optional env over the current environment, and leaves it alone without one", async () => {
+    const probe =
+      "console.log(process.env.HARNIX_TEST_ENV ?? 'unset', process.env.PATH === undefined ? 'nopath' : 'path')";
+    const withEnv = await runToolProcess(node, ["-e", probe], { cwd: process.cwd(), env: { HARNIX_TEST_ENV: "set" } });
+    const without = await runToolProcess(node, ["-e", probe], { cwd: process.cwd() });
+    expect(withEnv.output.trim()).toBe("set path");
+    expect(without.output.trim()).toBe("unset path");
+  });
+
   it("never passes arguments through a shell", async () => {
     const result = await runToolProcess(node, ["-e", "console.log(process.argv[1])", "$(echo injected);x"], {
       cwd: process.cwd(),

@@ -13,6 +13,10 @@ export interface FlagOwner {
 /** What a misplaced flag is told: `workflow --a, --b or --c`, from the actions that own it. */
 export const ownerHint = (owner: FlagOwner): string => owner.hint ?? `workflow ${listFlags(owner.actions)}`;
 
+/** The Gợi ý line of a misplaced flag: the actions that own it, generated from the same list `isSet` is checked against. */
+export const ownerSuggestion = (owner: FlagOwner): string =>
+  `${owner.name} chỉ dùng với workflow ${listFlags(owner.actions)}.`;
+
 export const listed = (value: readonly string[] | undefined): boolean => (value?.length ?? 0) > 0;
 
 const baselineOwner = (name: string, pick: (flags: WorkflowFlags) => string | undefined): FlagOwner => ({

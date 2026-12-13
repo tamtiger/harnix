@@ -108,6 +108,19 @@ describe("workflow evidence from flags", () => {
     ).rejects.toThrow(/digest does not match/u);
   });
 
+  it("tells what to run when the save guard rejects a digest", async () => {
+    const root = await temporaryRepository();
+    await implementingTaskV3(root);
+
+    await expect(
+      appendEvidenceFlagsWorkflow(
+        root,
+        { check: "check", result: "pass", exitCode: "0", summary: "x", digest: "0".repeat(64) },
+        NOW,
+      ),
+    ).rejects.toThrow(/Gợi ý:[^]*--run-check check[^]*--snapshot --check check/u);
+  });
+
   it("requires an active task", async () => {
     const root = await temporaryRepository();
     const { initializeUtcProject } = await import("test/support/workflow-fixtures.js");

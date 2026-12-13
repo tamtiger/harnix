@@ -84,6 +84,19 @@ describe("architecture", () => {
     expect(offenders.map((edge) => `${edge.from} -> ${edge.specifier}`)).toEqual([]);
   });
 
+  it("keeps the PreToolUse hook free of process, socket and network imports", () => {
+    const hookFiles = new Set(["commands/pretool-hint.ts", "commands/pretool-guard.ts"]);
+    const forbidden = /^(?:node:)?(?:child_process|net|http|https|dgram|tls)$/u;
+    const offenders = edges
+      .filter((edge) => hookFiles.has(edge.from) && forbidden.test(edge.specifier))
+      .map((edge) => `${edge.from} -> ${edge.specifier}`);
+    const calls = [...hookFiles].filter((file) => /\bfetch\s*\(/u.test(readFileSync(join(srcRoot, file), "utf8")));
+
+    expect(offenders).toEqual([]);
+    expect(calls).toEqual([]);
+    expect(sourceFiles.map(rel)).toEqual(expect.arrayContaining([...hookFiles]));
+  });
+
   it("keeps direct filesystem access out of commands", () => {
     const offenders = edges
       .filter((edge) => layer(edge.from) === "commands" && isFilesystemSpecifier(edge.specifier))

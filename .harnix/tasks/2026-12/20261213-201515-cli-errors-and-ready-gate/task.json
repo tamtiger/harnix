@@ -1,0 +1,315 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261213-201515-cli-errors-and-ready-gate",
+  "title": "Thông điệp lỗi CLI tự chỉ cách sửa và cổng await rõ ràng",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Lỗi của harnix workflow mà agent hay gặp (--task, digest, cờ thiếu, scaffold-docs) tự nêu lệnh đúng để sửa trong một lần; đầu ra await nói rõ phải dừng chờ duyệt.",
+  "nonGoals": [],
+  "epicId": "20261213-201514-agent-experience-audit-fixes",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Chạy một action không nhận --task (ví dụ 'harnix workflow --task <id> --run-check <check>') trả lỗi exit khác 0 có dòng Gợi ý nêu danh sách action nhận --task, sinh từ cùng bảng EDIT_ACTIONS mà FLAG_OWNERS dùng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-2",
+        "ev-check-suite-2",
+        "ev-chk-errors-3",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Khi '--evidence' hoặc '--run-checks' bị từ chối với 'Verification input digest does not match', lỗi có dòng Gợi ý nêu 'harnix workflow --run-check <check-id>' (tự chụp digest và ghi evidence) và 'harnix workflow --snapshot --check <check-id>'; không còn thông điệp digest nào thiếu dòng Gợi ý.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-2",
+        "ev-check-suite-2",
+        "ev-chk-errors-3",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Chạy '--add-decision <id>' thiếu cả --text và --rationale, hoặc '--add-criterion <id>' thiếu cả --text và --check, trả đúng một lỗi liệt kê mọi cờ còn thiếu kèm một ví dụ lệnh đầy đủ; không báo từng cờ một qua nhiều lần chạy.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-2",
+        "ev-check-suite-2",
+        "ev-chk-errors-3",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Chạy '--remove-check <id>' khi plan.md (hoặc prd.md) của task Full còn nhắc [<id>] in một dòng 'notice:' trên stderr nêu file và số dòng còn nhắc id đó cùng việc cần làm (xóa hoặc sửa dòng checklist, hoặc chạy '--scaffold-docs --force'); exit code 0 và không ghi vào plan.md; khi không còn dòng nào nhắc id thì không in notice.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-2",
+        "ev-check-suite-2",
+        "ev-chk-errors-3",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "'harnix workflow --preflight' ở status ready/ready (nextStage await) trả thêm trường awaitHint: một câu tiếng Việt nêu phải dừng chờ người dùng duyệt kế hoạch và lệnh được phép tiếp theo ('harnix workflow --transition in_progress/implementing' chỉ sau khi yêu cầu mới nhất cho phép triển khai); các nextStage khác không có trường này.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-2",
+        "ev-check-suite-2",
+        "ev-chk-errors-3",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Chạy '--transition <status>/<checkpoint> --task <id>' không kèm --dry-run trả lỗi exit khác 0 giữ nguyên câu cũ và thêm dòng Gợi ý nêu hai lệnh đúng: thêm --dry-run, hoặc bỏ --task và dùng 'harnix resume <id> --force' để chuyển task.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-2",
+        "ev-check-suite-2",
+        "ev-chk-errors-3",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-errors",
+      "description": "Test tập trung thông điệp lỗi CLI, scaffold-docs và preflight",
+      "command": "pnpm vitest run test/integration/commands/workflow-flags.test.ts test/integration/commands/workflow-handlers.test.ts test/unit/core/workflow/scaffold-docs.test.ts test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/evidence-flags.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/verification/**",
+        "src/core/workflow/**",
+        "test/integration/commands/**",
+        "test/unit/core/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh (CLI, tài liệu, golden, ngân sách token)",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "Lint (prettier và eslint) trên mã và test",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-errors-1",
+      "checkId": "chk-errors",
+      "recordedAt": "2026-12-13T22:10:16.575+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm vitest run test/integration/commands/workflow-flags.test.ts test/integration/commands/workflow-handlers.test.ts test/unit/core/workflow/scaffold-docs.test.ts test/unit/core/workflow/preflight.... — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "b60c32a5ad17eb0f0fb1a7a9b8dc521ce0a578400440efa013c65fefed578a2f",
+      "durationMs": 24931
+    },
+    {
+      "id": "ev-chk-errors-2",
+      "checkId": "chk-errors",
+      "recordedAt": "2026-12-13T22:12:37.358+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/integration/commands/workflow-flags.test.ts test/integration/commands/workflow-handlers.test.ts test/unit/core/workflow/scaffold-docs.test.ts test/unit/core/workflow/preflight.... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2ddf55c719c6eea6d1d245ba41cfdbe607a3842c555bea0e2f27cd7f22c5a4df",
+      "durationMs": 16189
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-13T22:12:57.291+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "38fb0a9ba3c86c2fe42d9910e03b1c37a08e8990e6e6d1d0865481a9ab785dfa",
+      "durationMs": 18669
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-13T22:16:40.095+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "248196239bf563b417ff5a689635147f2f8aee34027f1a27cbb307b4a0d8829c",
+      "durationMs": 220620
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-13T22:17:53.585+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "e03447017d01441c6a5c2eeaa3eb286cff5f2d9eb5b2714ae062457f8f2252ea",
+      "durationMs": 71660
+    },
+    {
+      "id": "ev-chk-errors-3",
+      "checkId": "chk-errors",
+      "recordedAt": "2026-12-13T22:20:45.788+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/integration/commands/workflow-flags.test.ts test/integration/commands/workflow-handlers.test.ts test/unit/core/workflow/scaffold-docs.test.ts test/unit/core/workflow/preflight.... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4ef6562357de6f7c6be43220f62a4371cb835d82415a15c319f4fe24f28effe4",
+      "durationMs": 16724
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-13T22:21:01.056+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3cf7feef58b654b61823658d166327ea2d6557f83429d8a2549a36280cfbf3ab",
+      "durationMs": 14041
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-13T22:24:10.316+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d2b6236675f8103621c1ca0e8b63a7871db66ef97cd8572b9daaa9cda10b83da",
+      "durationMs": 187519
+    },
+    {
+      "id": "ev-check-static-2",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-13T22:25:00.416+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5a8bee660be0d73a15c5e5dada8e4d5cb346d51ea7dbd2ba36447342661f4f38",
+      "durationMs": 48469
+    }
+  ],
+  "relevantPaths": [
+    "docs/HARNIX_WORKFLOW.md",
+    "src/commands/workflow-error-hints.ts",
+    "src/commands/workflow-flag-owners.ts",
+    "src/commands/workflow-flags.ts",
+    "src/core/verification/input-digest.ts",
+    "src/core/workflow/plan-edit.ts",
+    "src/core/workflow/preflight.ts",
+    "src/core/workflow/scaffold-docs.ts",
+    "test/integration/commands/workflow-flags.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-13T20:15:15.720+07:00",
+  "updatedAt": "2026-12-13T22:25:22.568+07:00",
+  "decisions": [
+    {
+      "id": "d-reviewed",
+      "text": "Không thêm dấu xác nhận ready-review do CLI giữ (stamp trong .harnix/tmp) ở member này.",
+      "rationale": "--reviewed là cờ tự khai, nhưng chặn bằng stamp phải đổi hàng chục test và golden gọi trực tiếp --reviewed và không chứng minh được agent đã đọc checklist; để lại làm quyết định riêng nếu số liệu audit sau member này vẫn cho thấy --reviewed bị truyền ngay trong lượt dry-run."
+    },
+    {
+      "id": "d-set-paths",
+      "text": "Giữ nguyên thông điệp --set-paths.",
+      "rationale": "Mã đã có SET_PATHS_HINT nêu đúng dạng '--set-paths --relevant-path <path> ...'; transcript cho thấy một session sửa ngay nhờ hint này, nên chỉ theo dõi bằng audit, không đổi."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: một git revert khôi phục toàn bộ; vẫn là Full vì chạm bề mặt CLI và đầu ra preflight.",
+      "rationale": "Thêm dòng hint và một trường preflight, không đổi schema, mã thoát hay dữ liệu đã lưu."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-golden",
+      "text": "Tripwire: test:gates hoặc behavior-snapshot.golden.json đổi ngoài các chuỗi mới. Mitigation: chỉ chạy HARNIX_UPDATE_GOLDEN=1 cho đúng chuỗi mới (preflight awaitHint, Gợi ý digest/--task). Stop condition: golden đổi ở trường không liên quan thì dừng và replan.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-hint-order",
+      "text": "Tripwire: một test cũ khẳng định thông điệp lỗi nguyên văn không có dòng Gợi ý. Mitigation: thêm Gợi ý ở cuối thông điệp, không đổi phần đầu để các test và audit errorKinds (regex trong scripts/audit/metrics/cli.mjs) vẫn khớp. Stop condition: audit phân loại lại một lỗi sang cli-other thì sửa regex ERROR_KINDS cùng task.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-13T22:25:22.568+07:00"
+}

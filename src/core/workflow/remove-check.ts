@@ -1,5 +1,6 @@
 import type { TaskRecordV3 } from "src/core/tasks/task.js";
 import { unknownIdError } from "src/utils/suggest.js";
+import { noteDocumentsNamingRemovedCheck } from "./plan-check-notice.js";
 import { activeV3, saveObligationEdit, type PlanEditOptions } from "./plan-edit.js";
 import { currentInstant } from "./support.js";
 
@@ -39,5 +40,7 @@ export async function removeCheckWorkflow(
     throw new Error(
       `Check ${id} cannot be removed: criterion ${uncovered.join(", ")} would have no required check; add or edit another check first.`,
     );
-  return saveObligationEdit(root, task, { ...task, validationPlan: rest }, options, now);
+  const saved = await saveObligationEdit(root, task, { ...task, validationPlan: rest }, options, now);
+  await noteDocumentsNamingRemovedCheck(root, task.id, id);
+  return saved;
 }

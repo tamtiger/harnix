@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.46.0] - 2026-12-13
+
+### Changed
+
+- Lỗi CLI tự chỉ cách sửa: Gợi ý cho --task, digest, --add-criterion; notice khi --remove-check để lại tham chiếu; preflight có awaitHint.
+- Audit đếm truncatedLoads theo kết quả (thiếu dòng end of skill) và cutPipeLoads; hook nhắc repo-map cho git grep; danh sách lệnh cắt dùng chung hook và audit.
+
+### Added
+
+- Hook PreToolUse nhắc harnix tool guard khi lệnh Bash hoặc PowerShell khớp rule phá hủy của guard (một nguồn GUARD_RULES, một dòng tĩnh, không chặn).
+- harnix tool browser và e2e-all tìm Playwright ở thư mục làm việc, PLAYWRIGHT_MODULE_PATH, NODE_PATH rồi thư mục npm global (src/core/tools/dependency-lookup.ts); entry đi vào tiến trình con qua HARNIX_TOOL_DEP_PLAYWRIGHT và ToolProcessOptions.env; lỗi thiếu gợi ý cả npm install --save-dev lẫn npm install -g.
+
 ## [2.45.1] - 2026-12-13
 
 ### Changed

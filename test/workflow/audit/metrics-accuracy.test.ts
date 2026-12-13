@@ -134,8 +134,10 @@ describe("review findings of 2.41.8", () => {
     expect(metrics.isHarnixRepo([], withoutPath)).toBe(false);
   });
   it("counts a skill load cut by sed like one cut by head or tail", () => {
+    const cutResult: Event = { kind: "result", callId: "c", length: 4, text: "cut!", failed: false };
     for (const cut of ["head -c 900", "tail -n 20", "sed -n '1,80p'", "Select-Object -First 40"]) {
-      expect(count([cmd(`harnix skill harnix-plan --raw | ${cut}`)], "truncatedLoads"), cut).toBe(1);
+      const load: Event = { kind: "command", command: `harnix skill harnix-plan --raw | ${cut}`, callId: "c" };
+      expect(count([load, cutResult], "truncatedLoads"), cut).toBe(1);
     }
     expect(count([cmd("harnix skill harnix-plan --raw | wc -c")], "truncatedLoads")).toBe(0);
   });

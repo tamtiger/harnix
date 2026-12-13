@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261213-201514-agent-experience-audit-fixes",
+  "title": "Cải tiến trải nghiệm agent khi chạy Harnix theo audit 3 ngày",
+  "goal": "Giảm lỗi lặp lại của agent khi dùng harnix: thông điệp lỗi tự chỉ cách sửa, cổng ready chặt hơn, skill không bị cắt đuôi, agent biết dùng harnix tool, và tool browser tìm được Playwright global.",
+  "createdAt": "2026-12-13T20:15:14.720+07:00",
+  "updatedAt": "2026-12-13T20:15:14.720+07:00"
+}

@@ -141,7 +141,8 @@ describe("navigation, skills, tokens and advisory counters", () => {
   it("counts a session that edited before loading any skill and a skill load cut by a pipe", () => {
     const counters = metrics.measureSession([
       edit("/r/src/a.ts"),
-      cmd("harnix skill harnix-plan --raw | head -c 3000"),
+      cmd("harnix skill harnix-plan --raw | head -c 3000", "cut"),
+      result("cut", "# Skill\ncut in the middle"),
       cmd("harnix skill harnix-implement --reference brownfield"),
     ]);
 

@@ -18,6 +18,8 @@ export interface ToolProcessOptions {
   timeoutMs?: number;
   /** Characters of output kept (the tail); clamped to {@link MAX_TOOL_OUTPUT}. */
   outputLimit?: number;
+  /** Variables merged over the current environment for the child; absent means the child inherits it unchanged. */
+  env?: Record<string, string>;
 }
 
 export interface ToolProcessResult {
@@ -57,7 +59,11 @@ export async function runToolProcess(
   const timeoutMs = clamp(options.timeoutMs, DEFAULT_TOOL_TIMEOUT_MS, MAX_TOOL_TIMEOUT_MS);
   const limit = clamp(options.outputLimit, DEFAULT_TOOL_OUTPUT, MAX_TOOL_OUTPUT);
   const started = now();
-  const result = await runCheckProcess(executable, args, options.cwd, { ...dependencies, timeoutMs });
+  const result = await runCheckProcess(executable, args, options.cwd, {
+    ...dependencies,
+    timeoutMs,
+    ...(options.env === undefined ? {} : { env: options.env }),
+  });
   return {
     exitCode: result.exitCode,
     output: result.output.slice(-limit),
@@ -79,7 +85,7 @@ export interface RunningToolProcess {
 export type ToolProcessStarter = (
   executable: string,
   args: readonly string[],
-  options: Pick<ToolProcessOptions, "cwd" | "outputLimit">,
+  options: Pick<ToolProcessOptions, "cwd" | "outputLimit" | "env">,
 ) => RunningToolProcess;
 
 const START_GRACE_MS = 3000;
@@ -88,7 +94,7 @@ const START_GRACE_MS = 3000;
 export function startToolProcess(
   executable: string,
   args: readonly string[],
-  options: Pick<ToolProcessOptions, "cwd" | "outputLimit">,
+  options: Pick<ToolProcessOptions, "cwd" | "outputLimit" | "env">,
   platform: NodeJS.Platform = process.platform,
 ): RunningToolProcess {
   if (executable.trim() === "" || /[\r\n\0]/u.test(executable))
@@ -110,6 +116,7 @@ export function startToolProcess(
     cwd: options.cwd,
     shell: false,
     windowsHide: true,
+    ...(options.env === undefined ? {} : { env: { ...process.env, ...options.env } }),
     ...(platform === "win32" ? {} : { detached: true }),
     ...(invocation.verbatim ? { windowsVerbatimArguments: true } : {}),
   });

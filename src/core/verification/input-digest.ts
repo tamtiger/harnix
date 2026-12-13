@@ -133,7 +133,10 @@ export async function assertNewEvidenceDigests(
     if (evidence.result !== "pass" && !(evidence.result === "fail" && evidence.inputDigest !== undefined)) continue;
     const snapshot = await computeInputDigest(projectRoot, candidate, evidence.checkId);
     if (!digestMatches(snapshot, evidence.inputDigest))
-      throw new Error(`Verification input digest does not match the current snapshot for check ${evidence.checkId}.`);
+      throw new Error(
+        `Verification input digest does not match the current snapshot for check ${evidence.checkId}.\n` +
+          `Gợi ý: chạy harnix workflow --run-check ${evidence.checkId} (tự chụp digest rồi ghi evidence), hoặc lấy digest hiện tại bằng harnix workflow --snapshot --check ${evidence.checkId} rồi truyền qua --digest.`,
+      );
   }
 }
 

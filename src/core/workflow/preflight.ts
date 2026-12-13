@@ -37,6 +37,8 @@ export interface WorkflowPreflightResultV1 {
   projectFactsStale?: boolean;
   /** Guidance command when projectFactsStale is true. */
   factsHint?: string;
+  /** Present only when `nextStage` is `await`: one line saying to stop and wait for the user's approval. */
+  awaitHint?: string;
   /** Present when --expected-task was passed; true if active task changed or is missing. */
   taskSwitched?: boolean;
   /** Authoritative time source for agents: current instant and ID prefix in the configured zone. */
@@ -105,8 +107,13 @@ export async function preflightWorkflow(
     ...(git === undefined ? {} : { git }),
     ...(factsStale === undefined ? {} : { projectFactsStale: factsStale }),
     ...(factsStale === true ? { factsHint: FACTS_HINT } : {}),
+    ...(nextStage === "await" ? { awaitHint: AWAIT_HINT } : {}),
   };
 }
+
+/** Said exactly when `nextStage` is `await`: the task is ready and waits for the user, not for the agent. */
+const AWAIT_HINT =
+  "Dừng: task đã ready, chờ người dùng duyệt kế hoạch. Chỉ chạy harnix workflow --transition in_progress/implementing sau khi yêu cầu mới nhất của người dùng cho phép triển khai.";
 
 /** Read-only and best effort: any problem just means no hint. */
 async function recordedBaselineHint(root: string): Promise<string | undefined> {

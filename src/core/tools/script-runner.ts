@@ -1,22 +1,37 @@
 import { existsSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join } from "node:path";
 
 import { redactText } from "src/core/tools/redact.js";
 import { MAX_TOOL_OUTPUT } from "src/utils/tool-process.js";
+import {
+  dependencyEnvName,
+  findDependency,
+  searchedPlaces,
+  type LookupDependencies,
+} from "src/core/tools/dependency-lookup.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 
-/** Names in `requires` that the working directory cannot resolve; Harnix never installs them. */
-export function missingRequirements(requires: readonly string[], cwd: string): string[] {
-  const resolver = createRequire(join(cwd, "noop.js"));
-  return requires.filter((name) => {
-    try {
-      resolver.resolve(name);
-      return false;
-    } catch {
-      return true;
-    }
-  });
+const ambient = (): LookupDependencies => ({
+  platform: process.platform,
+  env: process.env,
+  execPath: process.execPath,
+});
+
+/** Names in `requires` that no searched place can resolve; Harnix never installs them. */
+export function missingRequirements(
+  requires: readonly string[],
+  cwd: string,
+  dependencies: LookupDependencies = ambient(),
+): string[] {
+  return requires.filter((name) => findDependency(name, cwd, dependencies) === undefined);
+}
+
+function notFound(tool: ToolDefinition, missing: readonly string[]): ToolUsageError {
+  const places = (missing.length === 1 ? searchedPlaces(missing[0] ?? "") : searchedPlaces("<NAME>")).join(", ");
+  return new ToolUsageError(
+    `Tool ${tool.name} needs ${missing.join(", ")}, which was not found in: ${places}.`,
+    `Install it yourself: npm install --save-dev ${missing.join(" ")} (this project) or npm install -g ${missing.join(" ")} (all projects)`,
+  );
 }
 
 function lastJsonLine(output: string): ToolOutput | undefined {
@@ -39,13 +54,15 @@ export async function runScriptTool(
   argv: readonly string[],
   context: ToolContext,
 ): Promise<ToolOutput> {
-  const missing = missingRequirements(tool.requires, context.cwd);
-  if (missing.length > 0) {
-    throw new ToolUsageError(
-      `Tool ${tool.name} needs ${missing.join(", ")}, which is not installed here.`,
-      `Install it yourself in this project, for example: npm install --save-dev ${missing.join(" ")}`,
-    );
+  const lookup: LookupDependencies = { platform: context.platform, env: context.env, execPath: process.execPath };
+  const env: Record<string, string> = {};
+  const missing: string[] = [];
+  for (const name of tool.requires) {
+    const hit = findDependency(name, context.cwd, lookup);
+    if (hit === undefined) missing.push(name);
+    else env[dependencyEnvName(name)] = hit.entry;
   }
+  if (missing.length > 0) throw notFound(tool, missing);
   const script = join(context.toolsDir, `${tool.name}.mjs`);
   if (!existsSync(script))
     throw new ToolUsageError(
@@ -55,6 +72,7 @@ export async function runScriptTool(
   const result = await context.runProcess(process.execPath, [script, ...argv], {
     cwd: context.cwd,
     outputLimit: MAX_TOOL_OUTPUT,
+    ...(Object.keys(env).length === 0 ? {} : { env }),
     ...(tool.timeoutMs === undefined ? {} : { timeoutMs: tool.timeoutMs }),
   });
   const parsed = lastJsonLine(result.output);

@@ -52,7 +52,11 @@ describe.sequential("workflow --run-checks", () => {
       ],
       remaining: [],
     });
-    expect(JSON.parse(brief.out)).toEqual(JSON.parse(full.out));
+    const withoutDuration = (text: string): unknown => {
+      const parsed = JSON.parse(text) as { ran: Record<string, unknown>[] };
+      return { ...parsed, ran: parsed.ran.map((item) => ({ ...item, durationMs: 0 })) };
+    };
+    expect(withoutDuration(brief.out)).toEqual(withoutDuration(full.out));
   });
 
   it("accepts no operands and no --cwd", async () => {

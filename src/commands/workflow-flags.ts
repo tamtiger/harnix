@@ -1,4 +1,4 @@
-import { FLAG_OWNERS, listed, ownerHint } from "src/commands/workflow-flag-owners.js";
+import { FLAG_OWNERS, listed, ownerHint, ownerSuggestion } from "src/commands/workflow-flag-owners.js";
 import { EXACTLY_ONE_ACTION_MESSAGE, WORKFLOW_ACTIONS } from "src/core/workflow/actions.js";
 import { BRIEF_ACTIONS, actionFlagName, briefFlagNames } from "src/core/workflow/brief.js";
 
@@ -223,7 +223,9 @@ export function assertCommandShape(action: string, flags: WorkflowFlags, operand
 function assertActionRequirements(action: string, flags: WorkflowFlags): void {
   if (action === "criterion" && flags.met !== true) throw new Error("workflow --criterion requires --met.");
   if (action === "addCriterion" && flags.text === undefined)
-    throw new Error("workflow --add-criterion requires --text.");
+    throw new Error(
+      `workflow --add-criterion requires --text${flags.check === undefined ? " and --check <check-id>" : ""}.\nGợi ý: harnix workflow --add-criterion <id> --text "<tiêu chí>" --check <check-id>; xem các check có sẵn bằng harnix status --checks.`,
+    );
   if (action === "replaceCheck" && flags.reason === undefined)
     throw new Error("workflow --replace-check requires --reason.");
   if (action === "setPaths" && flags.file === undefined && !listed(flags.relevantPath) && !listed(flags.relevantSpec))
@@ -260,10 +262,11 @@ export function assertFlagGroups(
     );
   for (const owner of FLAG_OWNERS)
     if (owner.isSet(flags) && !owner.actions.some((a) => activeActions.includes(a)))
-      throw new Error(`${owner.name} requires ${ownerHint(owner)}.`);
+      throw new Error(`${owner.name} requires ${ownerHint(owner)}.\nGợi ý: ${ownerSuggestion(owner)}`);
   if (action === "transition" && flags.task !== undefined && flags.dryRun !== true)
     throw new Error(
-      "--task works with workflow --transition only together with --dry-run (a state change acts on the active task).",
+      "--task works with workflow --transition only together with --dry-run (a state change acts on the active task).\n" +
+        'Gợi ý: thêm --dry-run để kiểm tra task khác, hoặc bỏ --task: để đổi trạng thái một task khác, chạy "harnix resume <id> --force" rồi --transition trên task đang active.',
     );
   assertTextFlags(action, flags);
   assertActionRequirements(action, flags);

@@ -1,0 +1,222 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261213-201517-tool-adoption-hints",
+  "title": "Hook nhắc harnix tool guard đúng lúc lệnh phá hủy",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Trong 3 session audit chưa có lần agent nào tự gọi harnix tool để làm việc thật vì không nơi nào nhắc tới (chỉ một dòng trong workflow.md đã sát trần token); hook PreToolUse nhắc harnix tool guard khi lệnh Bash hoặc PowerShell khớp một rule guard, không chạy gì và không chặn.",
+  "nonGoals": [],
+  "epicId": "20261213-201514-agent-experience-audit-fixes",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Hook PreToolUse (nền tảng claude, công cụ Bash hoặc PowerShell) in đúng một dòng nhắc tĩnh bắt đầu bằng 'Harnix:' nêu 'harnix tool guard --command <lệnh>' khi lệnh khớp một rule của guard (xóa đệ quy gốc hoặc home, git push --force, git reset --hard, git clean -f, ghi đè đĩa, tải về rồi chạy, DROP, TRUNCATE, DELETE hoặc UPDATE không WHERE); dòng nhắc không chứa chữ nào của lệnh, exit code 0 và lệnh vẫn được phép chạy.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1",
+        "ev-chk-tool-hint-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Hook im lặng (không in gì, exit code 0) với lệnh không khớp rule guard ('rm -rf ./dist', 'git status', 'git push origin main'), với lệnh đã là 'harnix tool guard ...', khi công cụ không phải Bash hoặc PowerShell, và ngoài dự án Harnix đã khởi tạo.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1",
+        "ev-chk-tool-hint-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Các rule dùng để nhắc là cùng GUARD_RULES mà 'harnix tool guard' dùng (một nguồn duy nhất, không sao chép regex); test đưa một lệnh bị guard deny vào hook và thấy nhắc, và một lệnh guard allow thì im lặng; test kiến trúc xác nhận src/commands/pretool-hint.ts không import node:child_process, node:net hay fetch.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1",
+        "ev-chk-tool-hint-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Không đổi matcher 'Grep|Bash|PowerShell|Task|Agent' trong cấu hình hook Claude (setup/update --global không ghi lại file settings.json khi đã cài), không đổi workflow.md, khối luôn nạp hay trần trong token-budgets.json; docs/HARNIX_PRD.md và AGENTS.md mô tả nhánh nhắc guard và cách đo (use.tools.guard của audit trước và sau).",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1",
+        "ev-chk-tool-hint-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool-hint",
+      "description": "Test hook PreToolUse, guard và kiến trúc",
+      "command": "pnpm vitest run test/unit/commands/pretool-hint.test.ts test/unit/core/tools/guard.test.ts test/unit/commands/internal-context-cli.test.ts test/workflow/architecture.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/commands/pretool-hint.ts",
+        "src/core/tools/guard*.ts",
+        "test/unit/commands/**",
+        "test/unit/core/tools/**",
+        "test/workflow/architecture.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh (CLI, tài liệu, golden, ngân sách token)",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "Lint (prettier và eslint) trên mã và test",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-hint-1",
+      "checkId": "chk-tool-hint",
+      "recordedAt": "2026-12-13T22:45:38.595+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/commands/pretool-hint.test.ts test/unit/core/tools/guard.test.ts test/unit/commands/internal-context-cli.test.ts test/workflow/architecture.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4add63e1a1adf2a8697f2653dccd3b9553529247c881aa19ec3fa70398775251",
+      "durationMs": 8486
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-13T22:46:06.956+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bdd60eb0ebde6293cb3a5c7f50137f6c09853e0b2a4a5408c825ab53843bca77",
+      "durationMs": 26371
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-13T22:51:32.617+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "12a1c4f143f612191b4fdf02715d872c213798476442194d56346caef200dff8",
+      "durationMs": 322427
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-13T22:53:49.527+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7518a36a4dfb2c778a6030bd2d94f12c2142e0fce14c4954d8fafef1a792cb87",
+      "durationMs": 134600
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "docs/HARNIX_PRD.md",
+    "src/commands/pretool-hint.ts",
+    "src/core/tools/guard-rules.ts",
+    "src/core/tools/guard.ts",
+    "test/unit/commands/pretool-hint.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-13T20:15:17.720+07:00",
+  "updatedAt": "2026-12-13T22:54:07.564+07:00",
+  "decisions": [
+    {
+      "id": "d-guard-only",
+      "text": "Chỉ thêm nhắc cho guard ở member này; precommit, redact, text-check, browser chờ số đo use.tools sau vài chục session.",
+      "rationale": "Guard là tool duy nhất có tín hiệu rõ từ chính lệnh (rule thuần, không ngữ cảnh); nhắc precommit ở mọi git commit sẽ ồn và hook không giữ trạng thái. workflow.md đã 2490/2500 token nên không thêm dòng ở đó."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: git revert; Full vì chạm hook PreToolUse (bề mặt CLI) và ranh giới tiến trình của tool.",
+      "rationale": "Không đổi schema, dữ liệu hay mã thoát."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-guard-noise",
+      "text": "Tripwire: nhắc guard xuất hiện ở lệnh vô hại hoặc quá nhiều lần trong một session. Mitigation: dùng nguyên GUARD_RULES (không thêm rule), test im lặng cho lệnh an toàn. Stop condition: advisoryFollowed không tăng và agent bỏ qua nhắc sau vài chục session thì gỡ nhánh này.",
+      "severity": "low"
+    },
+    {
+      "id": "r-hook-cost",
+      "text": "Tripwire: hook PreToolUse chậm hơn rõ rệt khi chạy rule trên mọi lệnh Bash. Mitigation: rule là biểu thức thuần, chạy sau các nhánh rẻ hơn (pipe skill, repo-map), chỉ khi tool là Bash hoặc PowerShell. Stop condition: bài kiểm thời gian của hook vượt ngưỡng hiện có thì tách nhánh và replan.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-13T22:54:07.564+07:00"
+}

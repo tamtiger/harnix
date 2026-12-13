@@ -178,7 +178,8 @@
           "status": "ready",
           "checkpoint": "ready"
         },
-        "nextStage": "await"
+        "nextStage": "await",
+        "awaitHint": "Dừng: task đã ready, chờ người dùng duyệt kế hoạch. Chỉ chạy harnix workflow --transition in_progress/implementing sau khi yêu cầu mới nhất của người dùng cho phép triển khai."
       }
     },
     {
@@ -279,7 +280,7 @@
     },
     {
       "step": "bad-evidence",
-      "error": "Verification input digest does not match the current snapshot for check check."
+      "error": "Verification input digest does not match the current snapshot for check check.\nGợi ý: chạy harnix workflow --run-check check (tự chụp digest rồi ghi evidence), hoặc lấy digest hiện tại bằng harnix workflow --snapshot --check check rồi truyền qua --digest."
     },
     {
       "step": "evidence",

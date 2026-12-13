@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -23,7 +23,7 @@ type Mod = {
   cookiesForHost(cookies: Cookie[], host: string): Cookie[];
   saveSession(dir: string, cookies: Cookie[], now: number): boolean;
   loadSession(dir: string, now: number): Cookie[];
-  loadChromium(cwd: string): Promise<unknown>;
+  loadChromium(cwd: string, env?: Record<string, string>): Promise<unknown>;
 };
 const browser = (await import(new URL("../../../../src/tools-scripts/browser.mjs", import.meta.url).href)) as Mod;
 const mask = (await import(new URL("../../../../src/tools-scripts/mask.mjs", import.meta.url).href)) as {
@@ -118,6 +118,16 @@ describe("browser tool script", () => {
 
   it("says Playwright is missing, with the install command the user runs, instead of crashing", async () => {
     await expect(browser.loadChromium(temp())).rejects.toThrow(/npm install --save-dev playwright/u);
+  });
+
+  it("loads Playwright from HARNIX_TOOL_DEP_PLAYWRIGHT when the variable is set, from the working directory otherwise", async () => {
+    const dir = temp();
+    const entry = join(dir, "fake-playwright.mjs");
+    writeFileSync(entry, "export const chromium = { tag: 'from-env' };");
+    await expect(browser.loadChromium(temp(), { HARNIX_TOOL_DEP_PLAYWRIGHT: entry })).resolves.toEqual({
+      tag: "from-env",
+    });
+    await expect(browser.loadChromium(temp(), {})).rejects.toThrow(/npm install --save-dev playwright/u);
   });
 
   it("declares playwright as its requirement and answers a missing one before any script runs", async () => {

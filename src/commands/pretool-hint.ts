@@ -4,6 +4,7 @@
  * so a wrong guess costs one short line of context and nothing else.
  */
 
+import { GUARD_REMINDER, matchesGuardRule } from "src/commands/pretool-guard.js";
 import { DELEGATION_PREAMBLE } from "src/core/workflow/delegation-hint.js";
 
 export const PRETOOL_EVENT_NAME = "PreToolUse";
@@ -39,6 +40,13 @@ export function pretoolHintFor(event: unknown): string | undefined {
       hookSpecificOutput: { hookEventName: PRETOOL_EVENT_NAME, additionalContext: SKILL_PIPE_REMINDER },
     });
   }
+  const shellTool = record.tool_name === "Bash" || record.tool_name === "PowerShell";
+  // A destructive command outranks a symbol search chained with it: one line only, the one that protects data.
+  if (shellTool && matchesGuardRule(input.command)) {
+    return JSON.stringify({
+      hookSpecificOutput: { hookEventName: PRETOOL_EVENT_NAME, additionalContext: GUARD_REMINDER },
+    });
+  }
   const symbol =
     record.tool_name === "Grep"
       ? grepToolSymbol(input.pattern)
@@ -58,7 +66,8 @@ export function pretoolHintFor(event: unknown): string | undefined {
 
 const SKILL_PIPE_REMINDER =
   "Harnix: read a skill whole with `harnix skill <name> --raw` and no head, tail or sed; it ends with `-- end of skill --`, and a cut copy hides rules. Use `--reference <topic>` for one section.";
-const PIPE_CUTTERS = new Set(["head", "tail", "sed", "select-object"]);
+/** Commands that cut a skill load when piped into (lowercase); `SKILL_CUTTERS` in scripts/audit/metrics/skills.mjs lists the same. */
+export const PIPE_CUTTERS: ReadonlySet<string> = new Set(["head", "tail", "sed", "select-object", "more"]);
 
 /** `harnix skill ...` whose output goes straight into head, tail, sed or Select-Object; `2>&1` is not a separator. */
 function skillCutByPipe(command: unknown): boolean {
@@ -137,6 +146,7 @@ function firstPositional(tokens: readonly string[]): string | undefined {
 }
 
 function segmentSymbol(segment: string[]): string | undefined {
+  if (segment[0] === "git" && segment[1] === "grep") return gitGrepSymbol(segment.slice(2));
   const [tool, ...rest] = segment;
   if (tool !== "grep" && tool !== "rg") return undefined;
   const flags = rest.filter((token) => token.startsWith("-"));
@@ -145,6 +155,19 @@ function segmentSymbol(segment: string[]): string | undefined {
   }
   const pattern = rest.find((token) => !token.startsWith("-"));
   return pattern === undefined ? undefined : symbolOf(pattern);
+}
+
+/** `git grep` searches the whole tree like `grep -r`; the pattern is the first non-flag token, one identifier or nothing. */
+const GIT_GREP_VALUE_FLAGS = new Set(["-A", "-B", "-C", "-m", "-f", "--max-depth", "--context"]);
+
+function gitGrepSymbol(rest: readonly string[]): string | undefined {
+  for (let index = 0; index < rest.length; index += 1) {
+    const token = rest[index]!;
+    if (token === "-e") return rest[index + 1] === undefined ? undefined : symbolOf(rest[index + 1]!);
+    if (GIT_GREP_VALUE_FLAGS.has(token)) index += 1;
+    else if (!token.startsWith("-")) return symbolOf(token);
+  }
+  return undefined;
 }
 
 function symbolOf(pattern: string): string | undefined {

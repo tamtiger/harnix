@@ -1,7 +1,7 @@
 {
   "extractorVersion": 3,
   "generator": "harnix",
-  "inventoryFingerprint": "f9a6c04064ed76b9ef5928597c49058b9b9e73cdc529ad19c0b9da87fe3aa615",
+  "inventoryFingerprint": "cadcffefdf639616b2a6de4f688a715644a63b6e8b1307ac17c754170456c568",
   "records": [
     {
       "byteLength": 351,
@@ -78,8 +78,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 72644,
-      "contentHash": "293c2d32b758b00a1563dcc8102fe527c8b6b21f3e6b16cfff6f1709849f7345",
+      "byteLength": 74038,
+      "contentHash": "ede4972b8cc3fd7f3d2df3fcfa779606a77e58f4830d625807fad425f4fd6c3c",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -123,15 +123,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 122159,
-      "contentHash": "0eaacd46d514cb83739041d0923610870ab5c0ad1ae0ee03bcd3932896892640",
+      "byteLength": 123070,
+      "contentHash": "8873e228a26c65ca39e32419a5061496c01a64808d277a391f45c85246ce4870",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.42.0] - 2026-12-08",
         "[2.43.0] - 2026-12-08",
         "[2.43.1] - 2026-12-09",
         "[2.43.2] - 2026-12-09",
@@ -142,7 +141,8 @@
         "[2.44.4] - 2026-12-11",
         "[2.44.5] - 2026-12-11",
         "[2.45.0] - 2026-12-12",
-        "[2.45.1] - 2026-12-13"
+        "[2.45.1] - 2026-12-13",
+        "[2.46.0] - 2026-12-13"
       ],
       "identifiers": [
         "b",
@@ -197,7 +197,7 @@
     },
     {
       "byteLength": 78212,
-      "contentHash": "0fa9388892bdbca8e64a8cf7ec2c7c504436a14c35c81d6204c293c695f982a8",
+      "contentHash": "f8895f0f3c13a03c37a85cb20731ee9b75a8a1908fd3e407cb8496fe5b555d2c",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -226,8 +226,8 @@
       "path": "README.md"
     },
     {
-      "byteLength": 24042,
-      "contentHash": "86529ca2f6d1c022f2e65df370f9e85ed43e93159b8f27fe131e073a0105e303",
+      "byteLength": 24518,
+      "contentHash": "17bfcab66fed291c332c06dc1efd502501fbfaa9444bf39e0d6be612812adc56",
       "extension": "md",
       "headings": [
         "Audit cách agent dùng Harnix",
@@ -325,8 +325,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 128268,
-      "contentHash": "b801c1da66617ef77366d481b35cdccc6cb4d93d9813f12eeb0ab40e335f42a2",
+      "byteLength": 129998,
+      "contentHash": "50a1c75c1db802708807a8307cd1512b1404e9a350eff45208e62d54a7743b9c",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -371,8 +371,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 99430,
-      "contentHash": "8be3769429df23936b6f4a1e7a634b7d28c7ab806a80ff45f0cb1d9a8cd54348",
+      "byteLength": 99700,
+      "contentHash": "0b85b5af53d5ae63cd27ae178085b598f76a5b3847923ef60449c5c4639b5882",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -959,7 +959,7 @@
     },
     {
       "byteLength": 3459,
-      "contentHash": "cb0d9b17aa848e313bdbd894c995ca2e37e3d4e09e783279d67f428439629b34",
+      "contentHash": "2cbb2a57d4bef16f6f0e6e90d5e6deb236c55c43d9c68b8a5933ed652ee6e219",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -1055,7 +1055,6 @@
         "claude",
         "codex",
         "earlier",
-        "env",
         "exitCode",
         "keys",
         "kiro",
@@ -1064,7 +1063,6 @@
         "renderMarkdown",
         "resolve",
         "scripts",
-        "slice",
         "stdout",
         "url",
         "usage",
@@ -1090,7 +1088,6 @@
         "argv",
         "audit",
         "bin",
-        "env",
         "exitCode",
         "notice",
         "runs",
@@ -1149,7 +1146,6 @@
         "scripts",
         "search",
         "shared",
-        "slice",
         "subagent",
         "tool"
       ]
@@ -1204,7 +1200,6 @@
         "claude",
         "common",
         "edit",
-        "env",
         "expand",
         "find",
         "hook",
@@ -1229,7 +1224,6 @@
         "shapeOfPattern",
         "shared",
         "size",
-        "slice",
         "subagent",
         "tool"
       ]
@@ -1264,7 +1258,6 @@
         "codex",
         "common",
         "edit",
-        "env",
         "expand",
         "find",
         "imports",
@@ -1406,7 +1399,6 @@
         "data",
         "edit",
         "emit",
-        "env",
         "expand",
         "filePath",
         "find",
@@ -1556,7 +1548,7 @@
         "search",
         "session",
         "set",
-        "slice",
+        "stale",
         "tools",
         "transition",
         "whole",
@@ -1639,7 +1631,6 @@
         "shape",
         "shapeOfPattern",
         "shapes",
-        "slice",
         "split",
         "tool",
         "unparsedLines",
@@ -1720,8 +1711,7 @@
         "callId",
         "cause",
         "confidence",
-        "notice",
-        "slice"
+        "notice"
       ]
     },
     {
@@ -2041,7 +2031,6 @@
         "sessions",
         "set",
         "skipped",
-        "slice",
         "split",
         "subcommand",
         "suggestions",
@@ -2084,13 +2073,12 @@
         "ran",
         "session",
         "set",
-        "slice",
         "workdirs"
       ]
     },
     {
-      "byteLength": 3858,
-      "contentHash": "059340f6630a08445ee83472d9834567b8c8d6a8065e73dbef8b31957f213093",
+      "byteLength": 5279,
+      "contentHash": "e16afed161330fbaa68bec25e57dcdcab149fd686fe1c85feac4a3ef3dd22a93",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -2098,8 +2086,12 @@
         "Map",
         "READY_REVIEWED",
         "REFERENCE_FLAG",
+        "RegExp",
         "SKILL_COMMAND",
+        "SKILL_CUTTERS",
+        "SKILL_END_MARKER",
         "SKILL_FILE",
+        "Set",
         "TRIGGERS",
         "before",
         "counters",
@@ -2107,9 +2099,12 @@
         "firstEdit",
         "firstSkill",
         "firstTrigger",
+        "judgeCutResult",
         "loaded",
         "loadedAt",
         "name",
+        "noteCutPipe",
+        "pendingCuts",
         "skillLoadOf",
         "skills",
         "topic",
@@ -2123,9 +2118,13 @@
       "path": "scripts/audit/metrics/skills.mjs",
       "language": "javascript",
       "references": [
+        "PIPE_CUTTERS",
         "SKILLS",
         "agent",
         "audit",
+        "call",
+        "callId",
+        "cannot",
         "catalog",
         "compliance",
         "context",
@@ -2133,8 +2132,11 @@
         "dry",
         "edit",
         "head",
+        "hook",
         "imports",
         "isProductFile",
+        "judge",
+        "lists",
         "load",
         "more",
         "passed",
@@ -2145,7 +2147,9 @@
         "review",
         "risk",
         "scripts",
+        "select",
         "set",
+        "size",
         "skillLoads",
         "steering",
         "tail",
@@ -2349,7 +2353,6 @@
         "confidence",
         "confidenceOf",
         "counted",
-        "env",
         "find",
         "isHarnixRepo",
         "keys",
@@ -2368,7 +2371,6 @@
         "size",
         "skillLoads",
         "skipped",
-        "slice",
         "store",
         "tallyShapes",
         "time",
@@ -2426,7 +2428,6 @@
         "search",
         "select",
         "shape",
-        "slice",
         "split",
         "symbol"
       ]
@@ -2510,7 +2511,6 @@
         "release",
         "right",
         "set",
-        "slice",
         "split",
         "summaries",
         "version"
@@ -2543,7 +2543,6 @@
         "basename",
         "bin",
         "canonical",
-        "env",
         "expected",
         "glob",
         "have",
@@ -3038,6 +3037,7 @@
         "completed",
         "exercise",
         "exitCode",
+        "explicit",
         "fail",
         "find",
         "finish",
@@ -3272,7 +3272,6 @@
         "hit",
         "hits",
         "resolve",
-        "slice",
         "stdout",
         "stored",
         "suggestion",
@@ -3587,7 +3586,6 @@
         "all",
         "claude",
         "codex",
-        "env",
         "find",
         "inside",
         "keys",
@@ -3658,7 +3656,6 @@
         "context",
         "contract",
         "createIsolatedUserEnvironment",
-        "env",
         "expected",
         "hooks",
         "isDirectory",
@@ -3713,7 +3710,6 @@
         "cache",
         "createIsolatedUserEnvironment",
         "dependencies",
-        "env",
         "ignored",
         "left",
         "measure",
@@ -3827,6 +3823,7 @@
         "finish",
         "finishing",
         "focused",
+        "goal",
         "guide",
         "idPrefix",
         "inspect",
@@ -3851,7 +3848,6 @@
         "session",
         "set",
         "sheet",
-        "slice",
         "split",
         "stdout",
         "sum",
@@ -3893,7 +3889,6 @@
         "contains",
         "dependencies",
         "dependency",
-        "env",
         "inspect",
         "pnpm",
         "scripts",
@@ -4128,6 +4123,7 @@
         "claude",
         "contains",
         "context",
+        "data",
         "dependencies",
         "emit",
         "expression",
@@ -4157,7 +4153,6 @@
         "resolve",
         "right",
         "settings",
-        "slice",
         "split",
         "stdout",
         "steering",
@@ -4492,7 +4487,7 @@
         "context",
         "createIsolatedUserEnvironment",
         "cursor",
-        "env",
+        "explicit",
         "fallback",
         "find",
         "finding",
@@ -4519,7 +4514,6 @@
         "script",
         "scripts",
         "settings",
-        "slice",
         "split",
         "stdout",
         "steering",
@@ -4572,7 +4566,6 @@
         "per",
         "plus",
         "resolve",
-        "slice",
         "split",
         "stdout",
         "suite",
@@ -4648,7 +4641,6 @@
         "reference",
         "right",
         "session",
-        "slice",
         "stdout",
         "sum",
         "surface",
@@ -4775,7 +4767,6 @@
         "contains",
         "contents",
         "could",
-        "env",
         "exitCode",
         "fixed",
         "fold",
@@ -4797,7 +4788,6 @@
         "rest",
         "right",
         "search",
-        "slice",
         "sources",
         "split",
         "stat",
@@ -5272,6 +5262,7 @@
         "doctor",
         "errors",
         "exact",
+        "explicit",
         "fixed",
         "folders",
         "format",
@@ -5283,7 +5274,6 @@
         "installed",
         "integer",
         "kiro",
-        "lookup",
         "managed",
         "normalizeRepositoryPath",
         "note",
@@ -5292,6 +5282,7 @@
         "outline",
         "partial",
         "per",
+        "planning",
         "platformRecords",
         "query",
         "readiness",
@@ -5299,7 +5290,6 @@
         "refs",
         "registry",
         "rollback",
-        "slice",
         "splitHint",
         "starts",
         "stdout",
@@ -5368,8 +5358,7 @@
         "option",
         "pnpm",
         "program",
-        "right",
-        "slice"
+        "right"
       ]
     },
     {
@@ -5413,7 +5402,6 @@
         "commandHints",
         "data",
         "defaultDeveloperId",
-        "env",
         "hints",
         "isHookProtocolInvocation",
         "local",
@@ -5482,7 +5470,6 @@
         "defaultDeveloperId",
         "detected",
         "dry",
-        "env",
         "exitCode",
         "initializeProject",
         "language",
@@ -5675,7 +5662,6 @@
         "exact",
         "explainProjectStatus",
         "focused",
-        "inside",
         "inspectProjectStatus",
         "inspectVerifyPlan",
         "inspectWorkspaceGitStatus",
@@ -5705,7 +5691,8 @@
         "recent",
         "reference",
         "refresh",
-        "refs"
+        "refs",
+        "registerTasksCommand"
       ]
     },
     {
@@ -5746,7 +5733,6 @@
         "cannot",
         "context",
         "diagnostics",
-        "env",
         "exitCode",
         "fixed",
         "hook",
@@ -5762,7 +5748,6 @@
         "registry",
         "runInternalContextCommand",
         "shape",
-        "slice",
         "stream",
         "unchanged",
         "url",
@@ -5949,7 +5934,6 @@
         "resolveReadableTask",
         "resolveSafeHarnixPath",
         "right",
-        "slice",
         "stale",
         "unavailable"
       ]
@@ -6019,7 +6003,6 @@
         "resolveActiveTask",
         "resolveSafeHarnixPath",
         "selectionChanges",
-        "slice",
         "taskContextDrift",
         "unavailable"
       ]
@@ -6533,11 +6516,12 @@
         "fallbackCwd",
         "filesystem",
         "find",
+        "free",
         "getPlatform",
         "half",
+        "hook",
         "host",
         "ignored",
-        "inside",
         "keep",
         "lead",
         "malformed",
@@ -6554,7 +6538,6 @@
         "send",
         "session",
         "shouldElideContext",
-        "slice",
         "specific",
         "together",
         "transition",
@@ -6694,6 +6677,7 @@
         "dry",
         "effectiveLearningStatus",
         "find",
+        "findInitializedProject",
         "findLowValueLearning",
         "fixed",
         "integer",
@@ -6717,7 +6701,6 @@
         "reviewLearning",
         "similar",
         "similarLearning",
-        "slice",
         "split",
         "suggestRules",
         "suggestRulesForProject",
@@ -6788,6 +6771,7 @@
         "contents",
         "context",
         "expand",
+        "explicit",
         "generated",
         "generatedHash",
         "hash",
@@ -6873,7 +6857,6 @@
         "resolveSafeProjectPath",
         "right",
         "searchJournal",
-        "slice",
         "time",
         "validateDeveloperId",
         "workspace"
@@ -6913,11 +6896,54 @@
       ]
     },
     {
-      "byteLength": 7871,
-      "contentHash": "db4254ccd596a1ed1bc68501dfb418ed8802a133b96b1a99b56f0f96c62d4bb0",
+      "byteLength": 1851,
+      "contentHash": "2061a44167d2196631682d7d5d6815b43e51c9146db7613dc765eae6cf2e1aeb",
       "extension": "ts",
       "headings": [],
       "identifiers": [
+        "GUARD_COMMAND",
+        "GUARD_REMINDER",
+        "MAX_COMMAND_LENGTH",
+        "QUOTED",
+        "SQL_CLIENT",
+        "client",
+        "command",
+        "denied",
+        "matchesGuardRule",
+        "quoted"
+      ],
+      "importTargets": [
+        "src/core/tools/guard.js"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/commands/pretool-guard.ts",
+      "language": "typescript",
+      "references": [
+        "GUARD_RULES",
+        "advisory",
+        "agent",
+        "blocks",
+        "decision",
+        "evaluateGuard",
+        "inside",
+        "judge",
+        "part",
+        "reminder",
+        "rules",
+        "runs",
+        "tool",
+        "tools",
+        "whole"
+      ]
+    },
+    {
+      "byteLength": 9237,
+      "contentHash": "23a332d932feb46ce783f1d96bce543e1cee5a7f64c0825749e933df3c297cf5",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "GIT_GREP_VALUE_FLAGS",
         "PIPE_CUTTERS",
         "POWERSHELL_RECURSE",
         "PRETOOL_EVENT_NAME",
@@ -6938,6 +6964,7 @@
         "flag",
         "flags",
         "flush",
+        "gitGrepSymbol",
         "grepToolSymbol",
         "index",
         "input",
@@ -6954,6 +6981,7 @@
         "rest",
         "segment",
         "segmentSymbol",
+        "shellTool",
         "skillCutByPipe",
         "symbol",
         "symbolOf",
@@ -6963,6 +6991,7 @@
         "value"
       ],
       "importTargets": [
+        "src/commands/pretool-guard.js",
         "src/core/workflow/delegation-hint.js"
       ],
       "kind": "source",
@@ -6972,12 +7001,16 @@
       "references": [
         "Array",
         "DELEGATION_PREAMBLE",
+        "GUARD_REMINDER",
+        "SKILL_CUTTERS",
         "agent",
         "alias",
+        "audit",
         "blocks",
         "call",
         "characters",
         "context",
+        "data",
         "delegation",
         "ends",
         "find",
@@ -6985,6 +7018,11 @@
         "head",
         "inside",
         "listing",
+        "lists",
+        "load",
+        "matchesGuardRule",
+        "max",
+        "more",
         "open",
         "outline",
         "prompt",
@@ -6995,15 +7033,16 @@
         "reminder",
         "right",
         "rules",
+        "scripts",
         "search",
         "section",
         "select",
-        "slice",
         "stdout",
         "subagent",
         "tail",
         "tool",
         "topic",
+        "tree",
         "unquoted",
         "whole"
       ]
@@ -7277,6 +7316,7 @@
         "createCodexGlobalSurfacePlan",
         "cursor",
         "cursorGlobalDesiredFiles",
+        "explicit",
         "form",
         "hook",
         "isTestProcess",
@@ -7357,7 +7397,6 @@
         "query",
         "reportSkillCatalog",
         "script",
-        "slice",
         "split",
         "where",
         "whole"
@@ -7466,7 +7505,6 @@
         "cannot",
         "plain",
         "reads",
-        "slice",
         "workspace"
       ]
     },
@@ -7669,7 +7707,6 @@
         "argv",
         "context",
         "dependencies",
-        "env",
         "port",
         "probePort",
         "registry",
@@ -7864,7 +7901,6 @@
         "runCheckProcess",
         "satisfies",
         "signature",
-        "slice",
         "want"
       ]
     },
@@ -7933,7 +7969,6 @@
         "ran",
         "refused",
         "skipped",
-        "slice",
         "step",
         "steps",
         "tail",
@@ -8139,8 +8174,8 @@
       ]
     },
     {
-      "byteLength": 6324,
-      "contentHash": "b4c45eca10db9da7a7e443b7c5b886393b06d609744230548abe4f83303ae6b0",
+      "byteLength": 6589,
+      "contentHash": "5da401cc7369703a2fdaae07d544e141c40c842722f8ba663ffb5b13e965f00c",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -8151,6 +8186,7 @@
         "initOwner",
         "listed",
         "ownerHint",
+        "ownerSuggestion",
         "taskOwner"
       ],
       "importTargets": [
@@ -8204,8 +8240,8 @@
       ]
     },
     {
-      "byteLength": 13283,
-      "contentHash": "855b369eabb8c5e52cc2543e53e98303b4a96be4270f707f308ffda12a20466c",
+      "byteLength": 13771,
+      "contentHash": "d0860cea1e8a9c33004f0b811019120af4db3950ad35a8b6d7f885ac878c7da2",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -8263,7 +8299,6 @@
         "decision",
         "digest",
         "dry",
-        "evidenceIds",
         "example",
         "fail",
         "finish",
@@ -8278,6 +8313,7 @@
         "needs",
         "note",
         "ownerHint",
+        "ownerSuggestion",
         "owners",
         "part",
         "preflight",
@@ -9165,7 +9201,6 @@
         "refreshed",
         "removed",
         "right",
-        "slice",
         "top",
         "writeConfig"
       ]
@@ -9451,11 +9486,11 @@
         "selectGuideSources",
         "selection",
         "set",
-        "slice",
         "sources",
         "stage",
         "summarizeLearning",
         "taskFilePath",
+        "taskId",
         "time",
         "workspace"
       ]
@@ -9609,7 +9644,6 @@
         "sessionId",
         "sessions",
         "sha256",
-        "slice",
         "stat",
         "time",
         "tmpDirectory",
@@ -9764,7 +9798,6 @@
         "finding",
         "ignored",
         "info",
-        "slice",
         "tree",
         "turn"
       ]
@@ -10190,6 +10223,7 @@
         "inspected",
         "inspection",
         "installed",
+        "invalid",
         "isMissingPathError",
         "linked",
         "logicalPath",
@@ -10208,7 +10242,6 @@
         "review",
         "selector",
         "severity",
-        "slice",
         "sortFindings",
         "surface",
         "template",
@@ -10422,6 +10455,7 @@
         "doctor",
         "drifted",
         "exact",
+        "explicit",
         "fixed",
         "form",
         "hook",
@@ -10504,7 +10538,6 @@
         "diagnostics",
         "doctor",
         "dry",
-        "env",
         "finalizeInspection",
         "find",
         "finding",
@@ -10611,7 +10644,6 @@
         "retired",
         "rules",
         "size",
-        "slice",
         "starts",
         "warning",
         "workspace"
@@ -10728,7 +10760,6 @@
         "removed",
         "resolveSafeProjectPath",
         "setup",
-        "slice",
         "steering",
         "surface",
         "unchanged",
@@ -11181,7 +11212,6 @@
         "passed",
         "ready",
         "right",
-        "slice",
         "sum"
       ]
     },
@@ -11324,12 +11354,14 @@
         "action",
         "actions",
         "after",
+        "all",
         "allowed",
         "bare",
         "block",
         "bounded",
         "byte",
         "cannot",
+        "characters",
         "compareCodeUnits",
         "done",
         "earlier",
@@ -11351,7 +11383,6 @@
         "override",
         "phrase",
         "preceding",
-        "quoted",
         "ran",
         "reads",
         "removed",
@@ -11360,7 +11391,6 @@
         "runs",
         "safe",
         "shadow",
-        "slice",
         "split",
         "strings",
         "tag",
@@ -11439,7 +11469,6 @@
         "runs",
         "set",
         "similar",
-        "slice",
         "span",
         "taskDisplayPath",
         "taskFilePath",
@@ -11519,9 +11548,9 @@
         "monthBucket",
         "moved",
         "persisted",
+        "places",
         "resolveSafeProjectPath",
         "restore",
-        "slice",
         "store",
         "time",
         "where"
@@ -11601,6 +11630,7 @@
         "collectEpicMembers",
         "collectEpicMembersByEpic",
         "epicFolder",
+        "explicit",
         "formatDisplay",
         "goal",
         "header",
@@ -11762,7 +11792,6 @@
         "renderEpicMarkdown",
         "resolveSafeHarnixPath",
         "resolveSafeProjectPath",
-        "slice",
         "validateEpic",
         "write"
       ]
@@ -11977,7 +12006,6 @@
         "serialized",
         "settings",
         "shared",
-        "slice",
         "span",
         "unexpected"
       ]
@@ -12061,7 +12089,6 @@
         "removed",
         "rest",
         "scalar",
-        "slice",
         "split"
       ]
     },
@@ -12343,7 +12370,6 @@
         "managed",
         "pointer",
         "selector",
-        "slice",
         "split"
       ]
     },
@@ -12392,7 +12418,6 @@
         "managed",
         "right",
         "selector",
-        "slice",
         "withEol"
       ]
     },
@@ -12595,7 +12620,6 @@
         "serializeJsonDocument",
         "sha256",
         "shared",
-        "slice",
         "stable",
         "unchanged",
         "untracked",
@@ -12669,7 +12693,6 @@
         "sameEntryShape",
         "selector",
         "sha256",
-        "slice",
         "unchanged",
         "unit",
         "untracked",
@@ -12751,6 +12774,7 @@
         "dependency",
         "display",
         "drifted",
+        "explicit",
         "field",
         "fixed",
         "form",
@@ -12782,7 +12806,6 @@
         "restoreDeleted",
         "retired",
         "setup",
-        "slice",
         "stopped",
         "targetsForLocking",
         "unavailable",
@@ -13195,7 +13218,6 @@
         "resolveSelectedUserPlatformRoots",
         "restoreDeleted",
         "right",
-        "slice",
         "split",
         "stopped",
         "untracked"
@@ -13314,7 +13336,6 @@
         "recordedAt",
         "right",
         "set",
-        "slice",
         "statement",
         "sum",
         "taskId",
@@ -13465,7 +13486,6 @@
         "safe",
         "search",
         "segment",
-        "slice",
         "split",
         "statement",
         "url",
@@ -13518,7 +13538,6 @@
         "right",
         "rules",
         "size",
-        "slice",
         "statement"
       ]
     },
@@ -13647,7 +13666,6 @@
         "rules",
         "set",
         "shape",
-        "slice",
         "statement",
         "tool"
       ]
@@ -13730,7 +13748,6 @@
         "right",
         "rules",
         "skipped",
-        "slice",
         "url",
         "work"
       ]
@@ -13825,7 +13842,6 @@
         "retired",
         "reviewNotes",
         "set",
-        "slice",
         "step",
         "store",
         "stored",
@@ -13891,7 +13907,6 @@
         "residualRisks",
         "risk",
         "risks",
-        "slice",
         "step",
         "title",
         "url"
@@ -13929,7 +13944,6 @@
         "recordedAt",
         "right",
         "rules",
-        "slice",
         "store"
       ]
     },
@@ -13987,7 +14001,6 @@
         "review",
         "reviewLearning",
         "right",
-        "slice",
         "statement",
         "stopped",
         "store",
@@ -14096,7 +14109,6 @@
         "part",
         "right",
         "segment",
-        "slice",
         "split"
       ]
     },
@@ -14152,7 +14164,6 @@
         "recordedAt",
         "refused",
         "rejected",
-        "slice",
         "stale",
         "store",
         "stored",
@@ -14316,7 +14327,6 @@
         "right",
         "since",
         "size",
-        "slice",
         "split",
         "statement",
         "store",
@@ -14492,7 +14502,7 @@
         "right",
         "risk",
         "safe",
-        "slice",
+        "sourceTaskIds",
         "sources",
         "specific",
         "store",
@@ -14565,7 +14575,6 @@
         "removed",
         "review",
         "sha256",
-        "slice",
         "statement",
         "used"
       ]
@@ -14691,7 +14700,6 @@
         "since",
         "skip",
         "skipped",
-        "slice",
         "statement",
         "suggestRules",
         "suggested",
@@ -14778,7 +14786,6 @@
         "sentence",
         "set",
         "size",
-        "slice",
         "split",
         "squash",
         "statement",
@@ -14844,7 +14851,6 @@
         "resolveSafeHarnixPath",
         "right",
         "skipped",
-        "slice",
         "store",
         "suggestSkillsFromRules",
         "suggestTools",
@@ -14930,7 +14936,6 @@
         "script",
         "set",
         "size",
-        "slice",
         "split",
         "starts",
         "step",
@@ -15426,6 +15431,7 @@
         "could",
         "display",
         "escapes",
+        "explicit",
         "fail",
         "fields",
         "filesystem",
@@ -15453,7 +15459,6 @@
         "rootKey",
         "safe",
         "satisfies",
-        "segment",
         "set",
         "signature",
         "specific",
@@ -15513,7 +15518,6 @@
         "reads",
         "requested",
         "size",
-        "slice",
         "starts",
         "stat",
         "symbol",
@@ -15575,7 +15579,6 @@
         "reference",
         "refs",
         "rest",
-        "slice",
         "strings",
         "symbol",
         "symbols",
@@ -15647,6 +15650,7 @@
       "references": [
         "app",
         "channel",
+        "client",
         "compareCodeUnits",
         "data",
         "emit",
@@ -15767,7 +15771,6 @@
         "resolveSafeHarnixPath",
         "right",
         "set",
-        "slice",
         "specs",
         "split",
         "tests",
@@ -15863,6 +15866,7 @@
       "references": [
         "cache",
         "compareCodeUnits",
+        "explicit",
         "extractRouteAndTopicIdentifiers",
         "given",
         "language",
@@ -15944,6 +15948,7 @@
         "compareCodeUnits",
         "composer",
         "contentHash",
+        "explicit",
         "extractIdentifiers",
         "extractImports",
         "extractWithLoadedParser",
@@ -15964,7 +15969,6 @@
         "selectNames",
         "sha256",
         "size",
-        "slice",
         "specs",
         "symbol",
         "symbols",
@@ -16057,7 +16061,6 @@
         "resolveSafeHarnixPath",
         "since",
         "size",
-        "slice",
         "stale",
         "stamped",
         "stat",
@@ -16177,8 +16180,7 @@
         "positive",
         "posix",
         "reference",
-        "right",
-        "slice"
+        "right"
       ]
     },
     {
@@ -16256,7 +16258,6 @@
         "repoMapRefreshHint",
         "right",
         "set",
-        "slice",
         "split",
         "suggestions",
         "targetPath"
@@ -16316,7 +16317,6 @@
         "defaultRepoMapLimits",
         "done",
         "dot",
-        "env",
         "given",
         "have",
         "ignore",
@@ -16384,9 +16384,9 @@
       "references": [
         "after",
         "agent",
+        "client",
         "context",
         "endLine",
-        "env",
         "hints",
         "ignored",
         "inside",
@@ -16411,7 +16411,6 @@
         "shapes",
         "shared",
         "skipped",
-        "slice",
         "split",
         "stale",
         "store",
@@ -16508,7 +16507,6 @@
         "ref",
         "rules",
         "set",
-        "slice",
         "split",
         "stripComments",
         "unsafe",
@@ -16569,7 +16567,6 @@
         "ready",
         "set",
         "skipped",
-        "slice",
         "symbol",
         "symbols"
       ]
@@ -16608,7 +16605,6 @@
         "makeSymbol",
         "max",
         "outline",
-        "slice",
         "symbols"
       ]
     },
@@ -16714,7 +16710,6 @@
         "secretPath",
         "size",
         "skipped",
-        "slice",
         "split",
         "symbol",
         "tree"
@@ -16762,7 +16757,6 @@
         "right",
         "segment",
         "shared",
-        "slice",
         "split",
         "stat",
         "sub",
@@ -16858,8 +16852,7 @@
         "rest",
         "secretPath",
         "size",
-        "skipped",
-        "slice"
+        "skipped"
       ]
     },
     {
@@ -16985,7 +16978,6 @@
         "script",
         "size",
         "skip",
-        "slice",
         "split",
         "tests",
         "word"
@@ -17129,7 +17121,6 @@
         "right",
         "search",
         "set",
-        "slice",
         "symbol",
         "technologies",
         "term",
@@ -17234,6 +17225,7 @@
         "fixture",
         "headings",
         "hints",
+        "impact",
         "inventoryFingerprint",
         "inventoryRepository",
         "isMissingPathError",
@@ -17256,7 +17248,6 @@
         "resolveTypeTarget",
         "search",
         "searchRepoMap",
-        "slice",
         "stale",
         "store",
         "tests",
@@ -17415,7 +17406,6 @@
         "query",
         "search",
         "size",
-        "slice",
         "split",
         "splitIdentifierWords",
         "starts",
@@ -17480,8 +17470,7 @@
         "require",
         "resolve",
         "rest",
-        "size",
-        "slice"
+        "size"
       ]
     },
     {
@@ -17522,7 +17511,6 @@
         "posix",
         "removed",
         "segment",
-        "slice",
         "specs",
         "split",
         "tests",
@@ -17613,7 +17601,6 @@
         "repoMapRefreshHint",
         "right",
         "set",
-        "slice",
         "suggestions",
         "symbol",
         "tests"
@@ -17686,7 +17673,6 @@
         "registerParser",
         "registry",
         "search",
-        "slice",
         "symbol",
         "symbols",
         "table",
@@ -18200,7 +18186,6 @@
         "resolveSafeHarnixPath",
         "resolveSafeProjectPath",
         "rest",
-        "slice",
         "suite",
         "technologies",
         "unchanged",
@@ -18272,7 +18257,6 @@
         "resolvesInside",
         "right",
         "safe",
-        "slice",
         "sources",
         "stat"
       ]
@@ -18355,7 +18339,6 @@
         "readBoundedText",
         "right",
         "safe",
-        "slice",
         "stackCatalog",
         "technologies"
       ]
@@ -18553,7 +18536,6 @@
         "runs",
         "scan",
         "skipped",
-        "slice",
         "tests"
       ]
     },
@@ -18946,7 +18928,6 @@
         "right",
         "runGit",
         "set",
-        "slice",
         "split",
         "store",
         "tests",
@@ -19051,6 +19032,7 @@
         "detectEcosystemVerify",
         "detection",
         "dotnet",
+        "explicit",
         "glob",
         "hasTests",
         "ignores",
@@ -19421,7 +19403,6 @@
         "runGit",
         "runs",
         "set",
-        "slice",
         "split",
         "stdout",
         "untracked"
@@ -19733,7 +19714,6 @@
         "resultTruncated",
         "right",
         "size",
-        "slice",
         "stale",
         "stat",
         "taskFilePath",
@@ -19870,6 +19850,7 @@
       "references": [
         "EvidenceV2",
         "EvidenceV3",
+        "explicit",
         "location",
         "recordedAt",
         "replan",
@@ -20126,7 +20107,6 @@
         "selectLatestEvidence",
         "severity",
         "shown",
-        "slice",
         "span",
         "specs",
         "split",
@@ -20523,7 +20503,6 @@
         "override",
         "quoted",
         "size",
-        "slice",
         "unsafe"
       ]
     },
@@ -20909,7 +20888,6 @@
         "replan",
         "revise",
         "set",
-        "slice",
         "stage",
         "statuses",
         "step",
@@ -21039,7 +21017,6 @@
         "lists",
         "needs",
         "option",
-        "slice",
         "specs",
         "tool",
         "tools",
@@ -21123,6 +21100,59 @@
       ]
     },
     {
+      "byteLength": 3987,
+      "contentHash": "766f059551a1508df42373a378070e8563e38e8f995c24ac28b772f5bddaac5a",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "DependencyHit",
+        "LookupDependencies",
+        "acceptCandidate",
+        "base",
+        "dependencyEnvName",
+        "entry",
+        "envKey",
+        "explicit",
+        "findDependency",
+        "globalModules",
+        "inside",
+        "manifest",
+        "moduleEnvName",
+        "nodePath",
+        "places",
+        "searchedPlaces"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:module",
+        "node:path"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/tools/dependency-lookup.ts",
+      "language": "typescript",
+      "references": [
+        "dependencies",
+        "dependency",
+        "folder",
+        "installed",
+        "kinds",
+        "link",
+        "module",
+        "modules",
+        "named",
+        "needs",
+        "printed",
+        "resolve",
+        "running",
+        "skipped",
+        "split",
+        "tool",
+        "used",
+        "variable"
+      ]
+    },
+    {
       "byteLength": 904,
       "contentHash": "c23f96c2beb18874d8a93ffb01f82fcdfc53ad202ea2716a9dee630cf344a40d",
       "extension": "ts",
@@ -21199,7 +21229,6 @@
         "readTextFile",
         "resolve",
         "set",
-        "slice",
         "split",
         "tool",
         "tools"
@@ -21236,7 +21265,6 @@
       "references": [
         "block",
         "column",
-        "env",
         "local",
         "lower",
         "part",
@@ -21444,7 +21472,6 @@
         "scan",
         "set",
         "size",
-        "slice",
         "spans",
         "tables",
         "tag",
@@ -21568,7 +21595,6 @@
         "search",
         "set",
         "shape",
-        "slice",
         "split",
         "tools"
       ]
@@ -21630,7 +21656,6 @@
         "positionals",
         "redact",
         "redactText",
-        "slice",
         "split",
         "timeoutMs",
         "tool",
@@ -21729,7 +21754,6 @@
         "registry",
         "rules",
         "runner",
-        "slice",
         "split",
         "step",
         "timeoutMs",
@@ -21777,7 +21801,6 @@
         "redacted",
         "removed",
         "scrubCheckOutput",
-        "slice",
         "split",
         "terminal",
         "tools"
@@ -21830,7 +21853,6 @@
         "WITH_SERVER_TOOL",
         "all",
         "browser",
-        "env",
         "port",
         "redact",
         "script",
@@ -21897,7 +21919,6 @@
         "redact",
         "redactText",
         "rest",
-        "slice",
         "split",
         "tail",
         "timedOut",
@@ -21993,21 +22014,28 @@
       ]
     },
     {
-      "byteLength": 2456,
-      "contentHash": "68592f86f5a540e9efed9f88482b222b74d1d1d51368ea565422c8b4dea9e7c6",
+      "byteLength": 3264,
+      "contentHash": "37caafce36ef46a9c2b40ccad1e6e16f8475f2e38391be238d67a19fb5580cc8",
       "extension": "ts",
       "headings": [],
       "identifiers": [
+        "LookupDependencies",
         "ToolContext",
         "ToolDefinition",
         "ToolOutput",
         "ToolUsageError",
+        "ambient",
+        "env",
+        "hit",
         "lastJsonLine",
         "line",
+        "lookup",
         "missing",
         "missingRequirements",
+        "name",
+        "notFound",
         "parsed",
-        "resolver",
+        "places",
         "result",
         "runScriptTool",
         "script",
@@ -22015,8 +22043,8 @@
       ],
       "importTargets": [
         "node:fs",
-        "node:module",
         "node:path",
+        "src/core/tools/dependency-lookup.js",
         "src/core/tools/redact.js",
         "src/core/tools/types.js",
         "src/utils/tool-process.js"
@@ -22027,20 +22055,21 @@
       "language": "typescript",
       "references": [
         "MAX_TOOL_OUTPUT",
+        "all",
         "argv",
-        "cannot",
         "context",
-        "example",
+        "dependencies",
+        "dependency",
+        "dependencyEnvName",
         "exitCode",
-        "here",
+        "findDependency",
         "install",
-        "installed",
-        "module",
+        "keys",
         "needs",
         "redact",
         "redactText",
         "resolve",
-        "slice",
+        "searchedPlaces",
         "split",
         "timedOut",
         "timeoutMs",
@@ -22098,7 +22127,6 @@
         "context",
         "could",
         "cursor",
-        "env",
         "errors",
         "kiro",
         "loads",
@@ -22206,7 +22234,6 @@
         "EMPTY_TOKENS",
         "claude",
         "counted",
-        "env",
         "findFiles",
         "jsonl",
         "keys",
@@ -22254,7 +22281,6 @@
       "references": [
         "cached",
         "codex",
-        "env",
         "errors",
         "findFiles",
         "form",
@@ -22392,7 +22418,6 @@
         "all",
         "close",
         "counted",
-        "env",
         "inside",
         "local",
         "needs",
@@ -22474,7 +22499,6 @@
         "contains",
         "could",
         "cursor",
-        "env",
         "instant",
         "isDirectory",
         "kiro",
@@ -22491,7 +22515,6 @@
         "size",
         "skillLoads",
         "skipped",
-        "slice",
         "split",
         "sum",
         "toolErrors",
@@ -22537,7 +22560,6 @@
         "positionals",
         "readTextFile",
         "resolve",
-        "slice",
         "split",
         "tools"
       ]
@@ -22601,7 +22623,6 @@
         "after",
         "bare",
         "context",
-        "env",
         "exitCode",
         "here",
         "instead",
@@ -22677,7 +22698,6 @@
         "resolve",
         "rest",
         "runs",
-        "slice",
         "split",
         "splitCommandLine",
         "tail",
@@ -22806,8 +22826,8 @@
       ]
     },
     {
-      "byteLength": 10352,
-      "contentHash": "0bf35af2be163e439f55a71281b3511a632a65e2e95bf0b4f75042fc131e61ec",
+      "byteLength": 10615,
+      "contentHash": "b02c3e6cc2d6055f33436941bd5484a0103cb6c5ef3044ae3796f506c11a28bd",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -22986,7 +23006,6 @@
         "digest",
         "instead",
         "out",
-        "slice",
         "split"
       ]
     },
@@ -23039,7 +23058,6 @@
         "keys",
         "resolveSafeProjectPath",
         "sha256",
-        "slice",
         "snapshots",
         "taskId",
         "used",
@@ -23104,7 +23122,6 @@
         "segment",
         "set",
         "skipped",
-        "slice",
         "split",
         "targeted",
         "version"
@@ -23252,7 +23269,6 @@
         "option",
         "plus",
         "preflight",
-        "slice",
         "tests",
         "together",
         "transition"
@@ -23302,7 +23318,6 @@
         "guide",
         "guides",
         "pnpm",
-        "slice",
         "tag",
         "template",
         "title"
@@ -23367,7 +23382,6 @@
         "selectLatestEvidence",
         "set",
         "size",
-        "slice",
         "stat",
         "taskFilePath",
         "validateTask"
@@ -23749,6 +23763,7 @@
         "currentInstant",
         "dependencies",
         "evidenceIds",
+        "explicit",
         "finish",
         "journalFilePath",
         "lock",
@@ -23982,7 +23997,6 @@
         "running",
         "scrubCheckOutput",
         "sensitive",
-        "slice",
         "stale",
         "terminal",
         "write"
@@ -24087,7 +24101,6 @@
         "runner",
         "safe",
         "script",
-        "slice",
         "solution",
         "split",
         "terminal",
@@ -24206,7 +24219,6 @@
         "rest",
         "right",
         "script",
-        "slice",
         "split",
         "suite",
         "summaries",
@@ -24567,7 +24579,6 @@
         "shape",
         "size",
         "skip",
-        "slice",
         "split",
         "stat",
         "sum",
@@ -24639,7 +24650,6 @@
         "part",
         "prd",
         "send",
-        "slice",
         "top",
         "unknownFieldsMessage",
         "validateContextManifest",
@@ -24853,6 +24863,7 @@
         "collectEpicMembers",
         "currentInstant",
         "epics",
+        "explicit",
         "laterTimestamp",
         "loadEpicOrThrow",
         "lock",
@@ -25237,7 +25248,6 @@
         "running",
         "runs",
         "segment",
-        "slice",
         "split",
         "starts",
         "tests",
@@ -25552,7 +25562,6 @@
         "seconds",
         "since",
         "skip",
-        "slice",
         "split",
         "stale",
         "statuses",
@@ -25911,7 +25920,6 @@
         "resolveSafeHarnixPath",
         "rest",
         "saveWorkflow",
-        "slice",
         "slugOrIssue",
         "specs",
         "updatedAt",
@@ -25938,10 +25946,10 @@
       "language": "typescript",
       "references": [
         "characters",
+        "explicit",
         "included",
         "issue",
         "plain",
-        "slice",
         "slug",
         "title"
       ]
@@ -25987,6 +25995,7 @@
         "conflicts",
         "epicIdPattern",
         "epics",
+        "explicit",
         "followUpOf",
         "instead",
         "lineage",
@@ -26097,7 +26106,6 @@
         "pairs",
         "plus",
         "set",
-        "slice",
         "split"
       ]
     },
@@ -26481,7 +26489,6 @@
         "retired",
         "right",
         "semanticJsonEqual",
-        "slice",
         "unchanged",
         "updatedAt"
       ]
@@ -26617,7 +26624,7 @@
         "semanticJsonEqual",
         "semanticTaskEqual",
         "set",
-        "slice",
+        "skipped",
         "taskLogicalPath",
         "unchanged",
         "updatedAt",
@@ -26676,11 +26683,58 @@
         "rules",
         "scan",
         "shared",
-        "slice",
         "split",
         "unquoted",
         "where",
         "word"
+      ]
+    },
+    {
+      "byteLength": 1960,
+      "contentHash": "0501a0fb80e9b33f32bf0a98b93649cffe5a22647ef0795785deaf3e77ec5629",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "DOCUMENTS",
+        "RegExp",
+        "directory",
+        "escapeRegExp",
+        "lines",
+        "linesNamingCheck",
+        "name",
+        "noteDocumentsNamingRemovedCheck",
+        "text",
+        "token"
+      ],
+      "importTargets": [
+        "node:fs/promises",
+        "src/core/tasks/task-location.js",
+        "src/utils/paths.js"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/workflow/plan-check-notice.ts",
+      "language": "typescript",
+      "references": [
+        "Lite",
+        "cell",
+        "documents",
+        "edit",
+        "gate",
+        "location",
+        "none",
+        "notice",
+        "prd",
+        "ready",
+        "removed",
+        "resolveSafeHarnixPath",
+        "resolveSafeProjectPath",
+        "resolveTaskDirectory",
+        "split",
+        "table",
+        "taskId",
+        "whole",
+        "write"
       ]
     },
     {
@@ -27013,7 +27067,6 @@
         "selector",
         "size",
         "skipped",
-        "slice",
         "split",
         "starts",
         "taskId",
@@ -27023,11 +27076,12 @@
       ]
     },
     {
-      "byteLength": 11885,
-      "contentHash": "d608bcd3abc6d9d78b41737dd70b6f067379685d6c7c133a1bee6308426b34a1",
+      "byteLength": 12428,
+      "contentHash": "6ae67189869a1a503d38c0721080bf989e27607906790adebbef3f998f5dc3f9",
       "extension": "ts",
       "headings": [],
       "identifiers": [
+        "AWAIT_HINT",
         "Evidence",
         "GitContext",
         "RUNTIME_BEHAVIOR",
@@ -27109,6 +27163,7 @@
         "DELEGATION_HINT",
         "FACTS_HINT",
         "TECHNIQUE_HINT",
+        "agent",
         "attributes",
         "baselineHint",
         "branch",
@@ -27151,7 +27206,6 @@
         "resolveSafeHarnixPath",
         "review",
         "skewMessage",
-        "slice",
         "stage",
         "stageOwnerFor"
       ]
@@ -27218,7 +27272,6 @@
         "scanPlaceholders",
         "scanPlanStructure",
         "scanPrdStructure",
-        "slice",
         "unknownCheckReferences",
         "work"
       ]
@@ -27299,7 +27352,6 @@
         "sections",
         "sensitive",
         "similar",
-        "slice",
         "split",
         "suite",
         "waived",
@@ -27347,7 +27399,6 @@
         "review",
         "risk",
         "runs",
-        "slice",
         "slug",
         "stale",
         "step",
@@ -27530,14 +27581,13 @@
         "negated",
         "nested",
         "skipped",
-        "slice",
         "split",
         "targetedSegments"
       ]
     },
     {
-      "byteLength": 2057,
-      "contentHash": "b888c74ab00006971c051c46d5e04bfc051a1e7e35c597a3d07527e5f8329375",
+      "byteLength": 2220,
+      "contentHash": "7b0b293ba8472bfe51560c13ae1b2a9e8b0732598d0ed5e7597d521a0d0f55f5",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -27547,11 +27597,13 @@
         "now",
         "removeCheckWorkflow",
         "rest",
+        "saved",
         "task",
         "uncovered",
         "waived"
       ],
       "importTargets": [
+        "./plan-check-notice.js",
         "./plan-edit.js",
         "./support.js",
         "src/core/tasks/task.js",
@@ -27577,6 +27629,8 @@
         "free",
         "have",
         "needs",
+        "noteDocumentsNamingRemovedCheck",
+        "notice",
         "planning",
         "recorded",
         "removed",
@@ -27803,6 +27857,7 @@
         "conflict",
         "contract",
         "dependency",
+        "explicit",
         "fail",
         "feature",
         "inspect",
@@ -28006,7 +28061,6 @@
         "runner",
         "runs",
         "set",
-        "slice",
         "splitCommand",
         "verificationRetryDisposition",
         "whole"
@@ -28375,7 +28429,6 @@
         "glob",
         "here",
         "ignored",
-        "inside",
         "inspect",
         "launcher",
         "layout",
@@ -28383,7 +28436,8 @@
         "lite",
         "load",
         "log",
-        "logPath"
+        "logPath",
+        "manifests"
       ]
     },
     {
@@ -28538,7 +28592,6 @@
         "sign",
         "since",
         "size",
-        "slice",
         "targetedSegments",
         "waiver",
         "whole"
@@ -28709,7 +28762,6 @@
         "set",
         "similar",
         "skipped",
-        "slice",
         "store",
         "taskFilePath",
         "threshold",
@@ -28760,7 +28812,6 @@
         "reference",
         "review",
         "running",
-        "slice",
         "subagent",
         "surfacePaths",
         "time",
@@ -28989,6 +29040,7 @@
         "baselineAssessment",
         "buildVerifyPlan",
         "cannot",
+        "client",
         "cmd",
         "computeInputDigest",
         "detected",
@@ -29021,7 +29073,6 @@
         "sentence",
         "set",
         "since",
-        "slice",
         "solution",
         "solutions",
         "specs",
@@ -29235,7 +29286,6 @@
         "right",
         "shape",
         "skipped",
-        "slice",
         "store",
         "taskFilePath",
         "window"
@@ -29327,7 +29377,6 @@
         "replacement",
         "replan",
         "set",
-        "slice",
         "together",
         "tool",
         "word"
@@ -29664,7 +29713,6 @@
         "out",
         "porcelain",
         "runs",
-        "slice",
         "split",
         "stdout",
         "workspace"
@@ -29688,6 +29736,7 @@
       "path": "src/core/workspace/resolve-root.ts",
       "language": "typescript",
       "references": [
+        "explicit",
         "findInitializedProject",
         "nearest",
         "ready",
@@ -30555,7 +30604,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "54e2d7221739aa876bc3378cb6a2c1bf960851548b1586c91c449e6889833970",
+      "contentHash": "90dfe89e8e0be6b2b1dcb0f84c5cb5c1bc024874761a93608cc5151fee642da4",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -30626,7 +30675,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "58422e743a2680fb77e27ac00d24df3403d47860c721350269ed2347147facd7",
+      "contentHash": "30a18f9cfd6dd6a9946bb4eb82a6517cb90e4719b0710400ef831f6bdf91af7b",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -30665,7 +30714,7 @@
     },
     {
       "byteLength": 4893,
-      "contentHash": "d72178dcbda0668a13fbe2ceb2128bbd9fa4aacf87ea63b08f7e7a5dfb535ff4",
+      "contentHash": "3f3ab24c4706f852337510529d93cd7c91520d0c972e9eb6241c16d87c6736c0",
       "extension": "md",
       "headings": [
         "Capture",
@@ -30743,7 +30792,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "4ad4a655b3c0ad31d5c771f3f394f85bfc45f1fd4faf3f58ce13c8ea29e17e3b",
+      "contentHash": "c1b81311a6943ed6f0077c20a219c3acbcc5213bd3a6a4d282fbe101f4747cbb",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -30898,7 +30947,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "bee9e39822240fe7fe197ba104c39b673ae58cefc38d8c79d1a31666474e6919",
+      "contentHash": "0ae028edbe70a4c1c61cbdbde6620ffb10d4856cfbe2e01e401d1594429852e7",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -30943,7 +30992,7 @@
     },
     {
       "byteLength": 7636,
-      "contentHash": "2b7aa234e1fe1460e48b1ef01f08e0ae081793ff632f34cb3b2a2bf2bbc1872f",
+      "contentHash": "a19ad6d67888d6ca685f5adf85312b40cf7b4b8a8a51bfdc80aa3b94a50ad651",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -31068,7 +31117,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "1f4bb8fdfff475516f92e9f64bd88acaeb642b9d4c1c8bfabc00d8b1aa1acea8",
+      "contentHash": "adb370cc830262e9e2279b9566f84a2a2664f65b4ab16cedb7bbd878454e31ad",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31111,7 +31160,7 @@
     },
     {
       "byteLength": 6790,
-      "contentHash": "eab6f870973a52996503b9efaa61c35299ee607b580dc9b2988a11700ba3979f",
+      "contentHash": "fbe9a81c3a16bd34c74d7b50df21118cd2580d14454b512f798e4336a1743a40",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -31336,7 +31385,7 @@
     },
     {
       "byteLength": 4325,
-      "contentHash": "062ae6c72e2e270df6f6bee43a4236c871aae6c4ef9065aca01a4afcaf9b1312",
+      "contentHash": "cf6b999c62092e74a88d2751243d883c6845ddb25479a2b51db74e54744adca2",
       "extension": "md",
       "headings": [
         "Decide",
@@ -31392,7 +31441,7 @@
     },
     {
       "byteLength": 4860,
-      "contentHash": "7a6cf8557071a813812b80abb0803256205adfafac46107953ea5421d3b32edb",
+      "contentHash": "3989287e951309daeb86e0d502acc02070a282665a104190da2e1b8112cb28a2",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -31495,7 +31544,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "c306a33c568ed65b73e85900598153e7791122aa2f3478ec3fa62ffa69d0cb36",
+      "contentHash": "2d286adb2e14a9b9b58881b2b4446ae05d622ed032effd5bb71c19c10d53814e",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -31537,7 +31586,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "b0875b45f53e02e5990669f6ab9d6e82656ba39af2bdca90f1cd663cf547e569",
+      "contentHash": "8a1dab2c0be4546881c3f64081b211cbf2e7c1f85f520e9ee97e4b7eb1df8b8e",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31575,7 +31624,7 @@
     },
     {
       "byteLength": 4055,
-      "contentHash": "89f100f28a1bb40776b6e611197c62aaceb46de7e2bdd80bf2e1ab10802fd5a3",
+      "contentHash": "0e8ea7ae3bb606e35d43caa8555e8b8a266e29043ee1b05b9c45956a27a3a50b",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -31610,7 +31659,7 @@
     },
     {
       "byteLength": 7216,
-      "contentHash": "3fae6ad4bdffc4654998b53e333d6208baa27871f3eef3d760152491a622f9a9",
+      "contentHash": "b76140827cb9f84a95821b53fb7a4eb8bed62f4105acab20a27cbe89cc5c001c",
       "extension": "md",
       "headings": [
         "Finish",
@@ -31911,6 +31960,7 @@
         "edit",
         "ends",
         "exact",
+        "explicit",
         "form",
         "fresh",
         "guides",
@@ -31946,8 +31996,7 @@
         "unchanged",
         "unsafe",
         "wait",
-        "whole",
-        "work"
+        "whole"
       ]
     },
     {
@@ -32188,8 +32237,8 @@
       "path": "src/tools-scripts/.gitkeep"
     },
     {
-      "byteLength": 12074,
-      "contentHash": "6c9890e063be5a0f617f936216a4ed7e359022cf96a3205d0b75221ccb22d846",
+      "byteLength": 12326,
+      "contentHash": "b5b94fcc23e82b1fa723089e0873ddd96e6a8e6370e3b6320acb569e49fd552c",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -32278,12 +32327,12 @@
         "bad",
         "close",
         "dependency",
-        "env",
         "errors",
         "executablePath",
         "exitCode",
         "expression",
         "fields",
+        "folder",
         "fresh",
         "here",
         "inside",
@@ -32309,10 +32358,10 @@
         "session",
         "shared",
         "sign",
-        "slice",
         "split",
         "stdout",
-        "title",
+        "tool",
+        "variable",
         "visible",
         "wait",
         "width",
@@ -32390,7 +32439,6 @@
         "scripts",
         "seconds",
         "session",
-        "slice",
         "split",
         "stdout",
         "tests",
@@ -32556,8 +32604,8 @@
       ]
     },
     {
-      "byteLength": 12886,
-      "contentHash": "5debceeb55a8ca01dd5b8c45514cb14e6fba696c1531c44c852a8e94cd7abf6a",
+      "byteLength": 13135,
+      "contentHash": "ba1ae6600f7eedb283dee48ed97e221192f8ace67d231a20c35f4babb378e418",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -32637,6 +32685,7 @@
       "path": "src/utils/check-runner.ts",
       "language": "typescript",
       "references": [
+        "absent",
         "array",
         "bare",
         "built",
@@ -32674,14 +32723,13 @@
         "rejected",
         "resolution",
         "resolve",
-        "resolver",
         "runs",
         "set",
-        "slice",
         "split",
         "stdout",
         "stream",
         "together",
+        "unchanged",
         "unsafe",
         "variable",
         "write"
@@ -33098,7 +33146,6 @@
         "calls",
         "context",
         "could",
-        "env",
         "eol",
         "findOnPath",
         "hash",
@@ -33488,7 +33535,6 @@
       "references": [
         "half",
         "pair",
-        "slice",
         "steps",
         "unit"
       ]
@@ -33536,8 +33582,7 @@
         "max",
         "more",
         "none",
-        "right",
-        "slice"
+        "right"
       ]
     },
     {
@@ -33556,7 +33601,6 @@
       "path": "src/utils/test-process.ts",
       "language": "typescript",
       "references": [
-        "env",
         "homes",
         "inside",
         "out",
@@ -33631,8 +33675,8 @@
       ]
     },
     {
-      "byteLength": 5308,
-      "contentHash": "55a15aff28940fa0ac771a2857ae7fb2bd0fbc18335b96dc9aff3baf50a505f8",
+      "byteLength": 5634,
+      "contentHash": "190e713a4c2a848f7d48801667bca8116a73856db502a14d82fb7491a1dc0b73",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -33678,6 +33722,7 @@
       "language": "typescript",
       "references": [
         "CommandNotFoundError",
+        "absent",
         "after",
         "array",
         "cannot",
@@ -33689,7 +33734,6 @@
         "detached",
         "durationMs",
         "ends",
-        "env",
         "exitCode",
         "fallback",
         "findOnPath",
@@ -33697,6 +33741,7 @@
         "link",
         "lookup",
         "max",
+        "merged",
         "needs",
         "out",
         "pid",
@@ -33708,7 +33753,6 @@
         "runner",
         "running",
         "server",
-        "slice",
         "starts",
         "stdout",
         "stopped",
@@ -33717,6 +33761,7 @@
         "timedOut",
         "tool",
         "tree",
+        "unchanged",
         "whole",
         "work"
       ]
@@ -34184,7 +34229,7 @@
         "doctor",
         "done",
         "example",
-        "finding",
+        "explicit",
         "finishing",
         "fixed",
         "focused",
@@ -34363,7 +34408,6 @@
         "override",
         "pending",
         "resolveUserPlatformRoots",
-        "resolver",
         "setup",
         "setupPlatforms",
         "severity",
@@ -34801,11 +34845,11 @@
         "refs",
         "sha256",
         "signature",
-        "slice",
         "snapshotTree",
         "stable",
         "stdout",
         "store",
+        "symbol",
         "tests",
         "unit",
         "via",
@@ -35766,6 +35810,47 @@
       ]
     },
     {
+      "byteLength": 2440,
+      "contentHash": "3d4fdd4aafba36f5a90fe3144447ad69d910f9b16aadc9fdbcffd22d12af140f",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "action",
+        "assertFlagGroups",
+        "hint",
+        "message",
+        "taskActions",
+        "text"
+      ],
+      "importTargets": [
+        "src/commands/workflow-flag-owners.js",
+        "src/commands/workflow-flags.js",
+        "src/core/workflow/actions.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/integration/commands/workflow-flag-owners.test.ts",
+      "language": "typescript",
+      "references": [
+        "FLAG_OWNERS",
+        "action",
+        "actionFlagName",
+        "actions",
+        "assertFlagGroups",
+        "decision",
+        "dry",
+        "example",
+        "find",
+        "given",
+        "owners",
+        "rationale",
+        "sentence",
+        "together",
+        "transition"
+      ]
+    },
+    {
       "byteLength": 18218,
       "contentHash": "bf92d6688606eedd7c406fc85e2b03627b21418a4752ea8e7a4dcdaffcbb5ed2",
       "extension": "ts",
@@ -35933,8 +36018,8 @@
       ]
     },
     {
-      "byteLength": 15061,
-      "contentHash": "530c8af333086b389547babd69ae81f4fd586b486cd896424019e351c8cf9bb2",
+      "byteLength": 15301,
+      "contentHash": "30ee1efb9a8e7fb5e3344a31b0b65e4a3aaefddf3310485275b2a12cb4668312",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -35958,6 +36043,7 @@
         "originalExitCode",
         "other",
         "otherFile",
+        "parsed",
         "parsedDefault",
         "parsedExplicit",
         "payloadPath",
@@ -35973,7 +36059,8 @@
         "swallowed",
         "task",
         "unchanged",
-        "withCheck"
+        "withCheck",
+        "withoutDuration"
       ],
       "importTargets": [
         "node:fs/promises",
@@ -36111,7 +36198,6 @@
         "release",
         "scripts",
         "set",
-        "slice",
         "slug",
         "stdout",
         "taskDir",
@@ -38627,7 +38713,6 @@
         "removed",
         "removes",
         "selector",
-        "slice",
         "unchanged",
         "untracked",
         "updated",
@@ -38944,7 +39029,6 @@
         "claudeGlobalDesiredFiles",
         "context",
         "createVerifiedUserRoot",
-        "env",
         "hook",
         "hooks",
         "indent",
@@ -38966,7 +39050,6 @@
         "samples",
         "settings",
         "setup",
-        "slice",
         "temporaryRoot",
         "unchanged",
         "updated",
@@ -39260,7 +39343,6 @@
         "bin",
         "codex",
         "createIsolatedUserEnvironment",
-        "env",
         "find",
         "keys",
         "pathKey",
@@ -39639,7 +39721,6 @@
         "recordedAt",
         "runs",
         "saveTask",
-        "slice",
         "updatedAt"
       ]
     },
@@ -40397,7 +40478,6 @@
       "references": [
         "bucket",
         "monthBucket",
-        "slice",
         "tests"
       ]
     },
@@ -40562,7 +40642,6 @@
         "ToolProcessStarter",
         "argv",
         "context",
-        "env",
         "overrides",
         "per",
         "port",
@@ -41201,6 +41280,7 @@
         "confirmationRequired",
         "context",
         "duplicate",
+        "explicit",
         "find",
         "groups",
         "hook",
@@ -41222,7 +41302,6 @@
         "settings",
         "setup",
         "setupPlatforms",
-        "slice",
         "stable",
         "unchanged",
         "uninstallGlobalIntegrations",
@@ -41421,23 +41500,52 @@
       ]
     },
     {
-      "byteLength": 8966,
-      "contentHash": "7dca9b153e50a7b261e1c28ebe04f4db8cd39cc0ef0fafb2e2be3dc4f4099da3",
+      "byteLength": 1161,
+      "contentHash": "5a27756f4fc4b8cdb19d1edbb072d52fa19981aa02a7cab1a9ff0b0db6358035",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [],
+      "importTargets": [
+        "src/commands/pretool-guard.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/commands/pretool-guard.test.ts",
+      "language": "typescript",
+      "references": [
+        "GUARD_REMINDER",
+        "example",
+        "matchesGuardRule",
+        "tool",
+        "users"
+      ]
+    },
+    {
+      "byteLength": 13157,
+      "contentHash": "e4972434b6e15aa1239093892128a20aa6ed2910894c410956fba616e864c54b",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "bash",
+        "command",
+        "denied",
+        "destructive",
+        "event",
         "grep",
+        "hinted",
         "line",
         "named",
         "out",
         "parsed",
         "powershell",
+        "samples",
         "text",
         "value"
       ],
       "importTargets": [
         "src/commands/pretool-hint.js",
+        "src/core/tools/guard.js",
         "src/core/workflow/delegation-hint.js",
         "vitest"
       ],
@@ -41450,10 +41558,20 @@
         "PRETOOL_EVENT_NAME",
         "SYMBOL",
         "blocks",
+        "call",
+        "client",
+        "commit",
+        "context",
+        "decision",
         "delegation",
+        "denied",
+        "evaluateGuard",
+        "example",
         "extra",
         "head",
         "ignores",
+        "inside",
+        "install",
         "isPreToolUseEvent",
         "keys",
         "load",
@@ -41461,25 +41579,29 @@
         "malformed",
         "named",
         "needs",
+        "notes",
         "out",
         "preflight",
         "pretoolHintFor",
         "prompt",
+        "quoted",
         "ready",
         "reference",
         "refs",
         "reminder",
         "review",
+        "rules",
+        "samples",
         "scan",
         "search",
         "shapes",
         "split",
         "subagent",
-        "symbol",
         "tail",
         "tool",
         "tools",
-        "unchanged"
+        "unchanged",
+        "users"
       ]
     },
     {
@@ -43001,6 +43123,7 @@
         "cannot",
         "catalog",
         "codes",
+        "denied",
         "diagnoseProject",
         "doctor",
         "emit",
@@ -43880,7 +44003,6 @@
         "data",
         "doctor",
         "earlier",
-        "env",
         "example",
         "given",
         "host",
@@ -44191,7 +44313,6 @@
         "scan",
         "seed",
         "size",
-        "slice",
         "taskFilePath"
       ]
     },
@@ -44374,7 +44495,6 @@
         "keys",
         "offset",
         "parseJsonText",
-        "slice",
         "strings"
       ]
     },
@@ -44414,7 +44534,6 @@
         "byte",
         "bytes",
         "chosen",
-        "env",
         "groups",
         "hooks",
         "indent",
@@ -45370,7 +45489,6 @@
         "retireLearning",
         "rules",
         "setup",
-        "slice",
         "specPath",
         "store",
         "workspace",
@@ -45904,7 +46022,6 @@
         "data",
         "details",
         "eligible",
-        "env",
         "evidenceIds",
         "example",
         "find",
@@ -45931,7 +46048,6 @@
         "rules",
         "sentence",
         "sha256",
-        "slice",
         "sourceTaskIds",
         "split",
         "statement",
@@ -46203,7 +46319,6 @@
         "jsonl",
         "live",
         "lock",
-        "lookup",
         "near",
         "newer",
         "noActive",
@@ -46215,10 +46330,11 @@
         "override",
         "pad",
         "pair",
+        "per",
+        "plain",
         "rejected",
         "renderLearningBlock",
         "resolve",
-        "slice",
         "specific",
         "split",
         "stored",
@@ -46895,6 +47011,7 @@
         "formatQueryResults",
         "formatted",
         "headings",
+        "impact",
         "language",
         "lexical",
         "lists",
@@ -46911,7 +47028,6 @@
         "refs",
         "repoMapRelativePath",
         "signature",
-        "slice",
         "store",
         "term",
         "tests",
@@ -47569,7 +47685,6 @@
         "safe",
         "search",
         "searchRepoMap",
-        "slice",
         "store"
       ]
     },
@@ -47621,7 +47736,6 @@
         "range",
         "ready",
         "refresh",
-        "slice",
         "stable",
         "store"
       ]
@@ -47668,7 +47782,6 @@
         "defaultRepoMapLimits",
         "dep",
         "draft",
-        "env",
         "feature",
         "ignored",
         "integer",
@@ -48087,7 +48200,6 @@
         "here",
         "ignores",
         "more",
-        "slice",
         "tests",
         "used",
         "users"
@@ -48112,14 +48224,12 @@
       "language": "typescript",
       "references": [
         "Array",
-        "env",
         "instead",
         "lists",
         "marker",
         "readme",
         "refresh",
         "skipped",
-        "slice",
         "summarizeSkipped"
       ]
     },
@@ -48192,6 +48302,7 @@
         "invalid",
         "log",
         "method",
+        "notFound",
         "offset",
         "partial",
         "query",
@@ -48377,8 +48488,8 @@
         "ignored",
         "impactRepoMap",
         "impactRepoMapTests",
+        "indexed",
         "indexes",
-        "inside",
         "integer",
         "lexical",
         "limits",
@@ -48654,6 +48765,7 @@
         "modules",
         "more",
         "named",
+        "notFound",
         "orders",
         "overrides",
         "packagePath",
@@ -48668,7 +48780,6 @@
         "split",
         "store",
         "symbol",
-        "symbols",
         "tests",
         "top",
         "transitive",
@@ -48888,6 +48999,7 @@
         "declaration",
         "endLine",
         "errors",
+        "explicit",
         "exported",
         "ext",
         "extractBraceLanguageSymbols",
@@ -49337,6 +49449,7 @@
         "common",
         "dependency",
         "dotnet",
+        "explicit",
         "folders",
         "hasTests",
         "ignores",
@@ -49721,6 +49834,7 @@
       "language": "typescript",
       "references": [
         "applies",
+        "client",
         "detectWorkspaces",
         "detection",
         "dotnet",
@@ -50215,6 +50329,7 @@
         "cannot",
         "completed",
         "createTaskIndex",
+        "explicit",
         "find",
         "focused",
         "followUpOf",
@@ -50237,7 +50352,6 @@
         "parentId",
         "partial",
         "plain",
-        "planning",
         "pointer",
         "reads",
         "resolve",
@@ -50548,6 +50662,7 @@
         "example",
         "extractCodeImpactSection",
         "fail",
+        "finished",
         "finishing",
         "followUpOf",
         "formatDisplay",
@@ -50572,7 +50687,6 @@
         "reviewPath",
         "saveTaskWithArtifacts",
         "session",
-        "slice",
         "split",
         "systemTimezone",
         "taskMonth",
@@ -50684,8 +50798,10 @@
         "completed",
         "createLearningCandidate",
         "decision",
+        "denied",
         "evidenceIds",
         "exitCode",
+        "explicit",
         "fail",
         "finishing",
         "guide",
@@ -50948,6 +51064,7 @@
         "durationMs",
         "evidenceIds",
         "exitCode",
+        "explicit",
         "extra",
         "fail",
         "field",
@@ -51274,8 +51391,8 @@
       ]
     },
     {
-      "byteLength": 5953,
-      "contentHash": "b8567b26ad829da121bcc3b11a2252fb1a74fede651ff13e70b7de075af74514",
+      "byteLength": 6531,
+      "contentHash": "b43fe9c718598c56134697f3097cb4e5418f5cd089934dd97bf39b906a0055a3",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -51285,11 +51402,13 @@
         "URL",
         "bad",
         "browser",
+        "chromium",
         "context",
         "cookie",
         "cwd",
         "dir",
         "dirs",
+        "entry",
         "list",
         "mask",
         "masked",
@@ -51324,6 +51443,7 @@
         "browser",
         "call",
         "cannot",
+        "chromium",
         "cookies",
         "cookiesForHost",
         "domain",
@@ -51341,7 +51461,6 @@
         "loadSession",
         "loads",
         "maskSensitive",
-        "nested",
         "none",
         "old",
         "opt",
@@ -51350,19 +51469,19 @@
         "pickSessionCookies",
         "positionals",
         "probePort",
-        "profile",
         "resolve",
         "runScriptTool",
         "runToolProcess",
         "runs",
         "safeUrl",
         "saveSession",
-        "script",
         "sensitive",
         "session",
-        "settings",
+        "set",
         "splice",
-        "tools"
+        "tag",
+        "tools",
+        "variable"
       ]
     },
     {
@@ -51384,6 +51503,74 @@
         "quoted",
         "splitCommandLine",
         "tools"
+      ]
+    },
+    {
+      "byteLength": 5969,
+      "contentHash": "a87797d7b1ed53e0ff16ba827fcb868e435a1f3cd899da485f7ad0861059204e",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "NAME",
+        "NODE_PATH",
+        "base",
+        "cwd",
+        "dir",
+        "dirs",
+        "folder",
+        "hit",
+        "install",
+        "libs",
+        "moduleDir",
+        "modules",
+        "nodePathA",
+        "nodePathB",
+        "outside",
+        "platform",
+        "prefix",
+        "root",
+        "temp",
+        "viaNodePath",
+        "win"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "src/core/tools/dependency-lookup.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/tools/dependency-lookup.test.ts",
+      "language": "typescript",
+      "references": [
+        "accepts",
+        "bin",
+        "dep",
+        "dependency",
+        "dependencyEnvName",
+        "findDependency",
+        "folder",
+        "folders",
+        "hit",
+        "inside",
+        "install",
+        "link",
+        "lookup",
+        "module",
+        "moduleEnvName",
+        "modules",
+        "named",
+        "opt",
+        "packageName",
+        "per",
+        "places",
+        "running",
+        "searchedPlaces",
+        "splice",
+        "tools",
+        "variable"
       ]
     },
     {
@@ -51464,7 +51651,6 @@
       "language": "typescript",
       "references": [
         "absent",
-        "env",
         "example",
         "exitCode",
         "extra",
@@ -51945,7 +52131,6 @@
         "catalogEntry",
         "context",
         "described",
-        "env",
         "exitCode",
         "help",
         "keys",
@@ -52067,17 +52252,23 @@
       ]
     },
     {
-      "byteLength": 2894,
-      "contentHash": "09f5e927f68326fa50924196b1ab7011f7ce3c46be43d47acdc11ae66f178bb3",
+      "byteLength": 4638,
+      "contentHash": "a65670388ff9aa4bc6a6f780a1c24d4bd4b43b1c36266df45e106bd8c87dee45",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Error",
+        "appData",
         "context",
         "cwd",
         "dir",
         "dirs",
+        "failure",
         "fixture",
+        "folder",
+        "result",
+        "seen",
+        "text",
         "tool",
         "toolsDir"
       ],
@@ -52099,15 +52290,17 @@
         "absent",
         "argv",
         "context",
+        "dep",
         "dependency",
-        "env",
+        "durationMs",
         "exitCode",
         "fixture",
-        "here",
+        "folder",
         "install",
-        "installed",
         "log",
         "missingRequirements",
+        "module",
+        "places",
         "positionals",
         "probePort",
         "resolve",
@@ -52117,8 +52310,8 @@
         "runner",
         "runs",
         "script",
-        "slice",
         "splice",
+        "timedOut",
         "tool",
         "tools"
       ]
@@ -52151,7 +52344,6 @@
         "claude",
         "codex",
         "cursor",
-        "env",
         "exitCode",
         "find",
         "jsonl",
@@ -52191,7 +52383,6 @@
       "references": [
         "antigravityStats",
         "calls",
-        "env",
         "jsonl",
         "readAntigravity",
         "reads",
@@ -52230,7 +52421,6 @@
         "agent",
         "claude",
         "claudeStats",
-        "env",
         "errors",
         "jsonl",
         "loads",
@@ -52275,7 +52465,6 @@
         "calls",
         "codex",
         "codexStats",
-        "env",
         "info",
         "jsonl",
         "kinds",
@@ -52338,7 +52527,6 @@
       "path": "test/unit/core/tools/session/kiro.test.ts",
       "language": "typescript",
       "references": [
-        "env",
         "jsonl",
         "kiro",
         "kiroStats",
@@ -52387,7 +52575,6 @@
         "close",
         "completed",
         "data",
-        "env",
         "integer",
         "local",
         "opencode",
@@ -53058,7 +53245,6 @@
         "criterionIds",
         "data",
         "digest",
-        "env",
         "focused",
         "ignores",
         "inputDigest",
@@ -53747,9 +53933,9 @@
         "cancelled",
         "cannot",
         "contextDrift",
+        "denied",
         "done",
         "evidenceIds",
-        "exitCode",
         "fail",
         "finished",
         "forged",
@@ -54350,6 +54536,7 @@
         "edit",
         "evidenceIds",
         "exitCode",
+        "explicit",
         "fail",
         "focused",
         "fresh",
@@ -54856,8 +55043,8 @@
       ]
     },
     {
-      "byteLength": 5420,
-      "contentHash": "6eb21c3b652ae4f5f44b4d29d6c63db1c8213eb9d6c0868ee2c4d8562585df85",
+      "byteLength": 5859,
+      "contentHash": "62c1d6804fbe42d0eddf5217feacb58cab9ce3d9b9604e6622185ceb1bee0685",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -55177,7 +55364,6 @@
         "inside",
         "lists",
         "runner",
-        "slice",
         "title"
       ]
     },
@@ -55264,6 +55450,7 @@
         "diagnostics",
         "edit",
         "eligible",
+        "explicit",
         "finishWorkflow",
         "finishWorkflowReport",
         "finishWorkflowTask",
@@ -55297,8 +55484,7 @@
         "taskMonth",
         "taskV3",
         "transition",
-        "transitionTask",
-        "transitionWorkflow"
+        "transitionTask"
       ]
     },
     {
@@ -55716,6 +55902,7 @@
         "accepts",
         "asciiFold",
         "dot",
+        "explicit",
         "folded",
         "here",
         "issue",
@@ -55944,6 +56131,7 @@
         "dotnet",
         "duplicate",
         "ends",
+        "explicit",
         "focused",
         "followUpOf",
         "goal",
@@ -55975,7 +56163,6 @@
         "suite",
         "tail",
         "taskMonth",
-        "tests",
         "together",
         "unsafe",
         "upsertEpic"
@@ -56141,6 +56328,7 @@
         "decision",
         "done",
         "evidenceIds",
+        "explicit",
         "finishing",
         "implementingTaskV3",
         "initializeUtcProject",
@@ -56412,6 +56600,69 @@
         "variable",
         "waiver",
         "word"
+      ]
+    },
+    {
+      "byteLength": 3257,
+      "contentHash": "167e2666d2ef639e32120e77c075f5368a735c910ca2a83e0d188077009d2029",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "NOW",
+        "captureStderr",
+        "id",
+        "plan",
+        "planPath",
+        "planningWithDuplicateSuite",
+        "root",
+        "spy",
+        "stderr",
+        "temporaryRepository",
+        "text",
+        "written"
+      ],
+      "importTargets": [
+        "node:fs/promises",
+        "src/core/tasks/task.js",
+        "src/core/workflow/plan-check-notice.js",
+        "src/core/workflow/remove-check.js",
+        "src/core/workflow/save.js",
+        "test/support/builders.js",
+        "test/support/temporary-repository.js",
+        "test/support/workflow-fixtures.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/workflow/plan-check-notice.test.ts",
+      "language": "typescript",
+      "references": [
+        "NOW",
+        "acceptanceCriteria",
+        "buildCheck",
+        "buildCriterion",
+        "chunk",
+        "criterionIds",
+        "done",
+        "duplicate",
+        "here",
+        "initializeUtcProject",
+        "linesNamingCheck",
+        "none",
+        "noteDocumentsNamingRemovedCheck",
+        "notes",
+        "notice",
+        "part",
+        "planPath",
+        "planning",
+        "removeCheckWorkflow",
+        "removed",
+        "resolveActiveTask",
+        "restore",
+        "saveWorkflow",
+        "taskV3",
+        "whole",
+        "write"
       ]
     },
     {
@@ -56994,7 +57245,6 @@
         "section",
         "sections",
         "sensitive",
-        "slice",
         "suite",
         "tag",
         "todo",
@@ -57180,12 +57430,12 @@
         "saveTask",
         "saveWorkflow",
         "setActiveTask",
-        "slice",
         "taskMonth",
         "taskV3",
         "transition",
         "unbaselined",
         "unbaselinedChecks",
+        "updatedAt",
         "waived",
         "waiver",
         "work",
@@ -57504,7 +57754,6 @@
       "references": [
         "Lite",
         "action",
-        "artifact",
         "cancelled",
         "complete",
         "completed",
@@ -57514,6 +57763,7 @@
         "contract",
         "dependency",
         "edit",
+        "explicit",
         "fail",
         "feature",
         "finishing",
@@ -57610,7 +57860,6 @@
         "Check",
         "NOW",
         "accepts",
-        "argv",
         "available",
         "call",
         "commandlessImplementingTaskV3",
@@ -57619,6 +57868,7 @@
         "escapes",
         "evidenceId",
         "exact",
+        "explicit",
         "fail",
         "focused",
         "implementingTaskV3",
@@ -59414,6 +59664,7 @@
       "path": "test/unit/core/workspace/resolve-root.test.ts",
       "language": "typescript",
       "references": [
+        "explicit",
         "initializeProject",
         "nearest",
         "plain",
@@ -59943,6 +60194,7 @@
       "references": [
         "Command",
         "allowed",
+        "ambient",
         "boundary",
         "built",
         "call",
@@ -59977,7 +60229,6 @@
         "scan",
         "set",
         "since",
-        "slice",
         "specifier",
         "split",
         "starts",
@@ -60174,23 +60425,23 @@
         "killProcessTree",
         "launcher",
         "log",
-        "lookup",
         "none",
         "pid",
         "plain",
         "pnpm",
+        "posix",
         "program",
         "resolve",
         "resolveInvocation",
-        "resolver",
         "routes",
         "runCheckProcess",
         "runs",
+        "search",
         "set",
-        "slice",
         "spawner",
         "starts",
         "stdout",
+        "sub",
         "tools",
         "unsafe",
         "untouched",
@@ -60219,7 +60470,6 @@
       "references": [
         "clock",
         "configured",
-        "env",
         "formatDisplay",
         "formatInstant",
         "idPrefix",
@@ -60467,6 +60717,7 @@
       "path": "test/unit/utils/filesystem.test.ts",
       "language": "typescript",
       "references": [
+        "denied",
         "filesystem",
         "fixture",
         "isDirectory",
@@ -60558,7 +60809,6 @@
         "direct",
         "dirty",
         "edit",
-        "env",
         "example",
         "execFileAsync",
         "find",
@@ -60622,7 +60872,6 @@
         "bin",
         "calls",
         "cmd",
-        "env",
         "find",
         "keys",
         "launcher",
@@ -60908,7 +61157,6 @@
         "pair",
         "safe",
         "safeSlice",
-        "slice",
         "steps"
       ]
     },
@@ -61029,17 +61277,20 @@
       ]
     },
     {
-      "byteLength": 2887,
-      "contentHash": "e8887217e78cf081b78a037f434861082ea4075360e733e4b70ddf0a71a47a85",
+      "byteLength": 3445,
+      "contentHash": "1c5d7a28ceda0d368ef2ac023af80193807a3dfba410aad8ab199896c64cdeaa",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Promise",
         "missing",
         "node",
+        "probe",
         "result",
         "running",
-        "waited"
+        "waited",
+        "withEnv",
+        "without"
       ],
       "importTargets": [
         "src/utils/tool-process.js",
@@ -61059,11 +61310,13 @@
         "exitCode",
         "exited",
         "log",
+        "optional",
         "pid",
         "program",
         "runToolProcess",
         "running",
         "runs",
+        "set",
         "startToolProcess",
         "tail",
         "time",
@@ -61138,7 +61391,6 @@
         "owners",
         "rest",
         "section",
-        "slice",
         "split",
         "stale",
         "unit"
@@ -61202,6 +61454,7 @@
         "actual",
         "agent",
         "agents",
+        "ambient",
         "claude",
         "claudeGlobalMemoryContent",
         "codex",
@@ -61213,6 +61466,7 @@
         "decision",
         "exact",
         "expected",
+        "explicit",
         "fallback",
         "filesystem",
         "hints",
@@ -61226,7 +61480,6 @@
         "needs",
         "nested",
         "observed",
-        "quoted",
         "renderAgentsTemplate",
         "renderHarnixRules",
         "resolve",
@@ -61235,7 +61488,6 @@
         "safe",
         "stage",
         "surface",
-        "technologies",
         "time",
         "unchanged",
         "unsafe",
@@ -61358,8 +61610,8 @@
       ]
     },
     {
-      "byteLength": 7459,
-      "contentHash": "d1ccd2b870898536bb9d6f08173f149d48059222ecc49902b3d7edc036ba16ef",
+      "byteLength": 8159,
+      "contentHash": "db3dad3bde2145c535e44f3a0958cab284d2f0c7ade7e18e62cf6b89fd4e43d0",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -61367,6 +61619,7 @@
         "ImportEdge",
         "RegExp",
         "Set",
+        "calls",
         "codeLines",
         "count",
         "definitions",
@@ -61374,6 +61627,7 @@
         "file",
         "fixture",
         "forbidden",
+        "hookFiles",
         "importEdges",
         "inBlock",
         "layer",
@@ -61420,6 +61674,7 @@
         "bare",
         "block",
         "cache",
+        "calls",
         "canonical",
         "canonicalJson",
         "canonicalizeJson",
@@ -61435,6 +61690,7 @@
         "free",
         "guides",
         "hook",
+        "imports",
         "isDirectory",
         "isFilesystemSpecifier",
         "layer",
@@ -61451,8 +61707,8 @@
         "rel",
         "require",
         "resolve",
-        "resolver",
         "scan",
+        "socket",
         "specifier",
         "split",
         "terminal",
@@ -61530,7 +61786,6 @@
         "scan",
         "script",
         "scripts",
-        "slice",
         "splice",
         "split",
         "subagent",
@@ -61541,7 +61796,8 @@
         "url",
         "usage",
         "version",
-        "work"
+        "work",
+        "workdirs"
       ]
     },
     {
@@ -61610,7 +61866,6 @@
         "scripts",
         "size",
         "skillsDirectory",
-        "slice",
         "stale",
         "tool",
         "tools",
@@ -61692,8 +61947,8 @@
       ]
     },
     {
-      "byteLength": 8893,
-      "contentHash": "8373d9ccda6ccaab64643da8071ae5be5cf5ec0b117fecf3cb43b1e0c53e7630",
+      "byteLength": 9076,
+      "contentHash": "070e829f67d90633f6219d07f18cb595f4d84b39067ec4ca30ff4121537870cf",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -61703,12 +61958,14 @@
         "cmd",
         "count",
         "cut",
+        "cutResult",
         "edit",
         "events",
         "expected",
         "finish",
         "helper",
         "kinds",
+        "load",
         "metrics",
         "read",
         "reviewer",
@@ -61778,8 +62035,8 @@
       ]
     },
     {
-      "byteLength": 11949,
-      "contentHash": "010602b275474122697e1b44b49660b01d7da8f36b6b118cd2f559a6811ee092",
+      "byteLength": 12007,
+      "contentHash": "ab7bb85144e51da08d8bc50a81e7dce3c34bfcc277769eb85f0065579d17436b",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -62429,6 +62686,58 @@
       ]
     },
     {
+      "byteLength": 2943,
+      "contentHash": "a176ca817939c4291cded08396c9d6d4ed41aeda600f97acab5f6af92c71e4fb",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "Counters",
+        "END_OF_SKILL",
+        "URL",
+        "command",
+        "count",
+        "events",
+        "failed",
+        "load",
+        "lower",
+        "metrics",
+        "result",
+        "skillsModule"
+      ],
+      "importTargets": [
+        "../../../scripts/audit/metrics.mjs",
+        "../../../scripts/audit/metrics/skills.mjs",
+        "src/commands/pretool-hint.js",
+        "test/support/audit-modules.js",
+        "type",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/audit/skill-cut.test.ts",
+      "language": "typescript",
+      "references": [
+        "Event",
+        "PIPE_CUTTERS",
+        "SKILL_CUTTERS",
+        "audit",
+        "callId",
+        "ends",
+        "head",
+        "here",
+        "hook",
+        "lists",
+        "load",
+        "lower",
+        "measureSession",
+        "modules",
+        "readable",
+        "scripts",
+        "select",
+        "url"
+      ]
+    },
+    {
       "byteLength": 4784,
       "contentHash": "48fb1db032f585d6267fd99cf893de3cc7845cf4eace3bde6e6e0713183c84ad",
       "extension": "ts",
@@ -62504,8 +62813,8 @@
       ]
     },
     {
-      "byteLength": 57563,
-      "contentHash": "a1b38bed5631acc2dd253aec50fdef3a036187d0d120fa73a502a86639f89988",
+      "byteLength": 58002,
+      "contentHash": "8b9b76a8474a8a058dd84fb30bd90dd22dad218947c925ffdd8bacbc8107f01a",
       "extension": "json",
       "headings": [],
       "identifiers": [
@@ -63407,7 +63716,6 @@
         "preflight",
         "recordedAt",
         "saveTask",
-        "slice",
         "taskId",
         "title",
         "updatedAt",
@@ -63461,7 +63769,6 @@
         "removed",
         "retired",
         "roadmap",
-        "slice",
         "sources",
         "split",
         "workflowEnvelopeSchema"
@@ -63922,7 +64229,6 @@
         "rules",
         "section",
         "sections",
-        "slice",
         "split",
         "stale",
         "title"
@@ -63989,7 +64295,6 @@
         "ends",
         "head",
         "resolve",
-        "slice",
         "slug",
         "split",
         "title"
@@ -64027,6 +64332,7 @@
       "references": [
         "byId",
         "cmd",
+        "explicit",
         "extra",
         "initTaskWorkflow",
         "initializeUtcProject",
@@ -64511,6 +64817,7 @@
         "dated",
         "draft",
         "eligible",
+        "explicit",
         "gate",
         "guide",
         "guides",
@@ -64535,7 +64842,6 @@
         "runs",
         "saveWorkflow",
         "searchMemory",
-        "slice",
         "sources",
         "specPath",
         "split",
@@ -64741,6 +65047,7 @@
         "data",
         "finishWorkflow",
         "finishing",
+        "flat",
         "form",
         "generated",
         "goal",
@@ -64765,7 +65072,6 @@
         "review",
         "saveTask",
         "saveWorkflow",
-        "slice",
         "snapshotWorkflow",
         "taskMonth",
         "taskV3",
@@ -64986,7 +65292,6 @@
         "scan",
         "seconds",
         "size",
-        "slice",
         "touch",
         "unit",
         "version",
@@ -65063,7 +65368,6 @@
         "scripts",
         "section",
         "sequence",
-        "slice",
         "split",
         "store",
         "tarball",
@@ -65158,6 +65462,7 @@
         "instead",
         "needle",
         "none",
+        "notes",
         "option",
         "optional",
         "phrase",
@@ -65169,7 +65474,6 @@
         "replan",
         "session",
         "set",
-        "slice",
         "split",
         "tail",
         "template",
@@ -65178,6 +65482,45 @@
         "workflowGuidance",
         "workflowSkills",
         "workflowTemplate"
+      ]
+    },
+    {
+      "byteLength": 1819,
+      "contentHash": "8c7b7edb5b0d96def5a0090b695bd5446a7cd7470346ab46504cdc777aadf603",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "planning",
+        "ready",
+        "root",
+        "switched",
+        "temporaryRepository"
+      ],
+      "importTargets": [
+        "src/core/workflow/preflight.js",
+        "src/core/workflow/save.js",
+        "test/support/temporary-repository.js",
+        "test/support/workflow-fixtures.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/preflight-await-hint.test.ts",
+      "language": "typescript",
+      "references": [
+        "absent",
+        "expected",
+        "initializeUtcProject",
+        "nextStage",
+        "planning",
+        "preflight",
+        "preflightWorkflow",
+        "ready",
+        "saveWorkflow",
+        "stage",
+        "taskV3",
+        "transition",
+        "updatedAt"
       ]
     },
     {
@@ -65566,7 +65909,6 @@
         "scripts",
         "section",
         "sequence",
-        "slice",
         "split",
         "step",
         "tarball",
@@ -65681,7 +66023,6 @@
         "review",
         "rows",
         "scan",
-        "slice",
         "split",
         "topic",
         "version",
@@ -65739,7 +66080,6 @@
         "runs",
         "scripts",
         "skipped",
-        "slice",
         "splice",
         "split",
         "stdout",
@@ -65794,6 +66134,7 @@
         "digest",
         "earlier",
         "exitCode",
+        "explicit",
         "fail",
         "form",
         "glob",
@@ -66148,7 +66489,6 @@
       "references": [
         "after",
         "doctor",
-        "env",
         "example",
         "fence",
         "install",
@@ -66240,7 +66580,6 @@
         "keys",
         "reference",
         "skillsDirectory",
-        "slice",
         "techniqueSkills",
         "workflowSkills"
       ]
@@ -66355,7 +66694,6 @@
         "relation",
         "routed",
         "size",
-        "slice",
         "stem",
         "suggestSkills",
         "suggestion",
@@ -66562,7 +66900,6 @@
         "reference",
         "rules",
         "scan",
-        "slice",
         "verdict",
         "workflowSkills"
       ]
@@ -66615,7 +66952,6 @@
         "replan",
         "resolve",
         "section",
-        "slice",
         "split",
         "statuses",
         "transitions"
@@ -66774,10 +67110,10 @@
         "review",
         "revised",
         "saveWorkflow",
-        "slice",
         "snapshotWorkflow",
         "split",
         "stale",
+        "taskId",
         "taskMonth",
         "taskRecordFieldManifest",
         "taskV3",
@@ -66870,11 +67206,11 @@
         "bulk",
         "cancellation",
         "canonical",
-        "codex",
         "diagnostics",
         "doctor",
         "edit",
         "exact",
+        "explicit",
         "generated",
         "guides",
         "initializeProject",
@@ -66979,7 +67315,6 @@
         "script",
         "scripts",
         "size",
-        "slice",
         "split",
         "together",
         "url"
@@ -67116,8 +67451,8 @@
         "replaceSkillVersion",
         "script",
         "scripts",
+        "section",
         "skillPath",
-        "slice",
         "splice",
         "stale",
         "stdout",

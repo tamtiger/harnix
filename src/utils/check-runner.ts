@@ -35,6 +35,8 @@ export interface CheckProcessDependencies {
   /** The Windows directory holding System32; defaults to the SystemRoot variable of this process. */
   systemRoot?: string;
   timeoutMs?: number;
+  /** Variables added over this process's environment for the child; absent means the child inherits it unchanged. */
+  env?: Record<string, string>;
   /** Whether a file exists; defaults to existsSync (used to find a wrapper in the working directory). */
   exists?: (path: string) => boolean;
 }
@@ -262,6 +264,7 @@ export function runCheckProcess(
       cwd,
       shell: false,
       windowsHide: true,
+      ...(dependencies.env === undefined ? {} : { env: { ...process.env, ...dependencies.env } }),
       // On POSIX the child leads a process group so a timeout can end it together with everything it started.
       ...(platform === "win32" ? {} : { detached: true }),
       ...(invocation.verbatim ? { windowsVerbatimArguments: true } : {}),
