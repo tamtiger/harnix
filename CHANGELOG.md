@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.46.3] - 2026-12-14
+
+### Added
+
+- Hook context in thêm một dòng tĩnh nhắc kho tri thức khi .harnix/cache/knowledge có mục, để session không chạy workflow --preflight vẫn biết có tri thức tái dùng; dòng không nêu tên module hay số lượng, hook không băm, không chạy tiến trình.
+
 ## [2.46.2] - 2026-12-14
 
 ### Added

@@ -123,6 +123,10 @@ export async function buildEffectiveContext(input: EffectiveContextInput): Promi
 export const REPO_MAP_TIP =
   "Harnix tip: before Grep for a symbol or a 2nd Read/sed -n of one file, run `harnix repo-map --refs <sym>` or `--outline <path> --symbol <name> --body`.";
 
+/** Printed after the repo-map tip when `.harnix/cache/knowledge` holds an entry; static, so it carries no repository text. */
+export const KNOWLEDGE_TIP =
+  "Harnix tip: saved module knowledge exists; `harnix tool knowledge list` shows which entries are fresh. Use a fresh one as a map and reopen its evidence before a decision.";
+
 function taskSummaryHeader(task: TaskRecord): string {
   return [
     `[Active Task: ${task.id} (${task.mode})]`,

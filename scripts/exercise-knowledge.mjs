@@ -51,6 +51,23 @@ function preflight(context) {
   }
 }
 
+const HOOK_LINE = "saved module knowledge exists";
+
+/** What the UserPromptSubmit hook prints for a Claude Code event in this project. */
+function hookText(context) {
+  const event = JSON.stringify({ hook_event_name: "UserPromptSubmit", cwd: context.cwd });
+  const result = spawnSync(
+    process.execPath,
+    [join(context.root, "dist", "cli.js"), "context", "--platform", "claude"],
+    {
+      cwd: context.cwd,
+      encoding: "utf8",
+      input: event,
+    },
+  );
+  return result.status === 0 ? result.stdout : undefined;
+}
+
 function setup(context) {
   const { cwd, check } = context;
   mkdirSync(join(cwd, "src"));
@@ -60,6 +77,9 @@ function setup(context) {
   check("harnix init", cli(context, ["init"]).status === 0);
   check("git commit", git(cwd, ["add", "-A"]).status === 0 && git(cwd, ["commit", "-q", "-m", "first"]).status === 0);
   check("preflight has no knowledge field before any save", at(preflight(context).output, "knowledge") === undefined);
+  const before = hookText(context);
+  check("the hook runs and prints its repo-map tip", before !== undefined && before.includes("harnix repo-map --refs"));
+  check("the hook has no knowledge line before any save", before !== undefined && !before.includes(HOOK_LINE));
 }
 
 function saveAndStale(context) {
@@ -70,6 +90,9 @@ function saveAndStale(context) {
     at(saved.output, "module") === "alpha" && COMMIT.test(at(saved.output, "commitSha") ?? ""),
   );
   check("list is fresh after a save", at(run(["list"]).output, "knowledge", 0, "status") === "fresh");
+  const withEntry = hookText(context);
+  check("the hook adds the knowledge line once an entry exists", withEntry?.split(HOOK_LINE).length === 2);
+  check("the hook never prints the module name", withEntry !== undefined && !withEntry.includes("alpha"));
   writeFileSync(join(cwd, "src", "a.ts"), "export const a = 99;\n");
   const stale = at(run(["list"]).output, "knowledge", 0);
   check("a changed source is stale", at(stale, "status") === "stale" && at(stale, "reason") === "changed-files");
@@ -105,6 +128,13 @@ function refusalsAndInvalid(context) {
     String(at(run(["remove", "broken"]).output, "removed")).endsWith("broken.json"),
   );
   check("remove refuses a traversing name", run(["remove", "../src/a"]).status === 2);
+  run(["remove", "alpha"]);
+  const emptied = hookText(context);
+  check(
+    "the hook drops the knowledge line when the store is empty again",
+    emptied !== undefined && !emptied.includes(HOOK_LINE),
+  );
+  run(["save"], report("alpha"));
 }
 
 function manyAndNoGit(context) {

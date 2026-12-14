@@ -1,7 +1,7 @@
 {
   "extractorVersion": 3,
   "generator": "harnix",
-  "inventoryFingerprint": "70327f40abfd33ab49d65ff5642fb5f600145ddf46f7cacb8373a21f17bbf7aa",
+  "inventoryFingerprint": "68c0a8edc0770d8121f50273f3979ba9e0a529f7e24a3d8f0b8505cbe4faecba",
   "records": [
     {
       "byteLength": 351,
@@ -78,8 +78,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 74528,
-      "contentHash": "e4b3804166dd00690d9582cf6bedfd412062e7ad0fd464837cd72edac340ecb4",
+      "byteLength": 74954,
+      "contentHash": "1d2534799a4c6f0093591266c58bbfd1227149544ce0ac2845f40c5b4b4b867a",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -123,15 +123,14 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 123784,
-      "contentHash": "d8752ecce93e437860a60a05707f16d1a8d739e66fff683d7b07f360e78d60ce",
+      "byteLength": 124110,
+      "contentHash": "3217abad471f1d671ae565b0db4b2ffe25da623a250f8400c1cb8ee7c0338df9",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
         "Fixed",
-        "[2.43.2] - 2026-12-09",
         "[2.44.0] - 2026-12-10",
         "[2.44.1] - 2026-12-10",
         "[2.44.2] - 2026-12-10",
@@ -142,7 +141,8 @@
         "[2.45.1] - 2026-12-13",
         "[2.46.0] - 2026-12-13",
         "[2.46.1] - 2026-12-14",
-        "[2.46.2] - 2026-12-14"
+        "[2.46.2] - 2026-12-14",
+        "[2.46.3] - 2026-12-14"
       ],
       "identifiers": [
         "b",
@@ -197,7 +197,7 @@
     },
     {
       "byteLength": 78648,
-      "contentHash": "44045827a8398e666a3f9d08adfaded1baf3d7255a9a34241e6e78d0919ad29d",
+      "contentHash": "c9942975454887bf2069fa492ebed9326b68110b1dbe9f363de98a91a7190c96",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -325,8 +325,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 131404,
-      "contentHash": "88967a2058eeef0e010bce5d54ea10ca51070abbe20de064ff5b2cb2e3d90ad3",
+      "byteLength": 131877,
+      "contentHash": "8ce2187ab9cb50a14880445226eecdc632228b665828fa9cc8bf1ef33a2b9770",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -371,8 +371,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 100159,
-      "contentHash": "9979aa3463372148f0f7e741bf28717feca0accfd9dbef0781178e7f1feb993b",
+      "byteLength": 100316,
+      "contentHash": "cc25a0e2684f75aab7602c2e9965e95e5518adb1c280c732846be9e2f9c65c47",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -959,7 +959,7 @@
     },
     {
       "byteLength": 3459,
-      "contentHash": "a0bd010609b97678c53e9ad4695578063edded1de1c0a88d1efe2da59ae7265c",
+      "contentHash": "61e5c0c2aa11362eac0e71ba3e57c0524ea066ae9f34cd806db5546d71b688a3",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -2992,27 +2992,32 @@
       ]
     },
     {
-      "byteLength": 6398,
-      "contentHash": "48f7433b96f5bc9bf6c601ea9e75d434d43a64d3d85aace76c22810ff4b79193",
+      "byteLength": 7698,
+      "contentHash": "23040cb915c8b9e503b9b0aed805a485244cc6337f055391f1edee84ee41ae49",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
         "COMMIT",
+        "HOOK_LINE",
         "MANY_MODULES",
         "PREFLIGHT_BUDGET_MS",
         "URL",
         "a",
         "at",
         "b",
+        "before",
         "build",
         "cli",
         "context",
         "cwd",
         "elapsedMs",
+        "emptied",
         "escape",
+        "event",
         "failure",
         "failures",
         "git",
+        "hookText",
         "identity",
         "index",
         "items",
@@ -3031,7 +3036,8 @@
         "saved",
         "setup",
         "stale",
-        "started"
+        "started",
+        "withEntry"
       ],
       "importTargets": [
         "./exercise-tool.mjs",
@@ -3051,6 +3057,7 @@
         "argv",
         "cache",
         "claim",
+        "claude",
         "commit",
         "commitSha",
         "confidence",
@@ -3065,22 +3072,27 @@
         "field",
         "find",
         "fresh",
+        "hook",
         "included",
         "invalid",
         "link",
         "module",
         "modules",
         "overrides",
+        "refs",
         "refused",
         "removed",
         "resolve",
         "restored",
+        "runs",
         "save",
         "sourcePaths",
         "split",
         "stdout",
+        "store",
         "symbols",
         "time",
+        "tip",
         "tool",
         "url",
         "write"
@@ -6521,8 +6533,8 @@
       ]
     },
     {
-      "byteLength": 12332,
-      "contentHash": "476576eab0607c554a59a68605878820a0206ecd39927e764714490f0b43a3e0",
+      "byteLength": 12594,
+      "contentHash": "cd9c68f3fb0596d3d30304a835d6cfb3dc58d4af57826b0f886fdd6854522f1f",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -6579,6 +6591,7 @@
         "sourceContent",
         "splitEntries",
         "summary",
+        "tip",
         "tipText",
         "tmpDirectory",
         "value",
@@ -6590,6 +6603,7 @@
         "src/core/context/context.js",
         "src/core/context/effective-context.js",
         "src/core/context/session-cache.js",
+        "src/core/knowledge/presence.js",
         "src/core/platform/registry.js",
         "src/core/tasks/task.js",
         "src/utils/fs-access.js",
@@ -6604,6 +6618,7 @@
       "language": "typescript",
       "references": [
         "Array",
+        "KNOWLEDGE_TIP",
         "REPO_MAP_TIP",
         "UNTRUSTED_CONTEXT_PREFIX",
         "UNTRUSTED_CONTEXT_SUFFIX",
@@ -6622,10 +6637,9 @@
         "fallbackCwd",
         "filesystem",
         "find",
-        "free",
         "getPlatform",
         "half",
-        "hook",
+        "hasKnowledgeEntries",
         "host",
         "ignored",
         "keep",
@@ -9484,8 +9498,8 @@
       ]
     },
     {
-      "byteLength": 8563,
-      "contentHash": "c98a4e7492deb818bdf8d692edf2dd56ec7903831c9384e6507b0ac7f8c7f40e",
+      "byteLength": 8896,
+      "contentHash": "118e7b0cb48632d9ecbcc9925158ecc1ff6d4ff047c18b69f27487321d9f5b9a",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -9495,6 +9509,7 @@
         "EffectiveContextReasonCode",
         "EffectiveContextResult",
         "Error",
+        "KNOWLEDGE_TIP",
         "MAX_HOOK_CONTEXT_ENTRIES",
         "MAX_UNPERSISTED_TASK_REFERENCES",
         "Map",
@@ -9564,22 +9579,23 @@
         "clock",
         "compareCodeUnits",
         "createSourcePathsLoader",
+        "decision",
         "descriptor",
+        "fresh",
         "getPlatform",
         "goal",
         "guide",
         "guideOutputPath",
         "guides",
         "hook",
-        "inside",
         "isMissingPathError",
         "learned",
         "loadContextManifest",
         "loadLearnedSpecBlock",
         "location",
+        "module",
         "normalizeRepositoryPath",
         "outline",
-        "part",
         "picked",
         "planning",
         "prefixes",
@@ -9595,12 +9611,11 @@
         "selection",
         "set",
         "sourcePaths",
-        "sources",
         "stage",
         "summarizeLearning",
         "taskFilePath",
-        "taskId",
         "time",
+        "tip",
         "workspace"
       ]
     },
@@ -15075,13 +15090,14 @@
       ]
     },
     {
-      "byteLength": 6860,
-      "contentHash": "33e281a34b9011b7e82ad35777a7e62c7b44b4cda5c2227dad80b96c7bba3ee2",
+      "byteLength": 7023,
+      "contentHash": "121b901146f92d0b3b758e53c291856cc445331f26a812b845aa4a766d2eda07",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "CONFIDENCE",
         "Confidence",
+        "ENTRY_FILE",
         "EVIDENCE",
         "HEX_SHA256",
         "KNOWLEDGE_DIRECTORY",
@@ -15140,10 +15156,12 @@
         "field",
         "fields",
         "filled",
+        "folder",
         "form",
         "invalid",
         "knowledge",
         "module",
+        "plus",
         "problem",
         "segment",
         "sha256",
@@ -15190,13 +15208,47 @@
       ]
     },
     {
-      "byteLength": 8966,
-      "contentHash": "89b39dba20d4b73b67522cb3a7cc6e03c9e54fec36d25424a1c5fe9f52e7c6f1",
+      "byteLength": 768,
+      "contentHash": "77ba0c21ca6cf8ed43dfaa0cb9e126a56ba45013773c6f56061b3d7b9eed3863",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "entries",
+        "hasKnowledgeEntries"
+      ],
+      "importTargets": [
+        "./entry.js",
+        "node:fs/promises",
+        "src/utils/paths.js"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/knowledge/presence.ts",
+      "language": "typescript",
+      "references": [
+        "ENTRY_FILE",
+        "cache",
+        "folder",
+        "hashes",
+        "hook",
+        "isFile",
+        "knowledge",
+        "link",
+        "lists",
+        "out",
+        "prompt",
+        "reads",
+        "resolveSafeHarnixPath",
+        "starts"
+      ]
+    },
+    {
+      "byteLength": 8925,
+      "contentHash": "81625cd546f52e1a584328caf846612d0beba9450036d408a4af6f617020d4b7",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "Confidence",
-        "ENTRY_FILE",
         "KNOWLEDGE_HINT",
         "KnowledgeEntry",
         "KnowledgeError",
@@ -15253,6 +15305,7 @@
       "path": "src/core/knowledge/store.ts",
       "language": "typescript",
       "references": [
+        "ENTRY_FILE",
         "KNOWLEDGE_DIRECTORY",
         "List",
         "MAX_ENTRY_BYTES",
@@ -15294,7 +15347,6 @@
         "sourcePaths",
         "sources",
         "split",
-        "stale",
         "stat",
         "store",
         "time",
@@ -31113,7 +31165,7 @@
     },
     {
       "byteLength": 3587,
-      "contentHash": "984f1e1837329dec8a01d88533be576c65159e8f04f7c65218acce6f171a01e4",
+      "contentHash": "166eaa58b23b8f5409ea2ffacd76136bd2dbfbafb50f2614f102160958bb44bc",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -31184,7 +31236,7 @@
     },
     {
       "byteLength": 2023,
-      "contentHash": "1a2399b874683c39f5970399abdd6a1a17ff94fc117a1e4b119ac4ed8b336f44",
+      "contentHash": "ed379da5d2ac7d19f7ec5d20f8912eb8484ffd7f0b7f439692fb9959f55f268a",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -31223,7 +31275,7 @@
     },
     {
       "byteLength": 4893,
-      "contentHash": "3b711702726fa61ef9ef1f4b11d87bd130547706fe9dc2d6321e084a887ddf1b",
+      "contentHash": "a2e534c523f0a4305ffe08ae9718f1f903134eeef407690eafb3459d82881612",
       "extension": "md",
       "headings": [
         "Capture",
@@ -31301,7 +31353,7 @@
     },
     {
       "byteLength": 3809,
-      "contentHash": "d5c7962770c6f2c0cf2e716a87308349eee16722f649e0d8042ebdb06b328aec",
+      "contentHash": "d1665747de8b2233c1732c1becda36e7511c0570d147192578eee30f65c73052",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31456,7 +31508,7 @@
     },
     {
       "byteLength": 2566,
-      "contentHash": "2d44079e19ae4ba70e09e80577fa426a7399c37ceb3361e68d9e6e357bbb6beb",
+      "contentHash": "c5d4686fc66e5f0a50d89efd0ac84ba41ff223ba0cd896ed7d0dc2652d87ea3f",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -31501,7 +31553,7 @@
     },
     {
       "byteLength": 7636,
-      "contentHash": "d1ea96cdf0cc566bf9532c370a1239d832a40cd277eaf3d2fa9b257c6c9c3cf2",
+      "contentHash": "bad3c7785446e35238b15e791ddffa98054e7f459cc5a77a0dbc38d9cffa4391",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -31626,7 +31678,7 @@
     },
     {
       "byteLength": 3130,
-      "contentHash": "be0558e31d5121d5cedf582e34483bd4e8c6d4c91446979cec1efd51624312ec",
+      "contentHash": "0a8ae245d32eaa6e521478718b5374059fbccf7cbb49b021b7580b0a1e8af178",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31669,7 +31721,7 @@
     },
     {
       "byteLength": 6790,
-      "contentHash": "84df0ea9a1ae8997f62ad04ce361577c7f02fa8e43c52bb0e070b54936f0078d",
+      "contentHash": "7e42c946d191cb4c63dfd945cf882ca269d6877ba3d1271e40c8c471295cfa56",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -31898,7 +31950,7 @@
     },
     {
       "byteLength": 4325,
-      "contentHash": "c39022e6daf87fada50d03185b0af89273bfed84fdf3bbc7fae82f939633296e",
+      "contentHash": "6a9e60dde94ccbee2f5a53b58c6b11ea85e8f68e4509f240a8555e808a1b296a",
       "extension": "md",
       "headings": [
         "Decide",
@@ -31954,7 +32006,7 @@
     },
     {
       "byteLength": 4860,
-      "contentHash": "843256b3a84fbdfa1e82ea1a75a1230adc56d54ddb9c2bfd9017bbf341d2d54a",
+      "contentHash": "9cda6fa8b4d7032e3cf0208f6b6006c01d36a7a5827e820e352f292d631a6d24",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -32057,7 +32109,7 @@
     },
     {
       "byteLength": 3211,
-      "contentHash": "a993d8ad2ed32f849885683c8b7e388965819243e57daa6912887c7c5419667f",
+      "contentHash": "5ac51f61b9bb3f76da42aead7fb9519dde03a030167165ae57204691fa377c76",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -32099,7 +32151,7 @@
     },
     {
       "byteLength": 2642,
-      "contentHash": "c02213ef020d31eb8b391575ed5c1bf0747ebbb437640c82f687d6f12f4368b9",
+      "contentHash": "c15660eb7b398fab816c6946b9144371c419108f203a3fe4b5d9234752a8ef52",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -32137,7 +32189,7 @@
     },
     {
       "byteLength": 4055,
-      "contentHash": "20e2b804eed1ebdad39f9b826260bad20d2859fa90275513274e5c240f015584",
+      "contentHash": "30470b316de39b9b23162f773441c0cc59c4519249f854f87e6fddc831edb4fc",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -32172,7 +32224,7 @@
     },
     {
       "byteLength": 7216,
-      "contentHash": "cfc2f6269ee52f6e115ae8dc2a7851a847cbfffcb88b9274e741b72cca510a6e",
+      "contentHash": "d921d3b906f6484758e704193091c53827122f4129999a45d6a10dfd2f32dee7",
       "extension": "md",
       "headings": [
         "Finish",
@@ -43190,7 +43242,6 @@
         "REPO_MAP_TIP",
         "TaskRecordV2",
         "blocks",
-        "build",
         "buildCommandlessCheck",
         "buildCriterion",
         "buildEffectiveContext",
@@ -43230,6 +43281,7 @@
         "save",
         "seed",
         "stage",
+        "tip",
         "updatedAt",
         "workspace",
         "writeJournalFile"
@@ -47259,6 +47311,43 @@
         "sources",
         "splice",
         "workspace"
+      ]
+    },
+    {
+      "byteLength": 2173,
+      "contentHash": "282f56b7590b58d141ad321c33c605a64396897df925e351fb12ddb3bc417960",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "directories",
+        "directory",
+        "folder",
+        "outside",
+        "project",
+        "root"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "src/core/knowledge/presence.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/knowledge/presence.test.ts",
+      "language": "typescript",
+      "references": [
+        "cache",
+        "folder",
+        "hasKnowledgeEntries",
+        "ignores",
+        "knowledge",
+        "link",
+        "named",
+        "notes",
+        "out",
+        "splice"
       ]
     },
     {
@@ -65376,7 +65465,6 @@
         "bounded",
         "boundedContext",
         "buildTaskV1",
-        "cache",
         "codex",
         "configured",
         "createConfig",
@@ -65406,6 +65494,7 @@
         "setActiveTask",
         "split",
         "tail",
+        "tip",
         "updatedAt",
         "whole",
         "workspace",
@@ -65511,6 +65600,62 @@
         "updatedAt",
         "workspacePaths",
         "write",
+        "writeConfig"
+      ]
+    },
+    {
+      "byteLength": 3497,
+      "contentHash": "d694137e568ddd9330c8efb854a7274ddf6f862a884349ec0812415f3c3c947e",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "activate",
+        "addEntry",
+        "context",
+        "initialized",
+        "root",
+        "task",
+        "temporaryRepository",
+        "text",
+        "timestamp"
+      ],
+      "importTargets": [
+        "node:fs/promises",
+        "node:path",
+        "src/commands/internal-context.js",
+        "src/core/config/config.js",
+        "src/core/context/effective-context.js",
+        "src/core/tasks/task.js",
+        "test/support/builders.js",
+        "test/support/temporary-repository.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/workflow/internal-context-knowledge.test.ts",
+      "language": "typescript",
+      "references": [
+        "KNOWLEDGE_TIP",
+        "REPO_MAP_TIP",
+        "acceptanceCriteria",
+        "buildTaskV1",
+        "cache",
+        "codex",
+        "context",
+        "createConfig",
+        "effective",
+        "goal",
+        "hook",
+        "knowledge",
+        "module",
+        "renderInternalContext",
+        "saveTask",
+        "setActiveTask",
+        "split",
+        "store",
+        "title",
+        "tool",
+        "updatedAt",
         "writeConfig"
       ]
     },

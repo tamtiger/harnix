@@ -3,7 +3,8 @@ import { isAbsolute, win32 } from "node:path";
 
 import { readConfig } from "src/core/config/config.js";
 import { UNTRUSTED_CONTEXT_PREFIX, UNTRUSTED_CONTEXT_SUFFIX } from "src/core/context/context.js";
-import { REPO_MAP_TIP, buildEffectiveContext } from "src/core/context/effective-context.js";
+import { KNOWLEDGE_TIP, REPO_MAP_TIP, buildEffectiveContext } from "src/core/context/effective-context.js";
+import { hasKnowledgeEntries } from "src/core/knowledge/presence.js";
 import { shouldElideContext } from "src/core/context/session-cache.js";
 import { getPlatform, type PlatformId } from "src/core/platform/registry.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
@@ -53,7 +54,10 @@ export async function renderInternalContext(
 
   const config = await readConfig(await resolveSafeHarnixPath(root, "config.yaml"));
   const active = await resolveActiveTask(harnixRoot);
-  if (!active) return formatPlatformPayload(platform, REPO_MAP_TIP);
+  // Static Harnix text, so it sits outside the untrusted repository frame. The knowledge line appears only while the
+  // store holds an entry, and says nothing about which one.
+  const tip = (await hasKnowledgeEntries(root)) ? `${REPO_MAP_TIP}\n${KNOWLEDGE_TIP}` : REPO_MAP_TIP;
+  if (!active) return formatPlatformPayload(platform, tip);
 
   const output = await buildEffectiveContext({
     projectRoot: root,
@@ -64,10 +68,10 @@ export async function renderInternalContext(
     forceBounded: options.forceBounded,
   });
   const omitted = output.manifest.omitted.map((item) => item.path);
-  // The tip is static Harnix text, so it sits outside the untrusted repository frame; it is shown only when it
-  // fits inside the configured cap together with a non-empty frame, so the cap is never exceeded.
-  const tipText = boundedContext(output.text, omitted, output.budget.maxCharacters - REPO_MAP_TIP.length - 1);
-  if (tipText.length > 0) return formatPlatformPayload(platform, `${REPO_MAP_TIP}\n${tipText}`);
+  // The tip is shown only when it fits inside the configured cap together with a non-empty frame, so the cap is
+  // never exceeded.
+  const tipText = boundedContext(output.text, omitted, output.budget.maxCharacters - tip.length - 1);
+  if (tipText.length > 0) return formatPlatformPayload(platform, `${tip}\n${tipText}`);
   return formatPlatformPayload(platform, boundedContext(output.text, omitted, output.budget.maxCharacters));
 }
 

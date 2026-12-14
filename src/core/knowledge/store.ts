@@ -8,6 +8,7 @@ import { resolveSafeHarnixPath, UnsafeProjectPathError } from "src/utils/paths.j
 import { compareCodeUnits } from "src/utils/order.js";
 import {
   assertModuleName,
+  ENTRY_FILE,
   KNOWLEDGE_DIRECTORY,
   KnowledgeError,
   MAX_ENTRY_BYTES,
@@ -18,7 +19,6 @@ import {
 } from "./entry.js";
 import { hashSource } from "./hash-sources.js";
 
-const ENTRY_FILE = /^[a-z0-9][a-z0-9-]{0,63}\.json$/u;
 const SUMMARY_ENTRIES = 20;
 const SUMMARY_NAMES = 10;
 const LISTED_PATHS = 5;

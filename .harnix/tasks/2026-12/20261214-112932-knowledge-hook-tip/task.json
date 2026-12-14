@@ -1,0 +1,326 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261214-112932-knowledge-hook-tip",
+  "title": "Hook context nhắc dòng tĩnh khi kho tri thức có mục",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Session không qua preflight (câu hỏi chỉ đọc) vẫn được nhắc rằng kho tri thức .harnix/cache/knowledge có mục tái dùng, bằng một dòng tĩnh của hook, không băm, không chạy tiến trình.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Khi .harnix/cache/knowledge có ít nhất một file mục .json, hook context in thêm đúng một dòng tĩnh nhắc harnix tool knowledge list, cả khi có và không có task active, ngoài khung untrusted và trong trần ký tự.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-knowledge-hook-1",
+        "ev-chk-knowledge-hook-tip-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Khi kho không có mục, thư mục thiếu hoặc không đọc được thì đầu ra hook giữ nguyên như trước; hook không ghi, không băm, không chạy tiến trình, không in tên hay nội dung mục.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-knowledge-hook-1",
+        "ev-chk-knowledge-hook-tip-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Tài liệu và hợp đồng đồng bộ (AGENTS.md, PRD, WORKFLOW) và gates xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-gates-hook-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-knowledge-hook-tip",
+      "description": "Hook nhắc kho tri thức",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/knowledge/presence.test.ts test/workflow/internal-context-knowledge.test.ts test/unit/core/context/effective-context.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/**",
+        "test/unit/core/**",
+        "test/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-knowledge-hook",
+      "description": "Exercise chạy thật hook với và không có mục",
+      "scope": "focused",
+      "required": true,
+      "command": "node scripts/exercise-knowledge.mjs",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-gates-hook",
+      "description": "Gates hợp đồng",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Typecheck toàn dự án",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-14T11:32:17.105+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Input dùng dấu + sai cú pháp nên không khớp file nào; danh sách glob phân cách bằng dấu phẩy.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-112932-knowledge-hook-tip/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-knowledge-hook-tip-1",
+      "checkId": "chk-knowledge-hook-tip",
+      "recordedAt": "2026-12-14T11:32:24.665+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/knowledge/presence.test.ts test/workflow/internal-context-knowledge.test.ts test/unit/core/context/effective-context.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "82f7003e50117aa47d239afc82e958dc3bcdb4e8aea71a435a70b850a0387047",
+      "durationMs": 4532
+    },
+    {
+      "id": "ev-chk-exercise-knowledge-hook-1",
+      "checkId": "chk-exercise-knowledge-hook",
+      "recordedAt": "2026-12-14T11:32:44.885+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-knowledge.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f70d29773a931710afb718606b87fd866e87a2c9036ef1a130bce7335356761e",
+      "durationMs": 19685
+    },
+    {
+      "id": "ev-chk-gates-hook-1",
+      "checkId": "chk-gates-hook",
+      "recordedAt": "2026-12-14T11:32:59.121+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "41478dcbe7168f9b94290e38396eb9a81531f89a0d5135122eadc73acced344e",
+      "durationMs": 13610
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T11:33:28.193+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6505df08b657f65e6270d099a5024bfcb3c7213f9279b44931ea716974a7c3af",
+      "durationMs": 28328
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-14T11:36:02.705+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7904ded2e0cfb7fcf0623bdda9efb999174467387c44960f71a802724343144d",
+      "durationMs": 153751
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-14T11:36:10.361+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "168a5331feb2cc8541896fea4714334a3888bdcda5ac9078c439d5fdc6de7818",
+      "durationMs": 6806
+    },
+    {
+      "id": "ev-chk-knowledge-hook-tip-2",
+      "checkId": "chk-knowledge-hook-tip",
+      "recordedAt": "2026-12-14T11:38:24.127+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/knowledge/presence.test.ts test/workflow/internal-context-knowledge.test.ts test/unit/core/context/effective-context.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9f67c11f8ed3645f4ca406f3d962de1dc2fd0bafa913acb5bf53c46b282ae575",
+      "durationMs": 4498
+    },
+    {
+      "id": "ev-chk-gates-hook-2",
+      "checkId": "chk-gates-hook",
+      "recordedAt": "2026-12-14T11:38:39.503+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7cb47d4b53392fca7d98c343c8f4c9fba179dc0947ad296ca1f8780f40dfe1a2",
+      "durationMs": 14676
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-14T11:38:46.306+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1f06701f413c26746c63081587ee75d99d3749dde8e08a5eff9f42952cc19af0",
+      "durationMs": 6128
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T11:39:13.747+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e9f3ac4caf0c3ffab70a2f0b022e957775095591738efbdf2deb98253fbb2d2b",
+      "durationMs": 26683
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-14T11:41:41.289+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2cce65991b1bb4d88bd15ac5d304b3cd1a1b8e553f5efe6b195dd8c6bde1fec3",
+      "durationMs": 146757
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "scripts/exercise-knowledge.mjs",
+    "src/commands/internal-context.ts",
+    "src/core/context/effective-context.ts",
+    "src/core/knowledge/presence.ts",
+    "test/unit/core/knowledge/presence.test.ts",
+    "test/workflow/internal-context-knowledge.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-14T11:29:32.602+07:00",
+  "updatedAt": "2026-12-14T11:41:49.616+07:00",
+  "decisions": [
+    {
+      "id": "knowledge-hook-presence-only",
+      "text": "Hook chỉ kiểm có ít nhất một file mục .json trong .harnix/cache/knowledge bằng readdir, in một dòng tĩnh; không băm, không in tên hay số lượng.",
+      "rationale": "Hook phải nhanh, không ghi, không chạy tiến trình và không đưa chữ của repo ra ngoài khung untrusted; so băm nằm ở preflight và knowledge list."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "knowledge-hook-noise",
+      "text": "Dòng nhắc in ở mỗi lời nhắc của session có kho tri thức (hook đã loại trùng trong cùng session bằng cache). Tripwire: người dùng thấy dòng lặp gây nhiễu. Mitigation: dedup theo session sẵn có và dòng ngắn. Stop condition: nếu vẫn nhiễu thì chỉ in ở lời nhắc đầu của session.",
+      "severity": "low"
+    },
+    {
+      "id": "knowledge-hook-junction-test",
+      "text": "Review: test liên kết ra ngoài dự án trong presence.test.ts bỏ qua phần khẳng định khi máy không tạo được liên kết. Tripwire: máy không cho symlink làm test pass rỗng. Mitigation: Windows tạo junction không cần quyền, và store.test.ts đã kiểm cùng chính sách liên kết. Stop condition: nếu CI không tạo được liên kết thì chuyển sang kiểm bằng mock.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-14T11:41:49.616+07:00"
+}

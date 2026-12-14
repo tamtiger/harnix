@@ -42,6 +42,9 @@ export class KnowledgeError extends Error {
   }
 }
 
+/** An entry file name: a module slug plus `.json`; anything else in the folder is not an entry. */
+export const ENTRY_FILE = /^[a-z0-9][a-z0-9-]{0,63}\.json$/u;
+
 /** Names Windows treats as devices whatever the extension, so `nul.json` would silently discard what is written. */
 const RESERVED_DEVICE_NAME = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/u;
 
