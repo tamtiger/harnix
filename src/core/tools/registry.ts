@@ -2,6 +2,7 @@ import { BROWSER_TOOL } from "src/core/tools/browser.js";
 import { E2E_ALL_TOOL } from "src/core/tools/e2e-all.js";
 import { ENV_CHECK_TOOL } from "src/core/tools/env-check.js";
 import { GUARD_TOOL } from "src/core/tools/guard.js";
+import { KNOWLEDGE_TOOL } from "src/core/tools/knowledge.js";
 import { OFFICE_TEXT_TOOL } from "src/core/tools/office-text.js";
 import { PEEK_TOOL } from "src/core/tools/peek.js";
 import { PORT_WHO_TOOL } from "src/core/tools/port-who.js";
@@ -28,6 +29,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   PEEK_TOOL,
   OFFICE_TEXT_TOOL,
   SESSION_REPORT_TOOL,
+  KNOWLEDGE_TOOL,
 ];
 
 export function catalogEntry(

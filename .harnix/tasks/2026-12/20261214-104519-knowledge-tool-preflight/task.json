@@ -1,0 +1,660 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261214-104519-knowledge-tool-preflight",
+  "title": "Công cụ harnix tool knowledge ghi và đọc tri thức module, preflight báo mục còn mới hay đã cũ",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Cho agent ở bất kỳ repo nào có thể lưu báo cáo scout đã kiểm vào .harnix/cache/knowledge, liệt kê mục fresh hay stale bằng git, và thấy ngay trong harnix workflow --preflight rằng có tri thức tái dùng được, để session sau không phải khám phá lại và không dùng nhầm mục đã cũ.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool knowledge save đọc một báo cáo scout JSON từ stdin và từ chối báo cáo thiếu trường bắt buộc, có tên module không phải slug an toàn, có hơn 30 sourcePaths hoặc sourcePaths tuyệt đối hay thoát khỏi thư mục làm việc, hoặc có fact không kèm evidence dạng path:line hay có evidence nằm ngoài sourcePaths; che giá trị giống secret; ghi nguyên tử .harnix/cache/knowledge/<module>.json gồm schemaVersion, savedAt, commitSha của HEAD (khi có Git), dirty (cây có đang sửa dở không) và sourceHashes là sha256 nội dung từng file nguồn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-knowledge-3",
+        "ev-chk-gates-3",
+        "ev-chk-knowledge-core-2",
+        "ev-chk-knowledge-tool-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool knowledge list trả mỗi mục với trạng thái fresh, stale hoặc invalid cùng lý do (changed-files, missing-path, invalid-entry), tính bằng cách so sourceHashes đã lưu với sha256 nội dung hiện tại của sourcePaths, nên đúng cả khi cây đang sửa dở và khi không có Git; chỉ đọc, không dùng shell, không ghi file, và một mục hỏng không làm lệnh lỗi.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-knowledge-3",
+        "ev-chk-gates-3",
+        "ev-chk-knowledge-core-2",
+        "ev-chk-knowledge-tool-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix workflow --preflight có thêm trường knowledge gồm danh sách module fresh, danh sách module stale hoặc invalid (mỗi danh sách tối đa 10 tên, chỉ tính 20 mục đầu theo tên) và một dòng hint, chỉ khi kho có mục; không chạy tiến trình Git nào; kho rỗng hoặc lỗi đọc thì không có trường nào và preflight vẫn thành công.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-knowledge-3",
+        "ev-chk-gates-3",
+        "ev-chk-knowledge-preflight-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Reference delegation của harnix-plan có mẫu scout report với sourcePaths, hướng dẫn dùng harnix tool knowledge save, list và remove thay cho ghi file tay, và quy tắc stale theo băm nội dung; test ghim cập nhật và trần token không đổi.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-delegation-reference-1",
+        "ev-chk-gates-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Bề mặt công khai đồng bộ: tool nằm trong registry và scripts/audit/catalog.mjs, README, AGENTS.md, docs/HARNIX_PRD.md mô tả tool và trường preflight mới, và các test hợp đồng (catalog-drift, cli-contract, docs, golden) xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-gates-3",
+        "ev-chk-knowledge-tool-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "harnix tool knowledge remove <module> xoá đúng một mục .harnix/cache/knowledge/<module>.json, từ chối tên không phải slug an toàn, báo not-found kèm hint liệt kê các module có thật, và không bao giờ xoá file nào ngoài thư mục tri thức.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-knowledge-3",
+        "ev-chk-gates-3",
+        "ev-chk-knowledge-core-2",
+        "ev-chk-knowledge-tool-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-knowledge-core",
+      "description": "Lõi lưu và tính trạng thái stale của kho tri thức",
+      "command": "pnpm exec vitest run test/unit/core/knowledge",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/core/**",
+        "test/unit/core/**"
+      ]
+    },
+    {
+      "id": "chk-knowledge-tool",
+      "description": "Tool knowledge save và list qua đăng ký tool",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools/knowledge.test.ts test/unit/core/tools/registry.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-knowledge-preflight",
+      "description": "Trường knowledge của preflight",
+      "command": "pnpm exec vitest run test/unit/core/workflow/preflight.test.ts test/workflow/preflight-knowledge.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/knowledge/**",
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**",
+        "test/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-delegation-reference",
+      "description": "Test ghim reference delegation",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/workflow/scout-report-reference.test.ts",
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/skills/harnix-plan/**",
+        "test/workflow/scout-report-reference.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh: catalog, CLI, docs, golden, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-knowledge",
+      "description": "Exercise chạy thật bản build trong repo tạm: save, list, đổi file thì stale, preflight có knowledge",
+      "command": "node scripts/exercise-knowledge.mjs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm kiểu TypeScript chỉ-đọc",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-14T10:50:45.037+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung thay vì git diff theo commit (đúng khi cây đang sửa dở, chạy không cần Git), thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-14T10:50:45.401+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung thay vì git diff theo commit (đúng khi cây đang sửa dở, chạy không cần Git), thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2026-12-14T10:50:45.735+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung thay vì git diff theo commit (đúng khi cây đang sửa dở, chạy không cần Git), thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-04",
+      "recordedAt": "2026-12-14T10:50:46.076+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung thay vì git diff theo commit (đúng khi cây đang sửa dở, chạy không cần Git), thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-05",
+      "recordedAt": "2026-12-14T10:51:21.466+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-06",
+      "recordedAt": "2026-12-14T10:51:23.090+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-07",
+      "recordedAt": "2026-12-14T10:51:23.514+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-08",
+      "recordedAt": "2026-12-14T10:51:23.920+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-09",
+      "recordedAt": "2026-12-14T10:51:34.019+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-10",
+      "recordedAt": "2026-12-14T10:51:34.404+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-11",
+      "recordedAt": "2026-12-14T10:51:34.776+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Replan theo review cấu trúc: stale bằng băm nội dung, thêm remove, schemaVersion, savedAt và mục invalid.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-12",
+      "recordedAt": "2026-12-14T10:58:27.449+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Test của trường knowledge là kịch bản nhiều module nên đặt ở test/workflow theo cấu trúc test của dự án, không thể mirror một file src.",
+      "artifactPaths": [
+        ".harnix/tasks/20261214-104519-knowledge-tool-preflight/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-knowledge-core-1",
+      "checkId": "chk-knowledge-core",
+      "recordedAt": "2026-12-14T11:01:41.768+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/knowledge — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5283d843f16149d2705da0b62242e8686b9ef3edbb65fb5cb42254b5163007ad",
+      "durationMs": 2063
+    },
+    {
+      "id": "ev-chk-knowledge-tool-1",
+      "checkId": "chk-knowledge-tool",
+      "recordedAt": "2026-12-14T11:01:44.526+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/knowledge.test.ts test/unit/core/tools/registry.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4131c05048b97a010dc6ea540c9de93b72999d2112a00358fd027039fa56f17f",
+      "durationMs": 2399
+    },
+    {
+      "id": "ev-chk-knowledge-preflight-1",
+      "checkId": "chk-knowledge-preflight",
+      "recordedAt": "2026-12-14T11:01:57.057+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/preflight.test.ts test/workflow/preflight-knowledge.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5be35fe4e5cc404fed64019c600d98f9d3963e3dade3ead78991c13ad3a38f64",
+      "durationMs": 12162
+    },
+    {
+      "id": "ev-chk-delegation-reference-1",
+      "checkId": "chk-delegation-reference",
+      "recordedAt": "2026-12-14T11:01:59.419+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/scout-report-reference.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "61f21a773263d0c577186557781b9142cf0ca435e92295dc821bf41f10c4efa0",
+      "durationMs": 2049
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-14T11:02:14.286+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b593f1645a5feab8cfa169121f66f04ca862a72513e2760357e6fad074fb67f5",
+      "durationMs": 14182
+    },
+    {
+      "id": "ev-chk-exercise-knowledge-1",
+      "checkId": "chk-exercise-knowledge",
+      "recordedAt": "2026-12-14T11:02:33.620+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-knowledge.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f316e36586ebb8566f4dbce2cf6500d938eb1bbb4af5513271466a99f496b2d5",
+      "durationMs": 18715
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T11:02:59.637+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "c9575567e1a81c6a5d9163fed2d7f462c2e8860f9195baebeb4d9bca498b8746",
+      "durationMs": 25343
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-14T11:03:52.323+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "713d437fd0df428c9d121bd7badb057c66fa08a42e1d1d07f7d282f749f65e33",
+      "durationMs": 12580
+    },
+    {
+      "id": "ev-chk-exercise-knowledge-2",
+      "checkId": "chk-exercise-knowledge",
+      "recordedAt": "2026-12-14T11:04:06.009+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-knowledge.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "07dafb5ad8554adbb0bed76d4f2f40297d51e246bc49b172300b77197246d435",
+      "durationMs": 13052
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T11:04:32.632+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c9575567e1a81c6a5d9163fed2d7f462c2e8860f9195baebeb4d9bca498b8746",
+      "durationMs": 25958
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-14T11:07:06.752+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "47d2177f9f415f742709b0178be394ff2d624d1a2c91ce5c1e082ecd8f9f33dd",
+      "durationMs": 153352
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-14T11:07:13.773+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a11a79ab524f3fa34f8b8d5ef6b34919f53cf613f4c0621e10490f6badbaed80",
+      "durationMs": 6275
+    },
+    {
+      "id": "ev-chk-knowledge-core-2",
+      "checkId": "chk-knowledge-core",
+      "recordedAt": "2026-12-14T11:10:48.601+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/knowledge — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "161995a36621dd2bbdfc2bea7eb618307cde3e8cf4a7382c77bf9e971ee01bc2",
+      "durationMs": 2191
+    },
+    {
+      "id": "ev-chk-knowledge-tool-2",
+      "checkId": "chk-knowledge-tool",
+      "recordedAt": "2026-12-14T11:10:51.281+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/knowledge.test.ts test/unit/core/tools/registry.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8b48f766526ce579586702b5615580981ece214a3fdf3de9c6a3a26f71270c72",
+      "durationMs": 2320
+    },
+    {
+      "id": "ev-chk-knowledge-preflight-2",
+      "checkId": "chk-knowledge-preflight",
+      "recordedAt": "2026-12-14T11:11:01.785+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/preflight.test.ts test/workflow/preflight-knowledge.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f215fed9d5756cb66199a4edb04c49ab4183036ac8bc5c0e92a1e7d4df9c80fe",
+      "durationMs": 10150
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-14T11:11:16.595+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4a0905744a1a4559b98ebc0a3323bda85b1419ece723e0e8bc32a7cec868dd89",
+      "durationMs": 14121
+    },
+    {
+      "id": "ev-chk-exercise-knowledge-3",
+      "checkId": "chk-exercise-knowledge",
+      "recordedAt": "2026-12-14T11:11:36.272+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-knowledge.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ebf70420ccdb4fc54e92fa0d57d25bb86a42ccaa763b2f46df83aa50daef7452",
+      "durationMs": 19053
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-14T11:11:44.131+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1395520cbd3686fadf5b1028e29213d2e9db22e47b4dc274124f2f7cee100a4f",
+      "durationMs": 7172
+    },
+    {
+      "id": "ev-check-lint-3",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T11:12:12.675+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e597f88eaa867e7ac0717c2ad3ab64b39ba4ad59be03da2f0e5444057d2a5b7f",
+      "durationMs": 27756
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-14T11:14:46.230+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f088e2787b9e10b443682acd1f7e0dbbdfdc45cb9b3fd4a93455d6c1ac1bd366",
+      "durationMs": 152616
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-knowledge.mjs",
+    "src/core/knowledge",
+    "src/core/tools/knowledge.ts",
+    "src/core/tools/registry.ts",
+    "src/core/workflow/preflight.ts",
+    "src/skills/harnix-plan/references/delegation.md",
+    "test/unit/core/knowledge",
+    "test/unit/core/tools/knowledge.test.ts",
+    "test/unit/core/workflow/preflight-knowledge.test.ts",
+    "test/workflow/scout-report-reference.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-14T10:45:19.605+07:00",
+  "updatedAt": "2026-12-14T11:15:01.584+07:00",
+  "decisions": [
+    {
+      "id": "knowledge-tool-and-preflight",
+      "text": "Làm cả ghi (harnix tool knowledge save) và đọc (list cùng trường knowledge của preflight), không thêm lệnh public mới.",
+      "rationale": "Người dùng yêu cầu 2026-12-14 sau khi chỉ ra cache không có người ghi và đọc thì vô nghĩa; harnix tool và preflight là bề mặt sẵn có."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: tool và trường optional, bỏ đi bằng một revert; vẫn Full vì chạm bề mặt public và preflight.",
+      "rationale": "Pass một-chiều của pre-ready-risk."
+    },
+    {
+      "id": "knowledge-hash-not-git",
+      "text": "Stale tính bằng sha256 nội dung file nguồn (sourceHashes), không bằng git diff theo commit; commitSha và dirty chỉ để tham khảo.",
+      "rationale": "git diff theo commit sai khi cây sửa dở (fresh nhầm sau revert, stale oan sau commit) và cần Git; băm chạy không cần Git và làm preflight bỏ hẳn tiến trình Git."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "knowledge-hash-cost",
+      "text": "Premortem: preflight chậm vì đọc và băm nhiều file nguồn. Tripwire: exercise đo preflight với 20 mục trên 300 ms. Mitigation: tối đa 20 mục và 30 file mỗi mục, đọc song song có giới hạn. Stop condition: trên 1 giây thì chỉ tính ở nextStage plan và replan.",
+      "severity": "medium"
+    },
+    {
+      "id": "knowledge-dependency-blind",
+      "text": "Premortem: file phụ thuộc đổi mà file đã đọc không đổi nên mục vẫn báo fresh và agent tin sai. Tripwire: một fact trong mục lệch với nguồn lúc mở lại evidence. Mitigation: quy tắc summary là bản đồ, evidence luôn được mở lại trước khi quyết định; scout nên liệt kê cả file phụ thuộc trong sourcePaths. Stop condition: gặp trường hợp này lặp lại thì thêm theo dõi phụ thuộc ở task sau.",
+      "severity": "low"
+    },
+    {
+      "id": "knowledge-evidence-line-unchecked",
+      "text": "Review: evidence src/a.ts:99999 vẫn được nhận vì chỉ kiểm dạng path:line và file nằm trong sourcePaths, không kiểm số dòng với nội dung file. Tripwire: mở lại evidence thấy dòng không tồn tại. Mitigation: quy tắc summary là bản đồ, evidence luôn được mở lại trước khi quyết định. Stop condition: gặp lặp lại thì save kiểm số dòng không vượt số dòng file.",
+      "severity": "low"
+    },
+    {
+      "id": "knowledge-stdin-buffered",
+      "text": "Review: harnix tool đệm toàn bộ stdin trước khi tool cắt hoặc từ chối (src/commands/tool.ts), chung cho mọi tool, nằm ngoài task này. Tripwire: một stdin nhiều GB làm tool hết bộ nhớ. Mitigation: knowledge save từ chối báo cáo trên 1 MiB sau khi đọc. Stop condition: nếu cần chặn sớm thì sửa readProcessStdin ở task riêng.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-14T11:15:01.584+07:00"
+}

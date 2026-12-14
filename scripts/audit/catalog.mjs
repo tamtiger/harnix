@@ -83,6 +83,7 @@ export const TOOLS = [
   "peek",
   "office-text",
   "session-report",
+  "knowledge",
 ];
 
 /** Skill name to its `--reference` topics. */

@@ -15,6 +15,7 @@ import { needsSequentialThinking, TECHNIQUE_HINT } from "./technique-hint.js";
 import { verificationRetryDisposition } from "./completion.js";
 import { stageOwnerFor } from "./routing.js";
 import type { LearningSummaryItem } from "src/core/journal/learning-summary.js";
+import { knowledgeSummary, type KnowledgeSummary } from "src/core/knowledge/store.js";
 import { readGitContext, type GitContext } from "src/utils/git.js";
 import { taskContextDrift } from "./context.js";
 import { projectLearningReviewHint, projectLearningSummary } from "./support.js";
@@ -53,6 +54,8 @@ export interface WorkflowPreflightResultV1 {
   versionSkew?: string;
   /** One line asking for an authorized baseline when the suite was already red in the last two finished tasks. */
   baselineHint?: string;
+  /** Names and counts of the module knowledge under .harnix/cache/knowledge; absent when there is none. */
+  knowledge?: KnowledgeSummary;
   /** Present when no task is active but an epic with unfinished tasks exists. */
   epicContext?: {
     id: string;
@@ -91,6 +94,7 @@ export async function preflightWorkflow(
   const hint = await recordedBaselineHint(root);
   const git = await readGitContext(root);
   const factsStale = await checkFactsStale(root, git?.commit);
+  const knowledge = await knowledgeSummary(root);
   let taskSwitched: boolean | undefined;
   let nextStage = result.nextStage;
   if (expectedTask !== undefined) {
@@ -105,6 +109,7 @@ export async function preflightWorkflow(
     ...(hint === undefined ? {} : { baselineHint: hint }),
     ...(reviewHint === undefined ? {} : { learningReviewHint: reviewHint }),
     ...(git === undefined ? {} : { git }),
+    ...(knowledge === undefined ? {} : { knowledge }),
     ...(factsStale === undefined ? {} : { projectFactsStale: factsStale }),
     ...(factsStale === true ? { factsHint: FACTS_HINT } : {}),
     ...(nextStage === "await" ? { awaitHint: AWAIT_HINT } : {}),

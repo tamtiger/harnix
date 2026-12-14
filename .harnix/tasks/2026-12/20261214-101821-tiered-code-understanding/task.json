@@ -1,0 +1,284 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261214-101821-tiered-code-understanding",
+  "title": "Pipeline hiểu mã nguồn phân tầng: scout rẻ ghi tri thức có bằng chứng, model mạnh suy luận",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Biến việc uỷ thác đọc mã cho model rẻ từ lời khuyên dạng văn xuôi thành quy trình có báo cáo cấu trúc, có bằng chứng truy ngược được về mã nguồn, có kho tri thức module cục bộ gắn commit và đo được chi phí, mà không thêm daemon, mạng hay bộ nhớ toàn cục.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Reference delegation định nghĩa mẫu báo cáo scout có cấu trúc gồm module, responsibilities, dependencies, entry points, evidence dạng file:line và symbol, uncertainties, confidence và commitSha, tách fact khỏi inference; một test ghim các trường này.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-scout-reference-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Reference delegation quy ước kho tri thức cục bộ tại .harnix/cache/knowledge/<module>.json (cache git-ignored, tái tạo được, không phải evidence hay quyết định), mỗi mục gắn commitSha và danh sách đường dẫn nguồn, kèm quy tắc stale: git diff --name-only <commitSha> trên các đường dẫn đó có kết quả, hoặc không có Git, thì phải đọc lại nguồn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-scout-reference-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Mỗi mục tri thức có evidence mở lại được bằng harnix repo-map --outline --symbol --body; summary không bao giờ thay thế mã nguồn và quy tắc này nằm trong skill được ghim bằng test.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-scout-reference-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Reference delegation nêu cách đo thử trên 10 đến 20 task thật bằng số đếm sẵn có của audit (mainBulkReads, repeatedReads, childRepoMapShare) cùng tổng token hai model và điều kiện thành công, không thêm mã đo mới ở mức nhẹ này.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-scout-reference-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-scout-reference",
+      "description": "Test ghim mẫu báo cáo scout, quy ước cache tri thức, quy tắc summary là bản đồ và cách đo trong reference delegation",
+      "command": "pnpm exec vitest run test/workflow/scout-report-reference.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/skills/harnix-plan/**",
+        "test/workflow/scout-report-reference.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Các test hợp đồng nhanh: ngân sách token, kiểm tra tham chiếu skill, cấu trúc test",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "Lint và định dạng chỉ-đọc cho test mới",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-scout-reference-1",
+      "checkId": "chk-scout-reference",
+      "recordedAt": "2026-12-14T10:25:44.252+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/scout-report-reference.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2f89a0d2218d4a5a5f4499df485ce5a82b12ed91849adfcf7bd9694f95a92981",
+      "durationMs": 2020
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-14T10:25:58.367+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "75a248c7019e940ec67aa84df9aac9ccd3bdb3f2b87ddb086c38cd021943175b",
+      "durationMs": 13371
+    },
+    {
+      "id": "ev-chk-scout-reference-2",
+      "checkId": "chk-scout-reference",
+      "recordedAt": "2026-12-14T10:26:16.964+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/scout-report-reference.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "68fa01a74ccf7a41984b8082b8eb98a204dc1ee9268cf538a27e26799d3467f9",
+      "durationMs": 1814
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-14T10:26:30.300+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "78ccb440a7a1a23e25658e244d26777c97bac2e55883f6189e7ca3fb9431c2e7",
+      "durationMs": 12955
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-14T10:29:04.788+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9c0ce4c4c6696b16b38b9f2262adea435390ebf376d9e82f73614d38e1d56f3a",
+      "durationMs": 153817
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T10:29:36.367+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9863af2d0018e4a9c4be8e35d18d84b72f9ba8aab4e827672dde82aefdbe3e04",
+      "durationMs": 30693
+    },
+    {
+      "id": "ev-chk-scout-reference-3",
+      "checkId": "chk-scout-reference",
+      "recordedAt": "2026-12-14T10:30:03.136+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/scout-report-reference.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1ac5c5d037ff090b54623b488bb4801d743cf9babd8053f824dd8894b4a7eff9",
+      "durationMs": 1996
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-14T10:30:16.111+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "55be4bb1503027ed8e6c818bb0fb8374eacb74dd5d7333eb149cadd3ee7412f2",
+      "durationMs": 12571
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-14T10:30:42.222+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3b81baa00bd9eae242d46c5c4e337bbcc138b5cee904e3953422137bd7722bcf",
+      "durationMs": 25443
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-14T10:33:05.731+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "75016183625a575d3358dd2bc37f1986bf3f57a299f8ad5229f273793aa03e35",
+      "durationMs": 142756
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "src/skills/harnix-plan/references/delegation.md",
+    "test/workflow/scout-report-reference.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-14T10:18:21.539+07:00",
+  "updatedAt": "2026-12-14T10:33:12.700+07:00",
+  "decisions": [
+    {
+      "id": "scout-light-cache",
+      "text": "Mức nhẹ: cache tri thức là git-ignored tại .harnix/cache/knowledge, chỉ là quy ước trong reference delegation, không thêm lệnh public hay mã đo mới.",
+      "rationale": "Người dùng chọn 2026-12-14; bài nguồn khuyên thử nghiệm nhỏ trước; lệnh public mới buộc đổi PRD và hợp đồng đóng băng."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: chỉ đổi Markdown của skill và một test, một lần revert khôi phục toàn bộ; vẫn Full vì chạm bề mặt skill và có bump phiên bản.",
+      "rationale": "Pass một-chiều của pre-ready-risk."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "scout-cache-unenforced",
+      "text": "Cache chỉ là quy ước nên agent có thể dùng mục cũ mà không kiểm stale; giảm thiểu bằng quy tắc git diff trong reference và số đo thử, nâng thành công cụ nếu số đo cho thấy đáng.",
+      "severity": "low"
+    },
+    {
+      "id": "scout-token-ceiling",
+      "text": "Premortem: phần thêm làm delegation vượt trần 1200 token. Tripwire: pnpm test:gates đỏ ở ngân sách token. Mitigation: rút chữ. Stop condition: cần nâng trần thì dừng và replan, không nâng.",
+      "severity": "low"
+    },
+    {
+      "id": "scout-exercise-code-only",
+      "text": "Đã chạy thật harnix skill qua dist/cli.js và thấy nội dung mới, nhưng chưa thử một lượt scout thật với model rẻ; mẫu JSON chưa được kiểm trên subagent.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-14T10:33:12.700+07:00"
+}

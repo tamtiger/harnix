@@ -22,6 +22,28 @@ Architecture and trade-offs, ambiguous business rules, security-sensitive code, 
 
 Give: the objective, the paths in scope, constraints, the output format, and "read-only unless an edit is asked for". Do not add your own conclusion. Ask it to separate verified facts (with `file:line`), inferences, and unknowns. One focused delegation beats several overlapping ones.
 
+## Scout report
+
+For a module read worth reusing, ask for one JSON object per module, and take file trees, symbols and references from `harnix repo-map`, not from the model:
+
+```json
+{"module":"","sourcePaths":[],"responsibilities":[],"dependencies":[],"entryPoints":[{"path":"","symbols":[]}],"facts":[{"claim":"","evidence":"path:line"}],"inferences":[],"unknowns":[],"confidence":"high|medium|low"}
+```
+
+`module` is a lowercase slug. `sourcePaths` lists every file read, dependencies included, at most 30. Every fact carries `path:line` inside `sourcePaths`; inferences and unknowns carry no evidence and stay in their own lists.
+
+## Knowledge cache
+
+Once you have checked the report against the source, pipe it into `harnix tool knowledge save`. It validates the report, masks secrets and writes `.harnix/cache/knowledge/<module>.json`: a git-ignored, rebuildable cache, never evidence, a decision or a task file. It adds the schema version, the time, the commit and a sha256 of every source file. `harnix tool knowledge list` marks each entry fresh, stale (a source changed or is gone) or invalid by comparing those hashes, without Git, and `harnix workflow --preflight` names them. For a stale entry read the source again and save again; `harnix tool knowledge remove <module>` drops one.
+
+## Summary is a map
+
+A summary is a map to the source, never a replacement. Before a decision rests on a fact, open its evidence with `harnix repo-map --outline <path> --symbol <name> --body`, even when the entry is fresh.
+
+## Trying it
+
+Compare 10 to 20 real tasks with and without a cheap scout: total tokens of both models, and the audit counters `mainBulkReads`, `repeatedReads` and `childRepoMapShare`. It pays only when the total falls and the answers stay as correct.
+
 ## Specialized protocols
 
 Research or scouting delegate: `harnix skill harnix-research --reference scouting-isolation`. Parallel members in worktrees: `harnix skill harnix-plan --reference epic-git`. Independent review lenses: `harnix skill harnix-review --reference multi-lens`.

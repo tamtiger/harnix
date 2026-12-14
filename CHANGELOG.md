@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.46.2] - 2026-12-14
+
+### Added
+
+- Công cụ harnix tool knowledge (save, list, remove) ghi và đọc tri thức module trong .harnix/cache/knowledge, stale tính bằng sha256 nội dung file nguồn nên đúng cả khi cây đang sửa dở và không cần Git; harnix workflow --preflight có thêm trường knowledge nêu tên các mục fresh và stale; reference delegation hướng dẫn dùng tool.
+
+## [2.46.1] - 2026-12-14
+
+### Changed
+
+- Reference delegation thêm mẫu báo cáo scout có cấu trúc, quy ước cache tri thức .harnix/cache/knowledge kèm quy tắc stale theo commitSha, quy tắc summary là bản đồ và cách đo thử phân tầng model; test ghim các quy tắc.
+
 ## [2.46.0] - 2026-12-13
 
 ### Changed
