@@ -24,6 +24,7 @@ import zeroDowntimeEvolutionReference from "./harnix-migration-safety/references
 import injectionTraversalReference from "./harnix-security-lens/references/injection-traversal-guardrails.md";
 import multiStepTreeSearchReference from "./harnix-sequential-thinking/references/multi-step-tree-search.md";
 import verificationBlindspotsReference from "./harnix-verification-gap/references/verification-blindspots.md";
+import scenarioDimensionsReference from "./harnix-verification-gap/references/scenario-dimensions.md";
 
 import type { SkillTemplate } from "src/core/spec/project-skills.js";
 
@@ -85,6 +86,7 @@ const canonicalTechniqueSources: readonly [string, Record<string, string>][] = [
     verificationGapSource,
     {
       "verification-blindspots": verificationBlindspotsReference,
+      "scenario-dimensions": scenarioDimensionsReference,
     },
   ],
   [

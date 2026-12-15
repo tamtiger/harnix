@@ -112,7 +112,7 @@ export const SKILLS = {
   "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],
   "harnix-security-lens": ["injection-traversal-guardrails"],
   "harnix-sequential-thinking": ["multi-step-tree-search"],
-  "harnix-verification-gap": ["verification-blindspots"],
+  "harnix-verification-gap": ["verification-blindspots", "scenario-dimensions"],
   "harnix-verify": [
     "agent-transport",
     "cookbook-commands",

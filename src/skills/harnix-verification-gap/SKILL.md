@@ -2,7 +2,7 @@
 name: harnix-verification-gap
 description: Use when evaluating whether a test suite, verification plan or review scope has hidden gaps, false-success blind spots or unverified critical requirements.
 metadata:
-  version: "2.46.4"
+  version: "2.46.5"
 ---
 
 # Verification gap analysis
@@ -60,4 +60,4 @@ Automated tests and agent self-evaluations frequently exhibit false success when
 3. Formulate one gap hypothesis: "If bug X occurred, would this test catch it or pass silently?"
 4. If it would pass silently, document the verification gap and propose the exact assertion or test case needed.
 
-Detail on demand: `harnix skill harnix-verification-gap --reference verification-blindspots`.
+Detail on demand: `harnix skill harnix-verification-gap --reference verification-blindspots` (value-level boundaries); scenarios no check names (roles, timing, state, failure cascades): `--reference scenario-dimensions`.

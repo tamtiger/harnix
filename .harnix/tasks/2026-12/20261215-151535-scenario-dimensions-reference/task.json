@@ -1,0 +1,172 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261215-151535-scenario-dimensions-reference",
+  "title": "Thêm reference scenario-dimensions vào harnix-verification-gap",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Bổ sung bảng chiều tình huống rút từ ý tưởng ak-scenario vào harnix-verification-gap, tầng kịch bản bên trên boundary giá trị đã có",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix-verification-gap có reference scenario-dimensions: bảng chiều tình huống (loại người dùng, thời điểm/đồng thời, quy mô, chuyển trạng thái, lỗi dây chuyền, phân quyền, toàn vẹn dữ liệu, tích hợp, tuân thủ, nghiệp vụ) tự viết lại bằng ngôn ngữ Harnix, mỗi chiều có ví dụ cụ thể, kèm quy tắc chọn chiều liên quan và dừng khi không còn kịch bản mới; không chép văn bản AgentKit",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-suite-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "SKILL.md của harnix-verification-gap có đúng một dòng trỏ tới reference mới bằng lệnh harnix skill harnix-verification-gap --reference scenario-dimensions, và lệnh đó in ra nội dung reference khi chạy bằng bản build mới",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-suite-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "pnpm run test:gates thoát với mã 0 sau khi thêm reference, nghĩa là reference nằm trong trần token của token-budgets.json (không nâng trần) và không có tên skill, reference hay cờ nào bị trỏ sai",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-suite-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Cổng hợp đồng nhanh: skill, reference, ngân sách token",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "src/templates/harnix/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-15T15:22:31.325+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ead6c53a480d4e3f4ab897c52784b5f4353104774b14704c7b86e8b082db2882",
+      "durationMs": 16146
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-15T15:25:30.231+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "257e7b4d914cc462081585166a918883a10f72d2ed435dec95d44457ba19cd42",
+      "durationMs": 178033
+    },
+    {
+      "id": "ev-check-gates-2",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-15T15:26:00.407+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a0be9bb3ffdda2897b9d0bb1c6d4dc359780a6bf05a3716c207b6ffad95c7783",
+      "durationMs": 16188
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-15T15:29:07.320+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2da52bb8670c20b5b243f25c52bb7136f25233683b52dab889be1ef12fb34d0d",
+      "durationMs": 186025
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "src/skills/catalog.ts",
+    "src/skills/harnix-verification-gap",
+    "src/templates/harnix/token-budgets.json"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-15T15:15:35.977+07:00",
+  "updatedAt": "2026-12-15T15:31:27.047+07:00",
+  "decisions": [
+    {
+      "id": "d-source",
+      "text": "Nguồn ý tưởng: bảng 12 chiều của ak-scenario (SKILL.md:52-69, đã đọc trực tiếp). Chỉ lấy ý tưởng, tự viết lại; Harnix đã có boundary giá trị ở verification-blindspots.md:11-16 nên reference mới chỉ thêm tầng kịch bản.",
+      "rationale": "UPSTREAM_MAPPING ghi AgentKit là ý tưởng, không chép; tránh trùng nội dung với blindspots."
+    },
+    {
+      "id": "d-version",
+      "text": "Task đơn lẻ bump patch một lần qua pnpm version:sync (2.46.5, sau 2.46.4 của task sửa luật epic) kèm CHANGELOG, trước verifying.",
+      "rationale": "Chính sách phiên bản trong AGENTS.md: task standalone bump patch."
+    },
+    {
+      "id": "d-scope",
+      "text": "Không thêm skill, lệnh hay cờ mới; chỉ một reference markdown và một dòng trỏ trong SKILL.md. Nếu vượt trần token thì rút gọn nội dung, không nâng trần.",
+      "rationale": "Trần token chỉ chặn tăng (token-budgets.json)."
+    },
+    {
+      "id": "d-assumptions",
+      "text": "Đã kiểm phiên này (validated): chưa có reference scenario-dimensions (harnix-verification-gap/references chỉ có verification-blindspots.md). Chưa biết (unknown, tác động thấp): trần token còn dư bao nhiêu; vượt thì rút gọn nội dung.",
+      "rationale": "Checklist ready-review: liệt kê giả định."
+    },
+    {
+      "id": "trace-exercise",
+      "text": "Chạy tay bản build mới: node dist/cli.js skill harnix-verification-gap --reference scenario-dimensions --raw in nội dung reference và kết thúc bằng dòng -- end of skill --; lint và typecheck thoát 0. Review đọc lại diff theo ba lens Source, Tests, Docs vs code; hai test mã hoá số file Codex (66 thành 67) và danh sách reference technique được cập nhật vì hợp đồng đổi có chủ ý.",
+      "rationale": "Đóng rủi ro r-exercise: không có check exercise bắt buộc cho bề mặt skill."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-exercise",
+      "text": "Không có check exercise chạy lệnh đã build: reference chỉ được kiểm bằng test:gates. Khi implement phải chạy tay harnix skill harnix-verification-gap --reference scenario-dimensions bằng bản build mới và ghi vào evidence.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-15T15:31:27.047+07:00"
+}

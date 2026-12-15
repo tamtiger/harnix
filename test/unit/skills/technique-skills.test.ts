@@ -103,6 +103,6 @@ describe("technique skills catalog", () => {
 
     const verificationGap = techniqueSkills.find((s) => s.name === "harnix-verification-gap");
     expect(verificationGap).toBeDefined();
-    expect(Object.keys(verificationGap!.references).sort()).toEqual(["verification-blindspots"]);
+    expect(Object.keys(verificationGap!.references).sort()).toEqual(["scenario-dimensions", "verification-blindspots"]);
   });
 });

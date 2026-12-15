@@ -57,6 +57,38 @@ describe("verification-gap wording", () => {
   });
 });
 
+describe("verification-gap scenario-dimensions reference", () => {
+  const entry = skillByName.get("harnix-verification-gap");
+  const reference = entry?.references["scenario-dimensions"] ?? "";
+
+  it("is registered and pointed to by exactly one line of the skill", () => {
+    expect(reference.length).toBeGreaterThan(0);
+    const pointers = (entry?.content ?? "")
+      .split("\n")
+      .filter((line) => line.includes("--reference scenario-dimensions"));
+    expect(pointers).toHaveLength(1);
+  });
+
+  it("names the scenario dimensions that value-level boundary probing does not cover", () => {
+    expectPhrases(reference, "scenario-dimensions", [
+      "user types",
+      "timing",
+      "scale",
+      "state transitions",
+      "error cascades",
+      "authorization",
+      "data integrity",
+      "integration",
+      "compliance",
+      "business",
+    ]);
+  });
+
+  it("tells the reader to pick only the relevant dimensions and when to stop", () => {
+    expectPhrases(reference, "scenario-dimensions", ["relevant", "stop", "verification-blindspots"]);
+  });
+});
+
 describe("implement discoveries wording", () => {
   const text = skillByName.get("harnix-implement")?.references.discoveries ?? "";
 
@@ -73,6 +105,7 @@ describe("no quoted passage from the source repositories", () => {
   it.each([
     ["harnix-review", "disclosure"],
     ["harnix-verification-gap", ""],
+    ["harnix-verification-gap", "scenario-dimensions"],
     ["harnix-implement", "discoveries"],
   ])("%s %s is written in harnix's own words", (skill, topic) => {
     const entry = skillByName.get(skill);
@@ -82,6 +115,8 @@ describe("no quoted passage from the source repositories", () => {
       "Not detected means not detected",
       "Don't lower the bar",
       "If you mean NO_GO, write NO_GO",
+      "Not all 12 apply to every feature",
+      "Identify relevant dimensions first",
     ]) {
       expect(text).not.toContain(borrowed);
     }

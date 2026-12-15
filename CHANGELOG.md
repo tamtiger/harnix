@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.46.5] - 2026-12-15
+
+### Added
+
+- harnix-verification-gap có reference scenario-dimensions: bảng chiều tình huống (người dùng, thời điểm, quy mô, trạng thái, lỗi dây chuyền, phân quyền, toàn vẹn dữ liệu, tích hợp, tuân thủ, nghiệp vụ) bên trên boundary giá trị, rút ý tưởng từ ak-scenario và tự viết lại
+
 ## [2.46.4] - 2026-12-15
 
 ### Changed
