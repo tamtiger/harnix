@@ -1,6 +1,6 @@
 # Epics
 
-Use when work has 3+ related tasks, the user asks to link it to a larger initiative, or 2 tasks must ship as one release and review. An epic is mandatory then; never invent an `epicId` for a standalone task. Any other related pair uses `--follow-up`.
+Use when work has 3+ related tasks or the user asks to link it to a larger initiative. An epic is mandatory then; never invent an `epicId` for a standalone task. Any other related pair uses `--follow-up`.
 
 1. IDs: English only (`--init` takes `--slug <english-kebab-case>`; titles, goals and criteria stay Vietnamese with accents): `YYYYMMDD-HHMMSS-<name>` from `clock.idPrefix`, for the epic and every task (task IDs must match `^\d{8}-\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*$`). Members run in ID order: `harnix epic` lists them and picks the next task by ID, and `--save` rejects members whose IDs do not increase in the order you declare them. Give each member a later idPrefix than the one before it (add one second per member), the first task first.
 2. Create the epic and all members up front: `harnix workflow --init-epic --title <t> --slug <s> --member "<title>|<slug>"...` (2+ members, `--dry-run` previews; add `--mode full` for Full members, `harnix workflow --set-mode full --task <id>` raises a planning Lite one, then `--scaffold-docs`), or one `--save` envelope: `epic` (`id`, `title`, `goal`, optional `nonGoals`, plus `generator`, `schemaVersion: 1`, `createdAt`, `updatedAt`), the first task with `epicId`, and every other member in `epicMembers` (schema v3, status `planning`, same `epicId`).

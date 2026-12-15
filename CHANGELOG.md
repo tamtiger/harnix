@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.46.4] - 2026-12-15
+
+### Changed
+
+- Luật epic chỉ còn ngưỡng 3 task liên quan trở lên: gỡ ngoại lệ '2 task ra cùng một bản phát hành' còn sót ở AGENTS.md, docs/HARNIX_WORKFLOW.md và reference epic; 2 task liên quan dùng --follow-up
+
 ## [2.46.3] - 2026-12-14
 
 ### Added

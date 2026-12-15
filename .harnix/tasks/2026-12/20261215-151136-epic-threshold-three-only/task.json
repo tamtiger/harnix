@@ -1,0 +1,119 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261215-151136-epic-threshold-three-only",
+  "title": "Bỏ ngoại lệ 2 task cùng bản phát hành khỏi luật epic",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Luật epic chỉ còn một ngưỡng: từ 3 task liên quan trở lên (hoặc người dùng yêu cầu liên kết với sáng kiến lớn hơn); 2 task liên quan dùng --follow-up. Gỡ ngoại lệ '2 task ra cùng một bản phát hành' còn sót ở AGENTS.md, docs/HARNIX_WORKFLOW.md và reference epic.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "AGENTS.md, docs/HARNIX_WORKFLOW.md và src/skills/harnix-plan/references/epic.md không còn cụm ngoại lệ về 2 task phải ra cùng một bản phát hành và một lượt review; ngưỡng bắt buộc tạo epic là từ 3 task liên quan trở lên hoặc khi người dùng yêu cầu liên kết với sáng kiến lớn hơn, còn 2 task liên quan khác dùng --follow-up",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-1",
+        "ev-check-suite-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Các test hợp đồng nhanh (pnpm run test:gates) thoát mã 0 sau khi sửa, gồm docs-task-contract, skill-sources, instruction-budget; reference epic không vượt trần token",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-1",
+        "ev-check-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Cổng hợp đồng nhanh: tài liệu, skill, ngân sách token",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-15T15:12:17.711+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ee08dc3501f78b36b1cd6b81ca43b8fcfcb9367d2ae4c32d71d409d0bba5e97e",
+      "durationMs": 18994
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-15T15:15:06.430+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d9d3f2339d0efddf279c5f4281019af923612fdc4fc7cd8003019a28182621d4",
+      "durationMs": 167897
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "src/skills/harnix-plan/references/epic.md"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-15T15:11:36.812+07:00",
+  "updatedAt": "2026-12-15T15:15:20.594+07:00",
+  "decisions": [
+    {
+      "id": "d-user",
+      "text": "Người dùng quyết định 2026-12-15: 2 task liên quan dùng --follow-up, chỉ từ 3 task trở lên mới tạo epic; không còn ngoại lệ cùng bản phát hành. CHANGELOG v2.41.5 từng ghi ngoại lệ này có chủ ý, nhưng yêu cầu mới của người dùng thay thế.",
+      "rationale": "Quyết định của người dùng trong phiên; AGENTS.md:103 là bản gốc còn sót."
+    },
+    {
+      "id": "d-scope",
+      "text": "Chỉ sửa chữ của luật ở ba nơi còn sót (AGENTS.md:103, docs/HARNIX_WORKFLOW.md:313, epic.md:3). Không đổi mã: --init-epic vẫn nhận từ 2 member, và advisory task-cluster đã dùng ngưỡng 3 task (TASK_CLUSTER_MIN_OTHERS = 2 cộng task mới).",
+      "rationale": "Giữ phạm vi nhỏ; hành vi CLI không nằm trong yêu cầu."
+    }
+  ],
+  "completedAt": "2026-12-15T15:15:20.594+07:00"
+}
