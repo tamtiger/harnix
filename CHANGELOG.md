@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.46.6] - 2026-12-15
+
+### Added
+
+- Tool find-polluter: chạy từng file test một và nêu file đầu tiên tạo ra file hoặc thư mục không mong muốn
+
 ## [2.46.5] - 2026-12-15
 
 ### Added

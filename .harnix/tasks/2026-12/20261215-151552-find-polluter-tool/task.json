@@ -1,0 +1,506 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261215-151552-find-polluter-tool",
+  "title": "Thêm công cụ harnix tool find-polluter",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Cho agent tìm file test nào làm xuất hiện một file hay trạng thái thừa, bằng công cụ harnix tool find-polluter viết lại từ ý tưởng ak-debug/find-polluter.sh",
+  "nonGoals": [],
+  "followUpOf": "20261215-151535-scenario-dimensions-reference",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool find-polluter xuất hiện trong danh sách của harnix tool (kind builtin, requires rỗng) với các tham số --check <đường-dẫn>, --timeout <giây, mặc định 300, tối đa 1800>, các file test là tham số vị trí và lệnh chạy sau --; harnix tool find-polluter --help in đúng các tham số đó",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-polluter-3",
+        "ev-chk-gates-3",
+        "ev-chk-polluter-tool-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Với ba file test a, b, c đưa theo thứ tự mà chỉ b tạo ra đường dẫn --check, kết quả JSON có ok false, exitCode 1, polluter là b, checked 2 và total 3, và file c không bao giờ được chạy",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-polluter-3",
+        "ev-chk-polluter-tool-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Khi không file nào tạo ra đường dẫn --check, kết quả JSON có ok true, exitCode 0, polluter null và checked bằng total",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-polluter-3",
+        "ev-chk-polluter-tool-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Khi đường dẫn --check đã tồn tại trước khi chạy, tool từ chối với ok false, reason already-exists và không chạy file test nào; tool không bao giờ xoá hay ghi đường dẫn đó",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-polluter-3",
+        "ev-chk-polluter-tool-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Đường dẫn --check hoặc file test nằm ngoài thư mục làm việc (tuyệt đối, có .., hoặc symlink/junction thoát ra) bị từ chối bằng lỗi dùng sai kèm hint và không chạy tiến trình nào; quá 200 file test cũng bị từ chối",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-polluter-3",
+        "ev-chk-gates-3",
+        "ev-chk-polluter-tool-3"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Mỗi file được chạy bằng đúng lệnh sau -- cộng file đó làm đối số cuối, qua src/utils/tool-process.ts (không shell, có giới hạn thời gian), output được che secret và đường dẫn máy; một lần chạy quá --timeout được báo timedOut và dừng tool với ok false, không tính là polluter",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-polluter-3",
+        "ev-chk-gates-3",
+        "ev-chk-polluter-tool-3"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Bề mặt công khai đồng bộ: tool nằm trong registry, scripts/audit/catalog.mjs, scripts/smoke-tarball.mjs, README.md, AGENTS.md, docs/HARNIX_PRD.md và CHANGELOG.md; tham chiếu tới tool trong harnix-flaky-test; số công cụ nêu ở các tài liệu được cập nhật; các test hợp đồng (catalog-drift, cli-contract, docs, golden, architecture) xanh; version bump patch 2.46.6 (task đơn lẻ, sau 2.46.5 của task scenario-dimensions)",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-4",
+        "ev-check-typecheck-2",
+        "ev-chk-gates-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm kiểu TypeScript chỉ-đọc",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-polluter-tool",
+      "description": "Tool find-polluter: kết quả, từ chối, giới hạn, đăng ký",
+      "command": "pnpm exec vitest run test/unit/core/tools/find-polluter.test.ts test/unit/core/tools/registry.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh: catalog, CLI, docs, golden, kiến trúc, ngân sách token",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-polluter",
+      "description": "Exercise chạy thật bản build trong repo tạm: tìm đúng polluter, không polluter, đã tồn tại, thoát cwd, quá timeout",
+      "command": "node scripts/exercise-find-polluter.mjs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-polluter-tool-1",
+      "checkId": "chk-polluter-tool",
+      "recordedAt": "2026-12-15T15:39:59.994+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/find-polluter.test.ts test/unit/core/tools/registry.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d6253105402bd8935a81b3b1f1308cdfa72bcb9315192e7d961872dde3db525c",
+      "durationMs": 2565
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-15T15:40:16.436+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a7b7f0508c33a11038f890cda1733f408f57896c30cf92add7cb770f56ad2e46",
+      "durationMs": 15805
+    },
+    {
+      "id": "ev-chk-exercise-polluter-1",
+      "checkId": "chk-exercise-polluter",
+      "recordedAt": "2026-12-15T15:40:18.521+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-find-polluter.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "40dc790c3e2688ef9974e8809c74f29ebb4454a4d9e7c6597894ea6257e619ea",
+      "durationMs": 1474
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-15T15:43:22.567+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "43f1edad3fa14db37ec34984491e342f107f7a5c3b3e6f679d2abf36e6db9a89",
+      "durationMs": 183230
+    },
+    {
+      "id": "ev-chk-exercise-polluter-2",
+      "checkId": "chk-exercise-polluter",
+      "recordedAt": "2026-12-15T15:43:37.382+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-find-polluter.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e4ec3d7a674b2daed9b729362df4cd019cee70b0f49505251a7988ab2b7aa846",
+      "durationMs": 6660
+    },
+    {
+      "id": "ev-chk-polluter-tool-2",
+      "checkId": "chk-polluter-tool",
+      "recordedAt": "2026-12-15T15:43:40.256+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/find-polluter.test.ts test/unit/core/tools/registry.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8c3a5df77305a6ba1e5264c7ec92ed3460398ff1e39245c15a5a1a080922a221",
+      "durationMs": 2491
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-15T15:43:56.757+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f02795687fae6fb18730189b4f9b74fe47207c9df5b0823945bd9facfdbbfe09",
+      "durationMs": 15867
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-15T15:47:17.199+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "4d029f0a04256eb7aff255b6852e16736cef449183d62d9174cdb56c90502b81",
+      "durationMs": 199568
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-15T15:48:11.734+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3ac339a65fe92952e6faa8d5e1634a656eb944e59ca2e63ec91fdcd66cc4c1e1",
+      "durationMs": 30712
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-15T15:48:21.152+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9b132fc15362aca539c9d4f120bad82f4a4cb12f0870b883ba7afe06fbc90254",
+      "durationMs": 7993
+    },
+    {
+      "id": "ev-reset-check-suite-1797386621048",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-16T09:03:41.048+07:00",
+      "result": "skipped",
+      "exitCode": 0,
+      "summary": "Circuit breaker reset: Lần fail thứ hai là spawn UNKNOWN thoáng qua của Windows, file test pass khi chạy riêng; lần đầu là lỗi intOption đã sửa",
+      "artifactPaths": []
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-16T09:07:20.995+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4d029f0a04256eb7aff255b6852e16736cef449183d62d9174cdb56c90502b81",
+      "durationMs": 218763
+    },
+    {
+      "id": "ev-chk-polluter-tool-3",
+      "checkId": "chk-polluter-tool",
+      "recordedAt": "2026-12-16T09:09:58.042+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/find-polluter.test.ts test/unit/core/tools/registry.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c6ada9e52fbbbfdb47abfec2602e913d8343f40cb2d0f8f9fa1de707c65a61f1",
+      "durationMs": 2591
+    },
+    {
+      "id": "ev-chk-exercise-polluter-3",
+      "checkId": "chk-exercise-polluter",
+      "recordedAt": "2026-12-16T09:10:05.508+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-find-polluter.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "725a52197852751e9812504318c4b66606ae0de2dab6d8305171de51603d259d",
+      "durationMs": 6995
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-16T09:10:22.202+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "96849fa30e3e09f1c85aed22393b27c2f4fea504db2802d166d1758b5cddb067",
+      "durationMs": 15962
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-16T09:10:29.699+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e6254db11ca9779358438a38e7cb2179050c61c7cd2e076d3f1e5aff315535a4",
+      "durationMs": 6703
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-16T09:10:59.448+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "245dbba5e2fe94ec3fa3840b16752d1ecc35b09b1b999553f4f8c55cfdd2c18a",
+      "durationMs": 28928
+    },
+    {
+      "id": "ev-check-suite-4",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-16T09:13:51.677+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f47bb722b4ce9818ef3581a66af23340e3b20cd7ed4c0fa4eac8e7fafce69f37",
+      "durationMs": 171344
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-find-polluter.mjs",
+    "scripts/smoke-tarball.mjs",
+    "src/core/tools/find-polluter.ts",
+    "src/core/tools/registry.ts",
+    "src/skills/harnix-flaky-test",
+    "src/utils/tool-process.ts",
+    "test/unit/core/tools/find-polluter.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-15T15:15:52.051+07:00",
+  "updatedAt": "2026-12-16T09:14:07.958+07:00",
+  "decisions": [
+    {
+      "id": "d-source",
+      "text": "Nguồn ý tưởng: ak-debug/scripts/find-polluter.sh (đã đọc nguyên file, 63 dòng): chạy từng file test theo thứ tự và dừng ở file đầu tiên làm xuất hiện một đường dẫn. Chỉ lấy ý tưởng, viết lại bằng TypeScript; không chép bash, không gắn cứng npm test.",
+      "rationale": "UPSTREAM_MAPPING: AgentKit là ý tưởng, không chép; Harnix chỉ có tool TypeScript chạy tiến trình qua tool-process.ts."
+    },
+    {
+      "id": "d-cli",
+      "text": "Cú pháp: harnix tool find-polluter --check <đường-dẫn> [--timeout <giây>] <file-test>... -- <exe> [args...]. Mỗi file chạy bằng <exe> args... <file>. Tìm tuyến tính theo thứ tự đưa vào, dừng ở file đầu tiên làm đường dẫn xuất hiện; polluter tìm thấy trả ok false exitCode 1, không thấy trả ok true.",
+      "rationale": "Giống with-server và run-summary (executable cộng mảng đối số sau --); thứ tự do người gọi quyết định nên kết quả tái lập được."
+    },
+    {
+      "id": "d-readonly",
+      "text": "Tool không bao giờ xoá, tạo hay sửa đường dẫn --check và không dọn nó sau khi tìm thấy; chỉ đọc sự tồn tại (lstat). Việc test chạy ghi file là việc của lệnh người dùng đưa vào.",
+      "rationale": "Ranh giới sản phẩm: tool chỉ đọc dưới thư mục làm việc (src/core/tools/safety.ts)."
+    },
+    {
+      "id": "d-nonbisect",
+      "text": "Không làm bisect nhị phân và không tìm cặp test tương tác: chỉ tìm test đơn lẻ làm đường dẫn xuất hiện.",
+      "rationale": "Bản gốc cũng tuyến tính; bisect cần chạy nhóm file một lệnh, vượt phạm vi và khó tái lập. Giới hạn này được ghi ở rủi ro dư."
+    },
+    {
+      "id": "d-version",
+      "text": "Task đơn lẻ (follow-up của scenario-dimensions-reference, không thuộc epic) bump patch một lần: 2.46.6, sau 2.46.5 của task scenario-dimensions. Làm sau task đó.",
+      "rationale": "Chính sách phiên bản trong AGENTS.md: task standalone bump patch; epic chỉ từ 3 task trở lên (quyết định của người dùng 2026-12-15)."
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: thêm một tool builtin và một dòng trong skill; một revert khôi phục hết, không đổi schema, dữ liệu hay hợp đồng đã công bố. Vẫn Full vì chạm bề mặt public (harnix tool, tài liệu, catalog).",
+      "rationale": "Pass một-chiều của pre-ready-risk."
+    },
+    {
+      "id": "trace-loadbearing",
+      "text": "Điều kiện chịu tải: (1) runProcess trả exitCode không ném lỗi khi test fail (đã thấy with-server dùng result.exitCode; độ tin cậy cao); (2) resolveInsideCwd nhận đường dẫn chưa tồn tại (đã đọc safety.ts; cao); (3) lstat thấy đường dẫn do tiến trình con vừa tạo ngay sau khi nó thoát (cao, cùng máy); (4) junction trên Windows bị từ chối (trung bình, kiểm bằng test ở slice 1 và exercise).",
+      "rationale": "Pass hai của pre-ready-risk; điều kiện trung bình đã có test."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-pair",
+      "text": "Premortem: ô nhiễm chỉ xuất hiện khi hai test chạy liền nhau (A tạo trạng thái, B mới ghi file) nên quét từng file riêng không thấy polluter và tool báo ok true gây tin sai. Tripwire: agent kết luận không có polluter nhưng suite đầy đủ vẫn tạo đường dẫn. Mitigation: kết quả ghi rõ chỉ kiểm từng file riêng lẻ; reference harnix-flaky-test nói thứ tự và cặp phải thử tay. Stop condition: gặp lặp lại thì mở task riêng cho chế độ tích luỹ.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-slow",
+      "text": "Premortem: tối đa 200 file x 300 s làm tool chạy hàng giờ. Tripwire: một lần chạy vượt 30 phút. Mitigation: --timeout mỗi file, tối đa 200 file, tổng thời gian tool giới hạn 30 phút (timeoutMs của định nghĩa tool như with-server) và báo số file đã kiểm. Stop condition: quá hạn thì dừng, báo checked/total, không tính là polluter.",
+      "severity": "low"
+    },
+    {
+      "id": "r-falsepos",
+      "text": "Premortem: đường dẫn xuất hiện do tiến trình nền khác (watcher, IDE) chứ không do file test, nên polluter sai. Tripwire: chạy lại cùng file riêng lẻ không tái hiện. Mitigation: kết quả nêu lệnh chạy lại một file; hướng dẫn chạy lại để xác nhận. Stop condition: không có, chỉ là cảnh báo.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-16T09:14:07.958+07:00"
+}

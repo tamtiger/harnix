@@ -84,6 +84,7 @@ export const TOOLS = [
   "office-text",
   "session-report",
   "knowledge",
+  "find-polluter",
 ];
 
 /** Skill name to its `--reference` topics. */

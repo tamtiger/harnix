@@ -1,23 +1,10 @@
 import { splitCommandLine } from "src/core/tools/command-line.js";
+import { intOption } from "src/core/tools/int-option.js";
 import { redactText } from "src/core/tools/redact.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 
 const POLL_MS = 100;
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
-
-function intOption(
-  value: string | true | undefined,
-  name: string,
-  min: number,
-  max: number,
-  fallback?: number,
-): number {
-  const number = value === undefined ? (fallback ?? NaN) : Number(value);
-  if (!Number.isInteger(number) || number < min || number > max) {
-    throw new ToolUsageError(`${name} must be an integer from ${min} to ${max}.`, `${name} <${min}-${max}>`);
-  }
-  return number;
-}
 
 type Wait = { ready: true } | { ready: false; reason: "server-exited" | "server-timeout"; exitCode?: number };
 
