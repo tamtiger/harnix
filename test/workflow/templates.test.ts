@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 import { initializeProject } from "src/commands/init.js";
 import { updateProject } from "src/commands/update.js";
 import { HARNIX_RULES, renderHarnixRules } from "src/templates/harnix/activation.js";
-import { renderAgentsTemplate } from "src/templates/harnix/agents.js";
+import { AGENTS_TITLE, renderAgentsBody, renderAgentsTemplate } from "src/templates/harnix/agents.js";
+import { renderAgentsFile } from "src/core/managed/agents-block.js";
 import { workflowSkills, workflowTemplate } from "src/templates/harnix/workflow.js";
 import { workflowGuidance } from "test/support/workflow-guidance.js";
 import { packageVersion } from "src/version.js";
@@ -83,7 +84,12 @@ describe("workflow templates", () => {
 
     await initializeProject({ root, developer: "tam", yes: true });
 
-    await expect(readFile(join(root, "AGENTS.md"), "utf8")).resolves.toBe(bootstrap());
+    await expect(readFile(join(root, "AGENTS.md"), "utf8")).resolves.toBe(
+      renderAgentsFile(
+        AGENTS_TITLE,
+        renderAgentsBody({ languages: [], technologies: [], packages: [], version: packageVersion }),
+      ),
+    );
     await expect(readFile(join(root, ".harnix", "workflow.md"), "utf8")).resolves.toBe(workflowTemplate);
     const agentInstructions = await readFile(join(root, "AGENTS.md"), "utf8");
     const repositoryAgentInstructions = await readFile(join(process.cwd(), "AGENTS.md"), "utf8");

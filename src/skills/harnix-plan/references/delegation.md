@@ -8,6 +8,8 @@ Stay read-only unless this brief asks for an edit.
 Return verified facts as `file:line`, then inferences, then unknowns.
 ```
 
+Any prompt, brief or plan you write for another agent (a subagent, a later session, a teammate) names the first `harnix repo-map` command it should run: `--context <path>` (outline, dependents and tests of one file at once), `--changed <base>..<head>` (files and symbols a branch changed); without it the reader falls back to `grep` and `git show`.
+
 When the platform has a subagent tool, bulk collection MUST go to a subagent on the cheapest model the platform allows. Where it has none, or the collection is tiny (briefing costs more than doing it), do it yourself; never pretend a subagent ran.
 
 ## What goes to the subagent

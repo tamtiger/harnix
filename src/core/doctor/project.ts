@@ -15,6 +15,7 @@ import { inspectSkillContent } from "src/core/doctor/skill-content-finding.js";
 import { inspectTrackedRuntimeFiles, type GitReader } from "src/core/doctor/project-runtime.js";
 import { inspectStorageLayout } from "src/core/doctor/layout-finding.js";
 import { inspectTaskRecords } from "src/core/doctor/project-tasks.js";
+import { AGENTS_PATH, agentsOwnershipState } from "src/core/managed/agents-file.js";
 import { ownershipState, readManifest, type ManagedManifest } from "src/core/managed/project-files.js";
 import { readBuildInfo } from "src/core/versions/build-info.js";
 import { detectVersionSkew, skewMessage } from "src/core/versions/skew.js";
@@ -155,7 +156,8 @@ async function inspectManagedEntries(
       continue;
     }
     try {
-      const state = await ownershipState(root, entry, entry);
+      const state =
+        entry.path === AGENTS_PATH ? await agentsOwnershipState(root, entry) : await ownershipState(root, entry, entry);
       if (state === "deleted")
         findings.push(
           finding(

@@ -68,6 +68,8 @@ describe("CLI command contract", () => {
       "--query",
       "--impact",
       "--tests",
+      "--context",
+      "--changed",
       "--outline",
       "--refs",
       "--symbol",

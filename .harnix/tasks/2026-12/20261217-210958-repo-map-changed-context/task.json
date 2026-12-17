@@ -1,0 +1,281 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-210958-repo-map-changed-context",
+  "title": "repo-map --changed và --context, nhắc repo-map khi viết prompt",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "repo-map --changed và --context, nhắc repo-map khi viết prompt",
+  "nonGoals": [],
+  "epicId": "20261217-210956-agent-currency-repo-map-diff",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix repo-map --context <path> in đúng một dòng JSON gồm outline, impact và tests của path (mỗi phần tối đa 10 mục, --limit 1-20 đổi trần; --format compact rút gọn); path không có trong chỉ mục trả not-found kèm suggestions như --outline; dùng chung với chế độ khác báo lỗi nêu lệnh đúng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-repomap-2",
+        "ev-check-static-2",
+        "ev-check-suite-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix repo-map --changed <base> (so với working tree) hoặc <base>..<head> liệt kê file đổi: path, status A/M/D/R, số dòng thêm và xóa; tối đa 20 file mỗi trang, trang kế bằng --offset <nextOffset>; mỗi file có symbols bị ảnh hưởng (symbol giao với hunk đổi) đọc từ nội dung phía head, và khi không có <head> thì thêm dependents và tests từ chỉ mục",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-repomap-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "--changed và --context chỉ đọc và không dùng shell: ref bắt đầu bằng - hoặc có ký tự ngoài [A-Za-z0-9._/@^~-], thư mục không phải repo Git, ref không tồn tại hay git quá hạn 10 giây đều ra lỗi JSON một dòng có hint (không crash, không in đường dẫn tuyệt đối)",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-repomap-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Khối chỉ dẫn luôn nạp, harnix-plan reference delegation và harnix-review nêu: khi viết prompt, brief hoặc plan cho agent khác phải ghi sẵn lệnh harnix repo-map nó chạy đầu tiên, và dùng --changed <base>..<head> để so sánh nhánh hoặc review diff; mọi trần token trong token-budgets.json giữ nguyên và test:gates xanh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Tài liệu và bản phát hành đồng bộ: README, AGENTS.md gốc, PRD, WORKFLOW, IMPLEMENTATION_PLAN, scripts/audit/catalog.mjs mô tả --context và --changed; pnpm version:sync 2.47.0 --fold-dev đóng epic kèm CHANGELOG; pnpm test:gates xanh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-repomap",
+      "description": "Test tập trung repo-map: --context, --changed, validate cờ, git runner",
+      "command": "pnpm vitest run test/unit/core/repo-map test/integration/commands/repo-map-internal.test.ts test/unit/cli-helpers.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/cli-helpers.ts",
+        "src/cli-workflow-commands.ts",
+        "src/commands/repo-map-internal.ts",
+        "src/core/repo-map/**",
+        "test/integration/commands/repo-map-internal.test.ts",
+        "test/unit/cli-helpers.test.ts",
+        "test/unit/core/repo-map/**"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Gate hợp đồng nhanh: docs, cli-contract, skill, ngân sách token, catalog audit",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "Typecheck chỉ-đọc",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-repomap-1",
+      "checkId": "check-repomap",
+      "recordedAt": "2026-12-17T21:58:33.405+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map test/integration/commands/repo-map-internal.test.ts test/unit/cli-helpers.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "38aee3daad5369b01f0bf3c6e9cc0154209fedcb52b26a2edeb5eb5809462f08",
+      "durationMs": 8902
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-17T21:58:47.207+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "465ef688f020f7b9fb89f20bad58d5fe92c3e79a6930ed18656f33e9b46463dc",
+      "durationMs": 12062
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-17T21:58:57.094+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c70f7515dc5170627fe5f6171dd71d54e9a726fb58dad3f7d006e23e48529f50",
+      "durationMs": 7936
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T22:02:04.673+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "b5e6e8b0cd3b54053a71134e067cd70d09c9b53031aae53c4a2dfd7138311411",
+      "durationMs": 181820
+    },
+    {
+      "id": "ev-check-repomap-2",
+      "checkId": "check-repomap",
+      "recordedAt": "2026-12-17T22:03:50.051+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map test/integration/commands/repo-map-internal.test.ts test/unit/cli-helpers.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7a764a8cae6ae19d5519d2ae1e5391831fca6a73aa4591cb944a0d672ea71625",
+      "durationMs": 8280
+    },
+    {
+      "id": "ev-check-gates-2",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-17T22:04:05.638+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "407c7ba77946139e3659db3014c9d2005de4e29116f59e291ec9c93cc0b880fd",
+      "durationMs": 13754
+    },
+    {
+      "id": "ev-check-static-2",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-17T22:04:15.162+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2249325715781ceac78caf12705e467c752f9a72e2b39d518598a3f71b6b4250",
+      "durationMs": 7834
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T22:07:00.515+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d9f1398200a8f9431b474092f639861bda073c8e760c4c139688b19e7aea8e7e",
+      "durationMs": 163279
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "scripts/audit/catalog.mjs",
+    "src/cli-helpers.ts",
+    "src/cli-workflow-commands.ts",
+    "src/commands/repo-map-internal.ts",
+    "src/core/repo-map/changed.ts",
+    "src/core/repo-map/compact.ts",
+    "src/core/repo-map/context.ts",
+    "src/skills/harnix-plan/references/delegation.md",
+    "src/skills/harnix-review/SKILL.md",
+    "src/templates/harnix/activation.ts",
+    "test/unit/core/repo-map"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T21:09:58.471+07:00",
+  "updatedAt": "2026-12-17T22:08:03.364+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều về mã (cờ mới chỉ đọc, một revert hoàn nguyên) nhưng đóng epic bằng bản minor nên tên cờ sau phát hành là hợp đồng công khai.",
+      "rationale": "Chọn tên --changed và --context ngay từ plan, không đổi sau."
+    },
+    {
+      "id": "changed-head-source",
+      "text": "--changed chỉ có dependents và tests khi không có <head>; với <head> đọc symbol từ git show và đặt headSource=git vì chỉ mục phản ánh working tree.",
+      "rationale": "Không xây chỉ mục theo ref (ngoài phạm vi, nặng); nói rõ giới hạn thay vì trả số liệu sai."
+    },
+    {
+      "id": "no-hook-change",
+      "text": "Không đổi hook và không thêm soft-block: PreToolUse đã nhắc repo-map và ủy thác; chưa có số đo audit cho thấy cần chặn.",
+      "rationale": "Giữ nguyên tắc hook không bao giờ chặn."
+    },
+    {
+      "id": "trace-exercise-repomap",
+      "text": "mode: full. dist/cli.js: --context (compact), --changed HEAD~3..HEAD (headSource git), --changed HEAD (working-tree, deps/tests); ref không hợp lệ, không tồn tại và path lạ đều trả JSON một dòng kèm hint",
+      "rationale": "exercise chạy thật trên repo này"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "changed-symbol-mismatch",
+      "text": "Tripwire: fixture git thật cho symbol bị ảnh hưởng sai khi hunk nằm giữa hai symbol, file xóa hoặc đổi tên. Mitigation: giao hunk phía head với symbol từ nội dung head, test từng nhánh. Stop condition: nếu không sửa được trong một vòng, chỉ trả path, status, +/- không có symbol.",
+      "severity": "medium"
+    },
+    {
+      "id": "always-loaded-over-budget",
+      "text": "Tripwire: instruction-budget đỏ sau khi thêm câu vào Rule 10. Mitigation: rút gọn chữ cũ cùng rule. Stop condition: không nâng trần; nếu vẫn không đủ, chỉ đặt chỉ dẫn ở delegation.md và harnix-review.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-17T22:08:03.364+07:00"
+}

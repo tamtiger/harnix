@@ -4,6 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.47.0] - 2026-12-17
+
+### Added
+
+- repo-map --context <path>: outline, dependents và tests của một file trong một lần gọi
+- repo-map --changed <base>[..<head>]: file đổi so với một ref hoặc giữa hai ref kèm symbol bị ảnh hưởng; chỉ đọc qua git, có dependents và tests khi không có <head>
+- Khối chỉ dẫn luôn nạp, delegation.md và harnix-review nhắc ghi sẵn lệnh harnix repo-map đầu tiên khi viết prompt, brief hoặc plan cho agent khác
+
+### Changed
+
+- harnix update chỉ quản lý khối giữa marker HARNIX trong AGENTS.md của project: làm mới phần Harnix, giữ phần riêng của repo, sao lưu file legacy đã sửa trước khi chuyển
+
 ## [2.46.6] - 2026-12-15
 
 ### Added

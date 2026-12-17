@@ -127,7 +127,7 @@ describe("validateRepoMapOptions --format", () => {
 
   it.each([{ refresh: true }, { events: true }, {}])("rejects --format with %j and lists the valid modes", (mode) => {
     expect(() => validateRepoMapOptions({ ...mode, format: "compact" })).toThrow(
-      /--format requires repo-map --query, --outline, --refs, --impact or --tests/u,
+      /--format requires repo-map --query, --outline, --refs, --impact, --tests, --context or --changed/u,
     );
   });
 
@@ -162,7 +162,7 @@ describe("validateRepoMapOptions --format", () => {
     expect(() => validateRepoMapOptions({ offset: "20", refs: "run" })).not.toThrow();
     expect(() => validateRepoMapOptions({ offset: "20", outline: "src/a.ts" })).not.toThrow();
     expect(() => validateRepoMapOptions({ offset: "20", query: "run" })).toThrow(
-      /--offset requires repo-map --refs or --outline/u,
+      /--offset requires repo-map --refs, --outline or --changed/u,
     );
     expect(parseRepoMapOffset("0")).toBe(0);
     expect(parseRepoMapOffset("10000")).toBe(10_000);

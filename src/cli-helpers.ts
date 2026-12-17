@@ -77,7 +77,7 @@ export function parseRepoMapOffset(value: string): number {
 
 export function parseRepoMapPath(
   value: string,
-  flag: "--impact" | "--tests" | "--outline" | "--path" = "--impact",
+  flag: "--impact" | "--tests" | "--outline" | "--path" | "--context" = "--impact",
 ): string {
   let normalized: string;
   try {
@@ -206,7 +206,19 @@ export function platformFlagList(extra: readonly string[] = []): string {
 
 export type RepoMapCliOptions = Partial<
   Record<
-    "query" | "impact" | "tests" | "outline" | "refs" | "symbol" | "path" | "limit" | "offset" | "depth" | "format",
+    | "query"
+    | "impact"
+    | "tests"
+    | "outline"
+    | "refs"
+    | "context"
+    | "changed"
+    | "symbol"
+    | "path"
+    | "limit"
+    | "offset"
+    | "depth"
+    | "format",
     string
   >
 > & {
@@ -220,10 +232,18 @@ export type RepoMapCliOptions = Partial<
 
 function validateFormatFlag(options: RepoMapCliOptions): void {
   if (options.format === undefined) return;
-  const modes = [options.query, options.outline, options.refs, options.impact, options.tests];
+  const modes = [
+    options.query,
+    options.outline,
+    options.refs,
+    options.impact,
+    options.tests,
+    options.context,
+    options.changed,
+  ];
   if (modes.every((mode) => mode === undefined))
     throw new Error(
-      "--format requires repo-map --query, --outline, --refs, --impact or --tests.\nGợi ý: harnix repo-map --query <text> --format compact.",
+      "--format requires repo-map --query, --outline, --refs, --impact, --tests, --context or --changed.\nGợi ý: harnix repo-map --query <text> --format compact.",
     );
   if (options.format === "outline" && options.query === undefined)
     throw new Error(
@@ -246,10 +266,15 @@ function validateOutlineFlags(options: RepoMapCliOptions): void {
 
 function validateScopedFlags(options: RepoMapCliOptions): void {
   if (options.path !== undefined && options.refs === undefined) throw new Error("--path requires repo-map --refs.");
-  if (options.offset !== undefined && options.refs === undefined && options.outline === undefined)
-    throw new Error("--offset requires repo-map --refs or --outline.");
-  if (options.depth !== undefined && options.impact === undefined)
-    throw new Error("--depth requires repo-map --impact.");
+  if (
+    options.offset !== undefined &&
+    options.refs === undefined &&
+    options.outline === undefined &&
+    options.changed === undefined
+  )
+    throw new Error("--offset requires repo-map --refs, --outline or --changed.");
+  if (options.depth !== undefined && options.impact === undefined && options.context === undefined)
+    throw new Error("--depth requires repo-map --impact or --context.");
 }
 
 function validateSourceOnlyFlag(options: RepoMapCliOptions): void {
@@ -266,12 +291,14 @@ export function validateRepoMapOptions(options: RepoMapCliOptions): void {
     options.tests,
     options.outline,
     options.refs,
+    options.context,
+    options.changed,
     options.events === true ? "events" : undefined,
     options.refresh === true ? "refresh" : undefined,
   ].filter((v) => v !== undefined);
   if (actions.length > 1)
     throw new Error(
-      "repo-map requires at most one of --query, --impact, --tests, --outline, --refs, --events, or --refresh.\nGợi ý: chỉ một thao tác mỗi lần: harnix repo-map --query <text> | --impact <path> | --tests <path> | --outline <path> | --refs <symbol> | --events.",
+      "repo-map requires at most one of --query, --impact, --tests, --outline, --refs, --context, --changed, --events, or --refresh.\nGợi ý: chỉ một thao tác mỗi lần: harnix repo-map --query <text> | --impact <path> | --tests <path> | --outline <path> | --refs <symbol> | --context <path> | --changed <base>[..<head>] | --events.",
     );
   validateOutlineFlags(options);
   if (
@@ -279,7 +306,7 @@ export function validateRepoMapOptions(options: RepoMapCliOptions): void {
     (actions.length === 0 || options.refresh === true || options.events === true || options.workspace !== undefined)
   )
     throw new Error(
-      "--cached requires repo-map --query, --outline, --refs, --impact or --tests, and not --workspace.\nGợi ý: harnix repo-map --refs <symbol> --cached.",
+      "--cached requires repo-map --query, --outline, --refs, --impact, --tests, --context or --changed, and not --workspace.\nGợi ý: harnix repo-map --refs <symbol> --cached.",
     );
   validateSourceOnlyFlag(options);
   validateScopedFlags(options);
