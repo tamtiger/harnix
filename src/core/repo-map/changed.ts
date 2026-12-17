@@ -46,7 +46,7 @@ export interface ChangedFile {
   readonly binary?: true;
   /** Innermost symbols that overlap a changed hunk; absent when the file could not be read. */
   readonly affected?: readonly RepoMapSymbolOutlineV1[];
-  /** Why `affected` is absent: `binary`, `deleted`, `too-large` or `unreadable`. */
+  /** Why `affected` is absent: `binary`, `deleted`, `too-large`, `patch-truncated` or `unreadable`. */
   readonly note?: string;
   /** Direct importers and the tests of the file from the cache; only when comparing with the working tree. */
   readonly dependents?: readonly string[];
@@ -72,6 +72,11 @@ export interface RepoMapChangedResult {
 }
 
 function gitFailure(error: unknown): Error {
+  if ((error as { code?: unknown } | null)?.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") {
+    return new Error(
+      "the diff is too large to read in one go.\nGợi ý: compare a narrower range, for example HEAD~5..HEAD, or fewer changes at a time.",
+    );
+  }
   switch (gitSkipReason(error)) {
     case "no-git":
       return new Error("--changed needs a Git repository.\nGợi ý: run it inside a Git work tree.");
@@ -86,7 +91,11 @@ function gitFailure(error: unknown): Error {
   }
 }
 
-async function readDiffs(root: string, range: ChangeRange, git: RepoMapGitRunner): Promise<[string, string, string]> {
+async function readDiffs(
+  root: string,
+  range: ChangeRange,
+  git: RepoMapGitRunner,
+): Promise<[string, string, string, string]> {
   const spec = range.head === undefined ? [range.base] : [range.base, range.head];
   const common = ["diff", "--relative", "--no-ext-diff", "--no-color"];
   // allSettled, not all: a failed command must not return while its siblings still hold the directory.
@@ -94,11 +103,13 @@ async function readDiffs(root: string, range: ChangeRange, git: RepoMapGitRunner
     git(root, [...common, "--name-status", "-z", ...spec, "--"]),
     git(root, [...common, "--numstat", "-z", ...spec, "--"]),
     git(root, [...common, "-U0", ...spec, "--"]),
+    // Files Git does not track are in no diff; only a comparison with the working tree can list them.
+    range.head === undefined ? git(root, ["ls-files", "--others", "--exclude-standard", "-z", "--", "."]) : "",
   ]);
   const failed = settled.find((entry): entry is PromiseRejectedResult => entry.status === "rejected");
   if (failed !== undefined) throw gitFailure(failed.reason);
-  const [names, numbers, patch] = settled.map((entry) => (entry as PromiseFulfilledResult<string>).value);
-  return [names!, numbers!, patch!];
+  const [names, numbers, patch, untracked] = settled.map((entry) => (entry as PromiseFulfilledResult<string>).value);
+  return [names!, numbers!, patch!, untracked!];
 }
 
 async function readContent(
@@ -125,6 +136,7 @@ async function describeFile(
   entry: ChangedEntry,
   lineStat: LineStat | undefined,
   hunks: ReturnType<typeof parseHunks>,
+  patchTruncated: boolean,
 ): Promise<ChangedFile> {
   const base: ChangedFile = {
     path: entry.path,
@@ -138,7 +150,7 @@ async function describeFile(
   const content = await readContent(options, git, entry.path);
   if ("note" in content) return { ...base, note: content.note };
   const ranges = hunks.get(entry.path);
-  if (ranges === undefined) return { ...base, note: "unreadable" };
+  if (ranges === undefined) return { ...base, note: patchTruncated ? "patch-truncated" : "unreadable" };
   const symbols = extractFileSymbols(content.text, extname(entry.path));
   return { ...base, affected: affectedSymbols(symbols, ranges) };
 }
@@ -162,14 +174,23 @@ async function withNeighbours(root: string, file: ChangedFile): Promise<ChangedF
  */
 export async function repoMapChanged(options: RepoMapChangedOptions): Promise<RepoMapChangedResult> {
   const git = options.git ?? defaultRepoMapGit;
-  const [names, numbers, rawPatch] = await readDiffs(options.root, options.range, git);
-  const entries = parseNameStatus(names).sort((left, right) => compareCodeUnits(left.path, right.path));
+  const [names, numbers, rawPatch, untracked] = await readDiffs(options.root, options.range, git);
+  const tracked = parseNameStatus(names);
+  const known = new Set(tracked.map((entry) => entry.path));
+  const fresh = untracked
+    .split("\0")
+    .filter((path) => path !== "" && !known.has(path))
+    .map((path): ChangedEntry => ({ path, status: "?" }));
+  const entries = [...tracked, ...fresh].sort((left, right) => compareCodeUnits(left.path, right.path));
   const stats = parseNumstat(numbers);
   const hunks = parseHunks(rawPatch.slice(0, MAX_PATCH_CHARACTERS));
+  // A file Git has never seen is new from its first line to its last, so every symbol in it counts as touched.
+  for (const entry of fresh) hunks.set(entry.path, [{ start: 1, end: Number.MAX_SAFE_INTEGER }]);
+  const patchTruncated = rawPatch.length > MAX_PATCH_CHARACTERS;
   const offset = options.offset ?? 0;
   const page = entries.slice(offset, offset + options.limit);
   const described = await Promise.all(
-    page.map((entry) => describeFile(options, git, entry, stats.get(entry.path), hunks)),
+    page.map((entry) => describeFile(options, git, entry, stats.get(entry.path), hunks, patchTruncated)),
   );
   const workingTree = options.range.head === undefined;
   const files = workingTree
@@ -189,7 +210,7 @@ export async function repoMapChanged(options: RepoMapChangedOptions): Promise<Re
     files,
     truncated: more,
     ...(more ? { nextOffset: offset + page.length } : {}),
-    ...(rawPatch.length > MAX_PATCH_CHARACTERS ? { outputTruncated: true as const } : {}),
+    ...(patchTruncated ? { outputTruncated: true as const } : {}),
   };
 }
 

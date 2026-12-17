@@ -6,7 +6,8 @@ export interface ChangeRange {
   readonly head?: string;
 }
 
-export type ChangeStatus = "A" | "M" | "D" | "R" | "C" | "T" | "U";
+/** `?` is a file Git does not track yet (only a comparison with the working tree lists it). */
+export type ChangeStatus = "A" | "M" | "D" | "R" | "C" | "T" | "U" | "?";
 
 export interface ChangedEntry {
   readonly path: string;

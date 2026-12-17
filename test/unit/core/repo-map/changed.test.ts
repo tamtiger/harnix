@@ -90,7 +90,19 @@ describe("repoMapChanged with a fake git", () => {
     expect(result.outputTruncated).toBe(true);
   });
 
+  it("says patch-truncated, not unreadable, for a file whose hunks lie past the cut", async () => {
+    const { run } = fake({
+      names: "M\0a.ts\0",
+      numbers: "1\t1\ta.ts\0",
+      show: "export const a = 1;\n",
+      patch: "x".repeat(1024 * 1024 + 5),
+    });
+    const result = await repoMapChanged({ root: "/r", range: parseChangeRange("a..b"), limit: 20, git: run });
+    expect(result.files[0]?.note).toBe("patch-truncated");
+  });
+
   it.each([
+    [Object.assign(new Error("maxBuffer exceeded"), { code: "ERR_CHILD_PROCESS_STDIO_MAXBUFFER" }), /too large/u],
     [Object.assign(new Error("fatal: not a git repository"), { code: 128 }), /needs a Git repository/u],
     [Object.assign(new Error("timed out"), { killed: true }), /longer than 10 seconds/u],
     [Object.assign(new Error("fatal: bad revision 'nope'"), { code: 128 }), /could not compare these refs/u],
@@ -151,6 +163,20 @@ describe("repoMapChanged with a real git repository", () => {
     expect(byPath.get("src/billing.ts")?.dependents).toContain("src/api.ts");
     expect(byPath.get("src/gone.ts")).toMatchObject({ status: "D", note: "deleted" });
     expect(byPath.get("src/added.ts")?.affected?.map((symbol) => symbol.name)).toEqual(["added"]);
+  });
+
+  it("lists a file Git does not track yet, with all its symbols, and skips ignored files", async () => {
+    const root = await repository();
+    await writeFile(join(root, "src", "fresh.ts"), "export const one = 1;\nexport function two() {\n  return 2;\n}\n");
+    await writeFile(join(root, ".gitignore"), "ignored.ts\n");
+    await writeFile(join(root, "ignored.ts"), "export const ignored = 1;\n");
+    const result = await repoMapChanged({ root, range: { base: "HEAD" }, limit: 20 });
+    const byPath = new Map(result.files.map((file) => [file.path, file]));
+    expect(byPath.get("src/fresh.ts")).toMatchObject({ status: "?" });
+    expect(byPath.get("src/fresh.ts")?.affected?.map((symbol) => symbol.name)).toEqual(["one", "two"]);
+    expect(byPath.has("ignored.ts")).toBe(false);
+    const between = await repoMapChanged({ root, range: { base: "HEAD", head: "HEAD" }, limit: 20 });
+    expect(between.files).toEqual([]);
   });
 
   it("compares two commits from the content of the head, not the working tree", async () => {
