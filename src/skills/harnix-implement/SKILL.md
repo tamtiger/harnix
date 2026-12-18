@@ -2,7 +2,7 @@
 name: harnix-implement
 description: Use when an authorized Harnix task is ready or in progress, or a small direct change needs test-first implementation, refactoring, release preparation or technical-feedback handling.
 metadata:
-  version: "2.46.6"
+  version: "2.47.0"
 ---
 
 # Implement with evidence
@@ -22,6 +22,7 @@ A blocked task: read its blocker, resolve it or report the exact condition, then
 - Schema/contract evolution: `harnix skill harnix-migration-safety` guards data and compatibility.
 - Behavior a caller observes (API, CLI, page): `harnix skill harnix-exercise` proves it by running it and records the evidence (read the repo runbook first when `verify-plan` reports `runbook`); a defect the user reported gets a regression test through that real path, not only a model-level test.
 - Bulk reading or search when the platform has a subagent tool: MUST read `harnix skill harnix-plan --reference delegation` and delegate it to the cheapest model (without one, do it yourself).
+- Server, busy port, large or office file: `harnix skill harnix-verify --reference tools`.
 - Review timing: a standalone task gets `harnix-review` right after implementation, before finish; an epic once, after its last member (`harnix skill harnix-verify --reference workflow-routing`).
 
 ## Review the plan

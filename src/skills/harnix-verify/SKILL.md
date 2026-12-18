@@ -2,7 +2,7 @@
 name: harnix-verify
 description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation with an evidence-based handoff.
 metadata:
-  version: "2.46.6"
+  version: "2.47.0"
 ---
 
 # Verify and finish Harnix work
@@ -44,7 +44,7 @@ A suite that was already red before the task and outside its scope: ask the user
 
 When every criterion is met or waived and every required check is fresh: `--transition verifying/finishing`, record reusable lessons with `--add-risk` / `--add-decision`, then run `harnix workflow --finish --brief` exactly once. It recomputes every digest and captures learning; read `learning.captured` and act on `learning.hint` when it is 0; when it is above 0 tell the user they can review the notes with `harnix learning` (never promote, reject or retire one yourself). Finish never edits the product. Details, recovery and cancellation: `harnix skill harnix-verify --reference finish-cancel`.
 
-Report the outcome first, then evidence, omitted checks and residual risks. Log line: `[task] <id/summary> | [tier] <autonomous|review-required|blocked> | [touched] <paths> | [verify] <exit-0-fresh>`. Technical recap: `harnix skill harnix-verify --reference technical-recap`. For an epic member also report progress (`harnix epic <id>`) and recommend the next task; `review.md` holds the plain summary and Code impact. Never branch, commit, push or open a PR; before a commit show the diff and message and wait for approval.
+Report the outcome first, then evidence, omitted checks and residual risks. Log line: `[task] <id/summary> | [tier] <autonomous|review-required|blocked> | [touched] <paths> | [verify] <exit-0-fresh>`. Technical recap: `harnix skill harnix-verify --reference technical-recap`. Packaged tools by stage: `harnix skill harnix-verify --reference tools`. For an epic member also report progress (`harnix epic <id>`) and recommend the next task; `review.md` holds the plain summary and Code impact. Never branch, commit, push or open a PR; before a commit show the diff and message and wait for approval.
 
 ## Workflow detail
 

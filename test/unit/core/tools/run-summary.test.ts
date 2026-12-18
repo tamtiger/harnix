@@ -55,6 +55,41 @@ describe("harnix tool run-summary", () => {
     expect(log).not.toContain(token);
   });
 
+  it("runs the command --repeat times and reports runs, failures and every exit code", async () => {
+    const ws = workspace();
+    ws.write("count.txt", "");
+    // Fails on the second of three runs: the counter file grows by one byte per run.
+    const code =
+      "const f=require('fs');f.appendFileSync('count.txt','x');process.exit(f.statSync('count.txt').size===2?1:0)";
+    const { output, exitCode } = await ws.run(["run-summary", "--repeat", "3", "--", process.execPath, "-e", code], {
+      runProcess: real,
+    });
+    expect(output).toMatchObject({ ok: false, runs: 3, failures: 1, exitCodes: [0, 1, 0] });
+    expect(exitCode).toBe(1);
+  });
+
+  it("with --repeat shows the output of the first failing run, not of a later passing one", async () => {
+    const ws = workspace();
+    ws.write("count.txt", "");
+    const code =
+      "const f=require('fs');f.appendFileSync('count.txt','x');const n=f.statSync('count.txt').size;" +
+      "console.log(n===2?'error: boom on run 2':'fine run '+n);process.exit(n===2?1:0)";
+    const { output } = await ws.run(["run-summary", "--repeat", "3", "--", process.execPath, "-e", code], {
+      runProcess: real,
+    });
+    expect(output).toMatchObject({ ok: false, exitCode: 1, problemCount: 1 });
+    expect(JSON.stringify(output.tail)).toContain("boom on run 2");
+    expect(JSON.stringify(output.tail)).not.toContain("fine run 3");
+  });
+
+  it("keeps the single-run output unchanged without --repeat and rejects a repeat outside 1 to 10", async () => {
+    const ws = workspace();
+    const { output } = await ws.run(node("console.log('x')"), { runProcess: real });
+    expect(output).not.toHaveProperty("runs");
+    await expect(ws.run(["run-summary", "--repeat", "0", "--", "x"])).rejects.toThrow(/--repeat must be an integer/u);
+    await expect(ws.run(["run-summary", "--repeat", "11", "--", "x"])).rejects.toThrow(/--repeat must be an integer/u);
+  });
+
   it("needs a command and rejects bad limits with a hint", async () => {
     const ws = workspace();
     await expect(ws.run(["run-summary"])).rejects.toThrow(/needs a command after --/u);

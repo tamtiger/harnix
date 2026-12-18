@@ -1,7 +1,7 @@
 {
   "extractorVersion": 3,
   "generator": "harnix",
-  "inventoryFingerprint": "68c0a8edc0770d8121f50273f3979ba9e0a529f7e24a3d8f0b8505cbe4faecba",
+  "inventoryFingerprint": "db39d419ae6ac45065f5d0e098a53556b7e80c8b49372a3b18c1dcf1c699a895",
   "records": [
     {
       "byteLength": 351,
@@ -78,8 +78,8 @@
       "path": ".prettierrc.json"
     },
     {
-      "byteLength": 74954,
-      "contentHash": "1d2534799a4c6f0093591266c58bbfd1227149544ce0ac2845f40c5b4b4b867a",
+      "byteLength": 75073,
+      "contentHash": "9253762422a0ccf5727730943687383702467d0f21bacbd07a00fca3d3d53dfe",
       "extension": "md",
       "headings": [
         "Architecture rules",
@@ -123,18 +123,13 @@
       "path": "AGENTS.md"
     },
     {
-      "byteLength": 124110,
-      "contentHash": "3217abad471f1d671ae565b0db4b2ffe25da623a250f8400c1cb8ee7c0338df9",
+      "byteLength": 125327,
+      "contentHash": "d67c784d906d6352f611dbc27b03166e58f713df66389bad3d8f3bc81ec36a3b",
       "extension": "md",
       "headings": [
         "Added",
         "Changed",
         "Changelog",
-        "Fixed",
-        "[2.44.0] - 2026-12-10",
-        "[2.44.1] - 2026-12-10",
-        "[2.44.2] - 2026-12-10",
-        "[2.44.3] - 2026-12-11",
         "[2.44.4] - 2026-12-11",
         "[2.44.5] - 2026-12-11",
         "[2.45.0] - 2026-12-12",
@@ -142,7 +137,12 @@
         "[2.46.0] - 2026-12-13",
         "[2.46.1] - 2026-12-14",
         "[2.46.2] - 2026-12-14",
-        "[2.46.3] - 2026-12-14"
+        "[2.46.3] - 2026-12-14",
+        "[2.46.4] - 2026-12-15",
+        "[2.46.5] - 2026-12-15",
+        "[2.46.6] - 2026-12-15",
+        "[2.46.7] - 2026-12-17",
+        "[2.47.0-dev.1] - 2026-12-17"
       ],
       "identifiers": [
         "b",
@@ -196,8 +196,8 @@
       "path": "NOTICE"
     },
     {
-      "byteLength": 78648,
-      "contentHash": "c9942975454887bf2069fa492ebed9326b68110b1dbe9f363de98a91a7190c96",
+      "byteLength": 84147,
+      "contentHash": "5c8bfb24fd1e5471c03b970768da647688aecca4fb1f67798a9405834b0ab590",
       "extension": "md",
       "headings": [
         "-> Harnix tự phân loại yêu cầu và dẫn dắt agent qua đúng quy trình, không cần bạn gõ lệnh nào thêm.",
@@ -325,8 +325,8 @@
       "path": "docs/HARNESS_RESEARCH.md"
     },
     {
-      "byteLength": 131877,
-      "contentHash": "8ce2187ab9cb50a14880445226eecdc632228b665828fa9cc8bf1ef33a2b9770",
+      "byteLength": 132897,
+      "contentHash": "a148eecb364318479a5393a711c54523365c0032d8f05d25037fd335803e5edf",
       "extension": "md",
       "headings": [
         "1. Document status",
@@ -371,8 +371,8 @@
       "path": "docs/HARNIX_PRD.md"
     },
     {
-      "byteLength": 100316,
-      "contentHash": "cc25a0e2684f75aab7602c2e9965e95e5518adb1c280c732846be9e2f9c65c47",
+      "byteLength": 100259,
+      "contentHash": "19077bcfaa99df394c4b7d93b27eb57d928531c82f21f47e04490414bfbf1742",
       "extension": "md",
       "headings": [
         "1. Purpose and authority",
@@ -626,6 +626,26 @@
       "kind": "documentation",
       "packagePath": "",
       "path": "docs/UPSTREAM_MAPPING.md"
+    },
+    {
+      "byteLength": 7015,
+      "contentHash": "b906796d87996f77d30dd9c162f77d770814af59eb2599ccb08d614120bc423f",
+      "extension": "md",
+      "headings": [
+        "Giai đoạn A — Thu thập (giao model rẻ, song song, chỉ đọc)",
+        "Giai đoạn B — Tổng hợp và kiểm lại (model chính, không giao đi)",
+        "Kết quả cần trả",
+        "Prompt — Review sâu kho asset AI của team và chọn lọc phần đưa vào Harnix",
+        "Quy trình",
+        "Ranh giới Harnix (đọc trước, không đàm phán)",
+        "Ràng buộc cho lần chạy",
+        "Đầu vào"
+      ],
+      "identifiers": [],
+      "importTargets": [],
+      "kind": "documentation",
+      "packagePath": "",
+      "path": "docs/prompts/asset-intake-review.md"
     },
     {
       "byteLength": 22989,
@@ -958,8 +978,8 @@
       ]
     },
     {
-      "byteLength": 3459,
-      "contentHash": "61e5c0c2aa11362eac0e71ba3e57c0524ea066ae9f34cd806db5546d71b688a3",
+      "byteLength": 3465,
+      "contentHash": "cbcadaa2d76ac91283db8b701d00e39f072a5403c9fda64a84dbdb0ea319f20d",
       "extension": "json",
       "headings": [],
       "identifiers": [],
@@ -1254,6 +1274,7 @@
       "references": [
         "Array",
         "audit",
+        "checked",
         "cmd",
         "codex",
         "common",
@@ -1460,6 +1481,7 @@
         "agent",
         "agents",
         "audit",
+        "checked",
         "claude",
         "codex",
         "common",
@@ -1480,8 +1502,8 @@
       ]
     },
     {
-      "byteLength": 5955,
-      "contentHash": "d9059b4ecf4a08fadba9a7518ba77bb5098251271c239687ef66853d2bc78e58",
+      "byteLength": 5997,
+      "contentHash": "788abe8ff9ad49f50e60507a7f29eced955477045ef2724000d31a95a38aaa17",
       "extension": "mjs",
       "headings": [],
       "identifiers": [
@@ -1521,6 +1543,7 @@
         "dotnet",
         "edit",
         "exercise",
+        "find",
         "finish",
         "gate",
         "goal",
@@ -1544,14 +1567,13 @@
         "replan",
         "review",
         "roadmap",
-        "rules",
         "runbook",
         "save",
-        "search",
         "session",
         "set",
         "tools",
         "transition",
+        "verify",
         "whole",
         "write"
       ]
@@ -1901,7 +1923,8 @@
         "risk",
         "session",
         "sessions",
-        "split"
+        "split",
+        "verify"
       ]
     },
     {
@@ -2156,7 +2179,8 @@
         "steering",
         "tail",
         "transition",
-        "triggers"
+        "triggers",
+        "verify"
       ]
     },
     {
@@ -2835,6 +2859,60 @@
       ]
     },
     {
+      "byteLength": 2892,
+      "contentHash": "c77898f2c328cfca39187bbe10974ddb0dfe8f937372570cd45aa8c055291ddd",
+      "extension": "mjs",
+      "headings": [],
+      "identifiers": [
+        "URL",
+        "cwd",
+        "exercise",
+        "fail",
+        "failure",
+        "failures",
+        "main",
+        "matches",
+        "node",
+        "outside",
+        "rebuilt",
+        "run",
+        "verify"
+      ],
+      "importTargets": [
+        "./exercise-tool.mjs",
+        "fs",
+        "node:fs",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "scripts/exercise-find-polluter.mjs",
+      "language": "javascript",
+      "references": [
+        "after",
+        "argv",
+        "built",
+        "checked",
+        "ensureFreshBuild",
+        "escape",
+        "exitCode",
+        "expected",
+        "find",
+        "named",
+        "real",
+        "require",
+        "resolve",
+        "scripts",
+        "stdout",
+        "tool",
+        "url",
+        "usage",
+        "write"
+      ]
+    },
+    {
       "byteLength": 8139,
       "contentHash": "7c0df4b8170a41363528b0153bd1964e0d82327d238c655be675f04d74a1a8ab",
       "extension": "mjs",
@@ -2896,6 +2974,7 @@
         "built",
         "cache",
         "cached",
+        "checked",
         "data",
         "edit",
         "eol",
@@ -4344,6 +4423,7 @@
         "assertTarballListing",
         "attribution",
         "bin",
+        "checked",
         "claude",
         "codex",
         "containsPotentialSecret",
@@ -4375,7 +4455,6 @@
         "structuredSecretPatterns",
         "toTarArgumentPath",
         "url",
-        "walk",
         "workspace",
         "write"
       ]
@@ -7967,8 +8046,8 @@
         "reconcileManagedFiles",
         "refresh",
         "refreshProjectConfig",
-        "refreshed",
         "renderAgentsTemplate",
+        "repeat",
         "resolveSafeHarnixPath",
         "restoreDeleted",
         "selectGuideSources",
@@ -8048,7 +8127,8 @@
         "buildVerifyPlan",
         "impact",
         "resolveProjectRoot",
-        "targetPath"
+        "targetPath",
+        "verify"
       ]
     },
     {
@@ -8182,6 +8262,7 @@
         "reasonHint",
         "refused",
         "relevant",
+        "repeat",
         "requireInitializedProject",
         "resolveProjectRoot",
         "retryOnTaskConflict",
@@ -8191,8 +8272,7 @@
         "selectActions",
         "set",
         "specs",
-        "stdout",
-        "stoppedBatch"
+        "stdout"
       ]
     },
     {
@@ -8291,7 +8371,8 @@
         "title",
         "transition",
         "unchanged",
-        "unsupported"
+        "unsupported",
+        "verify"
       ]
     },
     {
@@ -8326,6 +8407,7 @@
         "action",
         "actions",
         "artifact",
+        "checked",
         "decision",
         "digest",
         "dry",
@@ -8443,13 +8525,13 @@
         "reads",
         "ready",
         "relevant",
+        "repeat",
         "risk",
         "save",
         "set",
         "severity",
         "slot",
         "slug",
-        "sourceTaskIds",
         "specs",
         "starts",
         "together",
@@ -9089,7 +9171,8 @@
         "registry",
         "suite",
         "technologies",
-        "timezone"
+        "timezone",
+        "verify"
       ]
     },
     {
@@ -9188,6 +9271,7 @@
         "time",
         "timezone",
         "unique",
+        "verify",
         "version"
       ]
     },
@@ -9263,6 +9347,7 @@
         "validateConfig",
         "validateConfigV1",
         "validateDeveloperId",
+        "verify",
         "version",
         "write"
       ]
@@ -10579,6 +10664,7 @@
       "references": [
         "HomeResolver",
         "UserPlatformRoots",
+        "checked",
         "decision",
         "diagnostics",
         "doctor",
@@ -11127,6 +11213,7 @@
       "language": "typescript",
       "references": [
         "AGENTS",
+        "IDs",
         "REDACTED",
         "absent",
         "conflict",
@@ -11137,7 +11224,6 @@
         "detected",
         "diagnoseRepoMap",
         "doctor",
-        "exercise",
         "inspectConfigDrift",
         "inspectContradictedRules",
         "inspectExerciseRunbook",
@@ -11390,6 +11476,7 @@
       "references": [
         "action",
         "agent",
+        "checked",
         "compareCodeUnits",
         "doctor",
         "finding",
@@ -11423,8 +11510,8 @@
       ]
     },
     {
-      "byteLength": 8702,
-      "contentHash": "85f036efe53fe505c13a4cddf6bc2e50254305a5fee67c2e09d98c3ecc6d1f44",
+      "byteLength": 8872,
+      "contentHash": "6ae411255fc3e16a4314b93e23eda904eea412e735b5e209bd07ca237964332f",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -11923,6 +12010,7 @@
         "resolveSafeHarnixPath",
         "resolveSafeProjectPath",
         "validateEpic",
+        "verify",
         "write"
       ]
     },
@@ -11952,6 +12040,7 @@
       "references": [
         "Array",
         "array",
+        "checked",
         "find",
         "ignored",
         "left",
@@ -16442,6 +16531,7 @@
       "references": [
         "cache",
         "cannot",
+        "checked",
         "clock",
         "contentHash",
         "could",
@@ -16465,6 +16555,7 @@
         "rebuilt",
         "refreshRepoMap",
         "refreshed",
+        "repeat",
         "repoMapRefreshHint",
         "repoMapRelativePath",
         "resolveSafeHarnixPath",
@@ -18605,6 +18696,7 @@
         "technologies",
         "unchanged",
         "updated",
+        "verify",
         "warning",
         "write"
       ]
@@ -19217,7 +19309,8 @@
         "safe",
         "settings",
         "tests",
-        "tool"
+        "tool",
+        "verify"
       ]
     },
     {
@@ -19352,6 +19445,7 @@
         "top",
         "tree",
         "untracked",
+        "verify",
         "warning",
         "whole",
         "workspace"
@@ -19477,6 +19571,7 @@
         "solution",
         "solutionProjectPaths",
         "split",
+        "verify",
         "work",
         "workspace"
       ]
@@ -19917,6 +20012,7 @@
       "references": [
         "apply",
         "attempts",
+        "checked",
         "conflict",
         "could",
         "earlier",
@@ -19930,6 +20026,7 @@
         "ran",
         "real",
         "refused",
+        "repeat",
         "reported",
         "resolve",
         "running",
@@ -20207,6 +20304,7 @@
         "all",
         "archived",
         "cannot",
+        "checked",
         "children",
         "common",
         "diagnostics",
@@ -20522,6 +20620,7 @@
         "rationale",
         "recorded",
         "recordedAt",
+        "repeat",
         "review",
         "risks",
         "selectLatestEvidence",
@@ -20867,6 +20966,7 @@
       "path": "src/core/tasks/task-validate-check.ts",
       "language": "typescript",
       "references": [
+        "checked",
         "common",
         "evidenceResults",
         "field",
@@ -21656,6 +21756,72 @@
       ]
     },
     {
+      "byteLength": 4478,
+      "contentHash": "dc56df686116a27d3935a5a191b3374e6e2d099a861b35537834c72f0442feb3",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "FIND_POLLUTER_TOOL",
+        "MAX_FILES",
+        "TOTAL_BUDGET_MS",
+        "ToolDefinition",
+        "ToolOutput",
+        "ToolUsageError",
+        "USAGE",
+        "checkOption",
+        "checked",
+        "failedRuns",
+        "file",
+        "files",
+        "pathExists",
+        "remaining",
+        "result",
+        "started",
+        "tailOf",
+        "timeoutSeconds",
+        "total",
+        "watched"
+      ],
+      "importTargets": [
+        "node:fs",
+        "src/core/tools/int-option.js",
+        "src/core/tools/redact.js",
+        "src/core/tools/safety.js",
+        "src/core/tools/types.js"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/tools/find-polluter.ts",
+      "language": "typescript",
+      "references": [
+        "after",
+        "allowed",
+        "appended",
+        "context",
+        "exitCode",
+        "find",
+        "inside",
+        "intOption",
+        "needs",
+        "option",
+        "positional",
+        "positionals",
+        "redact",
+        "redactText",
+        "resolveInsideCwd",
+        "rest",
+        "running",
+        "split",
+        "tail",
+        "time",
+        "timedOut",
+        "timeoutMs",
+        "tool",
+        "tools",
+        "write"
+      ]
+    },
+    {
       "byteLength": 4469,
       "contentHash": "fbdc7e267d781d9f3489291f207a3e9f2222eb0ed253c0c4a1666f5b8c98f492",
       "extension": "ts",
@@ -21743,6 +21909,35 @@
         "statement",
         "tool",
         "tools"
+      ]
+    },
+    {
+      "byteLength": 688,
+      "contentHash": "b30b08906bfb1e7d213f59d9f8c9e5825f1dc8510e39b4007eae7cba3559f91d",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "ToolUsageError",
+        "intOption",
+        "number"
+      ],
+      "importTargets": [
+        "src/core/tools/types.js"
+      ],
+      "kind": "source",
+      "packagePath": "",
+      "path": "src/core/tools/int-option.ts",
+      "language": "typescript",
+      "references": [
+        "absent",
+        "fallback",
+        "given",
+        "inside",
+        "integer",
+        "max",
+        "option",
+        "tools",
+        "usage"
       ]
     },
     {
@@ -21973,6 +22168,7 @@
         "positional",
         "positionals",
         "reference",
+        "repeat",
         "resolve",
         "resolveInsideCwd",
         "scan",
@@ -22316,8 +22512,8 @@
       ]
     },
     {
-      "byteLength": 1584,
-      "contentHash": "0a56dcb527c9469b284897c38322af4788a8fea0a1f8e8bbdbe91b9c6b8d3351",
+      "byteLength": 1676,
+      "contentHash": "fb7ea5b690e812bc3cddc9685e9ad3b41cd7ec0fece85c27ab67e5418e312452",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -22329,6 +22525,7 @@
         "src/core/tools/browser.js",
         "src/core/tools/e2e-all.js",
         "src/core/tools/env-check.js",
+        "src/core/tools/find-polluter.js",
         "src/core/tools/guard.js",
         "src/core/tools/knowledge.js",
         "src/core/tools/office-text.js",
@@ -22351,6 +22548,7 @@
         "BROWSER_TOOL",
         "E2E_ALL_TOOL",
         "ENV_CHECK_TOOL",
+        "FIND_POLLUTER_TOOL",
         "GUARD_TOOL",
         "KNOWLEDGE_TOOL",
         "OFFICE_TEXT_TOOL",
@@ -22364,6 +22562,7 @@
         "WITH_SERVER_TOOL",
         "all",
         "browser",
+        "find",
         "knowledge",
         "port",
         "redact",
@@ -22376,23 +22575,27 @@
       ]
     },
     {
-      "byteLength": 2966,
-      "contentHash": "ddacf7599d027ed15ee86eb3b08de26cd3b8afd36a24a4af78090b99a09c421d",
+      "byteLength": 3877,
+      "contentHash": "0cca0633f2c9780fe0404861456ff0bebccaf5659bd2615644782e79d15719d7",
       "extension": "ts",
       "headings": [],
       "identifiers": [
+        "MAX_REPEAT",
         "PROBLEM_LINE",
         "RUN_SUMMARY_TOOL",
         "TOOL_LOG_PATH",
         "ToolDefinition",
         "ToolOutput",
         "ToolUsageError",
+        "exitCodes",
+        "firstFailure",
         "lines",
         "maxLines",
         "number",
         "output",
         "positive",
         "problems",
+        "repeat",
         "result",
         "safe",
         "seconds",
@@ -22420,10 +22623,12 @@
         "exitCode",
         "fail",
         "fallback",
+        "find",
         "integer",
         "keep",
         "log",
         "logPath",
+        "many",
         "max",
         "needs",
         "positional",
@@ -22431,6 +22636,7 @@
         "redact",
         "redactText",
         "rest",
+        "runs",
         "split",
         "tail",
         "timedOut",
@@ -23035,8 +23241,8 @@
       ]
     },
     {
-      "byteLength": 2004,
-      "contentHash": "a636e6284c72ea898ad08dceb7879ee50e4483e74bdaff76f5e6d2dffd008732",
+      "byteLength": 2284,
+      "contentHash": "4fb4310046263f0dbc496d073271326736da9929c8d25cf423fb778a617dff43",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -23054,6 +23260,7 @@
         "skipped"
       ],
       "importTargets": [
+        "src/core/doctor/skill-content-rules.js",
         "src/core/tools/text-files.js",
         "src/core/tools/types.js",
         "src/core/workflow/text-integrity.js",
@@ -23067,14 +23274,18 @@
         "BOM",
         "characters",
         "context",
+        "doctor",
         "findCorruptedText",
+        "hasInvisibleCharacter",
         "inspect",
         "positional",
         "positionals",
         "readTextFile",
         "resolve",
+        "rules",
         "split",
-        "tools"
+        "tools",
+        "width"
       ]
     },
     {
@@ -23135,6 +23346,7 @@
         "accepts",
         "after",
         "bare",
+        "checked",
         "context",
         "exitCode",
         "here",
@@ -23158,8 +23370,8 @@
       ]
     },
     {
-      "byteLength": 3674,
-      "contentHash": "3dfed1cbf6eface6e6874873805bafc8df4ceb99f52e662ea008f86127dea191",
+      "byteLength": 3322,
+      "contentHash": "8de0f444ece0c3b8b4ca49252476d5dde61a4e9e915d34d33decf538598e8512",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -23173,8 +23385,6 @@
         "Wait",
         "deadline",
         "exitCode",
-        "intOption",
-        "number",
         "port",
         "result",
         "running",
@@ -23186,6 +23396,7 @@
       ],
       "importTargets": [
         "src/core/tools/command-line.js",
+        "src/core/tools/int-option.js",
         "src/core/tools/redact.js",
         "src/core/tools/types.js"
       ],
@@ -23199,10 +23410,9 @@
         "context",
         "durationMs",
         "exited",
-        "fallback",
-        "integer",
-        "max",
+        "intOption",
         "needs",
+        "option",
         "positional",
         "probePort",
         "ready",
@@ -23515,6 +23725,7 @@
       "path": "src/core/verification/line-endings.ts",
       "language": "typescript",
       "references": [
+        "checked",
         "cmd",
         "digest",
         "instead",
@@ -24462,6 +24673,7 @@
         "normalizeRepositoryPath",
         "set",
         "targetedSegments",
+        "verify",
         "workspace"
       ]
     },
@@ -26592,6 +26804,7 @@
         "skipped",
         "split",
         "tool",
+        "verify",
         "workspace",
         "write"
       ]
@@ -26631,6 +26844,7 @@
       "language": "typescript",
       "references": [
         "allowed",
+        "checked",
         "cmd",
         "criterionIds",
         "flagIssueError",
@@ -26761,7 +26975,6 @@
         "planning",
         "pointer",
         "prd",
-        "problem",
         "readProjectTimezone",
         "resolveLineage",
         "resolveSafeHarnixPath",
@@ -26774,6 +26987,7 @@
         "suite",
         "taskClusterNotice",
         "template",
+        "verify",
         "write"
       ]
     },
@@ -27721,7 +27935,6 @@
         "delegation",
         "detectVersionSkew",
         "earlier",
-        "exercise",
         "extracted",
         "findEpicContext",
         "fixed",
@@ -27748,7 +27961,8 @@
         "resolveActiveTask",
         "resolveSafeHarnixPath",
         "review",
-        "skewMessage"
+        "skewMessage",
+        "stage"
       ]
     },
     {
@@ -27794,6 +28008,7 @@
         "TaskArtifacts",
         "all",
         "apply",
+        "checked",
         "completed",
         "criteriaWithoutFocusedCheck",
         "gate",
@@ -27890,6 +28105,7 @@
         "prose",
         "ready",
         "removed",
+        "repeat",
         "risk",
         "section",
         "sections",
@@ -27921,6 +28137,7 @@
       "language": "typescript",
       "references": [
         "after",
+        "checked",
         "commit",
         "context",
         "could",
@@ -27939,6 +28156,7 @@
         "reads",
         "ready",
         "reference",
+        "repeat",
         "review",
         "risk",
         "runs",
@@ -27949,6 +28167,7 @@
         "title",
         "tool",
         "transition",
+        "verify",
         "wait"
       ]
     },
@@ -28427,6 +28646,7 @@
         "rollback",
         "sensitive",
         "stage",
+        "verify",
         "wait",
         "work"
       ]
@@ -28500,9 +28720,7 @@
         "cleaned",
         "cmd",
         "computeInputDigest",
-        "dependencies",
         "describeCommand",
-        "digest",
         "duration",
         "earlier",
         "editing",
@@ -28518,6 +28736,7 @@
         "normalizeCheckCwd",
         "redactCheckOutput",
         "removeCheckLog",
+        "repeat",
         "requested",
         "resolveActiveTask",
         "resolveSafeHarnixPath",
@@ -28537,6 +28756,7 @@
         "time",
         "unchanged",
         "unknownIdError",
+        "verify",
         "whole",
         "write",
         "writeCheckLog"
@@ -29436,7 +29656,8 @@
         "ready",
         "runs",
         "suggested",
-        "tool"
+        "tool",
+        "verify"
       ]
     },
     {
@@ -29513,6 +29734,7 @@
         "suite",
         "tests",
         "unchanged",
+        "verify",
         "warning",
         "whole",
         "word"
@@ -29633,8 +29855,8 @@
         "specs",
         "split",
         "suite",
-        "tests",
         "transition",
+        "verify",
         "via",
         "whole"
       ]
@@ -30014,7 +30236,8 @@
         "staticCheckAdvisories",
         "transition",
         "vague",
-        "vagueCriteriaAdvisories"
+        "vagueCriteriaAdvisories",
+        "verify"
       ]
     },
     {
@@ -30110,6 +30333,7 @@
         "cancellation",
         "cancelled",
         "cannot",
+        "checked",
         "completed",
         "contract",
         "currentInstant",
@@ -30167,6 +30391,7 @@
         "acceptanceCriteria",
         "better",
         "cannot",
+        "checked",
         "pointer",
         "ready",
         "reference",
@@ -30199,6 +30424,7 @@
         "agent",
         "call",
         "cannot",
+        "checked",
         "finish",
         "ignored",
         "inside",
@@ -31160,12 +31386,13 @@
         "risk",
         "table",
         "techniqueSkills",
+        "verify",
         "work"
       ]
     },
     {
-      "byteLength": 3587,
-      "contentHash": "166eaa58b23b8f5409ea2ffacd76136bd2dbfbafb50f2614f102160958bb44bc",
+      "byteLength": 3593,
+      "contentHash": "f206eeb7984213455e920f8a1a5c806b8051de5881a7b12dac871a82b83c1388",
       "extension": "md",
       "headings": [
         "Architecture design review",
@@ -31235,8 +31462,8 @@
       "path": "src/skills/harnix-arch-review/references/wbs-consolidation.md"
     },
     {
-      "byteLength": 2023,
-      "contentHash": "ed379da5d2ac7d19f7ec5d20f8912eb8484ffd7f0b7f439692fb9959f55f268a",
+      "byteLength": 2029,
+      "contentHash": "5d0eabeffb9e59ed1ee3bab3ed85155de85d3c3021200f83e937ba6e63b6b746",
       "extension": "md",
       "headings": [
         "Bugfix preservation",
@@ -31274,8 +31501,8 @@
       "path": "src/skills/harnix-bugfix-preserve/references/invariant-debugging.md"
     },
     {
-      "byteLength": 4893,
-      "contentHash": "a2e534c523f0a4305ffe08ae9718f1f903134eeef407690eafb3459d82881612",
+      "byteLength": 4899,
+      "contentHash": "fbdc0dd21b2428ccea98c48db3e7c3b37b4c78435fc6ab3788675ca717a62b32",
       "extension": "md",
       "headings": [
         "Capture",
@@ -31352,8 +31579,8 @@
       "path": "src/skills/harnix-debug/references/root-cause-gate.md"
     },
     {
-      "byteLength": 3809,
-      "contentHash": "d1665747de8b2233c1732c1becda36e7511c0570d147192578eee30f65c73052",
+      "byteLength": 3815,
+      "contentHash": "8f3a58409fa9c08a7f09be3b5979aabb692f97401fd36024adff65379a4e27c5",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31507,8 +31734,8 @@
       "path": "src/skills/harnix-exercise/references/web.md"
     },
     {
-      "byteLength": 2566,
-      "contentHash": "c5d4686fc66e5f0a50d89efd0ac84ba41ff223ba0cd896ed7d0dc2652d87ea3f",
+      "byteLength": 3095,
+      "contentHash": "6e75f89bc515486177499b98fa6c4d98f28fab14ee42256ff91a8914c1e2e343",
       "extension": "md",
       "headings": [
         "Common flakiness root causes",
@@ -31552,8 +31779,8 @@
       "path": "src/skills/harnix-flaky-test/references/concurrency-isolation.md"
     },
     {
-      "byteLength": 7636,
-      "contentHash": "bad3c7785446e35238b15e791ddffa98054e7f459cc5a77a0dbc38d9cffa4391",
+      "byteLength": 7642,
+      "contentHash": "875b50996becbb3419c2ad8395ec906f5731bb4a78accf74ecc25967ee44a244",
       "extension": "md",
       "headings": [
         "Documentation synchronization",
@@ -31677,8 +31904,8 @@
       "path": "src/skills/harnix-implement/references/feedback.md"
     },
     {
-      "byteLength": 3130,
-      "contentHash": "0a8ae245d32eaa6e521478718b5374059fbccf7cbb49b021b7580b0a1e8af178",
+      "byteLength": 3136,
+      "contentHash": "fe8d3644979bb3aab360b7bc351bce3fffdb863767f4de8b2da056194ff2b4aa",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -31720,8 +31947,8 @@
       "path": "src/skills/harnix-migration-safety/references/zero-downtime-evolution.md"
     },
     {
-      "byteLength": 6790,
-      "contentHash": "7e42c946d191cb4c63dfd945cf882ca269d6877ba3d1271e40c8c471295cfa56",
+      "byteLength": 6796,
+      "contentHash": "63c557d6aa07f557d1d2561b93dcd62ddcd6465beb8e04c2a0622d1dcb82cb45",
       "extension": "md",
       "headings": [
         "Build the task",
@@ -31808,8 +32035,8 @@
       "path": "src/skills/harnix-plan/references/epic-git.md"
     },
     {
-      "byteLength": 4797,
-      "contentHash": "0eca48a105c1e318132e395beb35f9842d488cc146148cac358197ec384e1ffb",
+      "byteLength": 4751,
+      "contentHash": "0fd8dedb13ecf8b1df96743078f53be72f67f23eee22a9d4cc68c760b02aa9a8",
       "extension": "md",
       "headings": [
         "Epics",
@@ -31949,8 +32176,8 @@
       "path": "src/skills/harnix-plan/references/replan.md"
     },
     {
-      "byteLength": 4325,
-      "contentHash": "6a9e60dde94ccbee2f5a53b58c6b11ea85e8f68e4509f240a8555e808a1b296a",
+      "byteLength": 4331,
+      "contentHash": "f1c39964ee1d7c5cbb23a92adb7ee8a88c60fb3df63fd94efe691a1249223625",
       "extension": "md",
       "headings": [
         "Decide",
@@ -32005,8 +32232,8 @@
       "path": "src/skills/harnix-research/references/source-verification.md"
     },
     {
-      "byteLength": 4860,
-      "contentHash": "9cda6fa8b4d7032e3cf0208f6b6006c01d36a7a5827e820e352f292d631a6d24",
+      "byteLength": 4866,
+      "contentHash": "1faac31bff7ac1c26221b5779ddee7b9440cb66bb883880731fd252e3edef3c5",
       "extension": "md",
       "headings": [
         "1. Spec axis (Requirements and behavior)",
@@ -32108,8 +32335,8 @@
       "path": "src/skills/harnix-review/references/multi-lens.md"
     },
     {
-      "byteLength": 3211,
-      "contentHash": "5ac51f61b9bb3f76da42aead7fb9519dde03a030167165ae57204691fa377c76",
+      "byteLength": 3217,
+      "contentHash": "2b6138e7bd616187ce68e8109b8d1ed668d1070f25e3e96b53cd0b1853bb7d79",
       "extension": "md",
       "headings": [
         "Critical vulnerability checks",
@@ -32150,8 +32377,8 @@
       "path": "src/skills/harnix-security-lens/references/injection-traversal-guardrails.md"
     },
     {
-      "byteLength": 2642,
-      "contentHash": "c15660eb7b398fab816c6946b9144371c419108f203a3fe4b5d9234752a8ef52",
+      "byteLength": 2648,
+      "contentHash": "c82c323e66f9e7251869018967964e5c20a79444ffc882ef4efb0c8e02cb3081",
       "extension": "md",
       "headings": [
         "Evidence and Rationale",
@@ -32188,8 +32415,8 @@
       "path": "src/skills/harnix-sequential-thinking/references/multi-step-tree-search.md"
     },
     {
-      "byteLength": 4055,
-      "contentHash": "30470b316de39b9b23162f773441c0cc59c4519249f854f87e6fddc831edb4fc",
+      "byteLength": 4188,
+      "contentHash": "4a7b752ad8c71beec8f8a287e2f964b85e43586a8b72a34a242ff4d5021e4f3f",
       "extension": "md",
       "headings": [
         "Analysis steps",
@@ -32203,6 +32430,24 @@
       "kind": "documentation",
       "packagePath": "",
       "path": "src/skills/harnix-verification-gap/SKILL.md"
+    },
+    {
+      "byteLength": 2889,
+      "contentHash": "aa6efaac007f0b7dd8426ede852282b8b797a81f1cdfc2b9d60c58c6bcf3f39c",
+      "extension": "md",
+      "headings": [
+        "Dimensions",
+        "How to use",
+        "Scenario dimensions",
+        "What it does not prove"
+      ],
+      "identifiers": [
+        "the"
+      ],
+      "importTargets": [],
+      "kind": "documentation",
+      "packagePath": "",
+      "path": "src/skills/harnix-verification-gap/references/scenario-dimensions.md"
     },
     {
       "byteLength": 2518,
@@ -32223,8 +32468,8 @@
       "path": "src/skills/harnix-verification-gap/references/verification-blindspots.md"
     },
     {
-      "byteLength": 7216,
-      "contentHash": "d921d3b906f6484758e704193091c53827122f4129999a45d6a10dfd2f32dee7",
+      "byteLength": 7222,
+      "contentHash": "505d59b188e26ee8ed95b23f957832fc784e041633694e7fc8f5716e6476dd2f",
       "extension": "md",
       "headings": [
         "Finish",
@@ -32418,8 +32663,8 @@
       "path": "src/skills/harnix-verify/references/workflow-routing.md"
     },
     {
-      "byteLength": 6618,
-      "contentHash": "af1a2ef75f76a2e473d8a8c93a44d7d4b0afc69e07723fe5c9c384d1b62b4a3a",
+      "byteLength": 6779,
+      "contentHash": "47b7fd9a4b99d53b56ecfad6b437ea026cca2c46b994b76494ff3601a81b725a",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -32465,13 +32710,13 @@
         "./harnix-sequential-thinking/SKILL.md",
         "./harnix-sequential-thinking/references/multi-step-tree-search.md",
         "./harnix-verification-gap/SKILL.md",
+        "./harnix-verification-gap/references/scenario-dimensions.md",
         "./harnix-verification-gap/references/verification-blindspots.md",
         "bugfixPreserveSource",
         "exerciseSource",
         "flakyTestSource",
         "migrationSafetySource",
         "securityLensSource",
-        "sequentialThinkingSource",
         "src/core/spec/project-skills.js",
         "yaml"
       ],
@@ -32495,6 +32740,7 @@
         "step",
         "topic",
         "tree",
+        "verify",
         "version"
       ]
     },
@@ -32519,6 +32765,7 @@
         "apply",
         "branch",
         "budgets",
+        "checked",
         "claim",
         "cmd",
         "comparison",
@@ -32560,8 +32807,7 @@
         "suite",
         "tail",
         "tools",
-        "transition",
-        "unchanged"
+        "transition"
       ]
     },
     {
@@ -32618,7 +32864,8 @@
         "seed",
         "stamped",
         "surface",
-        "tests"
+        "tests",
+        "verify"
       ]
     },
     {
@@ -32641,6 +32888,7 @@
       "references": [
         "bare",
         "cache",
+        "checked",
         "data",
         "edit",
         "eol",
@@ -32735,7 +32983,8 @@
         "surface",
         "template",
         "together",
-        "topic"
+        "topic",
+        "verify"
       ]
     },
     {
@@ -33906,6 +34155,7 @@
         "detached",
         "have",
         "pid",
+        "repeat",
         "running",
         "terminal",
         "whole"
@@ -34539,6 +34789,7 @@
         "stdout",
         "title",
         "updatedAt",
+        "verify",
         "waived",
         "withPassingEvidence",
         "write"
@@ -34908,6 +35159,7 @@
         "program",
         "ready",
         "renameWithRetry",
+        "repeat",
         "saveTask",
         "sentence",
         "setActiveTask",
@@ -34989,6 +35241,7 @@
         "unsupported",
         "untracked",
         "useTemporaryUserHomes",
+        "verify",
         "version",
         "warning"
       ]
@@ -35071,6 +35324,7 @@
         "unchanged",
         "updated",
         "validate",
+        "verify",
         "version",
         "workspace"
       ]
@@ -35164,10 +35418,10 @@
         "real",
         "recordedAt",
         "rejected",
+        "repeat",
         "retired",
         "rules",
         "save",
-        "saveTask",
         "similar",
         "specific",
         "stable",
@@ -35553,7 +35807,6 @@
         "malformed",
         "nested",
         "nextAction",
-        "outcome",
         "oversized",
         "planning",
         "pointer",
@@ -35561,6 +35814,7 @@
         "prose",
         "ready",
         "real",
+        "repeat",
         "resumed",
         "saveTask",
         "setActiveTask",
@@ -35668,10 +35922,10 @@
         "reportSkillReference",
         "reported",
         "review",
-        "risk",
         "rules",
         "stdout",
         "suggestSkills",
+        "verify",
         "work",
         "workflowSkills",
         "write"
@@ -35750,7 +36004,6 @@
         "computeInputDigest",
         "contract",
         "digest",
-        "fail",
         "finish",
         "focused",
         "gate",
@@ -35777,6 +36030,7 @@
         "setActiveTask",
         "snapshotTree",
         "stdout",
+        "verify",
         "via",
         "waived",
         "write"
@@ -36124,6 +36378,7 @@
         "program",
         "scripts",
         "stdout",
+        "verify",
         "workspace",
         "write"
       ]
@@ -36489,7 +36744,6 @@
       "path": "test/integration/commands/workflow-flags.test.ts",
       "language": "typescript",
       "references": [
-        "Array",
         "BOM",
         "TextDecoder",
         "accepts",
@@ -36524,6 +36778,7 @@
         "reads",
         "refused",
         "relevant",
+        "repeat",
         "replan",
         "review",
         "save",
@@ -36667,7 +36922,6 @@
         "dry",
         "edit",
         "example",
-        "fail",
         "finish",
         "finished",
         "finishing",
@@ -36689,6 +36943,7 @@
         "rationale",
         "reads",
         "real",
+        "repeat",
         "runs",
         "secretAdvisory",
         "set",
@@ -37092,6 +37347,7 @@
         "title",
         "updatedAt",
         "useTemporaryUserHomes",
+        "verify",
         "write"
       ]
     },
@@ -37616,6 +37872,7 @@
         "sha256",
         "updateGlobalPlatforms",
         "useTemporaryUserHomes",
+        "verify",
         "work"
       ]
     },
@@ -37757,6 +38014,7 @@
         "scripts",
         "snapshotTree",
         "stdout",
+        "verify",
         "write"
       ]
     },
@@ -38719,6 +38977,7 @@
         "title",
         "unchanged",
         "updatedAt",
+        "verify",
         "versions"
       ]
     },
@@ -38761,6 +39020,7 @@
         "old",
         "readManifest",
         "reads",
+        "repeat",
         "sourceCommit",
         "validateManifest",
         "write",
@@ -39010,7 +39270,7 @@
     },
     {
       "byteLength": 8693,
-      "contentHash": "79139d0f8359a59bef91f6f96f29869ea68b8dee97e035299c67d22a8f2a44fd",
+      "contentHash": "b82490ca8448766d1cde5f2acf3b7d084922279f5b17091826b8b3490b933a55",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -39340,6 +39600,7 @@
         "managed",
         "preserveUnownedRoot",
         "reconcileGlobalManagedFiles",
+        "repeat",
         "steering",
         "untracked",
         "useTemporaryGlobalRoots",
@@ -39693,6 +39954,7 @@
         "setup",
         "setupPlatforms",
         "useTemporaryUserHomes",
+        "verify",
         "version"
       ]
     },
@@ -40502,6 +40764,7 @@
         "pnpm",
         "readConfig",
         "recordedAt",
+        "repeat",
         "retired",
         "shape",
         "shapes",
@@ -40511,7 +40774,6 @@
         "tests",
         "time",
         "timezone",
-        "title",
         "updatedAt",
         "validateTask",
         "version",
@@ -40684,9 +40946,9 @@
         "codex",
         "completed",
         "contract",
+        "data",
         "digest",
         "doctor",
-        "fail",
         "finishing",
         "focused",
         "form",
@@ -40873,6 +41135,7 @@
         "namespaced",
         "overrides",
         "packagePath",
+        "repeat",
         "set",
         "solution",
         "split",
@@ -41332,6 +41595,7 @@
         "title",
         "updatedAt",
         "used",
+        "verify",
         "writeConfig"
       ]
     },
@@ -41354,6 +41618,7 @@
       "references": [
         "find",
         "plus",
+        "verify",
         "workflowSkills",
         "workflowTemplate"
       ]
@@ -41791,7 +42056,8 @@
         "program",
         "refresh",
         "registerWorkflowCliCommands",
-        "repoMap"
+        "repoMap",
+        "verify"
       ]
     },
     {
@@ -41899,7 +42165,8 @@
         "stable",
         "unchanged",
         "uninstallGlobalIntegrations",
-        "useTemporaryUserHomes"
+        "useTemporaryUserHomes",
+        "verify"
       ]
     },
     {
@@ -41956,6 +42223,7 @@
         "prompt",
         "refs",
         "reminder",
+        "repeat",
         "runInternalContextCommand",
         "scan",
         "search",
@@ -42111,6 +42379,7 @@
         "GUARD_REMINDER",
         "example",
         "matchesGuardRule",
+        "repeat",
         "tool",
         "users"
       ]
@@ -42177,11 +42446,11 @@
         "preflight",
         "pretoolHintFor",
         "prompt",
-        "quoted",
         "ready",
         "reference",
         "refs",
         "reminder",
+        "repeat",
         "review",
         "rules",
         "samples",
@@ -42190,12 +42459,12 @@
         "shapes",
         "split",
         "subagent",
-        "symbol",
         "tail",
         "tool",
         "tools",
         "unchanged",
-        "users"
+        "users",
+        "verify"
       ]
     },
     {
@@ -42398,7 +42667,8 @@
         "option",
         "scripts",
         "split",
-        "tests"
+        "tests",
+        "verify"
       ]
     },
     {
@@ -42618,10 +42888,10 @@
         "suite",
         "table",
         "tests",
-        "title",
         "tree",
         "unchanged",
-        "unsupported"
+        "unsupported",
+        "verify"
       ]
     },
     {
@@ -42753,7 +43023,6 @@
         "acceptanceCriteria",
         "accepts",
         "action",
-        "activeTask",
         "applies",
         "assertCommandShape",
         "assertFlagGroups",
@@ -42782,6 +43051,7 @@
         "pnpm",
         "preflight",
         "presentTask",
+        "repeat",
         "replan",
         "residualRisks",
         "resolve",
@@ -42896,6 +43166,7 @@
         "suite",
         "technologyIds",
         "topLevelKeys",
+        "verify",
         "verifyKeys"
       ]
     },
@@ -42936,7 +43207,8 @@
         "validate",
         "validateConfig",
         "validateConfigV1",
-        "validateDeveloperId"
+        "validateDeveloperId",
+        "verify"
       ]
     },
     {
@@ -42997,6 +43269,7 @@
         "timezone",
         "unchanged",
         "validateConfig",
+        "verify",
         "write",
         "writeConfig"
       ]
@@ -43166,13 +43439,13 @@
         "inspectContextDrift",
         "inspectContextSelectionChanges",
         "inventoryFingerprint",
-        "language",
         "linked",
         "loadContextManifest",
         "loadContextSelectionSnapshot",
         "oversized",
         "rankContext",
         "reference",
+        "repeat",
         "resolvePath",
         "saveContextManifest",
         "saveContextSelectionSnapshot",
@@ -43277,12 +43550,12 @@
         "reference",
         "refs",
         "renderLearnedBlock",
+        "repeat",
         "rules",
         "save",
         "seed",
         "stage",
         "tip",
-        "updatedAt",
         "workspace",
         "writeJournalFile"
       ]
@@ -44554,6 +44827,7 @@
         "override",
         "reads",
         "removed",
+        "repeat",
         "rows",
         "rules",
         "scan",
@@ -45379,6 +45653,7 @@
         "managed",
         "normalizeGlobalPath",
         "orders",
+        "repeat",
         "serializeManifest",
         "unique",
         "validateGlobalManagedManifest"
@@ -46189,6 +46464,7 @@
         "reads",
         "renderLearnedBlock",
         "renderLearnedSpec",
+        "repeat",
         "right",
         "risk",
         "save",
@@ -46264,7 +46540,6 @@
         "extractObservations",
         "finishing",
         "fixed",
-        "goal",
         "install",
         "instead",
         "isBugfixTask",
@@ -46282,6 +46557,7 @@
         "readLearningStates",
         "reads",
         "rejected",
+        "repeat",
         "replan",
         "residualRisks",
         "review",
@@ -46435,6 +46711,7 @@
         "readLearningStates",
         "recordedAt",
         "rejected",
+        "repeat",
         "statement",
         "store",
         "untouched",
@@ -46487,6 +46764,7 @@
         "pnpm",
         "preflight",
         "real",
+        "repeat",
         "replan",
         "save",
         "statement",
@@ -46575,6 +46853,7 @@
         "readLearningStates",
         "recordedAt",
         "rejected",
+        "repeat",
         "retired",
         "review",
         "reviewLearning",
@@ -46652,6 +46931,7 @@
         "prompt",
         "proposal",
         "ready",
+        "repeat",
         "review",
         "risk",
         "rules",
@@ -46938,9 +47218,9 @@
         "pad",
         "pair",
         "per",
-        "plain",
         "rejected",
         "renderLearningBlock",
+        "repeat",
         "resolve",
         "save",
         "sourcePaths",
@@ -47268,6 +47548,7 @@
         "parseScoutReport",
         "range",
         "reads",
+        "repeat",
         "sourceHashes",
         "sourcePaths",
         "stored",
@@ -47308,6 +47589,7 @@
         "knowledge",
         "link",
         "reads",
+        "repeat",
         "sources",
         "splice",
         "workspace"
@@ -47411,7 +47693,6 @@
         "knowledgeSummary",
         "linked",
         "listKnowledge",
-        "listing",
         "lists",
         "literal",
         "module",
@@ -47427,6 +47708,7 @@
         "redactions",
         "removeKnowledge",
         "removes",
+        "repeat",
         "save",
         "saveKnowledge",
         "sourceHashes",
@@ -47846,7 +48128,6 @@
         "formatQueryResults",
         "formatted",
         "headings",
-        "impact",
         "language",
         "lexical",
         "lists",
@@ -47861,6 +48142,7 @@
         "reduction",
         "reference",
         "refs",
+        "repeat",
         "repoMapRelativePath",
         "signature",
         "store",
@@ -48178,6 +48460,7 @@
         "out",
         "reads",
         "real",
+        "repeat",
         "selectNames",
         "set",
         "symbols",
@@ -48288,13 +48571,13 @@
         "many",
         "markdown",
         "modules",
-        "nested",
         "outline",
         "packagePath",
         "parser",
         "prepareSymbolExtraction",
         "reads",
         "registry",
+        "repeat",
         "resetGrammarLoader",
         "resetLoadedParsers",
         "selection",
@@ -48519,6 +48802,7 @@
         "outline",
         "packagePath",
         "reasons",
+        "repeat",
         "right",
         "safe",
         "search",
@@ -48574,6 +48858,7 @@
         "range",
         "ready",
         "refresh",
+        "repeat",
         "stable",
         "store"
       ]
@@ -48633,6 +48918,7 @@
         "notes",
         "per",
         "positive",
+        "repeat",
         "script",
         "server",
         "skipped",
@@ -48798,6 +49084,7 @@
         "partial",
         "profile",
         "reads",
+        "repeat",
         "strings",
         "symbols",
         "time",
@@ -49327,7 +49614,6 @@
         "fallback",
         "feature",
         "find",
-        "headings",
         "ignored",
         "impactRepoMap",
         "impactRepoMapTests",
@@ -49355,6 +49641,7 @@
         "refs",
         "refsRepoMap",
         "registry",
+        "repeat",
         "repoMapCachePath",
         "resetGrammarLoader",
         "resetLoadedParsers",
@@ -49400,6 +49687,7 @@
         "more",
         "nested",
         "packagePath",
+        "repeat",
         "repoMapCachePath",
         "specific",
         "store",
@@ -50006,7 +50294,8 @@
         "port",
         "reported",
         "runbook",
-        "scripts"
+        "scripts",
+        "verify"
       ]
     },
     {
@@ -50061,6 +50350,7 @@
         "tests",
         "unchanged",
         "updated",
+        "verify",
         "version",
         "writeProjectFacts"
       ]
@@ -50308,6 +50598,7 @@
         "lists",
         "nested",
         "plain",
+        "repeat",
         "solution",
         "solutionProjectPaths",
         "solutions",
@@ -50549,6 +50840,7 @@
         "tests",
         "tool",
         "tools",
+        "verify",
         "version"
       ]
     },
@@ -50638,6 +50930,7 @@
         "tests",
         "tree",
         "verdict",
+        "verify",
         "warning",
         "workspace"
       ]
@@ -50709,6 +51002,7 @@
         "sub",
         "tool",
         "tools",
+        "verify",
         "work",
         "workspace"
       ]
@@ -51068,12 +51362,10 @@
         "buildEvidence",
         "buildTaskV1",
         "buildTaskV2",
-        "cache",
         "computeDigestChanges",
         "contract",
         "createNoActiveTaskAudit",
         "createTaskAudit",
-        "criterionIds",
         "dependencies",
         "diagnostics",
         "digest",
@@ -51098,11 +51390,13 @@
         "readiness",
         "ready",
         "recordedAt",
+        "repeat",
         "sha256",
         "specific",
         "stale",
         "unavailable",
         "updatedAt",
+        "verify",
         "waived"
       ]
     },
@@ -51513,12 +51807,12 @@
         "earlier",
         "example",
         "extractCodeImpactSection",
-        "fail",
         "finished",
         "finishing",
         "followUpOf",
         "formatDisplay",
         "gate",
+        "goal",
         "lineage",
         "link",
         "linked",
@@ -51853,6 +52147,7 @@
         "offset",
         "readable",
         "reasons",
+        "repeat",
         "resolveActiveTask",
         "rules",
         "safe",
@@ -51938,6 +52233,7 @@
         "planning",
         "recordedAt",
         "reference",
+        "repeat",
         "safe",
         "set",
         "severity",
@@ -52094,10 +52390,10 @@
         "overrides",
         "pending",
         "pnpm",
-        "problems",
         "rationale",
         "reads",
         "recordedAt",
+        "repeat",
         "residualRisks",
         "review",
         "severity",
@@ -52523,6 +52819,87 @@
       ]
     },
     {
+      "byteLength": 11323,
+      "contentHash": "07358e96f0f901c5c1e7beadb0921d67072215c3759a9c96f0639b893457cc31",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "calls",
+        "files",
+        "name",
+        "now",
+        "outside",
+        "pass",
+        "recorder",
+        "runProcess",
+        "seed",
+        "text",
+        "timeouts",
+        "tool",
+        "workspace",
+        "ws"
+      ],
+      "importTargets": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "src/core/tools/registry.js",
+        "src/utils/tool-process.js",
+        "test/support/tool-run.js",
+        "type",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/tools/find-polluter.test.ts",
+      "language": "typescript",
+      "references": [
+        "Array",
+        "TOOLS",
+        "ToolProcessRunner",
+        "after",
+        "behind",
+        "call",
+        "calls",
+        "checked",
+        "durationMs",
+        "escape",
+        "exitCode",
+        "exited",
+        "failedRuns",
+        "find",
+        "ignore",
+        "integer",
+        "keep",
+        "left",
+        "limits",
+        "link",
+        "more",
+        "needs",
+        "nested",
+        "out",
+        "registry",
+        "reported",
+        "resolve",
+        "runner",
+        "running",
+        "runs",
+        "seconds",
+        "seed",
+        "starts",
+        "tail",
+        "time",
+        "timedOut",
+        "timeoutMs",
+        "tool",
+        "tools",
+        "untouched",
+        "useToolWorkspace",
+        "workspace",
+        "write"
+      ]
+    },
+    {
       "byteLength": 825,
       "contentHash": "c1f0242a9e55012b2705fd37b9e4b014a6ee575259687e45ba0719cd5a6d9839",
       "extension": "ts",
@@ -52588,6 +52965,34 @@
       ]
     },
     {
+      "byteLength": 774,
+      "contentHash": "9fc31c40457506d8cc0bb0e54c4a403ebfe8e23735ea1089ee34d0858af2b2dd",
+      "extension": "ts",
+      "headings": [],
+      "identifiers": [
+        "value"
+      ],
+      "importTargets": [
+        "src/core/tools/int-option.js",
+        "src/core/tools/types.js",
+        "vitest"
+      ],
+      "kind": "test",
+      "packagePath": "",
+      "path": "test/unit/core/tools/int-option.test.ts",
+      "language": "typescript",
+      "references": [
+        "absent",
+        "fallback",
+        "inside",
+        "intOption",
+        "integer",
+        "option",
+        "range",
+        "tools"
+      ]
+    },
+    {
       "byteLength": 5031,
       "contentHash": "2f87b935d2fd0ca54b1520f97bac8d231d1b5279a94c3610e558477c72a8b001",
       "extension": "ts",
@@ -52640,6 +53045,7 @@
         "pad",
         "removed",
         "removes",
+        "repeat",
         "resolve",
         "save",
         "sourcePaths",
@@ -52688,6 +53094,7 @@
         "plain",
         "range",
         "registry",
+        "repeat",
         "resolution",
         "sources",
         "specs",
@@ -52743,6 +53150,7 @@
         "preserve",
         "reads",
         "rels",
+        "repeat",
         "rows",
         "shared",
         "sharedStrings",
@@ -52815,6 +53223,7 @@
         "plain",
         "quoted",
         "reads",
+        "repeat",
         "rows",
         "samples",
         "shape",
@@ -53018,6 +53427,7 @@
         "redact",
         "redactText",
         "redactions",
+        "repeat",
         "tool",
         "tools",
         "useToolWorkspace",
@@ -53082,12 +53492,13 @@
       ]
     },
     {
-      "byteLength": 3052,
-      "contentHash": "a52fc15130cdec1d57078b9da9de644c047bd8efa5abf19b49f06c31026f108c",
+      "byteLength": 4231,
+      "contentHash": "6e35a3a555493b5c13ed912b5a4fdd50eff4788304020713e60544511fcc47e9",
       "extension": "ts",
       "headings": [],
       "identifiers": [
         "code",
+        "f",
         "i",
         "log",
         "node",
@@ -53098,6 +53509,7 @@
         "ws"
       ],
       "importTargets": [
+        "fs",
         "node:fs",
         "node:path",
         "src/core/tools/run-summary.js",
@@ -53113,22 +53525,31 @@
         "TOOL_LOG_PATH",
         "after",
         "bad",
+        "byte",
         "capped",
+        "counter",
         "exitCode",
+        "exitCodes",
         "integer",
         "limits",
         "log",
         "logPath",
         "max",
         "needs",
+        "per",
         "problem",
         "real",
         "redacted",
+        "repeat",
+        "require",
         "runToolProcess",
+        "runs",
+        "size",
         "tail",
         "timedOut",
         "tool",
         "tools",
+        "unchanged",
         "useToolWorkspace",
         "workspace",
         "write"
@@ -53575,8 +53996,8 @@
       ]
     },
     {
-      "byteLength": 2079,
-      "contentHash": "496a5c7b2c08fb0cda0c8ad0cbe7a61f1997551fd0cd673074926edcc01391ac",
+      "byteLength": 3897,
+      "contentHash": "e7736f4628973b5a8f7b7fba9cf8cf11153da17c2f6f6e01747569a49a306aa6",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -53596,20 +54017,28 @@
       "references": [
         "BOM",
         "accepts",
+        "after",
         "bad",
         "bin",
+        "byte",
         "bytes",
         "characters",
         "crlf",
+        "done",
         "escapes",
         "exitCode",
         "here",
         "needs",
+        "per",
         "plain",
         "replacement",
+        "selector",
         "skipped",
+        "tag",
         "tool",
         "useToolWorkspace",
+        "width",
+        "word",
         "workspace",
         "write"
       ]
@@ -53636,6 +54065,7 @@
         "bin",
         "readTextFile",
         "reads",
+        "repeat",
         "tool",
         "tools",
         "useToolWorkspace",
@@ -53761,6 +54191,7 @@
         "method",
         "more",
         "reads",
+        "repeat",
         "size",
         "stored",
         "tools",
@@ -53842,6 +54273,7 @@
         "reasonCodes",
         "recorded",
         "recordedAt",
+        "repeat",
         "severity",
         "skipped",
         "stale",
@@ -53916,7 +54348,6 @@
       "references": [
         "Array",
         "app",
-        "artifact",
         "bin",
         "buildCheck",
         "buildTaskV3",
@@ -53948,6 +54379,7 @@
         "pnpm",
         "prd",
         "rationale",
+        "repeat",
         "residualRisks",
         "review",
         "runs",
@@ -54077,6 +54509,7 @@
         "notes",
         "readme",
         "recorded",
+        "repeat",
         "rules",
         "script",
         "scripts",
@@ -54124,6 +54557,7 @@
         "hash",
         "instead",
         "loadInputDigestSnapshot",
+        "repeat",
         "saveInputDigestSnapshot",
         "sha256",
         "snapshots",
@@ -54221,6 +54655,7 @@
         "hash",
         "info",
         "readBuildInfo",
+        "repeat",
         "runs",
         "versions"
       ]
@@ -54256,6 +54691,7 @@
         "plain",
         "recorded",
         "release",
+        "repeat",
         "running",
         "sha",
         "skew",
@@ -54743,6 +55179,7 @@
         "ready",
         "real",
         "reference",
+        "repeat",
         "replan",
         "residualRisks",
         "resolveActiveTask",
@@ -54758,6 +55195,7 @@
         "updated",
         "updatedAt",
         "validateWorkflowBatchEnvelope",
+        "verify",
         "waived",
         "writeProjectSource"
       ]
@@ -55087,6 +55525,7 @@
         "redacted",
         "removeCheckLog",
         "removes",
+        "repeat",
         "resolveSafeHarnixPath",
         "stale",
         "stat",
@@ -55170,6 +55609,7 @@
         "plain",
         "pnpm",
         "printed",
+        "repeat",
         "script",
         "seed",
         "suggestion",
@@ -55258,6 +55698,7 @@
         "normalizeCommand",
         "opt",
         "pnpm",
+        "repeat",
         "runner",
         "running",
         "sameCommand",
@@ -55339,6 +55780,7 @@
         "pending",
         "pnpm",
         "recordedAt",
+        "repeat",
         "routingTask",
         "shared",
         "skipped",
@@ -55346,6 +55788,7 @@
         "tests",
         "unit",
         "verificationRetryDisposition",
+        "verify",
         "waived"
       ]
     },
@@ -55574,6 +56017,7 @@
         "more",
         "others",
         "out",
+        "repeat",
         "rows",
         "size",
         "skipped",
@@ -56033,6 +56477,7 @@
         "planPath",
         "pnpm",
         "recordedAt",
+        "repeat",
         "save",
         "skipped",
         "tag",
@@ -57104,12 +57549,12 @@
         "page",
         "per",
         "plain",
-        "planning",
         "pnpm",
         "pointer",
         "prd",
         "prdPath",
         "quiet",
+        "repeat",
         "resolveActiveTask",
         "routes",
         "save",
@@ -57224,6 +57669,7 @@
         "provenance",
         "recordLearningWorkflow",
         "recordedAt",
+        "repeat",
         "review",
         "saveTask",
         "setActiveTask",
@@ -57305,6 +57751,7 @@
         "saveTask",
         "setActiveTask",
         "updatedAt",
+        "verify",
         "wait"
       ]
     },
@@ -57921,6 +58368,7 @@
         "all",
         "brief",
         "byId",
+        "checked",
         "context",
         "done",
         "exact",
@@ -58028,7 +58476,6 @@
         "contentHash",
         "dated",
         "delegation",
-        "exercise",
         "finishWorkflow",
         "finishing",
         "fresh",
@@ -58050,6 +58497,7 @@
         "prose",
         "reference",
         "release",
+        "repeat",
         "retryLimitReached",
         "review",
         "routes",
@@ -58062,9 +58510,9 @@
         "taskPath",
         "taskV3",
         "template",
+        "verify",
         "versions",
-        "via",
-        "workspace"
+        "via"
       ]
     },
     {
@@ -58359,11 +58807,11 @@
         "assertReadyRequirements",
         "blocks",
         "buildCheck",
+        "checked",
         "collectReadyIssues",
         "completed",
         "contract",
         "exercise",
-        "fail",
         "focused",
         "gate",
         "here",
@@ -58675,6 +59123,7 @@
         "passed",
         "pnpm",
         "recordedAt",
+        "repeat",
         "replaceCheckWorkflow",
         "resetBreakerWorkflow",
         "resolve",
@@ -58731,7 +59180,6 @@
         "dependency",
         "edit",
         "explicit",
-        "fail",
         "feature",
         "finishing",
         "forced",
@@ -58765,6 +59213,7 @@
         "unchanged",
         "validateFullReadyArtifact",
         "verificationStages",
+        "verify",
         "wait",
         "work"
       ]
@@ -58836,7 +59285,6 @@
         "evidenceId",
         "exact",
         "explicit",
-        "fail",
         "focused",
         "implementingTaskV3",
         "initTaskWorkflow",
@@ -58854,6 +59302,7 @@
         "pnpm",
         "ran",
         "recordedAt",
+        "repeat",
         "replan",
         "resolveActiveTask",
         "runCheckWorkflow",
@@ -58925,6 +59374,7 @@
         "done",
         "durationMs",
         "exitCode",
+        "exitCodes",
         "fail",
         "focused",
         "fresh",
@@ -59017,7 +59467,6 @@
         "acceptanceCriteria",
         "actionable",
         "activeTask",
-        "after",
         "artifact",
         "assertInputDigestsFresh",
         "assertReplayArtifactsMatch",
@@ -59047,6 +59496,7 @@
         "preserved",
         "recordedAt",
         "removes",
+        "repeat",
         "restoreWorkflowSaveFiles",
         "save",
         "saveWorkflow",
@@ -59120,7 +59570,6 @@
         "completed",
         "contextDrift",
         "exact",
-        "fail",
         "finish",
         "finishWorkflow",
         "finished",
@@ -59160,7 +59609,8 @@
         "taskPath",
         "taskV3",
         "transition",
-        "unit"
+        "unit",
+        "updatedAt"
       ]
     },
     {
@@ -59271,7 +59721,6 @@
         "evidenceV2Keys",
         "example",
         "exported",
-        "fail",
         "finishing",
         "focused",
         "gate",
@@ -59294,6 +59743,7 @@
         "replan",
         "residualRiskKeys",
         "residualRisks",
+        "risks",
         "specs",
         "taskModes",
         "taskRecordFieldManifest",
@@ -59420,6 +59870,7 @@
         "overrides",
         "real",
         "relevant",
+        "repeat",
         "runner",
         "scan",
         "scanTaskSecrets",
@@ -59847,7 +60298,6 @@
         "computeInputDigest",
         "covering",
         "coversSourceAndTest",
-        "criterionIds",
         "detected",
         "digest",
         "domain",
@@ -59872,6 +60322,7 @@
         "pnpm",
         "ready",
         "recordedAt",
+        "repeat",
         "runs",
         "scripts",
         "segment",
@@ -60188,6 +60639,7 @@
         "plain",
         "planning",
         "repaired",
+        "repeat",
         "replacement",
         "sum",
         "time",
@@ -60446,6 +60898,7 @@
         "better",
         "buildCriterion",
         "buildTaskV3",
+        "checked",
         "errors",
         "lists",
         "pnpm",
@@ -60827,13 +61280,14 @@
         "texts",
         "topic",
         "unchanged",
+        "verify",
         "version",
         "workflowSkills"
       ]
     },
     {
-      "byteLength": 4462,
-      "contentHash": "ae70467ad5f1811ae2746bbb5a92a8274a70115a880dc639934475d6c83cc6ad",
+      "byteLength": 4485,
+      "contentHash": "be163dc1f608876b2d3d55636145fe177d6d608bcde1b7f38648e657cef9ffd2",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -60890,6 +61344,7 @@
         "step",
         "techniqueSkills",
         "tree",
+        "verify",
         "version",
         "workflowSkills"
       ]
@@ -61171,9 +61626,9 @@
         "built",
         "call",
         "cancellation",
+        "checked",
         "cmd",
         "contract",
-        "data",
         "declaration",
         "dependency",
         "detected",
@@ -61998,6 +62453,7 @@
         "nested",
         "plain",
         "ready",
+        "repeat",
         "requireInitializedProject",
         "snapshotTree",
         "workspace",
@@ -62056,6 +62512,7 @@
         "many",
         "matcher",
         "matchesSafeGlob",
+        "repeat",
         "safe",
         "time",
         "unsupported"
@@ -62101,10 +62558,12 @@
         "readTextInside",
         "reads",
         "real",
+        "repeat",
         "resolvesInside",
         "safe",
         "scripts",
-        "shared"
+        "shared",
+        "verify"
       ]
     },
     {
@@ -62161,7 +62620,8 @@
         "none",
         "risk",
         "suggestions",
-        "unknownIdError"
+        "unknownIdError",
+        "verify"
       ]
     },
     {
@@ -62289,6 +62749,7 @@
         "optional",
         "pid",
         "program",
+        "repeat",
         "runToolProcess",
         "running",
         "runs",
@@ -62581,6 +63042,7 @@
         "techniqueSkills",
         "topic",
         "unverified",
+        "verify",
         "window",
         "work",
         "workflowSkills"
@@ -62761,19 +63223,19 @@
         "preflight",
         "prompt",
         "reads",
+        "repeat",
         "scan",
         "script",
         "scripts",
         "splice",
         "split",
         "subagent",
-        "tool",
         "tools",
         "unparsedLines",
         "unverified",
         "url",
         "usage",
-        "version",
+        "verify",
         "work"
       ]
     },
@@ -62920,6 +63382,7 @@
         "sessions",
         "set",
         "splice",
+        "verify",
         "version"
       ]
     },
@@ -62992,13 +63455,13 @@
         "notes",
         "outline",
         "passed",
-        "planning",
         "prd",
         "query",
         "ranges",
         "reads",
         "reference",
         "refs",
+        "repeat",
         "review",
         "samples",
         "save",
@@ -63887,7 +64350,6 @@
         "digest",
         "epicMembers",
         "fields",
-        "finish",
         "finishWorkflow",
         "finishing",
         "focused",
@@ -63910,6 +64372,7 @@
         "progress",
         "readConfig",
         "refused",
+        "repeat",
         "replan",
         "review",
         "save",
@@ -64136,7 +64599,6 @@
         "doctor",
         "dry",
         "facts",
-        "fail",
         "find",
         "finish",
         "format",
@@ -64170,6 +64632,7 @@
         "stdout",
         "transition",
         "trees",
+        "verify",
         "workspace",
         "write"
       ]
@@ -64319,7 +64782,8 @@
         "agents",
         "eol",
         "ignore",
-        "positive"
+        "positive",
+        "verify"
       ]
     },
     {
@@ -64436,7 +64900,6 @@
         "allowed",
         "bound",
         "bounded",
-        "capture",
         "changelog",
         "compare",
         "contract",
@@ -64470,6 +64933,7 @@
         "template",
         "touch",
         "unchanged",
+        "verify",
         "workflowEnvelopeSchema",
         "workflowGuidance",
         "write"
@@ -64531,6 +64995,7 @@
         "managed",
         "proven",
         "readManifest",
+        "repeat",
         "steering",
         "surface",
         "template",
@@ -64927,6 +65392,7 @@
         "posix",
         "real",
         "reference",
+        "repeat",
         "risk",
         "split",
         "stdout",
@@ -64973,6 +65439,7 @@
         "sheet",
         "stale",
         "tests",
+        "verify",
         "workflowTemplate"
       ]
     },
@@ -65214,7 +65681,8 @@
         "sections",
         "split",
         "stale",
-        "title"
+        "title",
+        "verify"
       ]
     },
     {
@@ -65397,6 +65865,7 @@
         "technologies",
         "topic",
         "used",
+        "verify",
         "workflowTemplate"
       ]
     },
@@ -65459,7 +65928,6 @@
         "UNTRUSTED_CONTEXT_SUFFIX",
         "WORKFLOW",
         "acceptanceCriteria",
-        "all",
         "block",
         "boundary",
         "bounded",
@@ -65489,6 +65957,7 @@
         "pair",
         "renderInternalContext",
         "renderInternalContextForHook",
+        "repeat",
         "saveTask",
         "serialized",
         "setActiveTask",
@@ -65589,11 +66058,11 @@
         "prefixes",
         "renderInternalContext",
         "renderInternalContextForHook",
+        "repeat",
         "saveTask",
         "session",
         "setActiveTask",
         "sha256",
-        "title",
         "unavailable",
         "unchanged",
         "unsafe",
@@ -65604,8 +66073,8 @@
       ]
     },
     {
-      "byteLength": 3497,
-      "contentHash": "d694137e568ddd9330c8efb854a7274ddf6f862a884349ec0812415f3c3c947e",
+      "byteLength": 3785,
+      "contentHash": "a9c4d81fa1af47e1625dd64d1ef51892c50643bf6dd4d5215ebf99dcdc80268a",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -65646,6 +66115,7 @@
         "effective",
         "goal",
         "hook",
+        "inside",
         "knowledge",
         "module",
         "renderInternalContext",
@@ -65656,6 +66126,7 @@
         "title",
         "tool",
         "updatedAt",
+        "whole",
         "writeConfig"
       ]
     },
@@ -65778,6 +66249,7 @@
         "save",
         "sections",
         "sheet",
+        "verify",
         "workflowSkills",
         "workflowTemplate"
       ]
@@ -66235,9 +66707,9 @@
         "pairs",
         "per",
         "planning",
-        "plus",
         "reads",
         "reference",
+        "repeat",
         "review",
         "runs",
         "save",
@@ -66286,6 +66758,7 @@
         "split",
         "topic",
         "triggers",
+        "verify",
         "workflowSkills"
       ]
     },
@@ -66331,6 +66804,7 @@
         "redactCheckOutput",
         "redactSecrets",
         "redacted",
+        "repeat",
         "runner",
         "scan",
         "seconds",
@@ -66505,7 +66979,6 @@
         "instead",
         "needle",
         "none",
-        "notes",
         "option",
         "optional",
         "phrase",
@@ -66521,6 +66994,7 @@
         "tail",
         "template",
         "transition",
+        "verify",
         "work",
         "workflowGuidance",
         "workflowSkills",
@@ -66958,7 +67432,8 @@
         "set",
         "skipped",
         "subagent",
-        "unexpected"
+        "unexpected",
+        "verify"
       ]
     },
     {
@@ -67017,8 +67492,8 @@
       ]
     },
     {
-      "byteLength": 3546,
-      "contentHash": "3d6e9615d024bb8f7eacdb0300e24d805a6aa50ca11431fba058bfd6aa41f624",
+      "byteLength": 4767,
+      "contentHash": "304012f075ef622bf079c423ed651ccb2ab555adb8d537bc4551106ffaadd830",
       "extension": "ts",
       "headings": [],
       "identifiers": [
@@ -67030,6 +67505,8 @@
         "lower",
         "phrase",
         "pointer",
+        "pointers",
+        "reference",
         "skillByName",
         "text"
       ],
@@ -67044,9 +67521,15 @@
       "language": "typescript",
       "references": [
         "added",
+        "all",
+        "apply",
+        "boundary",
         "catalog",
+        "compliance",
+        "data",
         "detected",
         "disclosure",
+        "feature",
         "finding",
         "keys",
         "lower",
@@ -67054,6 +67537,8 @@
         "pointer",
         "quoted",
         "reference",
+        "relevant",
+        "repeat",
         "replan",
         "resolve",
         "review",
@@ -67065,6 +67550,8 @@
         "tests",
         "topic",
         "transition",
+        "transitions",
+        "verify",
         "workflowSkills",
         "write"
       ]
@@ -67125,6 +67612,7 @@
         "scan",
         "split",
         "topic",
+        "verify",
         "version",
         "waiver"
       ]
@@ -67478,6 +67966,7 @@
         "managed",
         "preserved",
         "reconcileManagedFiles",
+        "repeat",
         "scripts",
         "sha256",
         "stale",
@@ -67655,6 +68144,7 @@
         "per",
         "reads",
         "real",
+        "repeat",
         "rules",
         "running",
         "scan",
@@ -67996,7 +68486,6 @@
         "direction",
         "earlier",
         "epicMembers",
-        "exercise",
         "find",
         "finishing",
         "gate",
@@ -68026,6 +68515,7 @@
         "template",
         "time",
         "transition",
+        "verify",
         "wait",
         "waived",
         "work"
@@ -68265,6 +68755,7 @@
         "ready",
         "recordedAt",
         "rejected",
+        "repeat",
         "replan",
         "retired",
         "review",
@@ -68273,7 +68764,6 @@
         "saveWorkflow",
         "snapshotWorkflow",
         "split",
-        "stale",
         "taskMonth",
         "taskRecordFieldManifest",
         "taskV3",
@@ -68362,7 +68852,6 @@
         "agents",
         "bounded",
         "branch",
-        "buffer",
         "bulk",
         "cancellation",
         "canonical",
@@ -68397,6 +68886,7 @@
         "stage",
         "unchanged",
         "updateProject",
+        "verify",
         "wait",
         "workflowGuidance",
         "workflowSkills",
@@ -68430,6 +68920,7 @@
         "module",
         "passed",
         "plus",
+        "repeat",
         "scripts",
         "suite",
         "suites",
@@ -68609,10 +69100,10 @@
         "quiet",
         "real",
         "release",
+        "repeat",
         "replaceSkillVersion",
         "script",
         "scripts",
-        "section",
         "skillPath",
         "splice",
         "stdout",
@@ -68669,6 +69160,7 @@
         "__HARNIX_VERSION__",
         "build",
         "built",
+        "checked",
         "format",
         "ignore",
         "language",

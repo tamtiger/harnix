@@ -4,6 +4,23 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.47.0] - 2026-12-17
+
+### Added
+
+- run-summary có --repeat (1 đến 10) trả runs, failures, exitCodes; harnix-flaky-test thêm quy tắc bằng chứng flaky N/M đỏ.
+- Tool skill-scan quét Markdown của skill, rule và steering bằng bộ rule của doctor, chỉ nêu file và tên rule.
+
+### Changed
+
+- Ba dòng kỷ luật cho skill: Review Focus trong ready-review, N/A (diff không chạm) trong security-lens, triage nhiều lỗi trong debug.
+
+## [2.46.7] - 2026-12-17
+
+### Added
+
+- text-check báo ký tự vô hình (zero-width, bidi, word joiner, Unicode tag) bằng rule invisible-character, dùng chung bộ khoảng ký tự với quét skill của doctor.
+
 ## [2.46.6] - 2026-12-15
 
 ### Added

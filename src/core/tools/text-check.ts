@@ -1,3 +1,4 @@
+import { hasInvisibleCharacter } from "src/core/doctor/skill-content-rules.js";
 import { findCorruptedText } from "src/core/workflow/text-integrity.js";
 import { readTextFile } from "src/core/tools/text-files.js";
 import type { ToolDefinition, ToolOutput } from "src/core/tools/types.js";
@@ -20,6 +21,9 @@ function inspectText(name: string, text: string): Finding[] {
   if (crlf > 0 && lf > 0) findings.push({ file: name, line: 1, rule: "mixed-line-endings" });
   text.split(/\r?\n/u).forEach((line, index) => {
     if (CONTROL.test(line)) findings.push({ file: name, line: index + 1, rule: "control-character" });
+    if (hasInvisibleCharacter(line, index === 0)) {
+      findings.push({ file: name, line: index + 1, rule: "invisible-character" });
+    }
     const corrupted = findCorruptedText(line);
     if (corrupted !== undefined) findings.push({ file: name, line: index + 1, rule: corrupted.reason });
   });
@@ -29,7 +33,8 @@ function inspectText(name: string, text: string): Finding[] {
 export const TEXT_CHECK_TOOL: ToolDefinition = {
   name: "text-check",
   kind: "builtin",
-  summary: "Reports mojibake, U+FFFD, BOM, mixed CRLF and LF and stray control characters with file:line.",
+  summary:
+    "Reports mojibake, U+FFFD, BOM, mixed CRLF and LF, stray control characters and invisible characters (zero-width, bidi, Unicode tags) with file:line.",
   requires: [],
   args: [{ name: "<path...>", type: "positional", required: true, description: "Text files to inspect." }],
   run: (context): Promise<ToolOutput> => {

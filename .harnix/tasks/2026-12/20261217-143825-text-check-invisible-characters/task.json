@@ -1,0 +1,148 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-143825-text-check-invisible-characters",
+  "title": "text-check phát hiện ký tự vô hình (zero-width, bidi, Unicode tag)",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "harnix tool text-check báo ký tự vô hình có thể giấu chỉ thị trong file markdown, skill hay rule, dùng chung bộ khoảng ký tự với quét skill của doctor.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool text-check báo rule invisible-character kèm file:line cho ký tự zero-width (U+200B, U+200C), điều khiển bidi, word joiner U+2060 và khối Unicode tag; bộ khoảng ký tự dùng chung với quét skill của doctor, không khai báo lại.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-text-check-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "text-check không báo ZWJ giữa emoji hay U+FE0F, BOM ở đầu file vẫn chỉ báo rule bom, còn BOM giữa file bị báo là invisible-character.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-text-check-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Tóm tắt tool, CHANGELOG và phiên bản (patch) phản ánh rule mới; kiểm thử hợp đồng nhanh của dự án vẫn xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-text-check",
+      "description": "Unit test text-check",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools/text-check.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/doctor/skill-content-rules.ts",
+        "src/core/tools/text-check.ts",
+        "test/unit/core/tools/text-check.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Kiểm thử hợp đồng nhanh",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "package.json",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-text-check-1",
+      "checkId": "chk-text-check",
+      "recordedAt": "2026-12-17T14:41:32.882+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/text-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0b81fbd0bc4527b02c86f068220cfd33babc7fe36e87e4cd00d077e69ceeec63",
+      "durationMs": 2805
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T14:59:44.485+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2cb7060bc88efbc1e57b3cd81ed726a09143c543101b9f01d81e68b0b2f92f5b",
+      "durationMs": 18054
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T15:02:51.077+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "e679f6ca021a4b21727b8d300e46bd9af5c2c3ac9ab3206fbd41d9128e376ce5",
+      "durationMs": 185589
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T15:06:20.519+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e679f6ca021a4b21727b8d300e46bd9af5c2c3ac9ab3206fbd41d9128e376ce5",
+      "durationMs": 189349
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T14:38:25.523+07:00",
+  "updatedAt": "2026-12-17T15:06:41.264+07:00",
+  "completedAt": "2026-12-17T15:06:41.264+07:00"
+}

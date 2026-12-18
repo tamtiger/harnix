@@ -1,0 +1,151 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-144319-run-summary-repeat",
+  "title": "run-summary lặp lại và quy tắc bằng chứng flaky",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "run-summary lặp lại và quy tắc bằng chứng flaky",
+  "nonGoals": [],
+  "epicId": "20261217-144318-asset-review-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool run-summary --repeat <n> (n nguyên từ 1 đến 10) chạy cùng một lệnh n lần tuần tự và trả thêm runs, failures và exitCodes; không có --repeat thì đầu ra giữ nguyên như cũ; n ngoài khoảng bị từ chối kèm hint.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-2",
+        "ev-chk-repeat-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Skill harnix-flaky-test có một quy tắc: không gọi một lỗi là baseline hay flaky khi chưa có output của chính test đó trên commit nền, và với nghi ngờ flaky phải chạy N lần rồi báo dạng N/M đỏ; skill vẫn trong ngân sách token và qua test:gates.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "README.md và docs/HARNIX_PRD.md nêu --repeat; CHANGELOG và phiên bản pre-release 2.47.0-dev.1 phản ánh thay đổi.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-repeat",
+      "description": "Unit test run-summary --repeat",
+      "command": "pnpm exec vitest run test/unit/core/tools/run-summary.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/tools/run-summary.ts",
+        "test/unit/core/tools/run-summary.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Kiểm thử hợp đồng nhanh gồm ngân sách token skill",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-repeat-1",
+      "checkId": "chk-repeat",
+      "recordedAt": "2026-12-17T15:08:32.974+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/run-summary.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6187da5850a8349d5c22a9a01d708edc20c95d6f2e4c9883213c3ac6eb14001d",
+      "durationMs": 3447
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T15:08:47.961+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "913e0f607766ad48e92abab20e4c754b5ce4b18a04850d28440e7245ac68ca84",
+      "durationMs": 14315
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T15:09:34.823+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3a5e08fda5655777baa879ea31819316b8d8054384a89b9c35ae92620d136b67",
+      "durationMs": 17896
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T15:12:33.839+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "38c8d4284875ecb224cff12d39f1dbbc59aaff5bc593e08ba445ea3d6ab30b4e",
+      "durationMs": 177911
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T14:43:19.879+07:00",
+  "updatedAt": "2026-12-17T15:12:45.765+07:00",
+  "completedAt": "2026-12-17T15:12:45.765+07:00"
+}

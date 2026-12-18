@@ -39,6 +39,7 @@ import finishCancelReference from "./harnix-verify/references/finish-cancel.md";
 import rationalizationsReference from "./harnix-verify/references/rationalizations.md";
 import soWhatReference from "./harnix-verify/references/so-what.md";
 import technicalRecapReference from "./harnix-verify/references/technical-recap.md";
+import toolsReference from "./harnix-verify/references/tools.md";
 import verifySource from "./harnix-verify/SKILL.md";
 import { parseSkill, techniqueSkills } from "./technique-skills.js";
 
@@ -82,6 +83,7 @@ const canonicalSources: readonly [string, Record<string, string>][] = [
       rationalizations: rationalizationsReference,
       "so-what": soWhatReference,
       "technical-recap": technicalRecapReference,
+      tools: toolsReference,
       "workflow-routing": workflowRoutingRef,
       "task-state": taskStateRef,
       gates: gatesRef,

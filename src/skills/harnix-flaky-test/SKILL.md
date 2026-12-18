@@ -2,7 +2,7 @@
 name: harnix-flaky-test
 description: Use when diagnosing, reproducing and stabilizing intermittent, non-deterministic or timing-dependent test failures.
 metadata:
-  version: "2.46.6"
+  version: "2.47.0"
 ---
 
 # Flaky test diagnosis and stabilization
@@ -42,6 +42,7 @@ Flaky tests destroy trust in verification gates and waste significant token and 
    - Run the suspect test in a loop: repeat 20–50 times sequentially.
    - Run with shuffled test order to detect ordering assumptions.
    - A test leaves a file or directory behind: `harnix tool find-polluter` (arguments: `harnix tool find-polluter --help`) names the first test file that creates it, running one file at a time, so it misses pollution that needs two files.
+   - Evidence before the word: never call a failure "baseline" or "flaky" without that test's own output on the base commit. For a suspected flake run it repeatedly (the `--repeat 10` option of `harnix tool run-summary`) and report the ratio as `N/M red`; one red run proves nothing.
 2. **Inject deterministic dependencies**:
    - Replace wall-clock time with an injectable clock interface or fake timers.
    - Replace shared paths with isolated temporary directories per test run.

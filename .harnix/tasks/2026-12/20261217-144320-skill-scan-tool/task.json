@@ -1,0 +1,162 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-144320-skill-scan-tool",
+  "title": "Tool skill-scan quét skill bên thứ ba",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Tool skill-scan quét skill bên thứ ba",
+  "nonGoals": [],
+  "epicId": "20261217-144318-asset-review-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool skill-scan <path...> quét file Markdown hoặc thư mục dưới thư mục làm việc bằng đúng bộ rule của scanSkillContent (không khai báo lại), liệt kê file và tên rule, không bao giờ in nội dung; thoát 1 khi có file khớp, từ chối đường dẫn ngoài thư mục làm việc, bỏ qua symlink và file trên 256 KiB, tối đa 200 file.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-gates-1",
+        "ev-chk-skill-scan-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Tool mới có trong registry, scripts/audit/catalog.mjs, README.md và docs/HARNIX_PRD.md; CHANGELOG và phiên bản 2.47.0-dev.2 phản ánh; gói không thêm phụ thuộc hay tiến trình con.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-skill-scan",
+      "description": "Unit test skill-scan",
+      "command": "pnpm exec vitest run test/unit/core/tools/skill-scan.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/tools/registry.ts",
+        "src/core/tools/skill-scan.ts",
+        "test/unit/core/tools/skill-scan.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Kiểm thử hợp đồng nhanh gồm danh mục tool và audit catalog",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-skill-scan-1",
+      "checkId": "chk-skill-scan",
+      "recordedAt": "2026-12-17T15:14:46.626+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/skill-scan.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bb9feed88fdf467477f5e68cce0a98997d64104b40050fd8d13c31ff7311631d",
+      "durationMs": 3101
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T15:15:03.911+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7119e66ab0c3ae80d9254778204f1bc1f004a1819b3cd8bd3427424f187aaf31",
+      "durationMs": 16588
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T15:18:04.647+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "d66eb12626033e7f55560b08287b4fd5d3700a1ec69eaebae9e1fec42b90636b",
+      "durationMs": 179879
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T15:21:18.124+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "d66eb12626033e7f55560b08287b4fd5d3700a1ec69eaebae9e1fec42b90636b",
+      "durationMs": 186314
+    },
+    {
+      "id": "ev-reset-check-suite-1797501364461",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T16:56:04.461+07:00",
+      "result": "skipped",
+      "exitCode": 0,
+      "summary": "Circuit breaker reset: Người dùng cho phép reset: hai lần đỏ trước do hai test utils/git timeout khi một suite khác chạy song song, máy nay yên.",
+      "artifactPaths": []
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T16:58:44.337+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d66eb12626033e7f55560b08287b4fd5d3700a1ec69eaebae9e1fec42b90636b",
+      "durationMs": 155969
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T14:43:20.879+07:00",
+  "updatedAt": "2026-12-17T16:58:50.886+07:00",
+  "completedAt": "2026-12-17T16:58:50.886+07:00"
+}

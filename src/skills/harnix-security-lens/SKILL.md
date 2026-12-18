@@ -2,7 +2,7 @@
 name: harnix-security-lens
 description: Use when reviewing or implementing security-critical code paths including untrusted input boundaries, command execution, path traversal and credential handling.
 metadata:
-  version: "2.46.6"
+  version: "2.47.0"
 ---
 
 # Security review lens
@@ -51,6 +51,7 @@ Coding agents interact directly with host filesystems, processes, and network bo
 3. Verify that all filesystem paths are checked against boundary constraints.
 4. Verify that no subprocess or SQL query is created with unquoted or concatenated input.
 5. Check all logging and output statements for accidental secret, unmasked PII, or absolute path leakage.
-6. Triage each finding before reporting it with `harnix skill harnix-review --reference finding-triage`.
+6. Write `N/A (diff does not touch it)` beside a rule the change cannot reach; never drop it silently, because silence reads as reviewed.
+7. Triage each finding before reporting it with `harnix skill harnix-review --reference finding-triage`.
 
 Detail on demand: `harnix skill harnix-security-lens --reference injection-traversal-guardrails`.

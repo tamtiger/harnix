@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261217-144318-asset-review-adoption",
+  "title": "Bằng chứng flaky, quét skill bên thứ ba và ba dòng kỷ luật skill từ review kho asset",
+  "goal": "Đưa vào Harnix phần chọn lọc có bằng chứng từ review kho asset GRTFRT: công cụ cho khẳng định flaky, công cụ quét skill bên thứ ba, và ba dòng kỷ luật cho skill plan, debug, security-lens.",
+  "createdAt": "2026-12-17T14:43:18.879+07:00",
+  "updatedAt": "2026-12-17T14:43:18.879+07:00"
+}

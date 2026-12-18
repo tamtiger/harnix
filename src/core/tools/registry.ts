@@ -11,6 +11,7 @@ import { PRECOMMIT_TOOL } from "src/core/tools/precommit.js";
 import { REDACT_TOOL } from "src/core/tools/redact.js";
 import { RUN_SUMMARY_TOOL } from "src/core/tools/run-summary.js";
 import { SESSION_REPORT_TOOL } from "src/core/tools/session-report.js";
+import { SKILL_SCAN_TOOL } from "src/core/tools/skill-scan.js";
 import { TEXT_CHECK_TOOL } from "src/core/tools/text-check.js";
 import { WITH_SERVER_TOOL } from "src/core/tools/with-server.js";
 import type { ToolDefinition } from "src/core/tools/types.js";
@@ -32,6 +33,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   SESSION_REPORT_TOOL,
   KNOWLEDGE_TOOL,
   FIND_POLLUTER_TOOL,
+  SKILL_SCAN_TOOL,
 ];
 
 export function catalogEntry(

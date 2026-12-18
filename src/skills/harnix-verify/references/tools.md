@@ -1,0 +1,24 @@
+# Packaged tools by workflow stage
+
+Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists every tool with its arguments. Each prints one line of JSON with `ok`. Tools work below the working directory and never install anything; only the knowledge tool writes (its own cache) and only `browser` reaches the network (the page you name). A tool is advice for you to run, never a gate that runs itself.
+
+| Stage | Tool | Run it when | Read |
+|---|---|---|---|
+| Implement | `with-server` | a check needs a running server (an API call, a browser test): it starts the server, waits for the port, runs your command and always stops the server | the exit code of your command, not of the server |
+| Implement | `port-who` | a port is busy: stop the stale owner it names instead of picking another port | process id and name; it never ends a process |
+| Implement | `env-check` | a `.env` may have drifted from `.env.example` | missing, extra and empty keys, never their values |
+| Implement | `peek` | a JSON, NDJSON, CSV or log file is too large to read whole | shape, keys or columns and samples from its first megabyte |
+| Implement | `office-text` | the input is a `.docx` or `.xlsx` | the text as Markdown; macros and links are never read |
+| Exercise | `browser` | a page needs a login to exercise | login, text, screenshot or eval result; http and https only |
+| Exercise | `e2e-all` | every e2e script of a folder must run in a real browser | pass and fail per script |
+| Verify | `precommit` | before you show a commit proposal | merge-conflict markers, secret patterns, non-registry lockfile sources |
+| Verify | `text-check` | after editing text with accents, or when a file looks garbled | mojibake, U+FFFD, mixed line endings and invisible characters, each with `file:line` |
+| Verify | `redact` | before pasting a log or output into a report | the masked text and the count masked |
+| Verify | `run-summary` | a test or build output is too long to read | exit code, a short tail and a log path |
+| Verify | `skill-scan` | you import a skill or guide from outside this repository | file and rule names only; `ok` is false when it skipped or cut anything, and a clean result proves nothing |
+
+Evidence before the word "flaky": run the suspect test with the `--repeat 10` option of `run-summary` and report `N/M red`; one red run proves nothing.
+
+Before you load a third-party skill, run `skill-scan` on it and read the findings; a finding is a reason to ask the user, never to proceed.
+
+Tools with another home: a destructive command (the hook names `harnix tool guard`), module knowledge (`harnix skill harnix-plan --reference delegation`), the test that leaves a stray path (`harnix skill harnix-flaky-test`).

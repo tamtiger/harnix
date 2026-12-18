@@ -30,6 +30,42 @@ describe("harnix tool text-check", () => {
     );
   });
 
+  it("reports zero-width, bidi, word-joiner and tag characters as invisible-character with file:line", async () => {
+    const ws = workspace();
+    // One hidden character per line, written as escapes so the test file itself stays clean.
+    ws.write("hidden.md", "plain\na\u200Bb\nc\u202Ed\ne\u2060f\ng\u{E0041}h\ni\u200Cj\nok again\n");
+    const { output, exitCode } = await ws.run(["text-check", "hidden.md"]);
+    const found = (output.findings as { line: number; rule: string }[]).map((entry) => `${entry.line}:${entry.rule}`);
+    expect(exitCode).toBe(1);
+    expect(found).toEqual(
+      expect.arrayContaining([
+        "2:invisible-character",
+        "3:invisible-character",
+        "4:invisible-character",
+        "5:invisible-character",
+        "6:invisible-character",
+      ]),
+    );
+    expect(found).not.toContain("1:invisible-character");
+    expect(found).not.toContain("7:invisible-character");
+  });
+
+  it("does not flag an emoji joiner, a variation selector after an emoji or a leading byte order mark", async () => {
+    const ws = workspace();
+    ws.write("emoji.md", "\uFEFFfamily \u{1F468}\u200D\u{1F469} heart \u2764\uFE0F done\n");
+    const { output } = await ws.run(["text-check", "emoji.md"]);
+    const found = (output.findings as { line: number; rule: string }[]).map((entry) => `${entry.line}:${entry.rule}`);
+    expect(found).toEqual(["1:bom"]);
+  });
+
+  it("flags a byte order mark in the middle of a file as an invisible character", async () => {
+    const ws = workspace();
+    ws.write("mid.md", "first\nsecond \uFEFF here\n");
+    const { output } = await ws.run(["text-check", "mid.md"]);
+    const found = (output.findings as { line: number; rule: string }[]).map((entry) => `${entry.line}:${entry.rule}`);
+    expect(found).toEqual(["2:invisible-character"]);
+  });
+
   it("does not flag a file that uses one line ending throughout", async () => {
     const ws = workspace();
     ws.write("crlf.txt", "a\r\nb\r\n");

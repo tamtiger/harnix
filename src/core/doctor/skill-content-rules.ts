@@ -69,11 +69,12 @@ const INVISIBLE_RANGES: readonly (readonly [number, number])[] = [
 ];
 const BYTE_ORDER_MARK = 0xfeff;
 
-function hasInvisibleCharacter(text: string): boolean {
+/** `skipLeadingMark` is false for a line that is not the first of its file: a byte order mark there is not leading. */
+export function hasInvisibleCharacter(text: string, skipLeadingMark = true): boolean {
   let index = 0;
   for (const character of text) {
     const code = character.codePointAt(0) ?? 0;
-    const leadingMark = index === 0 && code === BYTE_ORDER_MARK;
+    const leadingMark = skipLeadingMark && index === 0 && code === BYTE_ORDER_MARK;
     index += 1;
     if (!leadingMark && INVISIBLE_RANGES.some(([from, to]) => code >= from && code <= to)) return true;
   }

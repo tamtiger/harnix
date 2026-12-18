@@ -1,0 +1,146 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-144654-tool-workflow-guide",
+  "title": "Guide dùng tool đóng gói theo từng giai đoạn workflow",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Thêm reference nêu lúc nào agent phải chạy tool nào (precommit, text-check, redact, run-summary, with-server, port-who, env-check, peek, skill-scan) ở plan, implement, verify để agent tự dùng.",
+  "nonGoals": [],
+  "epicId": "20261217-144318-asset-review-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Có reference harnix-verify tools ánh xạ giai đoạn workflow sang tool đóng gói (lệnh, khi nào chạy, đầu ra cần đọc), tối đa một trang trong trần 1200 token; SKILL.md của harnix-implement và harnix-verify mỗi nơi có đúng một dòng trỏ tới nó và vẫn dưới trần token.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Test hợp đồng bảo đảm mọi tool trong registry được reference nhắc đến hoặc nằm trong danh sách ngoại lệ có lý do; README, PRD, CHANGELOG và phiên bản đồng bộ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Kiểm thử hợp đồng nhanh",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T17:06:24.937+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ad1aa8c86e583a6b22771a3b62082a423ea184d70a039d2e063fd32be6bb1386",
+      "durationMs": 15678
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T17:09:10.510+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "0a34a227c806434ddec9d9f43ca6d6c938be64021e1efb79c291be69fc6754a6",
+      "durationMs": 160432
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T17:11:17.433+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c716ea49a36a41da43a44dfbad0621b29ebd6f9bc30d5958d33aeb29bc390b27",
+      "durationMs": 13446
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T17:13:50.765+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "6e510c78c76b291712bdd2561459c5d708a8ab7145ba12cc5c42852435aec967",
+      "durationMs": 149210
+    },
+    {
+      "id": "ev-reset-check-suite-1797555447510",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-18T07:57:27.510+07:00",
+      "result": "skipped",
+      "exitCode": 0,
+      "summary": "Circuit breaker reset: Người dùng cho phép reset: lần đỏ gần nhất là flake git clone trên Windows, test xanh khi chạy riêng.",
+      "artifactPaths": []
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-18T08:00:27.394+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6e510c78c76b291712bdd2561459c5d708a8ab7145ba12cc5c42852435aec967",
+      "durationMs": 178308
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T14:46:54.557+07:00",
+  "updatedAt": "2026-12-18T08:00:35.714+07:00",
+  "completedAt": "2026-12-18T08:00:35.714+07:00"
+}

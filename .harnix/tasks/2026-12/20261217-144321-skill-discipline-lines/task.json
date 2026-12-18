@@ -1,0 +1,103 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-144321-skill-discipline-lines",
+  "title": "Ba dòng kỷ luật cho skill plan, debug và security-lens",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Ba dòng kỷ luật cho skill plan, debug và security-lens",
+  "nonGoals": [],
+  "epicId": "20261217-144318-asset-review-adoption",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Reference harnix-plan ready-review có dòng Review Focus: mỗi đầu vào hoặc kiểu lỗi mà spec ngụ ý phải gán cho một test; harnix-security-lens có dòng ghi N/A (diff không chạm) cho mục không liên quan thay vì bỏ im lặng; harnix-debug có dòng nhiều lỗi cùng lúc: gom, nhóm theo nguyên nhân, một sửa ở tầng chung, không if đặc biệt.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Các skill sửa vẫn trong trần token, dòng phiên bản cập nhật; phát hành pre-release 2.47.0-dev.3 kèm CHANGELOG, README và PRD đồng bộ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Kiểm thử hợp đồng nhanh gồm ngân sách token và audit tham chiếu skill",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-17T17:00:02.635+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1ab4de31abe5b9f53397dd245022f6fec7a95f8ebf4b9a3a65f7666f340f12eb",
+      "durationMs": 13379
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T17:02:43.827+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dd1b51560a52af09b0e2133e2bfd87efc22e76952cc23f227fe4661e1a3841ce",
+      "durationMs": 155880
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T14:43:21.879+07:00",
+  "updatedAt": "2026-12-17T17:02:51.113+07:00",
+  "completedAt": "2026-12-17T17:02:51.113+07:00"
+}

@@ -85,6 +85,7 @@ export const TOOLS = [
   "session-report",
   "knowledge",
   "find-polluter",
+  "skill-scan",
 ];
 
 /** Skill name to its `--reference` topics. */
@@ -125,6 +126,7 @@ export const SKILLS = {
     "so-what",
     "task-state",
     "technical-recap",
+    "tools",
     "workflow-routing",
   ],
 };

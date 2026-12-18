@@ -28,6 +28,7 @@ const expectedReferences: Record<string, string[]> = {
     "so-what",
     "task-state",
     "technical-recap",
+    "tools",
     "workflow-routing",
   ],
   "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],

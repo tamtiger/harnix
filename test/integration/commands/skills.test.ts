@@ -53,6 +53,7 @@ describe("harnix skill", () => {
       "rationalizations",
       "so-what",
       "technical-recap",
+      "tools",
       "workflow-routing",
       "task-state",
       "gates",
