@@ -4,16 +4,35 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [2.47.0] - 2026-12-17
+## [2.48.0] - 2026-12-18
 
 ### Added
 
-- run-summary có --repeat (1 đến 10) trả runs, failures, exitCodes; harnix-flaky-test thêm quy tắc bằng chứng flaky N/M đỏ.
-- Tool skill-scan quét Markdown của skill, rule và steering bằng bộ rule của doctor, chỉ nêu file và tên rule.
+- run-summary có --repeat (1 đến 10) trả runs, failures, exitCodes; tóm tắt, đuôi output và log lấy từ lần lỗi đầu tiên; harnix-flaky-test thêm quy tắc bằng chứng flaky N/M đỏ.
+- Tool skill-scan quét Markdown của skill, rule và steering bằng bộ rule của doctor, chỉ nêu file và tên rule; không bao giờ báo sạch khi bỏ qua, cắt bớt hoặc không đọc được file nào.
+- Reference harnix-verify/tools ánh xạ giai đoạn workflow sang từng tool đóng gói, kèm test hợp đồng buộc mọi tool trong registry được nhắc.
 
 ### Changed
 
 - Ba dòng kỷ luật cho skill: Review Focus trong ready-review, N/A (diff không chạm) trong security-lens, triage nhiều lỗi trong debug.
+- README tách bảng công cụ thành mục riêng, mỗi tool một dòng.
+## [2.47.1] - 2026-12-17
+
+### Fixed
+
+- repo-map --changed liệt kê cả file chưa được Git theo dõi, báo patch-truncated đúng nghĩa và lỗi rõ khi diff quá lớn
+
+## [2.47.0] - 2026-12-17
+
+### Added
+
+- repo-map --context <path>: outline, dependents và tests của một file trong một lần gọi
+- repo-map --changed <base>[..<head>]: file đổi so với một ref hoặc giữa hai ref kèm symbol bị ảnh hưởng; chỉ đọc qua git, có dependents và tests khi không có <head>
+- Khối chỉ dẫn luôn nạp, delegation.md và harnix-review nhắc ghi sẵn lệnh harnix repo-map đầu tiên khi viết prompt, brief hoặc plan cho agent khác
+
+### Changed
+
+- harnix update chỉ quản lý khối giữa marker HARNIX trong AGENTS.md của project: làm mới phần Harnix, giữ phần riêng của repo, sao lưu file legacy đã sửa trước khi chuyển
 
 ## [2.46.7] - 2026-12-17
 

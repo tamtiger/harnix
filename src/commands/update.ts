@@ -2,7 +2,7 @@ import { access } from "src/utils/fs-access.js";
 
 import { migrateLegacyEpics } from "src/core/epics/migrate.js";
 import { migrateStorageLayout, type LayoutMigrationResult } from "src/core/tasks/layout-migration.js";
-import { migrateConfig, readConfig, type HarnixConfigV2 } from "src/core/config/config.js";
+import { effectiveTimezone, migrateConfig, readConfig, type HarnixConfigV2 } from "src/core/config/config.js";
 import { refreshProjectConfig, type ConfigRefreshResult } from "src/core/config/refresh.js";
 import { guideOutputPath, selectGuideSources } from "src/guides/catalog.js";
 import { workflowTemplate } from "src/templates/harnix/workflow.js";
@@ -22,7 +22,14 @@ import {
 import { PROJECT_FACTS_PATH, writeProjectFacts } from "src/core/spec/project-facts.js";
 import { sha256 } from "src/utils/hashing.js";
 import { packageVersion } from "src/version.js";
-import { renderAgentsTemplate } from "src/templates/harnix/agents.js";
+import { AGENTS_TITLE, renderAgentsBody } from "src/templates/harnix/agents.js";
+import {
+  AGENTS_PATH,
+  AGENTS_SOURCE_ID,
+  reconcileAgentsFile,
+  type AgentsReconcileResult,
+} from "src/core/managed/agents-file.js";
+import { agentsBlockHash, renderAgentsFile } from "src/core/managed/agents-block.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { isMissingPathError } from "src/utils/errno.js";
@@ -31,6 +38,8 @@ export interface UpdateProjectOptions {
   root: string;
   restoreDeleted?: boolean | undefined;
   dryRun?: boolean | undefined;
+  /** Injected clock for the AGENTS.md backup name. */
+  now?: (() => number) | undefined;
 }
 export interface UpdateProjectResult {
   created: string[];
@@ -43,6 +52,8 @@ export interface UpdateProjectResult {
   configRefreshed: ConfigRefreshResult;
   /** Task and epic folders moved into month buckets (a dry run previews them); absent when there was nothing to do. */
   layout?: LayoutMigrationResult;
+  /** How the managed block of AGENTS.md was handled, with the backup path and hint when there are any. */
+  agentsFile?: Pick<AgentsReconcileResult, "state" | "backup" | "hint">;
 }
 
 /** Reconciles complete, Harnix-owned files only. Injection surfaces stay user-owned. */
@@ -52,11 +63,15 @@ export async function updateProject(options: UpdateProjectOptions): Promise<Upda
   const migrated = (await migrateConfig(configPath)).config;
   const { config, refreshed } = await refreshProjectConfig(options.root, configPath, migrated, options.dryRun === true);
   const manifest = await loadManifest(manifestPath);
-  const desired = desiredFiles(config);
+  const desired = desiredFiles(config).filter((file) => file.entry.path !== AGENTS_PATH);
   const legacyEntries = manifest.entries.filter((entry) => entry.scope !== "project");
+  const agentsPrevious = manifest.entries.find((entry) => entry.scope === "project" && entry.path === AGENTS_PATH);
   const reconciled = await reconcileManagedFiles(
     options.root,
-    { ...manifest, entries: manifest.entries.filter((entry) => entry.scope === "project") },
+    {
+      ...manifest,
+      entries: manifest.entries.filter((entry) => entry.scope === "project" && entry.path !== AGENTS_PATH),
+    },
     desired,
     {
       generatorVersion: packageVersion,
@@ -65,8 +80,18 @@ export async function updateProject(options: UpdateProjectOptions): Promise<Upda
       dryRun: options.dryRun,
     },
   );
+  const agents = await reconcileAgentsFile(options.root, agentsPrevious, {
+    body: renderAgentsBody({ ...config, version: packageVersion }),
+    title: AGENTS_TITLE,
+    generatorVersion: packageVersion,
+    timezone: effectiveTimezone(config),
+    dryRun: options.dryRun,
+    restoreDeleted: options.restoreDeleted,
+    now: options.now,
+  });
   if (options.dryRun !== true) {
-    await writeManifest(manifestPath, mergeManifestEntries(reconciled.manifest, legacyEntries));
+    const agentEntries = agents.entry === undefined ? [] : [agents.entry];
+    await writeManifest(manifestPath, mergeManifestEntries(reconciled.manifest, [...legacyEntries, ...agentEntries]));
   }
   const epics =
     options.dryRun === true
@@ -80,10 +105,28 @@ export async function updateProject(options: UpdateProjectOptions): Promise<Upda
   return {
     ...reconciled.result,
     configRefreshed: refreshed,
-    created: [...reconciled.result.created, ...epics.created, ...(facts === "created" ? [PROJECT_FACTS_PATH] : [])],
-    updated: [...reconciled.result.updated, ...(facts === "updated" ? [PROJECT_FACTS_PATH] : [])],
-    deleted: [...reconciled.result.deleted, ...epics.deleted],
-    preserved: [...reconciled.result.preserved, ...epics.preserved],
+    created: [
+      ...reconciled.result.created,
+      ...(agents.state === "create" ? [AGENTS_PATH] : []),
+      ...epics.created,
+      ...(facts === "created" ? [PROJECT_FACTS_PATH] : []),
+    ],
+    updated: [
+      ...reconciled.result.updated,
+      ...(["update", "migrate-pristine", "migrate-edited", "append"].includes(agents.state) ? [AGENTS_PATH] : []),
+      ...(facts === "updated" ? [PROJECT_FACTS_PATH] : []),
+    ],
+    deleted: [...reconciled.result.deleted, ...(agents.state === "deleted" ? [AGENTS_PATH] : []), ...epics.deleted],
+    preserved: [
+      ...reconciled.result.preserved,
+      ...(agents.state === "unchanged" || agents.state === "preserved" ? [AGENTS_PATH] : []),
+      ...epics.preserved,
+    ],
+    agentsFile: {
+      state: agents.state,
+      ...(agents.backup === undefined ? {} : { backup: agents.backup }),
+      ...(agents.hint === undefined ? {} : { hint: agents.hint }),
+    },
     ...(layout.tasks + layout.epics + layout.skipped.length > 0 ? { layout } : {}),
   };
 }
@@ -94,8 +137,15 @@ export async function baselineManagedTemplates(root: string): Promise<void> {
   const manifestPath = await resolveSafeHarnixPath(root, ".template-hashes.json");
   const config = await readConfig(configPath);
   const current = await loadManifest(manifestPath);
-  const desired = desiredFiles(config);
-  const paths = new Set(desired.map((file) => file.entry.path));
+  const desired = desiredFiles(config).filter((file) => file.entry.path !== AGENTS_PATH);
+  const paths = new Set([...desired.map((file) => file.entry.path), AGENTS_PATH]);
+  const agentsEntry = {
+    path: AGENTS_PATH,
+    sourceId: AGENTS_SOURCE_ID,
+    scope: "project" as const,
+    generatedHash: agentsBlockHash(renderAgentsBody({ ...config, version: packageVersion })),
+    generatorVersion: packageVersion,
+  };
   const entries = [
     ...current.entries.filter((entry) => entry.scope !== "project" || !paths.has(entry.path)),
     ...desired.map(({ entry, content }) => ({
@@ -103,6 +153,7 @@ export async function baselineManagedTemplates(root: string): Promise<void> {
       generatedHash: sha256(content),
       generatorVersion: packageVersion,
     })),
+    agentsEntry,
   ].sort((left, right) => compareCodeUnits(left.path, right.path));
   await writeManifest(manifestPath, { generator: "harnix", schemaVersion: 1, entries });
 }
@@ -115,7 +166,13 @@ export function desiredFiles(
   config: Pick<HarnixConfigV2, "languages" | "technologies" | "packages">,
 ): DesiredManagedFile[] {
   return [
-    managed("AGENTS.md", "agents-bootstrap", "project", renderAgentsTemplate({ ...config, version: packageVersion })),
+    // Path list only: the block is reconciled by `reconcileAgentsFile`, never as a whole file.
+    managed(
+      AGENTS_PATH,
+      AGENTS_SOURCE_ID,
+      "project",
+      renderAgentsFile(AGENTS_TITLE, renderAgentsBody({ ...config, version: packageVersion })),
+    ),
     managed(".harnix/workflow.md", "workflow", "project", workflowTemplate),
     managed(HARNIX_GITIGNORE_PATH, "git-ignore", "project", gitignoreTemplate),
     managed(HARNIX_GITATTRIBUTES_PATH, "git-attributes", "project", gitattributesTemplate),

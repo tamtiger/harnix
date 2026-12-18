@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261217-210956-agent-currency-repo-map-diff",
+  "title": "Agent luôn mới theo phiên bản Harnix và repo-map theo diff",
+  "goal": "Harnix update tự cập nhật khối Harnix trong AGENTS.md mà giữ phần riêng của repo; repo-map đọc theo diff git và agent được nhắc dùng repo-map khi viết prompt",
+  "createdAt": "2026-12-17T21:09:56.471+07:00",
+  "updatedAt": "2026-12-17T21:09:56.471+07:00"
+}

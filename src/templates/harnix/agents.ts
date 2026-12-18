@@ -47,16 +47,22 @@ const technologyLabels: Record<TechnologyId, string> = {
   axum: "Axum",
 };
 
-/** Project bootstrap: the discovered profile first, then the same always-loaded rules as every platform surface. */
+/** The H1 of the project bootstrap; it sits outside the managed block, so the repository owns it. */
+export const AGENTS_TITLE = "# Project agent instructions";
+
+/** Project bootstrap: the title, then the managed body. */
 export function renderAgentsTemplate(profile: AgentsProjectProfile): string {
+  return `${AGENTS_TITLE}\n\n${renderAgentsBody(profile)}\n`;
+}
+
+/** The part of the bootstrap Harnix owns between the markers: the discovered profile, then the always-loaded rules. */
+export function renderAgentsBody(profile: AgentsProjectProfile): string {
   const languages = profile.languages.map((id) => languageLabels[id]).join(", ") || "not specified";
   const technologies = profile.technologies.map((id) => technologyLabels[id]).join(", ") || "not specified";
   const packagePaths = profile.packages.map(({ path }) => `\`${path}\``).join(", ") || "not specified";
   const version = profile.version ?? "unknown";
 
-  return `# Project agent instructions
-
-Harnix version: ${version}.
+  return `Harnix version: ${version}.
 
 ## Project profile
 
@@ -68,6 +74,5 @@ This is a discovery seed, not complete repository truth: verify manifests, sourc
 
 ## Harnix
 
-${renderHarnixRules()}
-`;
+${renderHarnixRules()}`;
 }

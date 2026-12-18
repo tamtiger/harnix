@@ -1,0 +1,103 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-221858-repo-map-changed-untracked",
+  "title": "repo-map --changed: file chưa theo dõi, patch bị cắt, diff quá lớn",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Sửa ba finding của review epic: --changed <base> liệt kê cả file chưa được Git theo dõi, note riêng khi patch bị cắt, và thông điệp đúng khi diff vượt bộ đệm git",
+  "nonGoals": [],
+  "epicId": "20261217-210956-agent-currency-repo-map-diff",
+  "followUpOf": "20261217-210958-repo-map-changed-context",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix repo-map --changed <base> (không có <head>) liệt kê thêm file chưa được Git theo dõi (status ?) kèm mọi symbol của file; file có hunk nằm sau điểm cắt 1 MiB báo note patch-truncated thay cho unreadable; diff vượt bộ đệm git báo lỗi nêu cách thu hẹp phạm vi thay vì gợi ý kiểm tra ref",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-changed-1",
+        "ev-check-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-changed",
+      "description": "check-changed",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/unit/core/repo-map/changed.test.ts test/integration/commands/repo-map-diff.test.ts",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/repo-map/**",
+        "test/integration/commands/repo-map-diff.test.ts",
+        "test/unit/core/repo-map/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-changed-1",
+      "checkId": "check-changed",
+      "recordedAt": "2026-12-17T22:21:47.603+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map/changed.test.ts test/integration/commands/repo-map-diff.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "73659d771c9cda7b68665c3a225a9adae65383bc8ef990826ec9d0e9eac228e3",
+      "durationMs": 6127
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T22:24:37.277+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "782e74baacb67a4820b2e222a6eb36a09a261c073b7af621fdc67401d6f17107",
+      "durationMs": 167773
+    }
+  ],
+  "relevantPaths": [
+    "src/core/repo-map/changed-parse.ts",
+    "src/core/repo-map/changed.ts",
+    "test/integration/commands/repo-map-diff.test.ts",
+    "test/unit/core/repo-map/changed.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T22:18:58.000+07:00",
+  "updatedAt": "2026-12-17T22:29:42.473+07:00",
+  "decisions": [
+    {
+      "id": "trace-exercise-untracked",
+      "text": "mode: full. dist/cli.js repo-map --changed HEAD trên repo này liệt kê file chưa theo dõi với status ? kèm symbol; test thật trên repo git tạm phủ file bị .gitignore bỏ qua và so sánh hai ref không có file ?",
+      "rationale": "exercise chạy thật"
+    }
+  ],
+  "completedAt": "2026-12-17T22:29:42.473+07:00"
+}

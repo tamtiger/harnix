@@ -1,6 +1,7 @@
 import { readConfig } from "src/core/config/config.js";
 import { prepareSymbolsForAction, type GrammarDeps } from "src/core/repo-map/tree-sitter/grammar-loader.js";
 import { configuredRoot, initializedRoot } from "src/commands/repo-map-root.js";
+import { readsProjectMap, runDiffAction } from "src/commands/repo-map-diff.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
 import {
   impactRepoMap,
@@ -71,9 +72,7 @@ export async function runRepoMapCommand(cwd: string, options: RepoMapCliOptions,
     const wsPath = typeof options.workspace === "string" ? options.workspace : undefined;
     return options.workspace !== undefined ? refreshWorkspaceRepoMapInternal(cwd, wsPath) : refreshRepoMapInternal(cwd);
   }
-  const readsProjectCache =
-    options.workspace === undefined &&
-    [options.query, options.outline, options.refs, options.tests, options.impact].some((mode) => mode !== undefined);
+  const readsProjectCache = readsProjectMap(options);
   if (!readsProjectCache || options.cached === true) return runReadAction(cwd, options);
   // A stale cache is rebuilt once before the read; a fresh one is untouched and the output is unchanged.
   const note = await ensureFreshRepoMap(await initializedRoot(cwd));
@@ -94,6 +93,8 @@ async function runReadAction(cwd: string, options: RepoMapCliOptions): Promise<u
       options.offset === undefined ? 0 : parseRepoMapOffset(options.offset),
     );
   }
+  const diff = await runDiffAction(cwd, options);
+  if (diff !== undefined) return diff;
   const limit = parseRepoMapLimit(options.limit ?? "20");
   if (options.refs !== undefined) {
     const target = options.path === undefined ? undefined : parseRepoMapPath(options.path, "--path");

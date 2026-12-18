@@ -1,0 +1,288 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261217-210957-agents-managed-block",
+  "title": "AGENTS.md cập nhật theo khối Harnix, giữ phần riêng của repo",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "AGENTS.md cập nhật theo khối Harnix, giữ phần riêng của repo",
+  "nonGoals": [],
+  "epicId": "20261217-210956-agent-currency-repo-map-diff",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "AGENTS.md chưa có thì được tạo với H1 rồi khối Harnix (chứa dòng version) giữa marker; có marker và khối chưa sửa mà template đổi thì chỉ khối được thay, nội dung trước và sau giữ nguyên byte, và updated có AGENTS.md",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-agents-block-2",
+        "ev-check-gates-2",
+        "ev-check-static-2",
+        "ev-check-suite-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "AGENTS.md legacy không marker: bản nguyên gốc (hash khớp manifest) chuyển sang dạng marker; bản người dùng đã sửa thì lưu trước một bản sao vào .harnix/tmp/backups/AGENTS.md.<clock>, rồi chỉ hai mục sinh ra (## Project profile và ## Harnix) được thay bằng khối và dòng 'Harnix version: X.' cũ được xóa, mọi phần còn lại kể cả H1 giữ nguyên; không tìm thấy hai mục thì thêm khối vào cuối file kèm notice, không mất nội dung nào; kết quả update nêu đường dẫn tương đối của bản sao",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-agents-block-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Khối bị sửa tay bên trong, marker lỗi hoặc trùng lặp thì update giữ nguyên file, báo preserved kèm hint; --dry-run không ghi; file CRLF vẫn giữ CRLF; lần update thứ hai không đổi byte nào",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-agents-block-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Tài liệu và bản phát hành đồng bộ: README, AGENTS.md gốc, docs/HARNIX_PRD.md, docs/HARNIX_WORKFLOW.md, docs/IMPLEMENTATION_PLAN.md mô tả khối AGENTS.md có marker và hành vi update; version:sync tăng 2.47.0-dev.1 kèm CHANGELOG; pnpm test:gates xanh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-agents-block",
+      "description": "Test tập trung: reconcile khối AGENTS.md, update và manifest",
+      "command": "pnpm vitest run test/unit/core/managed test/unit/commands/update.test.ts test/integration/commands/update.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/update.ts",
+        "src/core/managed/**",
+        "src/templates/harnix/agents.ts",
+        "test/integration/commands/update.test.ts",
+        "test/unit/commands/update.test.ts",
+        "test/unit/core/managed/**"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "Gate hợp đồng nhanh: docs, cli-contract, skill, ngân sách token",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "Lint và typecheck chỉ-đọc",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-17T21:16:28.408+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Kiểm file AGENTS.md thật của repo his: dòng version nằm ngoài hai mục sinh ra và file chưa được Git theo dõi nên cần bản sao lưu",
+      "artifactPaths": [
+        ".harnix/tasks/20261217-210957-agents-managed-block/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-17T21:16:29.149+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Kiểm file AGENTS.md thật của repo his: dòng version nằm ngoài hai mục sinh ra và file chưa được Git theo dõi nên cần bản sao lưu",
+      "artifactPaths": [
+        ".harnix/tasks/20261217-210957-agents-managed-block/task.json"
+      ]
+    },
+    {
+      "id": "ev-check-agents-block-1",
+      "checkId": "check-agents-block",
+      "recordedAt": "2026-12-17T21:25:52.950+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/managed test/unit/commands/update.test.ts test/integration/commands/update.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "34d0f86b96a0067c046a65b80c4e6c5e9509159dc0303907ec5f23319fe3b97c",
+      "durationMs": 6429
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-17T21:26:08.233+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "62943f2e375856f0b2f55e078206ed211d8050bb1849a62f30e6078bcd812273",
+      "durationMs": 13413
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-17T21:26:40.316+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0d0a55921fbc4325729ffd9e89a4199363c3e05ab49bcda40b82fc17c6e0e881",
+      "durationMs": 11631
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T21:29:20.474+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "af4b2a72b53dff9f62974052f9630a9908b02cf120d5ee01fbcf65d785006e4f",
+      "durationMs": 157743
+    },
+    {
+      "id": "ev-check-agents-block-2",
+      "checkId": "check-agents-block",
+      "recordedAt": "2026-12-17T21:32:41.727+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/managed test/unit/commands/update.test.ts test/integration/commands/update.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "947aacb34d211403ac628f6786513fa79e46b2d6288216224ed5132f3dff4e57",
+      "durationMs": 6777
+    },
+    {
+      "id": "ev-check-gates-2",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-17T21:33:00.646+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b86b45ed5e39b8bb774f6e388871acdb6d8282fc266921c009a3f7bbed0cb4c7",
+      "durationMs": 15968
+    },
+    {
+      "id": "ev-check-static-2",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-17T21:33:13.641+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "89165e44e2570b0959ff10f6bcdabe052165de453f3d00479fcb5187f1a484ba",
+      "durationMs": 10600
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-17T21:36:20.762+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "686ec31f5bb01a60772f79f96c4b32eb021e67ffe89e65f37f4a0f67101e4a93",
+      "durationMs": 182882
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "src/commands/update.ts",
+    "src/core/managed/agents-block.ts",
+    "src/core/managed/project-files.ts",
+    "src/templates/harnix/agents.ts",
+    "test/integration/commands/update.test.ts",
+    "test/unit/core/managed"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-17T21:09:57.471+07:00",
+  "updatedAt": "2026-12-17T21:37:14.099+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: AGENTS.md nằm trong Git của người dùng, một lệnh git checkout hoàn nguyên; không cần migration dữ liệu.",
+      "rationale": "Thay đổi chỉ ghi lại vùng hai heading sinh ra hoặc khối marker."
+    },
+    {
+      "id": "agents-block-scope",
+      "text": "Chỉ AGENTS.md dự án chuyển sang khối marker; file agent user-global giữ nguyên update --global.",
+      "rationale": "Người dùng muốn file agent trong repo luôn mới mà vẫn giữ phần riêng; global đã có cơ chế riêng."
+    },
+    {
+      "id": "trace-door-backup",
+      "text": "Đính chính trace-door: file AGENTS.md có thể chưa được Git theo dõi (repo his), nên migration legacy đã sửa lưu bản sao vào .harnix/tmp/backups trước khi ghi.",
+      "rationale": "Không thể dựa vào git checkout để hoàn nguyên."
+    },
+    {
+      "id": "trace-exercise-agents",
+      "text": "mode: full. Chạy dist/cli.js trên bản sao AGENTS.md của repo his (legacy đã sửa): dry-run không ghi và không tạo backup; update thật báo migrate-edited, backup giống hệt bản gốc, giữ các mục riêng, một H1, khối marker mang version 2.47.0-dev.1; update lần hai unchanged, file không đổi byte; doctor không báo gì cho AGENTS.md.",
+      "rationale": "Bằng chứng chạy thật cho bề mặt CLI update, bù cho việc không có check exercise."
+    },
+    {
+      "id": "trace-diff-size",
+      "text": "Diff lớn (670 dòng, 28 file) chủ yếu do version-sync chạm 15 SKILL.md, README, CHANGELOG, docs; mã thật là agents-block.ts, agents-file.ts, update.ts, doctor project.ts, agents.ts và test.",
+      "rationale": "Giải thích advisory cỡ diff."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "legacy-heading-eats-user-content",
+      "text": "Tripwire: fixture có mục riêng ngay sau ## Harnix bị mất. Mitigation: chỉ thay vùng giữa hai heading sinh ra và test từng nhánh. Stop condition: nếu mất dữ liệu ở bất kỳ fixture, bỏ heuristic và chỉ thêm khối cuối file.",
+      "severity": "medium"
+    },
+    {
+      "id": "agents-legacy-unmatched-heading",
+      "text": "Legacy có hai mục sinh ra bị đổi tên hoặc chèn mục giữa chúng thì khối được thêm cuối file và có thể trùng nội dung cũ; hint trong agentsFile nhắc xóa tay. Tripwire: agentsFile.state là append. Bản sao lưu nằm ở .harnix/tmp/backups nên mất nếu thư mục tmp bị dọn.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-17T21:37:14.099+07:00"
+}
