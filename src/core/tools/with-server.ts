@@ -35,6 +35,13 @@ export const WITH_SERVER_TOOL: ToolDefinition = {
   summary: "Starts a server, waits for its port, runs a command and always stops the server afterwards.",
   requires: [],
   exitFromOutput: true,
+  details: {
+    example: 'harnix tool with-server --server "npm run dev" --port 5173 -- <command to run against the server>',
+    format:
+      "--server is split into an executable and arguments (no shell); the command after -- runs once the port accepts connections and the server is always stopped afterwards. It does not build your app.",
+    exitCodes:
+      "The exit code of the command after --; 1 when the server exits or the port never opens (reason in the output).",
+  },
   timeoutMs: 30 * 60 * 1000,
   args: [
     { name: "--server", type: "string", required: true, description: 'The server command, e.g. "npm run dev".' },

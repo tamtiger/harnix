@@ -15,6 +15,7 @@ Selectors, best first: role and accessible name, `data-testid`, visible text, th
 
 Detect, never install unasked (`harnix skill harnix-exercise --reference detection`):
 
+0. **Packaged tools** (no login needed): `harnix tool with-server` starts the app and stops it, and runs `harnix tool e2e-all` against it (copy the full command line from `harnix tool with-server --help`). `e2e-all` runs each `.mjs` of the folder (`export default async ({ page, ctx, open, args })`, throw to fail) in a real browser; it does not build, so build first. `browser` (login, text, shot, eval) is for pages behind a login. Both need the Node package `playwright` (this project, `NODE_PATH` or npm global; a Python Playwright does not count): `harnix tool e2e-all --help` shows `requirements[].found`; when it is false, ask the user before `npm install --save-dev playwright`.
 1. **The browser test tool the project already uses** (Playwright, Cypress or similar): write the test in its own tree.
 2. **A browser CLI for agents such as agent-browser**, optional: it takes a snapshot of interactive elements with refs (take a new snapshot after navigation) and needs a browser download on first use, so ask the user first.
 3. **The platform's own browser tool**, when the agent platform has one.

@@ -4,6 +4,9 @@ import type { TaskRecord } from "src/core/tasks/task.js";
 const OBSERVABLE =
   /\b(route|endpoint|http|https|api|ui|cli|browser|page|giao dien|man hinh|trinh duyet|trang web|dong lenh|lenh cli)\b/u;
 
+/** The subset of observable words that mean a page or screen, where the packaged browser tools apply. */
+const UI_CRITERION = /\b(ui|browser|page|giao dien|man hinh|trinh duyet|trang web)\b/u;
+
 /** Repository paths that make up the CLI or skill surface: a change there is only proven by running the real thing. */
 const SURFACE_PATHS = [/^src\/commands\//u, /^src\/cli[^/]*$/u, /^src\/skills\//u, /^bin\//u];
 
@@ -43,13 +46,16 @@ export function exerciseAdvisories(task: TaskRecord): string[] {
   const exerciseChecks = task.validationPlan.filter(isExerciseCheck);
   const covered = new Set(exerciseChecks.flatMap((check) => check.criterionIds));
   const advisories: string[] = [];
-  const uncovered = task.acceptanceCriteria
+  const uncoveredCriteria = task.acceptanceCriteria
     .filter((criterion) => criterion.status !== "waived")
-    .filter((criterion) => isObservableCriterion(criterion.text) && !covered.has(criterion.id))
-    .map((criterion) => criterion.id);
-  if (uncovered.length > 0) {
+    .filter((criterion) => isObservableCriterion(criterion.text) && !covered.has(criterion.id));
+  if (uncoveredCriteria.length > 0) {
+    const uncovered = uncoveredCriteria.map((criterion) => criterion.id);
+    const uiHint = uncoveredCriteria.some((criterion) => UI_CRITERION.test(fold(criterion.text)))
+      ? " For a page, 'harnix tool with-server' plus 'harnix tool e2e-all' run it in a real browser (see 'harnix skill harnix-exercise --reference web')."
+      : "";
     advisories.push(
-      `Criterion ${uncovered.join(", ")} describe observable behavior but no required check with an 'exercise' id segment or an 'exercise' description runs it for real; see 'harnix skill harnix-exercise'.`,
+      `Criterion ${uncovered.join(", ")} describe observable behavior but no required check with an 'exercise' id segment or an 'exercise' description runs it for real; see 'harnix skill harnix-exercise'.${uiHint}`,
     );
   }
   const surface = surfacePaths(task);

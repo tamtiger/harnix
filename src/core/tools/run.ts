@@ -1,4 +1,5 @@
 import { parseToolArgs } from "src/core/tools/args.js";
+import { helpEntry } from "src/core/tools/help.js";
 import { catalogEntry } from "src/core/tools/registry.js";
 import { runScriptTool } from "src/core/tools/script-runner.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
@@ -40,7 +41,7 @@ export async function runTool(request: ToolRunRequest): Promise<ToolRunResult> {
   }
   const tool = find(request.registry, name);
   if (argv.includes("--help") || argv.includes("-h")) {
-    return { output: { ok: true, ...catalogEntry(tool) }, exitCode: 0 };
+    return { output: helpEntry(tool, request.context), exitCode: 0 };
   }
   const parsed = parseToolArgs(argv, tool.args, tool.name);
   const context: ToolContext = { ...request.context, parsed };

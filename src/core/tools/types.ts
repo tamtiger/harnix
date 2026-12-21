@@ -36,10 +36,22 @@ export interface ToolContext {
 
 export type ToolOutput = { ok: boolean } & Record<string, unknown>;
 
+/** What `<name> --help` adds to the catalog entry; the catalog list never carries it. */
+export interface ToolDetails {
+  /** One complete command line an agent can copy. */
+  example: string;
+  /** The shape of the input the tool reads (a script file, a command), when it is not obvious from `args`. */
+  format?: string;
+  /** What each exit code means. */
+  exitCodes?: string;
+}
+
 export interface ToolDefinition {
   name: string;
   kind: ToolKind;
   summary: string;
+  /** Shown by `--help` only: a copyable example, the input format and the exit codes. */
+  details?: ToolDetails;
   /** Package names the tool needs that Harnix does not ship; checked before the tool runs. */
   requires: readonly string[];
   args: readonly ToolArgSpec[];

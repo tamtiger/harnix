@@ -82,3 +82,30 @@ describe("exerciseAdvisories", () => {
     expect(exerciseAdvisories(waived)).toEqual([]);
   });
 });
+
+describe("exerciseAdvisories UI hint", () => {
+  const TOOLS_HINT = /harnix tool with-server.*e2e-all.*harnix-exercise --reference web/su;
+
+  it("names the packaged UI tools when an uncovered criterion is about a page or screen", () => {
+    for (const text of [
+      "Giao diện hiển thị tổng tiền đúng",
+      "Người dùng mở trình duyệt và thấy trang",
+      "The page shows the total",
+    ]) {
+      const [advisory] = exerciseAdvisories(taskWith(text));
+      expect(advisory).toMatch(TOOLS_HINT);
+    }
+  });
+
+  it("does not name them for an API or CLI criterion", () => {
+    for (const text of ["GET /orders trả về HTTP 200", "Lệnh CLI in ra JSON hợp lệ"]) {
+      expect(exerciseAdvisories(taskWith(text))[0]).not.toContain("e2e-all");
+    }
+  });
+
+  it("stays a single advisory line that still points at the skill", () => {
+    const found = exerciseAdvisories(taskWith("Giao diện hiển thị tổng tiền đúng"));
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain("harnix skill harnix-exercise");
+  });
+});

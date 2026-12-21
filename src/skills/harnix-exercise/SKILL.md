@@ -2,7 +2,7 @@
 name: harnix-exercise
 description: Use when an implemented behavior must be proven by running it for real, by calling an API endpoint, running a CLI or driving a browser with generated test cases and recorded evidence.
 metadata:
-  version: "2.48.0"
+  version: "2.48.1"
 ---
 
 # Exercise the behavior for real
@@ -42,6 +42,6 @@ Detail on demand:
 - Recording and trusting a result: `harnix skill harnix-exercise --reference evidence`
 - Calling an API for real: `harnix skill harnix-exercise --reference api`
 - Running a CLI or a library as its consumer: `harnix skill harnix-exercise --reference cli`
-- Driving a browser through a page flow: `harnix skill harnix-exercise --reference web`
+- Driving a browser through a page flow (packaged `with-server`, `e2e-all`, `browser` first): `harnix skill harnix-exercise --reference web`; every packaged tool by stage: `harnix skill harnix-verify --reference tools`
 - The repository's own start and probe notes, and how to propose them: `harnix skill harnix-exercise --reference runbook`
 - Limits that always apply (isolation, secrets, ports, installs): `harnix skill harnix-exercise --reference safety`

@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.48.1] - 2026-12-19
+
+### Added
+
+- harnix tool <tên> --help thêm details (example, format, exitCodes) cho with-server, browser, e2e-all và requirements (found, installHint) của từng gói requires; reference harnix-exercise/web đưa with-server và e2e-all lên đầu Tool order; advisory exercise của ready nêu hai tool này cho tiêu chí giao diện; workflow.md nêu nhóm tool kiểm tra giao diện.
+
 ## [2.48.0] - 2026-12-18
 
 ### Added
@@ -16,6 +22,7 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 - Ba dòng kỷ luật cho skill: Review Focus trong ready-review, N/A (diff không chạm) trong security-lens, triage nhiều lỗi trong debug.
 - README tách bảng công cụ thành mục riêng, mỗi tool một dòng.
+
 ## [2.47.1] - 2026-12-17
 
 ### Fixed

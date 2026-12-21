@@ -1,0 +1,265 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261219-215356-ui-check-tool-discoverability",
+  "title": "Làm lộ rõ các tool kiểm tra giao diện (with-server, e2e-all, browser) cho agent",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Agent đề xuất check giao diện biết ngay harnix tool with-server/e2e-all/browser, định dạng script, mã thoát và Playwright có sẵn hay chưa, mà không phải đọc mã nguồn Harnix.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Reference web (và hàng web của detection) của harnix-exercise đưa with-server cùng e2e-all (và browser khi cần đăng nhập) lên đầu mục Tool order, kèm lệnh mẫu, nêu rõ cần gói playwright cho Node, tool không tự build, và vẫn dặn không cài khi chưa hỏi người dùng.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool <tên> --help trả thêm trường tùy chọn details (example, format, exitCodes) cho e2e-all, browser và with-server, và requirements gồm từng gói trong requires với found true/false cùng lệnh cài, tính bằng tra cứu chỉ đọc sẵn có; danh mục harnix tool không tên giữ nguyên hình dạng cũ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-2",
+        "ev-chk-tool-help-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Dòng Packaged tools của template workflow.md (và .harnix/workflow.md sau selfhost:sync) nêu rõ with-server, e2e-all, browser dùng cho kiểm tra giao diện, trong ngân sách token hiện có.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Advisory ready/ready: tiêu chí giao diện hoặc trình duyệt chưa có check exercise nêu thêm harnix tool with-server, e2e-all và harnix skill harnix-exercise --reference web; vẫn chỉ là advisory, không đổi valid hay exit code.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-2",
+        "ev-chk-advisory-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "README, docs/HARNIX_PRD.md, CHANGELOG và phiên bản được đồng bộ một lần theo chính sách version; harnix-exercise có một dòng trỏ tới harnix-verify --reference tools; pnpm test:gates và pnpm test xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-tool-help",
+      "description": "Help của tool có details và requirements",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools",
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-advisory",
+      "description": "Advisory exercise gợi ý tool giao diện",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/workflow/exercise-advisory.test.ts",
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Cổng hợp đồng: skill, ngân sách token, docs",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-3",
+        "ac-5"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "Lint và typecheck tĩnh",
+      "command": "pnpm lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-help-1",
+      "checkId": "chk-tool-help",
+      "recordedAt": "2026-12-19T22:02:49.023+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5cf8d9b1f3de9857c0279f140988a6007af8c109f51318e4d935c704db0be55b",
+      "durationMs": 5066
+    },
+    {
+      "id": "ev-chk-advisory-1",
+      "checkId": "chk-advisory",
+      "recordedAt": "2026-12-19T22:02:54.083+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/exercise-advisory.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "92d37f2bebff20a3c9f06b0ee9d5810081a20d5331ebdc5061251b5dcb069516",
+      "durationMs": 4482
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-19T22:03:16.832+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ba876f2ebc1961821111269b078d7e9a8432fddace6b7f6d95f47dbf57ff0ceb",
+      "durationMs": 21118
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-19T22:07:09.772+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "258cb846ed66f2c116b2e70194fc470c5affb181849c5f462e6dd33d6e986b8a",
+      "durationMs": 230917
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-19T22:08:21.367+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5955042c56e260619fb03e3618d8c1407617e8c13b33c0d405b45188cd59721f",
+      "durationMs": 48140
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-19T22:18:28.121+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "258cb846ed66f2c116b2e70194fc470c5affb181849c5f462e6dd33d6e986b8a",
+      "durationMs": 203758
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "src/core/tools",
+    "src/core/workflow/exercise-advisory.ts",
+    "src/skills/harnix-exercise",
+    "src/skills/harnix-verify/references/tools.md",
+    "src/templates/harnix/workflow.md"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-19T21:53:56.025+07:00",
+  "updatedAt": "2026-12-19T22:19:35.503+07:00",
+  "decisions": [
+    {
+      "id": "d-requires-lookup",
+      "text": "Không đổi ý nghĩa trường requires (vẫn là tên gói). Ghi chú gốc nói Playwright phải nằm trong node_modules của repo là chưa đúng: từ 2.46.0 tool còn tìm PLAYWRIGHT_MODULE_PATH, NODE_PATH và npm global; chỉ Playwright Python là không dùng được.",
+      "rationale": "Đã đọc script-runner.ts, dependency-lookup và PRD; phần thiếu thật là --help không báo found/missing."
+    },
+    {
+      "id": "d-no-doctor",
+      "text": "Không thêm lệnh harnix tool --doctor và không thêm details vào danh mục không tên: requirements trong <name> --help đã trả lời repo nào thiếu gói, chạy ở từng repo.",
+      "rationale": "Tránh thêm bề mặt công khai mới và giữ danh mục gọn token; --doctor có thể làm sau nếu audit cho thấy cần."
+    },
+    {
+      "id": "d-not-building",
+      "text": "NOT Building: không tự cài Playwright, không tự build trước e2e-all, không hook hay chạy tự động, không đổi hợp đồng exit code của tool.",
+      "rationale": "AGENTS.md: Harnix không cài, không mạng ngầm; guide chỉ khuyên."
+    },
+    {
+      "id": "d-exercise-manual",
+      "text": "Bước verify chạy thật harnix tool e2e-all --help, harnix tool with-server --help và harnix skill harnix-exercise --reference web trên bản build, ghi evidence với summary mode: full; không có check exercise bắt buộc vì chưa có lệnh khẳng định ổn định.",
+      "rationale": "Advisory exercise của ready dry-run nhắc đúng khoảng trống này; chọn minh bạch thay vì check giả."
+    },
+    {
+      "id": "trace-exercise-ui-tools",
+      "text": "mode: full. Bản build dist/cli.js: tool e2e-all --help có details và requirements (playwright found true); tool with-server --help có details; skill harnix-exercise --reference web có mục 0 Packaged tools.",
+      "rationale": "Chạy thật thay cho check exercise bắt buộc (d-exercise-manual)."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-details-shape",
+      "text": "Thêm trường details/requirements vào JSON của <name> --help là thay đổi cộng thêm; test registry và golden có thể so khớp hình dạng cũ. (Mitigation: Chỉ thêm khi tool khai báo; chạy test:gates và test/unit/core/tools trước; không tái tạo golden để cho qua.)",
+      "severity": "low"
+    },
+    {
+      "id": "r-advisory-heuristic",
+      "text": "Advisory UI dựa trên từ khóa nên có thể nhắc nhầm hoặc bỏ sót. (Mitigation: Chỉ thông tin, dùng đúng bộ từ khóa OBSERVABLE hiện có, không chặn gate.)",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-19T22:19:35.503+07:00"
+}

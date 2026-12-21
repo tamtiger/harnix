@@ -23,7 +23,7 @@ Check presence with a read-only version or help command (executable plus `--vers
 | Kind | Prefer | Then | Last |
 | --- | --- | --- | --- |
 | API | the project's own HTTP test support | a plain-text request file runner, then a schema-driven fuzzer when an OpenAPI file exists | a short script using the runtime already on the machine |
-| web | the browser test tool the project already declares | a browser CLI for agents, with the user's agreement before it downloads a browser | the platform's own browser tool, if it has one |
+| web | `harnix tool with-server` + `e2e-all` (needs the Node `playwright`; `--help` shows if found), or the browser test tool the project already declares | a browser CLI for agents, with the user's agreement before it downloads a browser | the platform's own browser tool, if it has one |
 | CLI | run the built command and assert stdout, stderr and exit code | | a wrapper script |
 | library | a script that imports the package the way a consumer would | | |
 
