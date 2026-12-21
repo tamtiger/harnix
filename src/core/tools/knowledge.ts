@@ -67,6 +67,12 @@ export const KNOWLEDGE_TOOL: ToolDefinition = {
   summary:
     "Saves a verified scout report of a module under .harnix/cache/knowledge, lists each entry as fresh, stale or invalid by comparing source hashes, or removes one; reads and writes only that folder.",
   requires: [],
+  details: {
+    example: "harnix tool knowledge list",
+    format:
+      'save reads one JSON object from stdin: { "module": "<slug>", "sourcePaths": ["src/a.ts"], "responsibilities": [], "dependencies": [], "entryPoints": [{ "path": "src/a.ts", "symbols": [] }], "facts": [{ "claim": "...", "evidence": "src/a.ts:14" }], "inferences": [], "unknowns": [], "confidence": "high|medium|low" }. Every evidence is path:line (or path:14-20) in sourcePaths. list reports fresh, stale or invalid per entry; remove <module> deletes one. Runs inside an initialized project and writes only .harnix/cache/knowledge.',
+    exitCodes: "0 done, 2 usage error (bad action, invalid JSON or report, no initialized project).",
+  },
   args: [
     {
       name: "<action>",

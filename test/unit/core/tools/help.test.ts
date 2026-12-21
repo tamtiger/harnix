@@ -69,3 +69,42 @@ describe("tool --help details and requirements", () => {
     expect(details?.format).toMatch(/does not build/iu);
   });
 });
+
+const detailsOf = (name: string) => TOOLS.find((tool) => tool.name === name)?.details;
+
+describe("details of the knowledge, find-polluter and run-summary tools", () => {
+  it.each(["knowledge", "find-polluter", "run-summary"])("%s declares example, format and exit codes", (name) => {
+    const details = detailsOf(name);
+    expect(details?.example).toMatch(/^harnix tool /u);
+    expect(details?.format).toBeTruthy();
+    expect(details?.exitCodes).toBeTruthy();
+  });
+
+  it("knowledge names the stdin report fields and the three actions", () => {
+    const details = detailsOf("knowledge");
+    for (const field of ["module", "sourcePaths", "facts", "confidence", "evidence"]) {
+      expect(details?.format).toContain(field);
+    }
+    expect(details?.format).toMatch(/path:line/u);
+    expect(details?.example).toMatch(/knowledge (save|list|remove)/u);
+  });
+
+  it("find-polluter shows the check path, the files and the command after --", () => {
+    const example = detailsOf("find-polluter")?.example ?? "";
+    expect(example).toMatch(/--check \S+ .+ -- \S+/u);
+    expect(detailsOf("find-polluter")?.exitCodes).toMatch(/polluter/iu);
+  });
+
+  it("run-summary says the exit code is the command's and what --repeat adds", () => {
+    const details = detailsOf("run-summary");
+    expect(details?.exitCodes).toMatch(/command/iu);
+    expect(details?.format).toMatch(/--repeat/u);
+  });
+
+  it("every declared example starts with harnix tool and names the tool it belongs to", () => {
+    for (const tool of TOOLS) {
+      if (tool.details === undefined) continue;
+      expect(tool.details.example, tool.name).toMatch(new RegExp(`^harnix tool .*${tool.name}`, "u"));
+    }
+  });
+});

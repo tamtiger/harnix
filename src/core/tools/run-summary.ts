@@ -24,6 +24,12 @@ export const RUN_SUMMARY_TOOL: ToolDefinition = {
   summary: "Runs a command without a shell and prints its exit code, the problem lines and the tail of its output.",
   requires: [],
   exitFromOutput: true,
+  details: {
+    example: "harnix tool run-summary --repeat 3 -- pnpm exec vitest run test/unit/a.test.ts",
+    format:
+      "The command comes after a bare -- and runs without a shell. The summary, tail and log describe the first failing run; with --repeat N the output adds runs, failures and exitCodes (report N/M red).",
+    exitCodes: "The exit code of the command (the first non-zero one with --repeat); 2 usage error.",
+  },
   args: [
     { name: "--max-lines", type: "string", description: "Problem lines to keep (default 20, at most 200)." },
     { name: "--tail", type: "string", description: "Lines of output tail to keep (default 15, at most 200)." },

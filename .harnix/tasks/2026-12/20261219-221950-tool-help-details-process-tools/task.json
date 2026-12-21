@@ -1,0 +1,209 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261219-221950-tool-help-details-process-tools",
+  "title": "Bổ sung details cho --help của knowledge, find-polluter và run-summary",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Agent biết hình dạng stdin của knowledge save, cú pháp find-polluter và ý nghĩa mã thoát của run-summary ngay từ harnix tool <tên> --help, không cần đọc mã nguồn.",
+  "nonGoals": [],
+  "followUpOf": "20261219-215356-ui-check-tool-discoverability",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool knowledge --help có details nêu lệnh mẫu cho save, list, remove, hình dạng JSON báo cáo scout đọc từ stdin và mã thoát, đúng với mã nguồn src/core/knowledge và src/core/tools/knowledge.ts.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-details-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool find-polluter --help và harnix tool run-summary --help có details với lệnh mẫu chạy được, định dạng đối số và ý nghĩa mã thoát (run-summary lấy mã của lệnh con), đúng với mã nguồn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-details-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Tool nào có details thì test kiểm tra example bắt đầu bằng harnix tool, và danh mục không tên vẫn không mang details; README, docs/HARNIX_PRD.md, CHANGELOG và phiên bản được đồng bộ một lần; pnpm test:gates và pnpm test xanh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-details-2",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-details",
+      "description": "details của knowledge, find-polluter, run-summary",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Cổng hợp đồng: skill, ngân sách token, docs",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "Lint và typecheck tĩnh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-details-1",
+      "checkId": "chk-details",
+      "recordedAt": "2026-12-21T21:38:55.793+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "aff1a040722235bed8b4ea2384decfb85845007d178b850651b3e9b96ec6fd9e",
+      "durationMs": 4863
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-21T21:39:10.043+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "6c7d9b2ef19ab11a9b0fb821bbe345b2ef41aed1eace929f3cd9f98e1eaae376",
+      "durationMs": 13279
+    },
+    {
+      "id": "ev-chk-details-2",
+      "checkId": "chk-details",
+      "recordedAt": "2026-12-21T21:39:22.698+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1907fbaf7bc76a694eb9478e7773a77235458399d47b68a2780d7e859d4cd53f",
+      "durationMs": 4364
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-21T21:39:36.917+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0e82046449914c4369bb41e35d04cff858f173cb0ad32332e48dd061e990e124",
+      "durationMs": 13310
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-21T21:42:14.005+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f9bc00d6ed3d3d33243087d897215e6406f13f0cdf3ec062b84143b6b32c8649",
+      "durationMs": 155723
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-21T21:42:53.227+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e6c7443901762928086d22ffac241f5d4fa621beb20e9e870231b09307b99736",
+      "durationMs": 37824
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/HARNIX_PRD.md",
+    "src/core/tools",
+    "test/unit/core/tools"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-19T22:19:50.722+07:00",
+  "updatedAt": "2026-12-21T21:43:10.936+07:00",
+  "decisions": [
+    {
+      "id": "d-scope",
+      "text": "Chỉ knowledge, find-polluter, run-summary; không thêm details cho guard, redact, text-check, port-who, precommit vì đối số tự giải thích; không đổi mã thoát hay hành vi tool.",
+      "rationale": "details tốn token và chỉ có giá trị khi hình dạng đầu vào hoặc mã thoát không đoán được; kế thừa quyết định của task trước."
+    },
+    {
+      "id": "trace-exercise-details",
+      "text": "mode: full. Bản build: --help của knowledge, find-polluter, run-summary có details; find-polluter chạy thật với lệnh mẫu trả ok.",
+      "rationale": "Chạy thật thay check exercise."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-claims",
+      "text": "details là lời khẳng định về hành vi (đầu vào stdin, mã thoát) nên sai lệch với mã nguồn sẽ gây hiểu nhầm. (Mitigation: Đọc mã nguồn từng tool trước khi viết và chạy thật --help cùng một lệnh mẫu trên bản build ở bước verify.)",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-21T21:43:10.936+07:00"
+}

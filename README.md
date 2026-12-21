@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `2.48.1`
+**Version:** `2.48.2`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -205,7 +205,7 @@ Mọi output của public command đều là JSON. Dưới đây là các lệnh
 
 Công cụ nằm trong package, không có thư mục global. Quy ước chung:
 
-- `harnix tool` không tên liệt kê danh mục (`name`, `kind` là `builtin` hoặc `script`, `summary`, `requires`, `args`); `harnix tool <tên> --help` in đối số của tool đó, thêm `details` (`example`, `format`, `exitCodes`) cho `with-server`, `browser`, `e2e-all` và `requirements` (mỗi gói trong `requires` kèm `found` và lệnh cài, chỉ đọc); tên lạ trả lỗi kèm tên gần nhất.
+- `harnix tool` không tên liệt kê danh mục (`name`, `kind` là `builtin` hoặc `script`, `summary`, `requires`, `args`); `harnix tool <tên> --help` in đối số của tool đó, thêm `details` (`example`, `format`, `exitCodes`) cho `with-server`, `browser`, `e2e-all`, `knowledge`, `find-polluter`, `run-summary` và `requirements` (mỗi gói trong `requires` kèm `found` và lệnh cài, chỉ đọc); tên lạ trả lỗi kèm tên gần nhất.
 - Mọi kết quả là một dòng JSON `{ ok, tool, ... }`; mã thoát 1 khi tool chạy xong nhưng báo vấn đề.
 - Chạy được ngoài dự án Harnix và làm việc dưới thư mục làm việc. Ngoại lệ: `session-report` đọc transcript cục bộ (chỉ đếm), `knowledge save|remove` ghi hoặc xoá mục trong `.harnix/cache/knowledge/`, và `browser` gọi mạng tới URL http/https bạn nêu.
 - Tiến trình con chỉ qua một mô-đun duy nhất (executable cộng mảng đối số, không shell, có giới hạn thời gian). Thiếu phụ thuộc ngoài thì tool báo lệnh cài để người dùng tự chạy; Harnix không tự cài.

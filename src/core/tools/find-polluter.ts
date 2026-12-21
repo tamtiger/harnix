@@ -27,6 +27,14 @@ export const FIND_POLLUTER_TOOL: ToolDefinition = {
   summary: "Runs test files one at a time and names the first one that creates a file or directory it should not.",
   requires: [],
   exitFromOutput: true,
+  details: {
+    example:
+      "harnix tool find-polluter --check .tmp-leak tests/a.test.ts tests/b.test.ts tests/c.test.ts -- pnpm exec vitest run",
+    format:
+      "Each file is appended as the last argument of the command after --, so the command must accept one test file. It stops at the first file after which --check exists and never creates or deletes that path. At most 200 files, all below the working directory; a file starting with - needs ./ in front.",
+    exitCodes:
+      "0 no file made the path appear; 1 a polluter was found (polluter), or reason already-exists, time-budget, or timedOut; 2 usage error.",
+  },
   timeoutMs: 30 * 60 * 1000,
   args: [
     {
