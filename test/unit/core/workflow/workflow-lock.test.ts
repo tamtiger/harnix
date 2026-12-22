@@ -26,6 +26,19 @@ async function stateAfterWindow(promise: Promise<unknown>): Promise<"pending" | 
   return outcome === pending ? "pending" : outcome;
 }
 
+/** Takes the lock and returns only once it is held, so a command started afterwards really has to wait for it. */
+async function holdLock(harnixRoot: string): Promise<{ release: () => void; held: Promise<void> }> {
+  let started: () => void = () => undefined;
+  const acquired = new Promise<void>((resolve) => (started = resolve));
+  let release: () => void = () => undefined;
+  const held = withWorkflowLock(harnixRoot, () => {
+    started();
+    return new Promise<void>((resolve) => (release = resolve));
+  });
+  await acquired;
+  return { release: () => release(), held };
+}
+
 describe("withWorkflowLock", () => {
   it("serializes critical sections of the same project and returns the section result", async () => {
     const root = await temporaryRepository();
@@ -74,8 +87,7 @@ describe("terminal transports hold the workflow lock", () => {
     await initializeUtcProject(root);
     await saveWorkflow(root, { task: taskV3("planning", "planning") });
     const harnixRoot = join(root, ".harnix");
-    let release: () => void = () => undefined;
-    const held = withWorkflowLock(harnixRoot, () => new Promise<void>((resolve) => (release = resolve)));
+    const { release, held } = await holdLock(harnixRoot);
 
     const cancelling = cancelWorkflow(root, { reason: "Người dùng dừng task.", authorizedBy: "user" }, timestamp);
 
@@ -92,8 +104,7 @@ describe("terminal transports hold the workflow lock", () => {
     const harnixRoot = join(root, ".harnix");
     await saveTask(harnixRoot, task);
     await setActiveTask(harnixRoot, task.id);
-    let release: () => void = () => undefined;
-    const held = withWorkflowLock(harnixRoot, () => new Promise<void>((resolve) => (release = resolve)));
+    const { release, held } = await holdLock(harnixRoot);
 
     const finishing = finishWorkflow(root);
 

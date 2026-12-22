@@ -1,0 +1,108 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-132504-move-review-and-delegation-reminders",
+  "title": "Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm",
+  "mode": "lite",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Đưa lời nhắc review và uỷ thác về đúng thời điểm",
+  "nonGoals": [],
+  "epicId": "20261222-132500-usage-audit-fixes",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Task đơn lẻ thấy lời nhắc review ở một lệnh chạy trước lệnh finish, kể cả khi finish bằng `--run-checks ... --finish`; member của epic không thấy; lời nhắc không in hai lần",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "`delegationHint` của `--preflight` nêu prompt cho subagent phải ghi lệnh `harnix repo-map` đầu tiên, vẫn là một dòng và không trần token nào tăng",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "`--transition ready/ready` (kể cả `--dry-run`) nêu lệnh nạp skill kỹ thuật khớp task (`migration-safety`, `security-lens`, `sequential-thinking`, `arch-review`), xét cả tiêu chí và `relevantPaths` chứ không chỉ title và goal; task không khớp thì không có dòng nào",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Vào `in_progress/implementing` khi `relevantPaths` rỗng vẫn thấy lời nhắc `harnix skill harnix-implement --reference brownfield`",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Vào `verifying/finishing` khi cây làm việc có file đổi ngoài `.harnix` thì có một advisory nêu `harnix tool precommit`; không có file đổi hoặc không có Git thì im lặng",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "`docs/AGENT_USAGE_AUDIT.md` ghi mốc tuần 15–22/12 để đo lại: tỷ lệ subagent dùng `repo-map` 0/162, `brownfield` nạp đúng lúc 3/9, số lần nạp từng skill ngoài workflow",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-hints",
+      "description": "Test lời nhắc và ngân sách token",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run skill-hints transition-advisories delegation-hint preflight instruction-budget"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/AGENT_USAGE_AUDIT.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "package.json",
+    "src/core/workflow/delegation-hint.ts",
+    "src/core/workflow/preflight.ts",
+    "src/core/workflow/skill-hints.ts",
+    "src/core/workflow/transition-advisories.ts",
+    "test/unit/core/workflow/**"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T13:25:04.129+07:00",
+  "updatedAt": "2026-12-22T13:54:10.599+07:00"
+}

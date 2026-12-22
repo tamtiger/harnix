@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.49.0-dev.1] - 2026-12-22
+
+### Fixed
+
+- Test liên kết Markdown bỏ qua .harnix/tmp và .harnix/cache, nên file nháp đã git-ignore không còn làm đỏ suite.
+
 ## [2.48.2] - 2026-12-21
 
 ### Added

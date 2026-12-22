@@ -2,7 +2,7 @@
 name: harnix-bugfix-preserve
 description: Use when fixing a bug to explicitly define invariants that must remain working, prevent regressions and isolate the fix.
 metadata:
-  version: "2.48.2"
+  version: "2.49.0-dev.1"
 ---
 
 # Bugfix preservation

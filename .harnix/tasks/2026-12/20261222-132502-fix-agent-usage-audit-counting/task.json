@@ -1,0 +1,92 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-132502-fix-agent-usage-audit-counting",
+  "title": "Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity",
+  "mode": "lite",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity",
+  "nonGoals": [],
+  "epicId": "20261222-132500-usage-audit-fixes",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Audit đếm đúng 1 cho một lần hook Harnix `PreToolUse` có `content` rỗng và chữ nằm ở `stdout`, kể cả khi có thêm bản ghi `hook_additional_context`; hook của công cụ khác hoặc `stdout` hỏng đếm 0 và không báo lỗi",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Hai lần `read_file` của Antigravity trên hai dải dòng khác nhau không bị tính là đọc lặp hay đọc cả file",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "`docs/AGENT_USAGE_AUDIT.md` ghi rõ số đo hook và đọc file cũ không so trực tiếp được với số mới",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Audit chỉ đếm một lần sửa nghĩa vụ là replan khi task đã qua `planning`; sửa có `--reason` lúc còn `planning` đếm 0, và `docs/AGENT_USAGE_AUDIT.md` ghi số replan cũ không so được",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-audit",
+      "description": "Test bộ đo audit",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "docs/AGENT_USAGE_AUDIT.md",
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ],
+      "command": "pnpm exec vitest run test/workflow/audit"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "docs/AGENT_USAGE_AUDIT.md",
+    "package.json",
+    "scripts/audit/adapters/antigravity.mjs",
+    "scripts/audit/adapters/claude.mjs",
+    "scripts/audit/metrics/compliance.mjs",
+    "test/workflow/audit/**"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T13:25:02.129+07:00",
+  "updatedAt": "2026-12-22T13:50:32.649+07:00"
+}

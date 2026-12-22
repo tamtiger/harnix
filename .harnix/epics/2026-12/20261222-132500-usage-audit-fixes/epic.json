@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261222-132500-usage-audit-fixes",
+  "title": "Sửa theo kết quả audit cách agent dùng Harnix",
+  "goal": "Suite xanh ổn định trên Windows, bộ đo audit đếm đúng, lỗi cờ workflow có chặn và gợi ý, lời nhắc đến trước khi agent cần.",
+  "createdAt": "2026-12-22T13:25:00.129+07:00",
+  "updatedAt": "2026-12-22T13:25:00.129+07:00"
+}
