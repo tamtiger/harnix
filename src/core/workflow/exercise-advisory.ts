@@ -10,6 +10,13 @@ const UI_CRITERION = /\b(ui|browser|page|giao dien|man hinh|trinh duyet|trang we
 /** Repository paths that make up the CLI or skill surface: a change there is only proven by running the real thing. */
 const SURFACE_PATHS = [/^src\/commands\//u, /^src\/cli[^/]*$/u, /^src\/skills\//u, /^bin\//u];
 
+/** Files that render a page or screen, and the test or documentation paths that only describe one. */
+const UI_FILE = /\.(?:tsx|jsx|vue|svelte|html|css|scss|cshtml|razor)$/iu;
+const NOT_A_PAGE = /(?:^|\/)(?:test|tests|__tests__|e2e|docs)\/|\.tests?\/|\.(?:test|spec)\./iu;
+
+const UI_TOOLS =
+  " For a page, 'harnix tool with-server' plus 'harnix tool e2e-all' run it in a real browser (see 'harnix skill harnix-exercise --reference web').";
+
 function fold(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/gu, "d").replace(/Đ/gu, "D").toLowerCase();
 }
@@ -40,7 +47,8 @@ export function surfacePaths(task: Pick<TaskRecord, "relevantPaths">): string[] 
  * Ready dry-run advisories (never a blocker). A criterion that describes behavior a caller can observe but is covered
  * by no required exercise check is probably only proven by unit tests; a task whose `relevantPaths` touch the CLI or
  * skill surface with no required exercise check at all has never run the changed command or skill for real.
- * Both are heuristics on text and paths; they add no field to the task record.
+ * A task that changes UI files with no such check is named once, only when neither of those already said it.
+ * All are heuristics on text and paths; they add no field to the task record.
  */
 export function exerciseAdvisories(task: TaskRecord): string[] {
   const exerciseChecks = task.validationPlan.filter(isExerciseCheck);
@@ -51,9 +59,7 @@ export function exerciseAdvisories(task: TaskRecord): string[] {
     .filter((criterion) => isObservableCriterion(criterion.text) && !covered.has(criterion.id));
   if (uncoveredCriteria.length > 0) {
     const uncovered = uncoveredCriteria.map((criterion) => criterion.id);
-    const uiHint = uncoveredCriteria.some((criterion) => UI_CRITERION.test(fold(criterion.text)))
-      ? " For a page, 'harnix tool with-server' plus 'harnix tool e2e-all' run it in a real browser (see 'harnix skill harnix-exercise --reference web')."
-      : "";
+    const uiHint = uncoveredCriteria.some((criterion) => UI_CRITERION.test(fold(criterion.text))) ? UI_TOOLS : "";
     advisories.push(
       `Criterion ${uncovered.join(", ")} describe observable behavior but no required check with an 'exercise' id segment or an 'exercise' description runs it for real; see 'harnix skill harnix-exercise'.${uiHint}`,
     );
@@ -62,6 +68,12 @@ export function exerciseAdvisories(task: TaskRecord): string[] {
   if (surface.length > 0 && exerciseChecks.length === 0) {
     advisories.push(
       `relevantPaths touch the CLI or skill surface (${surface.slice(0, 3).join(", ")}) but no required exercise check runs the built command or skill for real; see 'harnix skill harnix-exercise'.`,
+    );
+  }
+  const pages = task.relevantPaths.filter((path) => UI_FILE.test(path) && !NOT_A_PAGE.test(path));
+  if (pages.length > 0 && exerciseChecks.length === 0 && advisories.length === 0) {
+    advisories.push(
+      `relevantPaths touch UI files (${pages.slice(0, 3).join(", ")}) but no required exercise check runs the page for real; see 'harnix skill harnix-exercise'.${UI_TOOLS}`,
     );
   }
   return advisories;

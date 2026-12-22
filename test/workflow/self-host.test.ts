@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 import { workflowTemplate } from "src/templates/harnix/workflow.js";
-import { readRepoMap } from "src/core/repo-map/store.js";
 import { sha256 } from "src/utils/hashing.js";
 import { packageVersion } from "src/version.js";
 
@@ -29,14 +28,10 @@ describe("repository self-host state", () => {
     );
     expect(config.schemaVersion).toBe(2);
     await expect(access(join(root, ".harnix", "spec", "guides", "common.md"))).resolves.toBeUndefined();
-    await expect(access(join(root, ".harnix", "cache", "repo-map-v1.json"))).resolves.toBeUndefined();
   });
 
-  it("should_load_the_committed_repository_map_with_the_current_canonical_reader", async () => {
-    await expect(readRepoMap(process.cwd())).resolves.toMatchObject({
-      extractorVersion: 3,
-      generator: "harnix",
-      schemaVersion: 1,
-    });
+  it("keeps the rebuildable repository map out of Git", async () => {
+    const ignored = await readFile(join(process.cwd(), ".harnix", ".gitignore"), "utf8");
+    expect(ignored.split(/\r?\n/u)).toContain("/cache/");
   });
 });

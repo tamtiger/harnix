@@ -186,6 +186,17 @@ describe("collectReadyIssues", () => {
 });
 
 describe("workflow ready inspection", () => {
+  it("advises, without failing, when a required check runs a script under .harnix/tmp", async () => {
+    const root = await temporaryRepository();
+    await initializeUtcProject(root);
+    await writeProjectSource(root);
+    const task = taskV3("planning", "planning");
+    task.validationPlan = task.validationPlan.map((check) => ({ ...check, command: "node .harnix/tmp/a.mjs" }));
+    const result = await inspectReadyConditions(join(root, ".harnix"), task);
+    expect(result.advisories).toContainEqual(expect.stringContaining(".harnix/tmp"));
+    expect(result.issues).not.toContainEqual(expect.stringContaining(".harnix/tmp"));
+  });
+
   const baselineEvidence = (result: "pass" | "fail") => ({
     id: `ev-${result}`,
     checkId: "check",

@@ -1,0 +1,48 @@
+# Epic: Bằng chứng tin được và bớt ngõ cụt CLI theo audit session tuần 15-22/12
+
+Đóng các khe hở đã tái hiện được từ audit session một tuần: bằng chứng phụ thuộc file không được theo dõi, repo-map outline trả rỗng không lý do, lỗi CLI không nêu nguyên nhân
+
+- **Cập nhật:** 2026-12-22 19:23:57 +07:00
+
+## Next task
+
+- `20261222-192359-repo-map-outline-dead-ends` — repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do (`planning`)
+
+## Members (4 tasks)
+
+| # | Task ID | Title | Mode | Status |
+|---|---------|-------|------|--------|
+| 1 | `20261222-192358-evidence-trust-advisories` | Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật | `full` | `completed` |
+| 2 | `20261222-192359-repo-map-outline-dead-ends` | repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do | `full` | `planning` |
+| 3 | `20261222-192400-cli-error-recovery` | Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa | `full` | `planning` |
+| 4 | `20261222-193010-instruction-dedup-headroom` | Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token | `full` | `planning` |
+
+## Task Overview & Scope
+
+### 1. `20261222-192358-evidence-trust-advisories` — Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật
+
+- **Trạng thái:** `completed`
+- **Mục tiêu:** Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật
+- **Tiêu chí nghiệm thu:** 3 tiêu chí
+
+### 2. `20261222-192359-repo-map-outline-dead-ends` — repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do
+
+- **Trạng thái:** `planning`
+- **Mục tiêu:** repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do
+- **Tiêu chí nghiệm thu:** 2 tiêu chí
+
+### 3. `20261222-192400-cli-error-recovery` — Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa
+
+- **Trạng thái:** `planning`
+- **Mục tiêu:** Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa
+- **Tiêu chí nghiệm thu:** 3 tiêu chí
+
+### 4. `20261222-193010-instruction-dedup-headroom` — Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token
+
+- **Trạng thái:** `planning`
+- **Mục tiêu:** Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token
+- **Tiêu chí nghiệm thu:** 1 tiêu chí
+
+## Supporting Artifacts
+
+- [`research.md`](./research.md) — Khảo sát công nghệ & đối sánh giải pháp.

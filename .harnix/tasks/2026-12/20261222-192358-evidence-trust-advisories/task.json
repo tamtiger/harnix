@@ -1,0 +1,275 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-192358-evidence-trust-advisories",
+  "title": "Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật",
+  "nonGoals": [],
+  "epicId": "20261222-192357-session-audit-evidence-and-cli-deadends",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "`harnix workflow --transition ready/ready --dry-run` thêm advisory nêu id required check khi lệnh của check tham chiếu file dưới `.harnix/`: với `.harnix/tmp/` thì luôn cảnh báo và gợi ý chuyển script sang đường dẫn được Git theo dõi, kể cả khi `inputs` đã nêu file; với đường dẫn `.harnix/` khác thì chỉ cảnh báo khi `inputs` không khớp file; lệnh không tham chiếu `.harnix/` thì không cảnh báo",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-2",
+        "ev-check-typecheck-1",
+        "ev-chk-advisory-1",
+        "ev-chk-exercise-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Task có `relevantPaths` chứa file giao diện (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`, `.css`, `.scss`, `.cshtml`, `.razor`; bỏ file test) mà không có required check exercise thì `--dry-run` nêu khoảng trống này một lần; nếu advisory tiêu chí quan sát được hoặc advisory bề mặt CLI/skill đã phát thì không thêm advisory giao diện",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-2",
+        "ev-chk-advisory-1",
+        "ev-chk-exercise-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Cả hai advisory chỉ là thông tin: `valid`, exit code và TaskRecord không đổi, và `docs/HARNIX_WORKFLOW.md` cùng `AGENTS.md` mô tả đúng hành vi mới",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-advisory-1",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-advisory",
+      "description": "Unit test advisory ready",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow/exercise-advisory.test.ts test/unit/core/workflow/transition-advisories.test.ts test/unit/core/workflow/ready.test.ts"
+    },
+    {
+      "id": "chk-exercise",
+      "description": "exercise: chạy bản build trên repo nháp có file giao diện và check trỏ vào .harnix/tmp, đọc advisory của --dry-run",
+      "command": "bash -c \"pnpm run build && node scripts/exercise-advisories.mjs\"",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/exercise-advisories.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "contract test nhanh",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "lint và format",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-22T19:29:42.266+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Sửa trước khi duyệt: ac-1 phải giữ cảnh báo cho .harnix/tmp dù đã nêu trong inputs, ac-2 định nghĩa theo đường dẫn và không báo trùng",
+      "artifactPaths": [
+        ".harnix/tasks/20261222-192358-evidence-trust-advisories/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-22T19:30:03.557+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: assertBuilt chỉ kiểm dist tồn tại nên bản build cũ vẫn pass; build trước khi exercise",
+      "artifactPaths": [
+        ".harnix/tasks/20261222-192358-evidence-trust-advisories/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-advisory-1",
+      "checkId": "chk-advisory",
+      "recordedAt": "2026-12-22T20:06:21.386+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/exercise-advisory.test.ts test/unit/core/workflow/transition-advisories.test.ts test/unit/core/workflow/ready.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "65c47fe6144c0e60c55b481c4e21b27faa9cf985cf94901eee65601b13c2a2e0",
+      "durationMs": 4830
+    },
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-22T20:06:54.948+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "bash -c pnpm run build && node scripts/exercise-advisories.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0074c7cf41cdf248c119da5d84f2df60e7eafa669c8768aa99266b1241894a68",
+      "durationMs": 33098
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-22T20:07:06.218+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "807b81b742f01bc81a0b6d7da9b9a9fe4e1778fa3ebe5ffce2e339e26ce29562",
+      "durationMs": 10367
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:09:23.502+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "ee3410edd683b54788687f3d325488995c3676f7f87a0e21085f5066f27941a8",
+      "durationMs": 136100
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-22T20:09:52.793+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "136e9432600a6b5dddd0a449e16f184113a486fe89ffdbd619f534ff103f4dbf",
+      "durationMs": 11216
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:12:05.579+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c13a4eb6080bfff39124bfa34cabbdb608ff69f8697905d937a9ce169c95a728",
+      "durationMs": 131772
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T20:12:39.237+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c81043271132f6d7c494fc125adbc1100399489ade512dd867b588cb7e6419ac",
+      "durationMs": 32611
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-22T20:12:47.628+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bf6b781d397c7194ebe7f09073a88fb17564ff5548d71d343178be24c717b49a",
+      "durationMs": 7395
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "src/core/workflow/exercise-advisory.ts",
+    "src/core/workflow/ready.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T19:23:58.663+07:00",
+  "updatedAt": "2026-12-22T20:12:51.055+07:00",
+  "decisions": [
+    {
+      "id": "dec-1",
+      "text": "Chỉ cảnh báo, không đổi công thức inputDigest và không chặn ready",
+      "rationale": "Công thức digest là hợp đồng đóng băng; cách sửa đã có sẵn là thêm file vào inputs hoặc chuyển script vào repo"
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: hai advisory chỉ-thông-tin, một revert khôi phục hết",
+      "rationale": "Không đổi dữ liệu, hợp đồng digest hay gate"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-1",
+      "text": "Nhận diện file giao diện theo phần mở rộng có thể nhắc thừa với sửa nhỏ; chưa chứng minh được việc thiếu exercise gây ra các lần người dùng phải sửa sau finish",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-22T20:12:51.055+07:00"
+}

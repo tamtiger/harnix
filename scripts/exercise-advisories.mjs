@@ -11,6 +11,8 @@ const PLAIN = "Hàm tính phí làm tròn đến đồng";
 const EARLY = /already changed while the task is/u;
 const STALE = /commit\(s\) touched relevantPaths/u;
 const CODE_ONLY = /partial or code-only run/u;
+const PAGE = /relevantPaths touch UI files/u;
+const SCRATCH = /runs a file under \.harnix\/tmp/u;
 
 /**
  * Each case runs on a throwaway task in a temporary Git project with the built CLI. `look` says where to read the
@@ -26,6 +28,16 @@ export const CASES = [
     expect: true,
   },
   { name: "a clean tree stays silent", text: PLAIN, match: EARLY, expect: false },
+  { name: "a page file with no exercise check", text: PLAIN, paths: "src/a.tsx", match: PAGE, expect: true },
+  { name: "a plain source file names no page", text: PLAIN, match: PAGE, expect: false },
+  {
+    name: "a check that runs a scratch script",
+    text: PLAIN,
+    command: "node .harnix/tmp/a.mjs",
+    match: SCRATCH,
+    expect: true,
+  },
+  { name: "the project test command names no scratch file", text: PLAIN, match: SCRATCH, expect: false },
   { name: "a change outside relevantPaths stays silent", text: PLAIN, dirty: "test/a.js", match: EARLY, expect: false },
   {
     name: "the real ready transition prints a notice on stderr",
@@ -144,7 +156,24 @@ export function exerciseCase(root, project, scenario, index) {
     "--text",
     scenario.text,
   );
-  cli("workflow", "--set-paths", "--relevant-path", "src/**");
+  cli("workflow", "--set-paths", "--relevant-path", scenario.paths ?? "src/**");
+  if (scenario.command !== undefined) {
+    cli(
+      "workflow",
+      "--set-check",
+      "check-scratch",
+      "--description",
+      "scratch",
+      "--scope",
+      "focused",
+      "--command",
+      scenario.command,
+      "--criteria",
+      "ac-1",
+      "--input",
+      "src/**",
+    );
+  }
   if (scenario.commit === true) {
     sleep(1200);
     writeFileSync(join(project, "src", "b.js"), "y\n");

@@ -109,3 +109,37 @@ describe("exerciseAdvisories UI hint", () => {
     expect(found[0]).toContain("harnix skill harnix-exercise");
   });
 });
+
+describe("exerciseAdvisories for UI files", () => {
+  const plain = taskWith("Hàm tính phí làm tròn");
+  const withPaths = (relevantPaths: string[], task = plain) => exerciseAdvisories({ ...task, relevantPaths });
+
+  it("warns once when a page or style file changes without a required exercise check", () => {
+    for (const path of [
+      "web/a.tsx",
+      "a.jsx",
+      "a.vue",
+      "a.svelte",
+      "a.html",
+      "a.css",
+      "a.scss",
+      "Views/A.cshtml",
+      "A.razor",
+    ]) {
+      const found = withPaths([path]);
+      expect(found).toHaveLength(1);
+      expect(found[0]).toContain(path);
+      expect(found[0]).toContain("e2e-all");
+    }
+  });
+
+  it("ignores test files and documentation, and accepts a required exercise check", () => {
+    expect(withPaths(["test/a.tsx", "src/a.test.tsx", "Foo.Tests/a.razor", "docs/a.md", "src/a.ts"])).toEqual([]);
+    expect(withPaths(["a.tsx"], taskWith("Hàm tính phí", { id: "chk-exercise-ui" }))).toEqual([]);
+  });
+
+  it("does not repeat a gap the criterion or CLI surface advisory already names", () => {
+    expect(withPaths(["a.tsx"], taskWith("Giao diện hiển thị tổng tiền đúng"))).toHaveLength(1);
+    expect(withPaths(["a.tsx", "src/commands/status.ts"])).toHaveLength(1);
+  });
+});

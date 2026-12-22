@@ -5,6 +5,7 @@ import { artifactFindings } from "./ready-artifacts.js";
 import { assertSuiteGateReady } from "./suite-gate.js";
 import { suiteWithoutTests } from "./suite-command.js";
 import { exerciseAdvisories } from "./exercise-advisory.js";
+import { untrackedEvidenceAdvisories } from "./untracked-evidence-advisory.js";
 
 import { globby } from "globby";
 import { buildGlobIgnores, targetedSegments } from "src/core/verification/transient-directories.js";
@@ -118,6 +119,7 @@ async function readyFindings(
       ...artifact.advisories,
       ...(await suiteWithoutTestsAdvisories(projectRootOf(harnixRoot), task)),
       ...exerciseAdvisories(task),
+      ...(await untrackedEvidenceAdvisories(projectRootOf(harnixRoot), task)),
     ],
   };
 }
