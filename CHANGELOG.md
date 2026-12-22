@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.49.0-dev.3] - 2026-12-22
+
+### Fixed
+
+- workflow và batch từ chối đường dẫn ghép bằng dấu phẩy; hint cho hai action cùng lúc, cho --waive và cho --refs không phải định danh; ready nêu input của check không khớp file nào.
+
 ## [2.49.0-dev.2] - 2026-12-22
 
 ### Fixed

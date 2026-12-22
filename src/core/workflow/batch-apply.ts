@@ -1,11 +1,14 @@
 import type { TaskRecordV3, ValidationCheckV3 } from "src/core/tasks/task.js";
 import { compareCodeUnits } from "src/utils/order.js";
+import { assertSinglePaths } from "./path-list.js";
 import type { BatchCheckItem, BatchCriterionItem, WorkflowBatchEnvelope } from "./batch-validate.js";
 
 const sortedUnique = (values: readonly string[]): string[] => [...new Set(values)].sort(compareCodeUnits);
 
 export function applyBatchPaths(task: TaskRecordV3, paths: WorkflowBatchEnvelope["paths"]): void {
   if (!paths) return;
+  assertSinglePaths("--relevant-path", paths.paths ?? []);
+  assertSinglePaths("--relevant-spec", paths.specs ?? []);
   if (paths.paths) task.relevantPaths = sortedUnique(paths.paths);
   if (paths.specs) task.relevantSpecs = sortedUnique(paths.specs);
 }

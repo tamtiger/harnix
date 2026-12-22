@@ -7,35 +7,35 @@
       "sourceId": "git-attributes",
       "scope": "project",
       "generatedHash": "f194b05052a57ba303349048f052a4c2778c81b4a8dcd61f3ee8db7ae84b5027",
-      "generatorVersion": "2.49.0-dev.2"
+      "generatorVersion": "2.49.0-dev.3"
     },
     {
       "path": ".harnix/.gitignore",
       "sourceId": "git-ignore",
       "scope": "project",
       "generatedHash": "ad642e5e75113cfae291fad3b5b1e9eee0c5c5507de9b1d3a7c94af6e05f9d66",
-      "generatorVersion": "2.49.0-dev.2"
+      "generatorVersion": "2.49.0-dev.3"
     },
     {
       "path": ".harnix/spec/guides/common.md",
       "sourceId": "guide-common-engineering",
       "scope": "project",
       "generatedHash": "1e0b36d7145bdb941c2322f94761ed1954c490167d2d59b159dba45cec9ff530",
-      "generatorVersion": "2.49.0-dev.2"
+      "generatorVersion": "2.49.0-dev.3"
     },
     {
       "path": ".harnix/spec/guides/languages/typescript.md",
       "sourceId": "guide-language-typescript",
       "scope": "project",
       "generatedHash": "4337166b036e79887d3c34b9cca5f70c661d47bcb0ceab383638a883301f4348",
-      "generatorVersion": "2.49.0-dev.2"
+      "generatorVersion": "2.49.0-dev.3"
     },
     {
       "path": ".harnix/workflow.md",
       "sourceId": "workflow",
       "scope": "project",
       "generatedHash": "a759691eb296d808681537eccf590e13d7cef46c527867cac854d7841c5cde92",
-      "generatorVersion": "2.49.0-dev.2"
+      "generatorVersion": "2.49.0-dev.3"
     }
   ],
   "sourceCommit": "2dadb0ad74dc40d992142d61cbad90ba57ba5516",

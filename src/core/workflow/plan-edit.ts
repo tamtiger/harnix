@@ -3,6 +3,7 @@ import { unknownIdError } from "src/utils/suggest.js";
 import { laterTimestamp, semanticJsonEqual } from "src/core/tasks/workflow-helpers.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { assertSinglePaths } from "./path-list.js";
 import { assertValidCheckInputs, validateCheckInputs } from "./check-input-validator.js";
 import { notePlanMissingCriteria } from "./plan-criterion-notice.js";
 import { assertBreakerNotBypassed } from "./check-config-edit.js";
@@ -229,6 +230,8 @@ export async function setPathsWorkflow(
 ): Promise<TaskRecordV3> {
   if (input.paths === undefined && input.specs === undefined)
     throw new Error("workflow --set-paths requires --relevant-path and/or --relevant-spec.");
+  assertSinglePaths("--relevant-path", input.paths ?? []);
+  assertSinglePaths("--relevant-spec", input.specs ?? []);
   return await editReviewData(root, injectedNow, (task) => ({
     relevantPaths: input.paths === undefined ? task.relevantPaths : sortedUnique(input.paths),
     relevantSpecs: input.specs === undefined ? task.relevantSpecs : sortedUnique(input.specs),

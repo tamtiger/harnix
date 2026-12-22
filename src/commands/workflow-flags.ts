@@ -1,4 +1,5 @@
 import { FLAG_OWNERS, listed, ownerHint, ownerSuggestion } from "src/commands/workflow-flag-owners.js";
+import { conflictHint } from "src/commands/workflow-error-hints.js";
 import { EXACTLY_ONE_ACTION_MESSAGE, WORKFLOW_ACTIONS } from "src/core/workflow/actions.js";
 import { BRIEF_ACTIONS, actionFlagName, briefFlagNames } from "src/core/workflow/brief.js";
 
@@ -128,7 +129,7 @@ export function selectActions(flags: WorkflowFlags): string[] {
 
   const nonBatchable = selected.filter((action) => !BATCHABLE_ACTIONS.has(action));
   if (nonBatchable.length > 0) {
-    throw new Error(EXACTLY_ONE_ACTION_MESSAGE);
+    throw new Error(`${EXACTLY_ONE_ACTION_MESSAGE}\n${conflictHint(selected)}`);
   }
 
   if (selected.includes("criterion") && flags.met !== true) {

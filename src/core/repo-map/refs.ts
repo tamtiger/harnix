@@ -241,11 +241,21 @@ function emptyRefsResult(
   };
 }
 
+/** `a.b.c`, `name(` or `class Name`: the shapes whose last identifier is what the caller meant. */
+const WRAPPED_SYMBOL =
+  /^(?:(?:class|interface|enum|struct|record|type|function)\s+)?(?:[\w$]+\.)*([\w$]+)\s*(?:\(\)?)?$/u;
+
+function refsSymbolHint(symbol: string): string {
+  const identifier = WRAPPED_SYMBOL.exec(symbol)?.[1];
+  const runnable = identifier === undefined ? "" : `harnix repo-map --refs ${identifier} (tên định danh đã tách); `;
+  return `Gợi ý: ${runnable}harnix repo-map --query <text> tìm văn bản dạng tự do.`;
+}
+
 function assertRefsOptions(options: RepoMapRefsOptions): void {
   const symbol = options.symbol.trim();
   if (!symbolIdentifierPattern.test(symbol)) {
     throw new Error(
-      "Refs symbol must be a valid identifier of 1 to 128 characters ([A-Za-z0-9_$]; no : - or spaces).\nGợi ý: harnix repo-map --query <text> tìm văn bản dạng tự do.",
+      `Refs symbol must be a valid identifier of 1 to 128 characters ([A-Za-z0-9_$]; no : - or spaces).\n${refsSymbolHint(symbol)}`,
     );
   }
   if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > 20) {

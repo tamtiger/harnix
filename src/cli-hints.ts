@@ -22,11 +22,19 @@ function commandsWithOption(program: Command, flag: string): string[] {
 /** Commands that moved or never existed, mapped to what to run instead. */
 const RENAMED_COMMANDS: Readonly<Record<string, string>> = { facts: "harnix update" };
 
+/** No flag waives a criterion; `--batch` does, and Commander would suggest `--save` here. */
+const WAIVE_HINT =
+  'workflow chưa có cờ waive: ghi {"criteria":[{"id":"<id>","status":"waived","waiverReason":"<lý do người dùng đồng ý>"}],"reason":"<10-1000 ký tự>"} vào .harnix/tmp/waive.json rồi chạy harnix workflow --batch --file .harnix/tmp/waive.json --brief.';
+
 /**
  * An option a command is often given by mistake, mapped to the flag or command that does the job. These beat the
  * generic "that option belongs to another command" hint, which lists owners that are not the right answer.
  */
 const SPECIFIC_OPTION_HINTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  workflow: {
+    "--waive": WAIVE_HINT,
+    "--waived": WAIVE_HINT,
+  },
   pause: {
     "--brief": "harnix pause không nhận --brief; xem trạng thái ngắn bằng harnix status --summary.",
   },

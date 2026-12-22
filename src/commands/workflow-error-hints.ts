@@ -99,6 +99,17 @@ export function ruleHint(message: string): string | undefined {
 }
 
 /**
+ * The hint for two actions in one call, after the unchanged "requires exactly one of" message: name the way out, and
+ * that a breaker reset is the user's decision.
+ */
+export function conflictHint(selected: readonly string[]): string {
+  const reset = selected.includes("resetBreaker")
+    ? ' --reset-breaker chỉ chạy khi người dùng cho phép: harnix workflow --reset-breaker <check-id> --reason "<lý do>" --brief, rồi mới --run-check.'
+    : "";
+  return `Gợi ý: chạy từng action trong một lệnh riêng (đang có: ${selected.map(flagOf).join(", ")}).${reset}`;
+}
+
+/**
  * A runnable correction for a missing or mis-sized `--reason`, built from the flag that was actually running; undefined
  * when the error is not about `--reason` or the running action takes none.
  */

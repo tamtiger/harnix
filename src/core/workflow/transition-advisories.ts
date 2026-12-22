@@ -10,6 +10,7 @@ import { diffSizeAdvisories } from "./diff-size-advisory.js";
 import { epicMergeAdvisories } from "./epic-merge-advisory.js";
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
+import { inputMatchAdvisories } from "./input-match-advisory.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
 import { staticCheckAdvisories } from "./static-check-advisory.js";
 import { vagueCriteriaAdvisories } from "./vague-criteria-advisory.js";
@@ -68,6 +69,7 @@ export async function transitionAdvisories(
       ...(await staleDraftAdvisories(root, task, now, git)),
       ...(await epicMergeTransitionAdvisories(root, task)),
       ...vagueCriteriaAdvisories(task),
+      ...(await inputMatchAdvisories(root, task)),
       ...(await staticCheckTransitionAdvisories(root, task)),
       ...readySkillHints(task),
     ];

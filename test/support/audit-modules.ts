@@ -5,6 +5,7 @@ export type Event =
   | { kind: "read"; path: string; range?: string; child?: boolean }
   | { kind: "search"; callId: string | undefined; child?: boolean }
   | { kind: "steering" }
+  | { kind: "hook"; event: string }
   | {
       kind: "subagent";
       callId: string | undefined;
