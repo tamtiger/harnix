@@ -38,11 +38,24 @@ function toolEvent(h, block, options) {
   return undefined;
 }
 
-/** A `hook_success` attachment whose output is a Harnix reminder; the text is read only to tell it from another tool's hook. */
+/** The text a hook gave the model: its `content`, or the `additionalContext` of the JSON it printed (`PreToolUse`). */
+function hookText(attachment) {
+  if (typeof attachment.content === "string" && attachment.content !== "") return attachment.content;
+  try {
+    return String(JSON.parse(attachment.stdout)?.hookSpecificOutput?.additionalContext ?? "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * A `hook_success` attachment whose output is a Harnix reminder; the text is read only to tell it from another tool's
+ * hook. The `hook_additional_context` record of the same emission is left out, so one reminder counts once.
+ */
 function hookReminder(h, entry) {
   const attachment = entry?.attachment;
-  if (attachment?.type !== "hook_success" || typeof attachment.content !== "string") return undefined;
-  return attachment.content.startsWith("Harnix") ? h.hook(attachment.hookEvent) : undefined;
+  if (attachment?.type !== "hook_success") return undefined;
+  return hookText(attachment).startsWith("Harnix") ? h.hook(attachment.hookEvent) : undefined;
 }
 
 /**

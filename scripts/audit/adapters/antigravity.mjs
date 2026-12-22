@@ -10,7 +10,7 @@ function callEvent(h, call, callId) {
   if (call.name === "run_command") return h.command(args.CommandLine, callId);
   if (EDIT_TOOLS.has(call.name)) return h.edit(args.Path);
   if (NATIVE_EDIT_TOOLS.has(call.name)) return h.edit(args.TargetFile);
-  if (call.name === "read_file") return h.read(args.Path);
+  if (call.name === "read_file") return h.read(args.Path, { range: h.rangeOf(args.StartLine, args.EndLine) });
   if (call.name === "view_file") return h.read(args.AbsolutePath, { range: h.rangeOf(args.StartLine, args.EndLine) });
   if (call.name === "grep_search") return h.search(callId);
   if (call.name === "invoke_subagent")

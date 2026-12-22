@@ -4,8 +4,8 @@
   "id": "20261222-132502-fix-agent-usage-audit-counting",
   "title": "Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity",
   "mode": "lite",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity",
   "nonGoals": [],
   "epicId": "20261222-132500-usage-audit-fixes",
@@ -13,26 +13,39 @@
     {
       "id": "ac-1",
       "text": "Audit đếm đúng 1 cho một lần hook Harnix `PreToolUse` có `content` rỗng và chữ nằm ở `stdout`, kể cả khi có thêm bản ghi `hook_additional_context`; hook của công cụ khác hoặc `stdout` hỏng đếm 0 và không báo lỗi",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-audit-2"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Hai lần `read_file` của Antigravity trên hai dải dòng khác nhau không bị tính là đọc lặp hay đọc cả file",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-chk-audit-2"
+      ]
     },
     {
       "id": "ac-3",
       "text": "`docs/AGENT_USAGE_AUDIT.md` ghi rõ số đo hook và đọc file cũ không so trực tiếp được với số mới",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-chk-audit-2"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Audit chỉ đếm một lần sửa nghĩa vụ là replan khi task đã qua `planning`; sửa có `--reason` lúc còn `planning` đếm 0, và `docs/AGENT_USAGE_AUDIT.md` ghi số replan cũ không so được",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-chk-audit-2"
+      ]
     }
   ],
   "validationPlan": [
@@ -74,9 +87,96 @@
         "test/workflow/audit/**"
       ],
       "command": "pnpm exec vitest run test/workflow/audit"
+    },
+    {
+      "id": "check-lint",
+      "description": "Lint và định dạng",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-audit-1",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-22T15:52:09.709+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6f9a9a7763bcd0aa2e3d82bb809b57494258c25c03d1cdf4b00eebad0f1b4b3d",
+      "durationMs": 6863
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T15:55:03.847+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "36c514c163ffd6522ff8cb72646734e950141c79572938300fdd03d737f9f4a9",
+      "durationMs": 172389
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T15:55:13.326+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "efae1864204bdcfe7b42ca77fe7f76aec8d8cae598c8f221d8b8af8c3065ab19",
+      "durationMs": 8504
+    },
+    {
+      "id": "ev-chk-audit-2",
+      "checkId": "chk-audit",
+      "recordedAt": "2026-12-22T15:55:22.453+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "913b24016ce6bad92d28db19924e1de23b07965567577205e2ac579204d15eff",
+      "durationMs": 2924
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T15:58:03.343+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ea85dc521f16f22eb86482380f7053e89abc9167e1f7f2b89029ea19a6b1a3df",
+      "durationMs": 160239
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T15:58:34.318+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a3480f4ae0a7ccfb4596f4a2f270d86fc429b9a7cbbdc4f95405b8da1e163a33",
+      "durationMs": 30022
+    }
+  ],
   "relevantPaths": [
     "CHANGELOG.md",
     "docs/AGENT_USAGE_AUDIT.md",
@@ -88,5 +188,6 @@
   ],
   "relevantSpecs": [],
   "createdAt": "2026-12-22T13:25:02.129+07:00",
-  "updatedAt": "2026-12-22T13:50:32.649+07:00"
+  "updatedAt": "2026-12-22T15:58:36.371+07:00",
+  "completedAt": "2026-12-22T15:58:36.371+07:00"
 }

@@ -6,14 +6,14 @@ Suite xanh ổn định trên Windows, bộ đo audit đếm đúng, lỗi cờ 
 
 ## Next task
 
-- `20261222-132502-fix-agent-usage-audit-counting` — Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity (`planning`)
+- `20261222-132503-harden-workflow-flag-errors` — Chặn đầu vào sai và làm rõ hint của workflow và repo-map (`planning`)
 
 ## Members (4 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
 | 1 | `20261222-132501-stabilize-windows-test-suite` | Làm xanh và ổn định suite trên Windows | `full` | `completed` |
-| 2 | `20261222-132502-fix-agent-usage-audit-counting` | Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity | `lite` | `planning` |
+| 2 | `20261222-132502-fix-agent-usage-audit-counting` | Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity | `lite` | `completed` |
 | 3 | `20261222-132503-harden-workflow-flag-errors` | Chặn đầu vào sai và làm rõ hint của workflow và repo-map | `lite` | `planning` |
 | 4 | `20261222-132504-move-review-and-delegation-reminders` | Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm | `lite` | `planning` |
 
@@ -27,7 +27,7 @@ Suite xanh ổn định trên Windows, bộ đo audit đếm đúng, lỗi cờ 
 
 ### 2. `20261222-132502-fix-agent-usage-audit-counting` — Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity
 - **Tiêu chí nghiệm thu:** 4 tiêu chí
 

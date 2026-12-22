@@ -7,6 +7,9 @@ const REVIEW_LOAD = /harnix\s+skill\s+harnix-review\b/u;
 const REPLAN_WRITE =
   /harnix\s+workflow\b(?=[^|\n]*--reason\b)[^|\n]*--(?:set-criterion|add-criterion|remove-criterion|set-check|replace-check|remove-check)\b/u;
 
+/** The task status a brief workflow result reports, the last one when a command chained several writes. */
+const statusOf = (text) => [...text.matchAll(/"status"\s*:\s*"(\w+)"/gu)].at(-1)?.[1];
+
 /** A product file: not Harnix state and not documentation (a docs-only edit is Bypass and needs no task or skill). */
 export const isProductFile = (path) =>
   path.length > 0 && !/(^|\/)\.harnix\//u.test(path) && !/(^|\/)docs\//u.test(path) && !/\.md$/iu.test(path);
@@ -18,6 +21,12 @@ export function compliance(events) {
   let review = -1;
   let task = false;
   let replanSaves = 0;
+  // Editing an obligation while the task is still planning is ordinary drafting, not a replan.
+  const planning = new Set(
+    events
+      .filter((event) => event.kind === "result" && statusOf(event.text) === "planning")
+      .map((event) => event.callId),
+  );
   events.forEach((event, at) => {
     // A subagent's events follow the main ones in the session, so they say nothing about the main agent's order.
     if (event.child === true) return;
@@ -29,7 +38,7 @@ export function compliance(events) {
     if (event.kind !== "command") return;
     if (firstPreflight < 0 && PREFLIGHT.test(event.command)) firstPreflight = at;
     if (TASK_WRITE.test(event.command)) task = true;
-    if (REPLAN_WRITE.test(event.command)) replanSaves += 1;
+    if (REPLAN_WRITE.test(event.command) && !planning.has(event.callId)) replanSaves += 1;
     if (firstFinish < 0 && FINISH.test(event.command)) firstFinish = at;
     if (review < 0 && REVIEW_LOAD.test(event.command)) review = at;
   });
