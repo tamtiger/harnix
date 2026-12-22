@@ -1,0 +1,74 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-204155-fix-epic-review-findings",
+  "title": "Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng",
+  "nonGoals": [],
+  "epicId": "20261222-192357-session-audit-evidence-and-cli-deadends",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Hint đường dẫn dùng đúng cờ, không in lại đường dẫn tuyệt đối, không gợi ý lệnh mất an toàn hay bị cắt; advisory bằng chứng không báo nhầm với glob và dấu phẩy; hint outline chỉ điền tên symbol hợp lệ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:49:15.813+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "c2fd100622740e8a2210f5d2defefbee6b57647d3100b4ff347795d4db9a77a3",
+      "durationMs": 187845
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:53:58.053+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bb5717938051bf1bfc337f49fa529194c3a4991df89e702133a9a8ebbf5b8fcc",
+      "durationMs": 195277
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T20:41:55.483+07:00",
+  "updatedAt": "2026-12-22T20:53:59.882+07:00",
+  "completedAt": "2026-12-22T20:53:59.882+07:00"
+}

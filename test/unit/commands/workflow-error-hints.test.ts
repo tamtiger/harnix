@@ -140,3 +140,18 @@ describe("ruleHint for an unsafe task path", () => {
     expect(ruleHint('Task path is unsafe: relevantPaths "../x".')).toMatch(/tương đối/u);
   });
 });
+
+describe("ruleHint for a path that must not be pasted as suggested", () => {
+  it("names the spec flag for a rejected spec path", () => {
+    const hint = ruleHint('Task path is unsafe: relevantSpecs "./docs/" (normalized: "docs").');
+    expect(hint).toContain('--relevant-spec "docs"');
+  });
+
+  it("gives no command when the path would expand in a shell", () => {
+    for (const path of ["src/$(id)", "src/`id`"]) {
+      const hint = ruleHint(`Task path is unsafe: relevantPaths "${path}/" (normalized: "${path}").`);
+      expect(hint).not.toContain('--relevant-path "src/$');
+      expect(hint).not.toContain('--relevant-path "src/`');
+    }
+  });
+});

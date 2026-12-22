@@ -40,8 +40,10 @@ const directoryHint =
   "--outline needs a file, not a directory: pass one file, or find it with harnix repo-map --query <text>.";
 
 /** An empty result is not proof the symbol is absent from the project: it is only not declared in this file. */
-const undeclaredHint = (symbol: string): string =>
-  `This file does not declare ${symbol}; find where it is used or declared with harnix repo-map --refs ${symbol}.`;
+const undeclaredHint = (symbol: string): string => {
+  const name = /^[\p{L}\p{N}_.]+$/u.test(symbol) ? symbol : "<name>";
+  return `This file does not declare that symbol; find where it is used or declared with harnix repo-map --refs ${name}.`;
+};
 
 export async function createRepoMapOutline(
   options: RepoMapOutlineOptions & { readonly root: string },

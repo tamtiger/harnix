@@ -320,3 +320,23 @@ describe("unsafe task path message", () => {
     expect(messageFor("src/[id]/page.ts")).toBe("");
   });
 });
+
+describe("unsafe task path message limits", () => {
+  const messageFor = (path: string): string => {
+    try {
+      validateTask(v3({ relevantPaths: [path] }));
+      return "";
+    } catch (error) {
+      return (error as Error).message;
+    }
+  };
+
+  it("does not echo an absolute path behind leading spaces", () => {
+    expect(messageFor("  C:\\secret")).toContain("an absolute path");
+    expect(messageFor("  C:\\secret")).not.toContain("secret");
+  });
+
+  it("offers no truncated normalized form", () => {
+    expect(messageFor(`src/${"a".repeat(200)}/`)).not.toContain("normalized");
+  });
+});

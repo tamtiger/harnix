@@ -2,18 +2,21 @@ import type { TaskRecord } from "src/core/tasks/task.js";
 import { computeInputDigest } from "src/core/verification/input-digest.js";
 
 /** A `.harnix/` path written in a command; `x.harnix/` is another directory. */
-const HARNIX_PATH = /(?<![\w.-])\.harnix\/[^\s"'`;|&<>()=]+/gu;
+const HARNIX_PATH = /(?<![\w.-])\.harnix\/[^\s"'`;|&<>()=,]+/gu;
 const SCRATCH = /^\.harnix\/tmp(?:\/|$)/u;
 
-/** True when every path is one of the files the check's inputs expand to; an input problem counts as not covered. */
+/** True unless a named file is missing from what the check's inputs expand to. */
 async function inputsCover(root: string, task: TaskRecord, checkId: string, paths: string[]): Promise<boolean> {
   if (task.schemaVersion !== 3) return true;
+  // A glob cannot be compared with file names, and an input problem has its own advisory: stay silent for both.
+  const files = paths.filter((path) => !/[*?{]/u.test(path));
+  if (files.length === 0) return true;
   try {
     const { entries } = await computeInputDigest(root, task, checkId);
     const hashed = new Set(entries.map((entry) => entry.path));
-    return paths.every((path) => hashed.has(path));
+    return files.every((path) => hashed.has(path));
   } catch {
-    return false;
+    return true;
   }
 }
 

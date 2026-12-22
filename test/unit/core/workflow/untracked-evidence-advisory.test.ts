@@ -52,3 +52,18 @@ describe("untrackedEvidenceAdvisories", () => {
     await expect(advisoriesFor("node .harnix/tmp/probe.mjs", ["src/**"], false)).resolves.toEqual([]);
   });
 });
+
+describe("untrackedEvidenceAdvisories with path lists", () => {
+  it("does not report a glob it cannot compare with the hashed files", async () => {
+    await expect(advisoriesFor("node --test .harnix/spec/*.mjs", [".harnix/spec/**"])).resolves.toEqual([]);
+  });
+
+  it("splits a comma separated list", async () => {
+    const command = "node .harnix/spec/probe.mjs,src/a.js";
+    await expect(advisoriesFor(command, ["src/**", ".harnix/spec/**"])).resolves.toEqual([]);
+  });
+
+  it("leaves an input problem to the advisory that owns it", async () => {
+    await expect(advisoriesFor("node .harnix/spec/probe.mjs", ["nowhere/**"])).resolves.toEqual([]);
+  });
+});

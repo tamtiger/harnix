@@ -52,11 +52,11 @@ export function assertSafeTaskPaths(task: { relevantPaths?: unknown; relevantSpe
 
 function describePath(value: unknown): string {
   if (typeof value !== "string") return "has an entry that is not text";
-  if (/^(?:[\\/]|[A-Za-z]:)/u.test(value)) return "has an absolute path";
+  if (/^(?:[\\/]|[A-Za-z]:)/u.test(value.trim())) return "has an absolute path";
   const shown = JSON.stringify(value.slice(0, 120));
   try {
     const normalized = normalizeRepositoryPath(value);
-    return `${shown} (normalized: ${JSON.stringify(normalized.slice(0, 120))})`;
+    return normalized.length > 120 ? shown : `${shown} (normalized: ${JSON.stringify(normalized)})`;
   } catch {
     return shown;
   }

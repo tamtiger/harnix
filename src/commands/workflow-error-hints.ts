@@ -92,13 +92,17 @@ const HINT_RULES: readonly HintRule[] = [
   },
 ];
 
+/** Characters that bash or PowerShell still expand inside double quotes. */
+const SHELL_ACTIVE = /[$`"!\\]/u;
+
 /** A rejected path carries its normalized form in the message; without one there is only the accepted form to state. */
 function unsafePathHint(message: string): string | undefined {
   if (!message.includes("Task path is unsafe")) return undefined;
   const normalized = /\(normalized: "((?:[^"\\]|\\.)*)"\)/u.exec(message)?.[1];
-  return normalized === undefined
+  const flag = message.includes("relevantSpecs") ? "--relevant-spec" : "--relevant-path";
+  return normalized === undefined || SHELL_ACTIVE.test(normalized)
     ? 'Gợi ý: đường dẫn phải tương đối với gốc dự án, dùng dấu /, không có ./, / ở cuối hay ..; ví dụ --relevant-path "src/**".'
-    : `Gợi ý: truyền đường dẫn dạng chuẩn: --relevant-path "${normalized}" (trong envelope của --batch cũng vậy).`;
+    : `Gợi ý: truyền đường dẫn dạng chuẩn: ${flag} "${normalized}" (trong envelope của --batch cũng vậy).`;
 }
 
 /** The hint of the first rule that matches, or undefined; a message that already carries a hint keeps only its own. */

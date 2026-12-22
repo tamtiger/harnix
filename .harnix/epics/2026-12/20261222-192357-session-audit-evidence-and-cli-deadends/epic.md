@@ -8,7 +8,7 @@
 
 Không còn task nào chưa hoàn tất.
 
-## Members (4 tasks)
+## Members (5 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
@@ -16,6 +16,7 @@ Không còn task nào chưa hoàn tất.
 | 2 | `20261222-192359-repo-map-outline-dead-ends` | repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do | `full` | `completed` |
 | 3 | `20261222-192400-cli-error-recovery` | Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa | `full` | `completed` |
 | 4 | `20261222-193010-instruction-dedup-headroom` | Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token | `full` | `completed` |
+| 5 | `20261222-204155-fix-epic-review-findings` | Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng | `lite` | `completed` |
 
 ## Task Overview & Scope
 
@@ -41,6 +42,12 @@ Không còn task nào chưa hoàn tất.
 
 - **Trạng thái:** `completed`
 - **Mục tiêu:** Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token
+- **Tiêu chí nghiệm thu:** 1 tiêu chí
+
+### 5. `20261222-204155-fix-epic-review-findings` — Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng
+
+- **Trạng thái:** `completed`
+- **Mục tiêu:** Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng
 - **Tiêu chí nghiệm thu:** 1 tiêu chí
 
 ## Supporting Artifacts
