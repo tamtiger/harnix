@@ -1,0 +1,105 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-193010-instruction-dedup-headroom",
+  "title": "Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token",
+  "nonGoals": [],
+  "epicId": "20261222-192357-session-audit-evidence-and-cli-deadends",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Các câu lặp đã nêu trong prd.md (Lite/Full giữa workflow.md và harnix-plan; task blocked giữa plan, implement, verify; ủy thác giữa plan và implement) chỉ còn ở một nơi canonical theo docs/RULE_OWNERSHIP.md, nơi khác trỏ tới; harnix-plan và workflow.md mỗi file còn ít nhất 40 token dưới trần, không nâng trần",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "rule-ownership, instruction-budget và contract test nhanh",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-22T20:33:11.735+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e1e9fb3de771d13060b3023ba00defbe6e31fd1ed55027db1aba0f1afbbd7a57",
+      "durationMs": 11579
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:35:40.719+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "8e1a7eab3faac8ab9dc4aaeb23eb486b4f8df26570ee776827bb883007e2c6da",
+      "durationMs": 147936
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-22T20:36:54.418+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ef1c8ae6cb3567334a9472cd668d4213f415c5a4b7c57f17e2ad6664e94255b5",
+      "durationMs": 10334
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:39:18.256+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "857abebea6c68a1f44ef0358de9d5c54105865296103948d46de0b1e73f725f2",
+      "durationMs": 142561
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T19:30:10.797+07:00",
+  "updatedAt": "2026-12-22T20:39:20.378+07:00",
+  "completedAt": "2026-12-22T20:39:20.378+07:00"
+}

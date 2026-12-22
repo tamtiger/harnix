@@ -2,7 +2,7 @@
 name: harnix-implement
 description: Use when an authorized Harnix task is ready or in progress, or a small direct change needs test-first implementation, refactoring, release preparation or technical-feedback handling.
 metadata:
-  version: "2.50.0-dev.3"
+  version: "2.50.0"
 ---
 
 # Implement with evidence
@@ -13,7 +13,7 @@ Review before coding, prove the behavior with a failing test, make the smallest 
 
 The guard and state rules are in the always-loaded Harnix block. For a tracked task run `harnix workflow --preflight`; `nextStage: implement` is yours. A `ready` task needs the latest request to authorize implementation; then `harnix workflow --transition in_progress/implementing` before the first product edit. A direct Bypass change has no task: skip the task steps, keep the TDD and verify rules, and report the commands you ran.
 
-A blocked task: read its blocker, resolve it or report the exact condition, then continue at its resume status. Route every reproducible failure to `harnix-debug`. A transition can carry advisories (`notice:` on stderr, `advisories` in `--dry-run`): product files changed before `in_progress`, drafts older than the code, a `code-only` run with no risk; they never block, so read and act on them.
+Route every reproducible failure to `harnix-debug`. A transition can carry advisories (`notice:` on stderr, `advisories` in `--dry-run`): product files changed before `in_progress`, drafts older than the code, a `code-only` run with no risk; they never block, so read and act on them.
 
 ## Load map
 
@@ -21,7 +21,7 @@ A blocked task: read its blocker, resolve it or report the exact condition, then
 - Complex bugfix preserving behavior: `harnix skill harnix-bugfix-preserve` builds test specifications to protect working contracts.
 - Schema/contract evolution: `harnix skill harnix-migration-safety` guards data and compatibility.
 - Behavior a caller observes (API, CLI, page): `harnix skill harnix-exercise` proves it by running it and records the evidence (read the repo runbook first when `verify-plan` reports `runbook`); a defect the user reported gets a regression test through that real path, not only a model-level test.
-- Bulk reading or search when the platform has a subagent tool: MUST read `harnix skill harnix-plan --reference delegation` and delegate it to the cheapest model (without one, do it yourself).
+- Bulk reading or search: MUST first read `harnix skill harnix-plan --reference delegation`.
 - Server, busy port, large or office file: `harnix skill harnix-verify --reference tools`.
 - Review timing: a standalone task gets `harnix-review` right after implementation, before finish; an epic once, after its last member (`harnix skill harnix-verify --reference workflow-routing`).
 

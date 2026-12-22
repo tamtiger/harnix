@@ -2,7 +2,7 @@
 name: harnix-verify
 description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation with an evidence-based handoff.
 metadata:
-  version: "2.50.0-dev.3"
+  version: "2.50.0"
 ---
 
 # Verify and finish Harnix work
@@ -11,7 +11,7 @@ Evidence precedes claims. Verify compliance first, then quality and security; re
 
 ## Start
 
-The guard and state rules are in the always-loaded Harnix block. Run `harnix workflow --preflight`; `nextStage: verify` is yours (also a `completed` or `cancelled` task whose pointer is not yet cleared). Persist `harnix workflow --transition verifying/verifying` before the first check. A blocked task: read its blocker, resolve it or report it, continue at its resume status. Only TaskRecord schema v3 tasks are verified: an unfinished legacy v1/v2 task goes to `harnix-plan` for migration first. Standalone review of code without a task is `harnix-review`.
+The guard and state rules are in the always-loaded Harnix block. Run `harnix workflow --preflight`; `nextStage: verify` is yours (also a `completed` or `cancelled` task whose pointer is not yet cleared). Persist `harnix workflow --transition verifying/verifying` before the first check. Only TaskRecord schema v3 tasks are verified: an unfinished legacy v1/v2 task goes to `harnix-plan` for migration first. Standalone review of code without a task is `harnix-review`.
 
 ## Load map
 

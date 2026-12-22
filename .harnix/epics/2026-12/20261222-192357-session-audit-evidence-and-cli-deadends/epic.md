@@ -6,7 +6,7 @@
 
 ## Next task
 
-- `20261222-193010-instruction-dedup-headroom` — Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (4 tasks)
 
@@ -15,7 +15,7 @@
 | 1 | `20261222-192358-evidence-trust-advisories` | Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật | `full` | `completed` |
 | 2 | `20261222-192359-repo-map-outline-dead-ends` | repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do | `full` | `completed` |
 | 3 | `20261222-192400-cli-error-recovery` | Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa | `full` | `completed` |
-| 4 | `20261222-193010-instruction-dedup-headroom` | Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token | `full` | `planning` |
+| 4 | `20261222-193010-instruction-dedup-headroom` | Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token | `full` | `completed` |
 
 ## Task Overview & Scope
 
@@ -39,7 +39,7 @@
 
 ### 4. `20261222-193010-instruction-dedup-headroom` — Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token
 - **Tiêu chí nghiệm thu:** 1 tiêu chí
 

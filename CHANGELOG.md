@@ -4,23 +4,19 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [2.50.0-dev.3] - 2026-12-22
+## [2.50.0] - 2026-12-22
 
-### Fixed
+### Added
 
-- lỗi đường dẫn task nêu đường dẫn bị từ chối và dạng chuẩn; harnix tool --help in danh mục tool
-
-## [2.50.0-dev.2] - 2026-12-22
+- ready cảnh báo khi required check chạy file trong .harnix/tmp hoặc ngoài inputs, và khi file giao diện đổi mà không có check exercise
 
 ### Changed
 
 - repo-map --outline nêu bước tiếp theo khi symbol không có trong file hoặc đích là thư mục; tách các lệnh bảo trì repo-map khỏi repo-map-internal.ts
 
-## [2.50.0-dev.1] - 2026-12-22
+### Fixed
 
-### Added
-
-- ready cảnh báo khi required check chạy file trong .harnix/tmp hoặc ngoài inputs, và khi file giao diện đổi mà không có check exercise
+- lỗi đường dẫn task nêu đường dẫn bị từ chối và dạng chuẩn; harnix tool --help in danh mục tool
 
 ## [2.49.0] - 2026-12-22
 

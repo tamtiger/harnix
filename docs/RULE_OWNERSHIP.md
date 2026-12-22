@@ -14,3 +14,5 @@ Mỗi nhóm quy tắc có đúng một nơi canonical; các nơi khác chỉ tr�
 | Commit và branch | `src/templates/harnix/activation.ts` (quy tắc Preserve) | `AGENTS.md`, `src/templates/harnix/workflow.md` (Commit discipline), `harnix skill harnix-implement --reference commit-hygiene` |
 | Điều hướng mã bằng repo-map | `src/skills/harnix-implement/SKILL.md` (mục Review the plan) | `src/templates/harnix/activation.ts` (quy tắc Token economy), `src/skills/harnix-plan/SKILL.md`, `src/skills/harnix-debug/SKILL.md`, `src/core/context/effective-context.ts` (dòng Tip của hook lean) |
 | Trần token | `src/templates/harnix/token-budgets.json` | `src/templates/harnix/token-budgets.ts`, `scripts/measure-tokens.mjs`, `test/workflow/instruction-budget.test.ts`, `AGENTS.md` |
+| Chọn Lite hay Full, task blocked | `src/templates/harnix/workflow.md` (mục Route) | `src/skills/harnix-plan/SKILL.md` (Choose Lite or Full) chỉ trỏ tới |
+| Ủy thác đọc khối lượng lớn | `harnix skill harnix-plan --reference delegation` | `src/skills/harnix-plan/SKILL.md`, `src/skills/harnix-implement/SKILL.md` (một dòng trỏ tới), `delegationHint` của preflight |
