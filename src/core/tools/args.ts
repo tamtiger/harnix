@@ -15,7 +15,7 @@ export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSp
       continue;
     }
     const equals = token.indexOf("=");
-    const name = equals < 0 ? token : token.slice(0, equals);
+    const name = token.split("=", 1)[0]!;
     const spec = known.get(name);
     if (spec === undefined) {
       throw new ToolUsageError(

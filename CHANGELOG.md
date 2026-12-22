@@ -4,23 +4,15 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [2.49.0-dev.3] - 2026-12-22
-
-### Fixed
-
-- workflow và batch từ chối đường dẫn ghép bằng dấu phẩy; hint cho hai action cùng lúc, cho --waive và cho --refs không phải định danh; ready nêu input của check không khớp file nào.
-
-## [2.49.0-dev.2] - 2026-12-22
-
-### Fixed
-
-- Bộ đo audit đếm đúng nhắc PreToolUse của Claude, dải dòng read_file của Antigravity, và không còn tính sửa nghĩa vụ lúc planning là replan; ba số cũ không so được.
-
-## [2.49.0-dev.1] - 2026-12-22
+## [2.49.0] - 2026-12-22
 
 ### Fixed
 
 - Test liên kết Markdown bỏ qua .harnix/tmp và .harnix/cache, nên file nháp đã git-ignore không còn làm đỏ suite.
+- Bộ đo audit đếm đúng nhắc PreToolUse của Claude, dải dòng read_file của Antigravity, và không còn tính sửa nghĩa vụ lúc planning là replan; ba số cũ không so được.
+- Cổng release scan:release không còn báo nhầm secret trên mã bình thường của harnix tool (args, redact).
+- Lời nhắc đúng thời điểm: nhắc harnix-review của task đơn lẻ chuyển sang lúc vào implementing; ready nêu technique skill khớp task; nhắc brownfield hiện cả khi relevantPaths rỗng; verifying/finishing nêu harnix tool precommit khi có file đổi; delegationHint yêu cầu prompt subagent nêu lệnh repo-map đầu tiên; bộ đo vẫn đếm lần replan báo status planning.
+- workflow và batch từ chối đường dẫn ghép bằng dấu phẩy; hint cho hai action cùng lúc, cho --waive và cho --refs không phải định danh; ready nêu input của check không khớp file nào.
 
 ## [2.48.2] - 2026-12-21
 

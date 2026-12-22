@@ -7,7 +7,7 @@ import { DELEGATION_HINT, DELEGATION_PREAMBLE } from "src/core/workflow/delegati
 describe("DELEGATION_HINT", () => {
   it("is one fixed line that names the subagent work and the delegation reference", () => {
     expect(DELEGATION_HINT).toBe(
-      "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state.",
+      "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state. A subagent prompt names its first `harnix repo-map` command.",
     );
     expect(DELEGATION_HINT.split("\n")).toHaveLength(1);
   });

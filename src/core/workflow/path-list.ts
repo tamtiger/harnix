@@ -6,7 +6,8 @@ function joinsPaths(value: string): boolean {
     else if (character === "}") depth = Math.max(0, depth - 1);
     else if (character === "," && depth === 0) return true;
   }
-  return false;
+  // An unclosed brace is no glob, so a comma after it still joins two paths.
+  return depth > 0 && value.includes(",");
 }
 
 /** Refuses a comma-joined value: stored as is, it would be one path that does not exist. */

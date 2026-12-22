@@ -19,7 +19,7 @@
           "pending": []
         },
         "retryLimitReached": [],
-        "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state.",
+        "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state. A subagent prompt names its first `harnix repo-map` command.",
         "activeTask": null,
         "nextStage": "plan"
       }
@@ -171,7 +171,7 @@
           "pending": ["check"]
         },
         "retryLimitReached": [],
-        "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state.",
+        "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state. A subagent prompt names its first `harnix repo-map` command.",
         "activeTask": {
           "id": "20260929-090000-golden-one",
           "mode": "lite",
@@ -451,7 +451,7 @@
           "pending": []
         },
         "retryLimitReached": [],
-        "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state.",
+        "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state. A subagent prompt names its first `harnix repo-map` command.",
         "activeTask": {
           "id": "20260929-090000-golden-one",
           "mode": "lite",

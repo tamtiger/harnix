@@ -4,8 +4,8 @@
   "id": "20261222-132504-move-review-and-delegation-reminders",
   "title": "Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm",
   "mode": "lite",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Đưa lời nhắc review và uỷ thác về đúng thời điểm",
   "nonGoals": [],
   "epicId": "20261222-132500-usage-audit-fixes",
@@ -13,60 +13,98 @@
     {
       "id": "ac-1",
       "text": "Task đơn lẻ thấy lời nhắc review ở một lệnh chạy trước lệnh finish, kể cả khi finish bằng `--run-checks ... --finish`; member của epic không thấy; lời nhắc không in hai lần",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-hints-2"
+      ]
     },
     {
       "id": "ac-2",
       "text": "`delegationHint` của `--preflight` nêu prompt cho subagent phải ghi lệnh `harnix repo-map` đầu tiên, vẫn là một dòng và không trần token nào tăng",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-hints-2"
+      ]
     },
     {
       "id": "ac-3",
       "text": "`--transition ready/ready` (kể cả `--dry-run`) nêu lệnh nạp skill kỹ thuật khớp task (`migration-safety`, `security-lens`, `sequential-thinking`, `arch-review`), xét cả tiêu chí và `relevantPaths` chứ không chỉ title và goal; task không khớp thì không có dòng nào",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-hints-2"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Vào `in_progress/implementing` khi `relevantPaths` rỗng vẫn thấy lời nhắc `harnix skill harnix-implement --reference brownfield`",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-hints-2"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Vào `verifying/finishing` khi cây làm việc có file đổi ngoài `.harnix` thì có một advisory nêu `harnix tool precommit`; không có file đổi hoặc không có Git thì im lặng",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-hints-2"
+      ]
     },
     {
       "id": "ac-6",
       "text": "`docs/AGENT_USAGE_AUDIT.md` ghi mốc tuần 15–22/12 để đo lại: tỷ lệ subagent dùng `repo-map` 0/162, `brownfield` nạp đúng lúc 3/9, số lần nạp từng skill ngoài workflow",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-hints-2",
+        "ev-chk-replan-1"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Bộ đo chỉ bỏ lần sửa nghĩa vụ khi kết quả đầu tiên báo checkpoint planning; lần replan (kể cả status planning) và lệnh nối nhiều bước vẫn được đếm đúng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-replan-1"
+      ]
     }
   ],
   "validationPlan": [
     {
       "id": "check-suite",
-      "description": "Toàn bộ test của dự án phải xanh",
+      "description": "Toàn bộ suite",
+      "command": "pnpm run test",
       "scope": "full",
       "required": true,
-      "command": "pnpm run test",
       "criterionIds": [
-        "ac-1"
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
       ],
       "inputs": [
-        ".prettierrc.json",
-        "eslint.config.mjs",
-        "package.json",
-        "pnpm-lock.yaml",
-        "src/**",
-        "test/**",
-        "tsconfig.json",
-        "tsup.config.ts",
-        "vitest.config.ts"
+        "**"
       ]
     },
     {
@@ -87,22 +125,182 @@
         "test/**"
       ],
       "command": "pnpm exec vitest run skill-hints transition-advisories delegation-hint preflight instruction-budget"
+    },
+    {
+      "id": "chk-replan",
+      "description": "Test bộ đo audit",
+      "command": "pnpm exec vitest run test/workflow/audit",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "docs/AGENT_USAGE_AUDIT.md",
+        "scripts/audit/**",
+        "test/workflow/audit/**"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "check-lint",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "check-typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-hints-1",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-22T16:30:39.167+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run skill-hints transition-advisories delegation-hint preflight instruction-budget — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b88c4a39d80de8af2124e626e95cf7f1bc0b897659a90682c4b49b17c06dd89b",
+      "durationMs": 13021
+    },
+    {
+      "id": "ev-chk-replan-1",
+      "checkId": "chk-replan",
+      "recordedAt": "2026-12-22T16:30:42.738+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "299d0aa6d1a6ff661ef22e86d2be57d4ad63049e99ac1bebddeb9e4804b10671",
+      "durationMs": 3069
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T16:33:34.494+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "56da84b4d446e873bb70f2748fc92b1e1902f74310a31e7d5b5f0e5caad5429f",
+      "durationMs": 171043
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T16:34:04.137+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9df5222ffa90003f9cbb7d370138f81c29ed8f069e7b4e8f01b21ec1bda73cc0",
+      "durationMs": 28546
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-22T16:34:11.395+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "17e597416bd7e1e6eae7c14b344cec796cc6a17f660832a5d49d9a0a8fedc016",
+      "durationMs": 6479
+    },
+    {
+      "id": "ev-chk-hints-2",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-22T16:44:44.156+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run skill-hints transition-advisories delegation-hint preflight instruction-budget — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4bb4247508847c76e00d8631646a7bd0c90ec09135e2b2b69b8c5cfb722ae3f1",
+      "durationMs": 17259
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-22T16:44:58.003+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1906f084d5980578bd3f5e02befaf209f7feed3cb0f55f242ab609306f5b3627",
+      "durationMs": 11361
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T16:45:51.055+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5315edc4848b2c4266edb195e8783daaf82927e9fd21d8ffde0392f86b1c5842",
+      "durationMs": 51953
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T16:48:41.137+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b82e93ba85525357e7bb0d91bbd524d998a3e7ba2cf421b4f0c56571206c515c",
+      "durationMs": 168946
+    }
+  ],
   "relevantPaths": [
     "AGENTS.md",
     "CHANGELOG.md",
+    "README.md",
     "docs/AGENT_USAGE_AUDIT.md",
     "docs/HARNIX_WORKFLOW.md",
     "package.json",
-    "src/core/workflow/delegation-hint.ts",
-    "src/core/workflow/preflight.ts",
-    "src/core/workflow/skill-hints.ts",
-    "src/core/workflow/transition-advisories.ts",
-    "test/unit/core/workflow/**"
+    "scripts/audit/**",
+    "src/core/tools/**",
+    "src/core/workflow/**",
+    "src/skills/**",
+    "test/**"
   ],
   "relevantSpecs": [],
   "createdAt": "2026-12-22T13:25:04.129+07:00",
-  "updatedAt": "2026-12-22T13:54:10.599+07:00"
+  "updatedAt": "2026-12-22T16:48:47.051+07:00",
+  "completedAt": "2026-12-22T16:48:47.051+07:00"
 }

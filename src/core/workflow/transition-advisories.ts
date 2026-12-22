@@ -6,7 +6,7 @@ import type { TaskRecord } from "src/core/tasks/task.js";
 import { buildVerifyPlan } from "src/core/stack/verify-plan.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 
-import { diffSizeAdvisories } from "./diff-size-advisory.js";
+import { diffSizeAdvisories, precommitAdvisories } from "./diff-size-advisory.js";
 import { epicMergeAdvisories } from "./epic-merge-advisory.js";
 import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
@@ -14,7 +14,13 @@ import { inputMatchAdvisories } from "./input-match-advisory.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
 import { staticCheckAdvisories } from "./static-check-advisory.js";
 import { vagueCriteriaAdvisories } from "./vague-criteria-advisory.js";
-import { brownfieldSkillHints, finishingSkillHints, implementingSkillHints, readySkillHints } from "./skill-hints.js";
+import {
+  brownfieldSkillHints,
+  implementingSkillHints,
+  readySkillHints,
+  reviewSkillHints,
+  techniqueSkillHints,
+} from "./skill-hints.js";
 
 /** The task's `relevantPaths` that already exist under the repository (a path inside it, never outside). */
 async function existingRelevantPaths(root: string, task: TaskRecord): Promise<string[]> {
@@ -52,7 +58,8 @@ async function staticCheckTransitionAdvisories(root: string, task: TaskRecord): 
 
 /**
  * The advisories a transition target carries: ready/ready (early edits, stale draft, vague criteria, missing static check), in_progress/implementing
- * (early edits) and verifying/finishing (an oversized diff, a code-only or partial run without a risk). A dry run lists them in `advisories`; a
+ * (early edits, review and brownfield pointers) and verifying/finishing (an oversized diff, a code-only or partial run
+ * without a risk, the pre-commit tool). A dry run lists them in `advisories`; a
  * real transition prints them as `notice:` lines on stderr. They never change `valid`, the exit code or the task.
  */
 export async function transitionAdvisories(
@@ -72,15 +79,21 @@ export async function transitionAdvisories(
       ...(await inputMatchAdvisories(root, task)),
       ...(await staticCheckTransitionAdvisories(root, task)),
       ...readySkillHints(task),
+      ...techniqueSkillHints(task),
     ];
   }
   if (status === "in_progress" && checkpoint === "implementing")
     return [
       ...(await earlyEditAdvisories(root, task, git)),
       ...implementingSkillHints(task),
-      ...brownfieldSkillHints(await existingRelevantPaths(root, task)),
+      ...brownfieldSkillHints(await existingRelevantPaths(root, task), task.relevantPaths),
+      ...reviewSkillHints(task),
     ];
   if (status === "verifying" && checkpoint === "finishing")
-    return [...(await diffSizeAdvisories(root, git)), ...evidenceModeAdvisories(task), ...finishingSkillHints(task)];
+    return [
+      ...(await diffSizeAdvisories(root, git)),
+      ...evidenceModeAdvisories(task),
+      ...(await precommitAdvisories(root, git)),
+    ];
   return [];
 }

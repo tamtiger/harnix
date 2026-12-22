@@ -1,6 +1,8 @@
 import type { TaskRecord } from "src/core/tasks/task.js";
 
 import { hasExerciseCheck, surfacePaths } from "./exercise-advisory.js";
+import { needsSequentialThinking } from "./technique-hint.js";
+import { TECHNIQUE_TRIGGERS } from "./technique-triggers.js";
 
 /**
  * Just-in-time pointers to a skill, printed where the decision happens instead of in a list at the end of a skill text
@@ -28,16 +30,34 @@ export function implementingSkillHints(task: TaskRecord): string[] {
   ];
 }
 
-/** Editing files that already exist is where local conventions matter, so name the brownfield reference early. */
-export function brownfieldSkillHints(existingPaths: readonly string[]): string[] {
+/**
+ * Editing files that already exist is where local conventions matter, so name the brownfield reference early; with no
+ * declared path nothing can be checked, so the pointer is conditional.
+ */
+export function brownfieldSkillHints(existingPaths: readonly string[], declaredPaths: readonly string[]): string[] {
+  const load = "load `harnix skill harnix-implement --reference brownfield`";
+  if (declaredPaths.length === 0)
+    return [`relevantPaths is empty: if you edit files that already exist, ${load} before editing them.`];
   if (existingPaths.length === 0) return [];
-  return [
-    `relevantPaths already exist (${existingPaths.slice(0, 3).join(", ")}): load \`harnix skill harnix-implement --reference brownfield\` before editing them.`,
-  ];
+  return [`relevantPaths already exist (${existingPaths.slice(0, 3).join(", ")}): ${load} before editing them.`];
 }
 
-/** A standalone task gets a read-only review before finish; an epic member is reviewed once with its epic. */
-export function finishingSkillHints(task: TaskRecord): string[] {
+/** Technique skills that match the task, named at ready where criteria and paths are known (preflight reads less). */
+export function techniqueSkillHints(task: TaskRecord): string[] {
+  const criteria = task.acceptanceCriteria.map((criterion) => criterion.text);
+  const text = [task.title, task.goal, ...criteria, ...task.relevantPaths].join(" ").toLowerCase();
+  const skills = TECHNIQUE_TRIGGERS.filter(([, pattern]) => pattern.test(text)).map(([skill]) => skill);
+  if (needsSequentialThinking(task)) skills.push("harnix-sequential-thinking");
+  if (skills.length === 0) return [];
+  const loads = skills.map((skill) => `\`harnix skill ${skill} --raw\``).join(", ");
+  return [`This task matches technique skills: load ${loads} before implementing.`];
+}
+
+/**
+ * A standalone task gets a read-only review before finish; an epic member is reviewed once with its epic. Said on
+ * entering implementing, because a batch run can verify and finish in one command.
+ */
+export function reviewSkillHints(task: TaskRecord): string[] {
   if (task.epicId !== undefined) return [];
   return [
     "Before finishing a standalone task, review the diff read-only with `harnix skill harnix-review` (a cheap subagent collects candidate findings, you confirm and decide).",

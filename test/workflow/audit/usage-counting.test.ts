@@ -45,17 +45,21 @@ describe("antigravity read_file ranges", () => {
 
 describe("replan saves", () => {
   const edit = 'harnix workflow --set-criterion ac-1 --text "x" --reason "why" --brief';
-  const replans = (status: string) =>
+  const result = (status: string, checkpoint: string) => `{"status":"${status}","checkpoint":"${checkpoint}"}`;
+  const replans = (output: string) =>
     metrics.measureSession(
-      parse("claude", claudeTool("Bash", { command: edit }, "t1"), claudeResult("t1", `{"status":"${status}"}`, false))
-        .events,
+      parse("claude", claudeTool("Bash", { command: edit }, "t1"), claudeResult("t1", output, false)).events,
     ).replanSaves;
 
-  it("does not count an obligation edit of a task that is still planning", () => {
-    expect(replans("planning")).toBe(0);
+  it("does not count an obligation edit while the task is still drafting", () => {
+    expect(replans(result("planning", "planning"))).toBe(0);
   });
 
-  it("counts an obligation edit once the task has left planning", () => {
-    expect(replans("in_progress")).toBe(1);
+  it.each(["planning", "ready", "in_progress"])("counts a replan save of a %s task", (status) => {
+    expect(replans(result(status, "replan"))).toBe(1);
+  });
+
+  it("judges a chained command by the result of its first write", () => {
+    expect(replans(`${result("in_progress", "replan")}\n${result("planning", "planning")}`)).toBe(1);
   });
 });

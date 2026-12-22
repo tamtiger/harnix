@@ -8,7 +8,10 @@ describe("assertSinglePaths", () => {
     expect(() => assertSinglePaths("--relevant-spec", [])).not.toThrow();
   });
 
-  it.each(["src/a.ts,src/b.ts", "src/{a,b}.ts,src/c.ts", "},a"])("refuses %s and names the flag", (value) => {
-    expect(() => assertSinglePaths("--relevant-spec", [value])).toThrow(/--relevant-spec takes one path.*Gợi ý/su);
-  });
+  it.each(["src/a.ts,src/b.ts", "src/{a,b}.ts,src/c.ts", "},a", "src/{a.ts,src/b.ts"])(
+    "refuses %s and names the flag",
+    (value) => {
+      expect(() => assertSinglePaths("--relevant-spec", [value])).toThrow(/--relevant-spec takes one path.*Gợi ý/su);
+    },
+  );
 });

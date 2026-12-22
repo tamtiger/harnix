@@ -6,7 +6,7 @@ Suite xanh ổn định trên Windows, bộ đo audit đếm đúng, lỗi cờ 
 
 ## Next task
 
-- `20261222-132504-move-review-and-delegation-reminders` — Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (4 tasks)
 
@@ -15,7 +15,7 @@ Suite xanh ổn định trên Windows, bộ đo audit đếm đúng, lỗi cờ 
 | 1 | `20261222-132501-stabilize-windows-test-suite` | Làm xanh và ổn định suite trên Windows | `full` | `completed` |
 | 2 | `20261222-132502-fix-agent-usage-audit-counting` | Sửa bộ đo audit cho hook PreToolUse và đọc file Antigravity | `lite` | `completed` |
 | 3 | `20261222-132503-harden-workflow-flag-errors` | Chặn đầu vào sai và làm rõ hint của workflow và repo-map | `lite` | `completed` |
-| 4 | `20261222-132504-move-review-and-delegation-reminders` | Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm | `lite` | `planning` |
+| 4 | `20261222-132504-move-review-and-delegation-reminders` | Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm | `lite` | `completed` |
 
 ## Task Overview & Scope
 
@@ -39,6 +39,6 @@ Suite xanh ổn định trên Windows, bộ đo audit đếm đúng, lỗi cờ 
 
 ### 4. `20261222-132504-move-review-and-delegation-reminders` — Đưa lời nhắc skill, reference, tool và uỷ thác về đúng thời điểm
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Đưa lời nhắc review và uỷ thác về đúng thời điểm
-- **Tiêu chí nghiệm thu:** 6 tiêu chí
+- **Tiêu chí nghiệm thu:** 7 tiêu chí

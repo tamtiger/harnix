@@ -3,7 +3,7 @@
  * no instruction tells an agent to use it for bulk collection, so this names the work and the reference to load.
  */
 export const DELEGATION_HINT =
-  "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state.";
+  "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state. A subagent prompt names its first `harnix repo-map` command.";
 
 /**
  * The three-line preamble to paste into a subagent prompt. The `delegation` reference opens with these exact lines and

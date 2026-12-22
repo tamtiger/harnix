@@ -27,7 +27,7 @@ async function project(): Promise<string> {
 const later = new Date(Date.parse(at(0)) + 10 * 86_400_000).toISOString();
 
 describe("transitionAdvisories skill hints", () => {
-  it("adds the ready-review, exercise and review pointers on their own targets", async () => {
+  it("adds the ready-review, exercise, review and technique pointers on their own targets", async () => {
     const root = await project();
     const none = runner("");
     const full = buildTaskV3({ mode: "full", status: "planning", createdAt: at(0) });
@@ -40,8 +40,15 @@ describe("transitionAdvisories skill hints", () => {
     expect(
       (await transitionAdvisories(root, surface, "in_progress", "implementing", at(0), none)).join("\n"),
     ).toContain("harnix skill harnix-exercise");
-    expect((await transitionAdvisories(root, finishing, "verifying", "finishing", at(0), none)).join("\n")).toContain(
-      "harnix skill harnix-review",
+    expect(
+      (await transitionAdvisories(root, surface, "in_progress", "implementing", at(0), none)).join("\n"),
+    ).toContain("harnix skill harnix-review");
+    expect(
+      (await transitionAdvisories(root, finishing, "verifying", "finishing", at(0), none)).join("\n"),
+    ).not.toContain("harnix skill harnix-review");
+    const secure = buildTaskV3({ status: "planning", createdAt: at(0), goal: "Chặn path traversal" });
+    expect((await transitionAdvisories(root, secure, "ready", "ready", at(0), none)).join("\n")).toContain(
+      "harnix skill harnix-security-lens",
     );
   });
 });
@@ -137,12 +144,13 @@ describe("transitionAdvisories", () => {
       runner(status(modified("src/a.ts"))),
     );
 
-    expect(found).toHaveLength(2);
+    expect(found).toHaveLength(3);
     expect(found[0]).toContain("src/a.ts");
     expect(found[1]).toContain("--reference brownfield");
+    expect(found[2]).toContain("harnix-review");
   });
 
-  it("gives the evidence-mode advisory and the review pointer for the verifying/finishing target and nothing from Git", async () => {
+  it("gives the evidence-mode and precommit advisories for the verifying/finishing target", async () => {
     const root = await project();
     const task = buildTaskV3({
       status: "verifying",
@@ -164,7 +172,7 @@ describe("transitionAdvisories", () => {
 
     expect(found).toHaveLength(2);
     expect(found[0]).toContain("code-only");
-    expect(found[1]).toContain("harnix-review");
+    expect(found[1]).toContain("harnix tool precommit");
   });
 
   it("is empty for every other target", async () => {
@@ -227,5 +235,34 @@ describe("transitionAdvisories static check", () => {
     expect(
       (await transitionAdvisories(root, task, "in_progress", "implementing", at(0), runner(""))).join("\n"),
     ).not.toContain("No required check runs");
+  });
+});
+
+describe("transitionAdvisories precommit", () => {
+  const finishingAdvice = async (git: (_cwd: string, args: readonly string[]) => Promise<string>) => {
+    const root = await project();
+    const task = buildTaskV3({ status: "verifying", checkpoint: "verifying" });
+    return (await transitionAdvisories(root, task, "verifying", "finishing", at(0), git)).join("\n");
+  };
+
+  it("counts tracked and untracked changes outside .harnix", async () => {
+    const found = await finishingAdvice(async (_cwd, args) =>
+      args.includes("--name-only") ? "src/a.ts\0.harnix/tệp.md\0" : args.includes("ls-files") ? "src/new.ts\0" : "",
+    );
+
+    expect(found).toContain("2 changed file(s)");
+    expect(found).toContain("harnix tool precommit");
+  });
+
+  it("is silent for a clean tree, for .harnix-only changes and without Git", async () => {
+    expect(await finishingAdvice(async () => "")).not.toContain("precommit");
+    expect(
+      await finishingAdvice(async (_cwd, args) => (args.includes("--name-only") ? ".harnix/x\0" : "")),
+    ).not.toContain("precommit");
+    expect(
+      await finishingAdvice(async () => {
+        throw new Error("not a git repository");
+      }),
+    ).not.toContain("precommit");
   });
 });
