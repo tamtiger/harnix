@@ -284,3 +284,39 @@ describe("TaskRecord schema v3", () => {
     expect(validateTask(v3()).schemaVersion).toBe(3);
   });
 });
+
+describe("unsafe task path message", () => {
+  const messageFor = (path: string): string => {
+    try {
+      validateTask(v3({ relevantPaths: [path] }));
+      return "";
+    } catch (error) {
+      return (error as Error).message;
+    }
+  };
+
+  it("names the rejected path and its normalized form", () => {
+    for (const [path, normalized] of [
+      ["src/", "src"],
+      ["./src/a.ts", "src/a.ts"],
+      ["src\\a.ts", "src/a.ts"],
+    ] as const) {
+      expect(messageFor(path)).toContain(
+        `Task path is unsafe: relevantPaths ${JSON.stringify(path)} (normalized: ${JSON.stringify(normalized)}).`,
+      );
+    }
+  });
+
+  it("offers no normalized form for traversal and never echoes an absolute path", () => {
+    expect(messageFor("../x")).toContain('relevantPaths "../x".');
+    expect(messageFor("../x")).not.toContain("normalized");
+    for (const path of ["/etc/secret", "C:\\secret"]) {
+      expect(messageFor(path)).toContain("an absolute path");
+      expect(messageFor(path)).not.toContain("secret");
+    }
+  });
+
+  it("still accepts bracketed route segments", () => {
+    expect(messageFor("src/[id]/page.ts")).toBe("");
+  });
+});

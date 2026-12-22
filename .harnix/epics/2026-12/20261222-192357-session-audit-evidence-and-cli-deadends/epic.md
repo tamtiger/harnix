@@ -6,7 +6,7 @@
 
 ## Next task
 
-- `20261222-192400-cli-error-recovery` — Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa (`planning`)
+- `20261222-193010-instruction-dedup-headroom` — Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token (`planning`)
 
 ## Members (4 tasks)
 
@@ -14,7 +14,7 @@
 |---|---------|-------|------|--------|
 | 1 | `20261222-192358-evidence-trust-advisories` | Cảnh báo ở ready khi bằng chứng không kiểm lại được hoặc giao diện chưa được chạy thật | `full` | `completed` |
 | 2 | `20261222-192359-repo-map-outline-dead-ends` | repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do | `full` | `completed` |
-| 3 | `20261222-192400-cli-error-recovery` | Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa | `full` | `planning` |
+| 3 | `20261222-192400-cli-error-recovery` | Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa | `full` | `completed` |
 | 4 | `20261222-193010-instruction-dedup-headroom` | Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token | `full` | `planning` |
 
 ## Task Overview & Scope
@@ -33,7 +33,7 @@
 
 ### 3. `20261222-192400-cli-error-recovery` — Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa
 - **Tiêu chí nghiệm thu:** 3 tiêu chí
 

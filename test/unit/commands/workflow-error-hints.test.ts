@@ -129,3 +129,14 @@ describe("ruleHint", () => {
     expect(ruleHint("Invalid or unsupported task record")).toMatch(/harnix workflow --schema/u);
   });
 });
+
+describe("ruleHint for an unsafe task path", () => {
+  it("gives the normalized form to resend", () => {
+    const hint = ruleHint('Task path is unsafe: relevantPaths "./src/" (normalized: "src").');
+    expect(hint).toContain('--relevant-path "src"');
+  });
+
+  it("explains the accepted form when there is nothing to normalize to", () => {
+    expect(ruleHint('Task path is unsafe: relevantPaths "../x".')).toMatch(/tương đối/u);
+  });
+});

@@ -1,0 +1,204 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-192400-cli-error-recovery",
+  "title": "Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa",
+  "nonGoals": [],
+  "epicId": "20261222-192357-session-audit-evidence-and-cli-deadends",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "`harnix workflow --set-paths` và `--batch` với đường dẫn có dấu `/` cuối, tiền tố `./` hoặc dấu `\\` thì lỗi nêu đúng đường dẫn bị từ chối và `hint` đưa dạng đã chuẩn hóa; đường dẫn đi ra ngoài repo vẫn bị từ chối và đường dẫn có `[]` vẫn được nhận",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-cli-1",
+        "ev-chk-exercise-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "`harnix tool --help` thoát mã 0 và trả cùng danh mục như `harnix tool`; tên tool lạ vẫn lỗi mã 2",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-cli-1",
+        "ev-chk-exercise-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Refactor thuần: chỉ còn một định nghĩa `isSafeRepositoryPath`, `doctor/project-tasks.ts` dùng lại hàm ở `core/tasks/task-validate-common.ts`; `behavior-snapshot.golden.json` không đổi",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-cli-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-cli",
+      "description": "Unit test validate task, doctor, harnix tool, kèm cli-contract",
+      "command": "pnpm exec vitest run test/unit/core/tasks test/unit/core/tools test/unit/core/doctor test/unit/commands test/workflow/cli-contract.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/doctor/**",
+        "src/core/tasks/**",
+        "src/core/tools/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise",
+      "description": "exercise: chạy bản build với ba dạng đường dẫn sai và harnix tool --help",
+      "command": "bash -c \"pnpm run build && node scripts/exercise-cli-recovery.mjs\"",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/exercise-cli-recovery.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "lint và format",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-cli-1",
+      "checkId": "chk-cli",
+      "recordedAt": "2026-12-22T20:21:40.133+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tasks test/unit/core/tools test/unit/core/doctor test/unit/commands test/workflow/cli-contract.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "afd00ca73e4d2c5e7cbdc398903e4059465734709442b8f8c86ec2dac76181db",
+      "durationMs": 18323
+    },
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-22T20:21:50.564+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "bash -c pnpm run build && node scripts/exercise-cli-recovery.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a782091d66fc96f32c0f1597da8caee5e23580974cbcdd13ddaf5d454b0abbc5",
+      "durationMs": 9673
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:28:43.339+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b82b015f1a9bd306b4dd5e46ed4b63bf112af8cdd89feb6483355b52b93e5d29",
+      "durationMs": 177002
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T20:29:29.195+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "37e09917a3c54f09e6655137e932f0dfdb15b97b24f3b5a531a747c83ffb1ef8",
+      "durationMs": 44469
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-22T20:29:39.759+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c460c9b921d8965e67c2c045ae821881977db972e918aacc9820118fd6d83075",
+      "durationMs": 9335
+    }
+  ],
+  "relevantPaths": [
+    "src/commands/workflow-error-hints.ts",
+    "src/core/tasks/task-validate.ts",
+    "src/core/tools/run.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T19:24:00.663+07:00",
+  "updatedAt": "2026-12-22T20:29:44.163+07:00",
+  "decisions": [
+    {
+      "id": "dec-1",
+      "text": "Nêu dạng đúng trong hint, không âm thầm chuẩn hóa đường dẫn",
+      "rationale": "Giữ validator TaskRecord nguyên vẹn, không đổi dữ liệu đã lưu"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-1",
+      "text": "Số lần gặp trong một tuần thấp (2 lỗi đường dẫn, 3 lần --help, mỗi loại 1 session); đáng làm vì rẻ, không vì tần suất",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-22T20:29:44.163+07:00"
+}

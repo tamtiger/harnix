@@ -36,7 +36,7 @@ function find(registry: readonly ToolDefinition[], name: string): ToolDefinition
 /** Lists the catalog, shows one tool's arguments for `--help`, or runs the tool; never writes outside its own contract. */
 export async function runTool(request: ToolRunRequest): Promise<ToolRunResult> {
   const [name, ...argv] = request.argv;
-  if (name === undefined) {
+  if (name === undefined || name === "--help" || name === "-h") {
     return { output: { ok: true, tools: request.registry.map(catalogEntry) }, exitCode: 0 };
   }
   const tool = find(request.registry, name);

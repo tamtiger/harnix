@@ -31,6 +31,7 @@ import {
   isOneOf,
   isRecord,
   isSafeRepositoryPath,
+  assertSafeTaskPaths,
   taskIdPattern,
   validId,
 } from "./task-validate-common.js";
@@ -235,11 +236,7 @@ function assertUniquenessAndPaths(value: TaskObject): void {
     (value.evidence as Evidence[]).map((item) => item.id),
     "evidence",
   );
-  if (
-    !(value.relevantPaths as unknown[]).every(isSafeRepositoryPath) ||
-    !(value.relevantSpecs as unknown[]).every(isSafeRepositoryPath)
-  )
-    throw new TaskValidationError("Task path is unsafe.");
+  assertSafeTaskPaths(value);
 }
 
 function assertEvidenceCheckReferences(value: TaskObject, checks: Map<string, ValidationCheck>): void {

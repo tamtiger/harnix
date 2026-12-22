@@ -1,3 +1,4 @@
+import { isSafeRepositoryPath } from "src/core/tasks/task-validate-common.js";
 import { readdir, readFile, stat } from "node:fs/promises";
 
 import { readArchivedTasks } from "src/core/doctor/archived-tasks.js";
@@ -8,7 +9,7 @@ import { analyzeLearningStatement, type LearningRiskKind } from "src/core/journa
 import { validateTask } from "src/core/tasks/task.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { listTaskDirectoryNames, taskDisplayPath, taskFilePath } from "src/core/tasks/task-location.js";
-import { normalizeRepositoryPath, resolveSafeHarnixPath } from "src/utils/paths.js";
+import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
 type ValidTask = ReturnType<typeof validateTask>;
@@ -298,12 +299,4 @@ function inspectJournalLinks(
         false,
       ),
     );
-}
-
-function isSafeRepositoryPath(value: string): boolean {
-  try {
-    return normalizeRepositoryPath(value, { allowRoot: true }) === value;
-  } catch {
-    return false;
-  }
 }

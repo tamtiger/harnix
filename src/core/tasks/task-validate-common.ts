@@ -42,6 +42,26 @@ export function isSafeRepositoryPath(value: unknown): value is string {
     return false;
   }
 }
+/** Names the first rejected path, so it can be resent; an absolute path is never echoed. */
+export function assertSafeTaskPaths(task: { relevantPaths?: unknown; relevantSpecs?: unknown }): void {
+  for (const field of ["relevantPaths", "relevantSpecs"] as const) {
+    const bad = (task[field] as unknown[]).find((path) => !isSafeRepositoryPath(path));
+    if (bad !== undefined) throw new TaskValidationError(`Task path is unsafe: ${field} ${describePath(bad)}.`);
+  }
+}
+
+function describePath(value: unknown): string {
+  if (typeof value !== "string") return "has an entry that is not text";
+  if (/^(?:[\\/]|[A-Za-z]:)/u.test(value)) return "has an absolute path";
+  const shown = JSON.stringify(value.slice(0, 120));
+  try {
+    const normalized = normalizeRepositoryPath(value);
+    return `${shown} (normalized: ${JSON.stringify(normalized.slice(0, 120))})`;
+  } catch {
+    return shown;
+  }
+}
+
 export function ensureUnique(ids: readonly string[], label: string): void {
   if (new Set(ids).size !== ids.length) throw new TaskValidationError(`Duplicate ${label} ID.`);
 }

@@ -108,3 +108,16 @@ describe("details of the knowledge, find-polluter and run-summary tools", () => 
     }
   });
 });
+
+describe("harnix tool --help", () => {
+  it("lists the catalog exactly like a bare harnix tool", async () => {
+    const bare = await runTool({ registry: TOOLS, argv: [], context });
+    for (const flag of ["--help", "-h"]) {
+      await expect(runTool({ registry: TOOLS, argv: [flag], context })).resolves.toEqual(bare);
+    }
+  });
+
+  it("still rejects an unknown tool name", async () => {
+    await expect(runTool({ registry: TOOLS, argv: ["nope-tool"], context })).rejects.toThrow(/Unknown tool nope-tool/u);
+  });
+});
