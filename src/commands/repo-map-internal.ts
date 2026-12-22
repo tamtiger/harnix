@@ -2,25 +2,25 @@ import { readConfig } from "src/core/config/config.js";
 import { prepareSymbolsForAction, type GrammarDeps } from "src/core/repo-map/tree-sitter/grammar-loader.js";
 import { configuredRoot, initializedRoot } from "src/commands/repo-map-root.js";
 import { readsProjectMap, runDiffAction } from "src/commands/repo-map-diff.js";
+import { repoMapRefreshHint } from "src/core/repo-map/types.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
 import {
   impactRepoMap,
   impactRepoMapTests,
   outlineRepoMap,
   queryRepoMap,
-  refreshRepoMap,
   refsRepoMap,
 } from "src/core/repo-map/service.js";
-import { queryWorkspaceRepoMap, refreshWorkspaceRepoMap, statusWorkspaceRepoMap } from "src/core/repo-map/workspace.js";
-import { ensureFreshRepoMap } from "src/core/repo-map/freshness.js";
-import { readRepoMap } from "src/core/repo-map/store.js";
-import { summarizeSkipped } from "src/core/repo-map/refresh-summary.js";
-import { repoMapRefreshHint } from "src/core/repo-map/types.js";
+import { queryWorkspaceRepoMap } from "src/core/repo-map/workspace.js";
 import {
-  buildMultiWorkspaceEventMatrix,
-  buildProjectEventMatrix,
-  buildWorkspaceEventMatrix,
-} from "src/core/repo-map/event-matrix.js";
+  eventsRepoMapInternal,
+  eventsWorkspaceRepoMapInternal,
+  refreshRepoMapInternal,
+  refreshWorkspaceRepoMapInternal,
+  statusRepoMapInternal,
+  statusWorkspaceRepoMapInternal,
+} from "src/commands/repo-map-maintenance.js";
+import { ensureFreshRepoMap } from "src/core/repo-map/freshness.js";
 import { resolveWorkspaceRoot } from "src/core/workspace/resolve-root.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { resolveTargetPath } from "src/core/repo-map/path-hints.js";
@@ -47,7 +47,6 @@ import {
   type RepoMapCliOptions,
   validateRepoMapOptions,
 } from "src/cli-helpers.js";
-import { isMissingPathError } from "src/utils/errno.js";
 
 async function dispatchQueryOrStatus(cwd: string, options: RepoMapCliOptions, limit: number): Promise<unknown> {
   const wsPath = typeof options.workspace === "string" ? options.workspace : undefined;
@@ -132,62 +131,6 @@ async function runReadAction(cwd: string, options: RepoMapCliOptions): Promise<u
   return dispatchQueryOrStatus(cwd, options, limit);
 }
 
-export async function statusWorkspaceRepoMapInternal(cwd: string, workspacePath?: string): Promise<unknown> {
-  const root = await resolveWorkspaceRoot(cwd, workspacePath);
-  return statusWorkspaceRepoMap(root);
-}
-
-export async function statusRepoMapInternal(cwd: string): Promise<unknown> {
-  const root = await initializedRoot(cwd);
-  try {
-    const map = await readRepoMap(root);
-    return {
-      generator: "harnix",
-      inventoryFingerprint: map.inventoryFingerprint,
-      records: map.records.length,
-      schemaVersion: 1,
-      scope: "project",
-      status: "ready",
-    };
-  } catch (error: unknown) {
-    const missing = isMissingPathError(error);
-    return {
-      generator: "harnix",
-      hint: repoMapRefreshHint,
-      schemaVersion: 1,
-      scope: "project",
-      status: missing ? "missing" : "invalid",
-    };
-  }
-}
-
-export async function eventsWorkspaceRepoMapInternal(cwd: string, workspacePath?: string | string[]): Promise<unknown> {
-  const rawList = Array.isArray(workspacePath)
-    ? workspacePath
-    : workspacePath
-      ? workspacePath
-          .split(/[,\s]+/)
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : [];
-  if (rawList.length > 1) {
-    const roots = await Promise.all(rawList.map((p) => resolveWorkspaceRoot(cwd, p)));
-    return buildMultiWorkspaceEventMatrix(roots);
-  }
-  const root = await resolveWorkspaceRoot(cwd, rawList[0]);
-  return buildWorkspaceEventMatrix(root);
-}
-
-export async function eventsRepoMapInternal(cwd: string): Promise<unknown> {
-  const root = await initializedRoot(cwd);
-  return buildProjectEventMatrix(root);
-}
-
-export async function refreshWorkspaceRepoMapInternal(cwd: string, workspacePath?: string): Promise<unknown> {
-  const root = await resolveWorkspaceRoot(cwd, workspacePath);
-  return refreshWorkspaceRepoMap(root);
-}
-
 export async function queryWorkspaceRepoMapInternal(
   cwd: string,
   query: string,
@@ -203,17 +146,6 @@ export async function queryWorkspaceRepoMapInternal(
     members: result.members,
     results: formatted,
     scope: "workspace",
-  };
-}
-
-export async function refreshRepoMapInternal(cwd: string): Promise<unknown> {
-  const root = await initializedRoot(cwd);
-  const result = await refreshRepoMap({ root });
-  return {
-    records: result.map.records.length,
-    scope: "project",
-    ...summarizeSkipped(result.skipped),
-    status: "refreshed",
   };
 }
 

@@ -36,6 +36,13 @@ import { attachSymbolBodies } from "./outline-body.js";
 import { extractMarkdownSymbols } from "./outline-markdown.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
+const directoryHint =
+  "--outline needs a file, not a directory: pass one file, or find it with harnix repo-map --query <text>.";
+
+/** An empty result is not proof the symbol is absent from the project: it is only not declared in this file. */
+const undeclaredHint = (symbol: string): string =>
+  `This file does not declare ${symbol}; find where it is used or declared with harnix repo-map --refs ${symbol}.`;
+
 export async function createRepoMapOutline(
   options: RepoMapOutlineOptions & { readonly root: string },
 ): Promise<RepoMapOutlineResultV1> {
@@ -46,6 +53,7 @@ export async function createRepoMapOutline(
   const candidate = join(resolvedRoot, options.target);
   try {
     const [realRoot, metadata] = await Promise.all([realpath(resolvedRoot), lstat(candidate)]);
+    if (metadata.isDirectory()) return { ...makeResult("skipped", options), hint: directoryHint };
     if (!metadata.isFile() || metadata.isSymbolicLink()) return makeResult("skipped", options);
     const rel = relative(realRoot, await realpath(candidate));
     if (rel !== "" && (isAbsolute(rel) || rel === ".." || rel.startsWith(`..${sep}`)))
@@ -58,7 +66,9 @@ export async function createRepoMapOutline(
     const all = filterSymbols(extractFileSymbols(text, ext), options.symbol);
     const { listed, truncated, nextOffset } = pageSymbols(all, options.offset ?? 0, options.limit);
     const symbols = options.body === true ? attachSymbolBodies(text, listed) : listed;
-    return makeResult("ready", options, symbols, truncated, languageByExtension[ext], nextOffset);
+    const result = makeResult("ready", options, symbols, truncated, languageByExtension[ext], nextOffset);
+    if (options.symbol === undefined || all.length > 0) return result;
+    return { ...result, hint: undeclaredHint(options.symbol.trim()) };
   } catch (error: unknown) {
     const isMissing = isMissingPathError(error);
     return makeResult(isMissing ? "not-found" : "skipped", options);

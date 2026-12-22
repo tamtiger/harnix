@@ -393,3 +393,29 @@ describe("repository map symbol outline", () => {
     );
   });
 });
+
+describe("outline results that say what to do next", () => {
+  async function outline(target: string, symbol?: string) {
+    const root = await temporaryRepository();
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "src", "a.ts"), "export function one(): void {}\n");
+    return createRepoMapOutline({ root, target, limit: 20, ...(symbol === undefined ? {} : { symbol }) });
+  }
+
+  it("names the call-site search when the file does not declare the symbol", async () => {
+    const result = await outline("src/a.ts", "missing");
+    expect(result).toMatchObject({ status: "ready", symbols: [] });
+    expect(result.hint).toContain("harnix repo-map --refs missing");
+  });
+
+  it("says a directory is not a file", async () => {
+    const result = await outline("src");
+    expect(result.status).toBe("skipped");
+    expect(result.hint).toContain("needs a file");
+  });
+
+  it("adds no hint when the symbol or the file has something to show", async () => {
+    expect((await outline("src/a.ts", "one")).hint).toBeUndefined();
+    expect((await outline("src/a.ts")).hint).toBeUndefined();
+  });
+});

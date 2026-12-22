@@ -1,0 +1,239 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-192359-repo-map-outline-dead-ends",
+  "title": "repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "repo-map outline không còn kết quả rỗng hay skipped mà không nói lý do",
+  "nonGoals": [],
+  "epicId": "20261222-192357-session-audit-evidence-and-cli-deadends",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-2",
+      "text": "Khi `--symbol` không khai báo trong file, kết quả có `hint` nêu lệnh `harnix repo-map --refs <name>`; khi đích là thư mục, kết quả có `hint` nói đích phải là file",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-exercise-2",
+        "ev-chk-outline-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Phần tách `src/commands/repo-map-internal.ts` giữ nguyên hành vi: `behavior-snapshot.golden.json` không đổi và mỗi file trong `src/commands/` còn dưới 300 dòng code",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-outline",
+      "description": "Unit test outline và command repo-map",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/repo-map/**",
+        "test/unit/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/repo-map test/unit/commands"
+    },
+    {
+      "id": "chk-exercise",
+      "description": "exercise: chạy bản build trên project nháp, gọi --outline với symbol không tồn tại và đích là thư mục",
+      "command": "bash -c \"pnpm run build && node scripts/exercise-repo-map-outline.mjs\"",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/exercise-repo-map-outline.mjs",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "contract test nhanh",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "lint và format",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-outline-1",
+      "checkId": "chk-outline",
+      "recordedAt": "2026-12-22T20:15:17.469+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/unit/commands — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1d976366cab07461afdec9a0de24248b25e911cb4606637fef6f426d214e793c",
+      "durationMs": 18247
+    },
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-22T20:15:26.162+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "bash -c pnpm run build && node scripts/exercise-repo-map-outline.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "997c166032a88c2e017d2140ea621881d38974dafd7e8207b1eb6c8984f2000e",
+      "durationMs": 8045
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-22T20:15:39.253+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "63bf540953a9a1739889efac242cf909f997e8ea374c860e1469c60b13ac8c9f",
+      "durationMs": 12206
+    },
+    {
+      "id": "ev-chk-exercise-2",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-22T20:16:03.458+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "bash -c pnpm run build && node scripts/exercise-repo-map-outline.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ddd4a4ae0a1c523ffcfbe23486fcfd2644093ff7cd04c254d16d38aec4932b3a",
+      "durationMs": 7315
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-22T20:16:15.397+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b50df09e087d13c3f627378c4c8ff9676e477b52724c92d068cb1345158e2346",
+      "durationMs": 11065
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T20:18:28.992+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e76f6dde5d2f1ba6070130c417faf0bece60165312cd374706da46e90dbf8f50",
+      "durationMs": 132554
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T20:19:00.814+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "255e9bf59e740d12720f6d115ee6e213023a5217d619234ca700f69d7247a9c8",
+      "durationMs": 30896
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-22T20:19:08.628+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8c9d6f3863cdbe248bdb5ae9f2e83a0a35fe48d13b49b06c4e6435c3157dc8b8",
+      "durationMs": 6991
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "docs/HARNIX_PRD.md",
+    "src/commands/repo-map-internal.ts",
+    "src/core/repo-map/outline-body.ts",
+    "src/core/repo-map/outline.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T19:23:59.663+07:00",
+  "updatedAt": "2026-12-22T20:19:11.209+07:00",
+  "decisions": [
+    {
+      "id": "dec-1",
+      "text": "Không đổi --body khi thiếu cache; giữ hợp đồng PRD và hint --refresh hiện có",
+      "rationale": "Không thấy lần nào trong cửa sổ audit; chỉ gặp khi tự tái hiện, và hint đã nêu lệnh sửa"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-1",
+      "text": "Nguyên nhân của từng lần outline rỗng chưa được xác minh, nên hint có thể không đổi hành vi agent",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-22T20:19:11.209+07:00"
+}
