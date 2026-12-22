@@ -12,7 +12,7 @@ const SURFACE_PATHS = [/^src\/commands\//u, /^src\/cli[^/]*$/u, /^src\/skills\//
 
 /** Files that render a page or screen, and the test or documentation paths that only describe one. */
 const UI_FILE = /\.(?:tsx|jsx|vue|svelte|html|css|scss|cshtml|razor)$/iu;
-const NOT_A_PAGE = /(?:^|\/)(?:test|tests|__tests__|e2e|docs)\/|\.tests?\/|\.(?:test|spec)\./iu;
+const NOT_A_PAGE = /(?:^|\/)(?:test|tests|__tests__|e2e)\/|\.tests?\/|\.(?:test|spec)\./iu;
 
 const UI_TOOLS =
   " For a page, 'harnix tool with-server' plus 'harnix tool e2e-all' run it in a real browser (see 'harnix skill harnix-exercise --reference web').";

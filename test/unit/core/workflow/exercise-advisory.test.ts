@@ -134,8 +134,12 @@ describe("exerciseAdvisories for UI files", () => {
   });
 
   it("ignores test files and documentation, and accepts a required exercise check", () => {
-    expect(withPaths(["test/a.tsx", "src/a.test.tsx", "Foo.Tests/a.razor", "docs/a.md", "src/a.ts"])).toEqual([]);
+    expect(withPaths(["test/a.tsx", "src/a.test.tsx", "Foo.Tests/a.razor", "src/a.ts"])).toEqual([]);
     expect(withPaths(["a.tsx"], taskWith("Hàm tính phí", { id: "chk-exercise-ui" }))).toEqual([]);
+  });
+
+  it("counts a page below a docs folder, since only test files are left out", () => {
+    for (const path of ["docs/a.html", "apps/docs/index.tsx"]) expect(withPaths([path])).toHaveLength(1);
   });
 
   it("does not repeat a gap the criterion or CLI surface advisory already names", () => {

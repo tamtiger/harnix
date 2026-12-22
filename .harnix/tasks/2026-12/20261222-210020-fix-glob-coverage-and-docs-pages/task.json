@@ -1,0 +1,122 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261222-210020-fix-glob-coverage-and-docs-pages",
+  "title": "Cảnh báo glob không được inputs phủ và trang trong thư mục docs",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Cảnh báo glob không được inputs phủ và trang trong thư mục docs",
+  "nonGoals": [],
+  "epicId": "20261222-192357-session-audit-evidence-and-cli-deadends",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Lệnh check dùng glob dưới .harnix/ mà inputs không phủ thì được cảnh báo; file giao diện trong docs/ được tính như file giao diện khác, đúng tiêu chí chỉ bỏ file test",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-exercise-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-exercise",
+      "description": "chk-exercise",
+      "scope": "focused",
+      "required": true,
+      "command": "bash -c \"pnpm run build && node scripts/exercise-advisories.mjs && node scripts/exercise-repo-map-outline.mjs && node scripts/exercise-cli-recovery.mjs\"",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-22T21:03:12.747+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "bash -c pnpm run build && node scripts/exercise-advisories.mjs && node scripts/exercise-repo-map-outline.mjs && node scripts/exercise-cli-recovery.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "cf9b26475bf064788e23d1d7f6ba453c75f4595d52be0c77233aa3c227a875b7",
+      "durationMs": 43547
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-22T21:03:48.843+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "470cdc23286c6e91564295915bdcc995d49a075a84b91dc928ba25dafb982e6c",
+      "durationMs": 34986
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-22T21:06:25.695+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d53661be330dfa2e9b625b7d872c87200f8c0a267e31b1d5088cde13425d49bd",
+      "durationMs": 155377
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-22T21:00:20.021+07:00",
+  "updatedAt": "2026-12-22T21:06:28.380+07:00",
+  "completedAt": "2026-12-22T21:06:28.380+07:00"
+}

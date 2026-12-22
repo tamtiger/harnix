@@ -67,3 +67,11 @@ describe("untrackedEvidenceAdvisories with path lists", () => {
     await expect(advisoriesFor("node .harnix/spec/probe.mjs", ["nowhere/**"])).resolves.toEqual([]);
   });
 });
+
+describe("untrackedEvidenceAdvisories with an uncovered glob", () => {
+  it("warns when no hashed file is under the folder of the glob", async () => {
+    await expect(advisoriesFor("node --test .harnix/spec/*.mjs")).resolves.toEqual([
+      expect.stringContaining("inputs do not cover"),
+    ]);
+  });
+});

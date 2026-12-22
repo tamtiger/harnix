@@ -8,7 +8,7 @@
 
 Không còn task nào chưa hoàn tất.
 
-## Members (5 tasks)
+## Members (6 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
@@ -17,6 +17,7 @@ Không còn task nào chưa hoàn tất.
 | 3 | `20261222-192400-cli-error-recovery` | Lỗi đường dẫn task và harnix tool --help chỉ ra cách sửa | `full` | `completed` |
 | 4 | `20261222-193010-instruction-dedup-headroom` | Gỡ câu lặp giữa workflow.md và các skill để lấy lại chỗ dưới trần token | `full` | `completed` |
 | 5 | `20261222-204155-fix-epic-review-findings` | Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng | `lite` | `completed` |
+| 6 | `20261222-210020-fix-glob-coverage-and-docs-pages` | Cảnh báo glob không được inputs phủ và trang trong thư mục docs | `lite` | `completed` |
 
 ## Task Overview & Scope
 
@@ -48,6 +49,12 @@ Không còn task nào chưa hoàn tất.
 
 - **Trạng thái:** `completed`
 - **Mục tiêu:** Sửa lỗi review epic: hint đường dẫn và advisory bằng chứng
+- **Tiêu chí nghiệm thu:** 1 tiêu chí
+
+### 6. `20261222-210020-fix-glob-coverage-and-docs-pages` — Cảnh báo glob không được inputs phủ và trang trong thư mục docs
+
+- **Trạng thái:** `completed`
+- **Mục tiêu:** Cảnh báo glob không được inputs phủ và trang trong thư mục docs
 - **Tiêu chí nghiệm thu:** 1 tiêu chí
 
 ## Supporting Artifacts

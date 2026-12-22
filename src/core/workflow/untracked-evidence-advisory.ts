@@ -5,16 +5,21 @@ import { computeInputDigest } from "src/core/verification/input-digest.js";
 const HARNIX_PATH = /(?<![\w.-])\.harnix\/[^\s"'`;|&<>()=,]+/gu;
 const SCRATCH = /^\.harnix\/tmp(?:\/|$)/u;
 
+/** A glob counts as covered when the inputs hash at least one file below its literal folder. */
+function isHashed(hashed: readonly string[], path: string): boolean {
+  const glob = path.search(/[*?{]/u);
+  if (glob === -1) return hashed.includes(path);
+  const folder = path.slice(0, path.lastIndexOf("/", glob) + 1);
+  return hashed.some((entry) => entry.startsWith(folder));
+}
+
 /** True unless a named file is missing from what the check's inputs expand to. */
 async function inputsCover(root: string, task: TaskRecord, checkId: string, paths: string[]): Promise<boolean> {
   if (task.schemaVersion !== 3) return true;
-  // A glob cannot be compared with file names, and an input problem has its own advisory: stay silent for both.
-  const files = paths.filter((path) => !/[*?{]/u.test(path));
-  if (files.length === 0) return true;
   try {
     const { entries } = await computeInputDigest(root, task, checkId);
-    const hashed = new Set(entries.map((entry) => entry.path));
-    return files.every((path) => hashed.has(path));
+    const hashed = entries.map((entry) => entry.path);
+    return paths.every((path) => isHashed(hashed, path));
   } catch {
     return true;
   }
