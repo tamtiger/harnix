@@ -93,7 +93,8 @@ describe("platform registry", () => {
       lockPath: "harnix/managed.lock",
     });
     expect(getPlatform("codex").healthyReadiness).toBe("installed-pending-trust");
-    expect(getPlatform("antigravity").healthyReadiness).toBe("precedence-unknown");
+    expect(getPlatform("antigravity").healthyReadiness).toBe("installed");
+    expect(getPlatform("antigravity").setupNotice).toMatch(/verified in the Antigravity CLI.*Desktop/u);
     expect(getPlatform("claude").healthyReadiness).toBe("installed");
     expect(getPlatform("codex").setupNotice).toContain("/hooks");
     expect(getPlatform("kiro").ambiguousRootEnv).toBe("KIRO_HOME");

@@ -313,8 +313,7 @@ export function assertSetupExitContract({ status, stderr, stdout }) {
 
 /** The readiness each platform reports once installed correctly (mirrors `healthyReadiness` in the platform registry). */
 export function healthyReadiness(platform) {
-  if (platform === "codex") return "installed-pending-trust";
-  return platform === "antigravity" ? "precedence-unknown" : "installed";
+  return platform === "codex" ? "installed-pending-trust" : "installed";
 }
 
 export async function walk(directory) {

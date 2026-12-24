@@ -234,7 +234,7 @@ Phase 6 revalidated user-global surfaces on 2026-08-11. The project-local adapte
 - Executable thực tế là `agy`; setup/doctor không dùng lệnh Gemini CLI. Physical `.gemini` namespace does not change the public Antigravity identity.
 - Use two independently owned global plugins: Desktop `~/.gemini/config/plugins/harnix` and CLI `~/.gemini/antigravity-cli/plugins/harnix`. Each has only official `plugin.json`, Harnix skills, an always-on `rules/AGENTS.md` without frontmatter, and a fixed `PreInvocation` command handler. The rule explicitly routes ordinary prompts without requiring the user to name Harnix.
 - Handler returns `injectSteps` only for the first invocation. It selects a valid cwd project first, otherwise one initialized workspace path; a multi-root ambiguity preserves data privacy and emits only a short warning.
-- No MCP/settings/account/registry/credential/permission mutation, no machine path and no project `GEMINI.md`/skills setup output. Doctor distinguishes verified `shadowed` from `precedence-unknown`.
+- No MCP/settings/account/registry/credential/permission mutation, no machine path and no project `GEMINI.md`/skills setup output. Doctor reports `shadowed` only on external evidence; what a real session showed is in section 12.
 
 ### Claude Code
 
@@ -356,3 +356,32 @@ Nguồn: `github/spec-kit` nhánh `main` (templates/commands `clarify`, `analyze
 2. **Đã có:** PRD 4 khối, Execution Slices, status/resume; `analyze` đã làm thành `task-audit` rồi gỡ ở 2.0.0 nên không thêm lại; constitution tương đương AGENTS.md, guides, `learned.md`; checklist chất lượng yêu cầu nằm trong `ready-review`.
 3. **Reject:** extensions, hooks, presets, bundles, catalogs, workflow overlays và hơn 40 integration (ranh giới AGENTS.md); test tùy chọn (trái test-first); giao việc cài đặt cho sub-agent (trái quyết định 2026-12-01).
 4. **Hoãn:** converge append-only sau implement, chính sách lưu trữ spec, ngưỡng "spec of specs" (mâu thuẫn quy tắc epic từ 3 task). Bất định: khảo sát chỉ đọc phần đầu vài trang docs how-to.
+
+## 12. Kiểm thật hook Antigravity và sàn Node (2026-12-24)
+
+Hai phép kiểm chạy tay, không nằm trong gói phát hành. Chạy lại bằng `node scripts/exercise-antigravity-hook.mjs` (cần `--login` một lần cho profile dùng một lần) và `node scripts/smoke-node-floor.mjs` (sau `pnpm pack:check`).
+
+### 12.1 Hook Antigravity với `agy` 1.6.4
+
+| Câu hỏi | Quan sát |
+| --- | --- |
+| Plugin ở thư mục nào được nạp? | Chỉ `~/.gemini/config/plugins/harnix`. Bản ở `~/.gemini/antigravity-cli/plugins/harnix` không chạy hook nào. |
+| `PreInvocation` của plugin có chạy không? | Có, một lần mỗi phiên `--print`, dù trang plugin chỉ liệt kê `PreToolUse`, `PostToolUse`, `SessionStart`, `Stop`. |
+| Nội dung `ephemeralMessage` có tới model không? | Có: model đọc lại đúng tiêu đề task chỉ có trong context, không gọi tool nào. |
+| Hook workspace cùng tên có đè hook của plugin không? | Không: cả hai cùng chạy trong một phiên. |
+
+- **Kết luận:** adapter hiện tại hoạt động trên CLI, nên trạng thái lành của Antigravity là `installed`.
+- **Chưa kiểm:** ứng dụng Desktop, IDE, và hành vi khi workspace chưa được tin cậy.
+- **Rủi ro theo dõi:** tài liệu ghi `ephemeralMessage` đã deprecated, thay bằng `systemMessage`. Chưa đổi vì chưa rõ bản `agy` nào bắt đầu nhận `systemMessage`; chạy lại script khi `agy` lên bản lớn.
+- **Khuyến nghị, chờ người dùng quyết:** bỏ bản plugin ở `antigravity-cli/plugins`. Ở profile mới, `agy` từng thử chuyển thư mục đó sang `config/plugins` và báo lỗi vì đích đã có.
+
+### 12.2 Gói trên Node 18
+
+Tarball cài bằng Node hiện tại, rồi 15 lệnh chạy bằng Node 18.20.8 với home giả: `init`, `setup` sáu nền tảng, `status`, `workflow` (`--init`, `--preflight`, `--transition`, `--run-check`), `context` bốn nền tảng, `repo-map` (gồm grammar C#) và `doctor`. Tất cả đạt.
+
+| Hạng mục | Dữ kiện (đọc ngày 2026-12-24) | Khuyến nghị |
+| --- | --- | --- |
+| Sàn Node | Node 18 hết hỗ trợ từ 2025-04-30, Node 20 từ 2026-04-30; Node 22 còn tới 2027-04-30 (`nodejs/Release`) | Giữ `>=18` trong dòng 2.x vì gói vẫn chạy; nâng lên `>=22` ở bản major kế tiếp |
+| vitest 3.2.7 | `GHSA-82fw-gwwq-j7x9` (Moderate) không được vá ở 3.x; cần kẻ tấn công với tới được dev server, còn repo này chỉ chạy `vitest run` | Nâng lên 5.x, đòi Node `>=22.12`; không gấp, làm thành task riêng |
+| tsup 8.5.1 | README ghi không còn được bảo trì tích cực và khuyên dùng tsdown; bản mới đòi Node `>=22.18` | Chuyển sang tsdown cùng lúc với vitest; so tarball trước và sau |
+| Máy phát triển | pnpm 11 đòi Node `>=22.13`, nên bộ công cụ đã không chạy trên Node 18 | Không cần chờ việc nâng sàn Node của gói |

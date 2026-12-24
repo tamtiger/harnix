@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `2.51.0-dev.2`
+**Version:** `2.51.0-dev.3`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -36,7 +36,7 @@ Khi làm việc với một coding agent, hai vấn đề hay gặp là: agent q
 
 ## Yêu cầu hệ thống
 
-- Node.js `>=18`
+- Node.js `>=18` để chạy lệnh `harnix`; cài và build từ source cần Node.js `>=22.13` vì pnpm 11 đòi bản đó
 - pnpm `11.29.1` (tối thiểu `11.11.0`, vì các bản cũ hơn có lỗ hổng đã công bố)
 - Một repository dự án có quyền đọc/ghi
 

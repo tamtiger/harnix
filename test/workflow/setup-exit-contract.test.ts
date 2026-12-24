@@ -21,7 +21,7 @@ describe("measure:footprint setup exit contract", () => {
   it("accepts exit 0 with the informational Codex and Antigravity notices on stderr", () => {
     const platforms = [
       { platform: "kiro", readiness: "installed", warnings: [] },
-      { platform: "antigravity", readiness: "precedence-unknown", warnings: ["notice"] },
+      { platform: "antigravity", readiness: "installed", warnings: ["notice"] },
       { platform: "codex", readiness: "installed-pending-trust", warnings: ["Review and trust the hook."] },
     ];
     expect(() => assertSetupExitContract(setupRun(0, "codex: Review and trust the hook.\n", platforms))).not.toThrow();

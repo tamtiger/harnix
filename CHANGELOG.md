@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.51.0-dev.3] - 2026-12-24
+
+### Changed
+
+- bản cài Antigravity lành báo `installed` thay cho `precedence-unknown`: phiên `agy` 1.6.4 thật cho thấy hook của plugin chạy, context tới được model và hook workspace cùng tên không đè nó; thêm hai script chạy tay kiểm hook Antigravity và kiểm gói trên Node 18
+
 ## [2.51.0-dev.2] - 2026-12-24
 
 ### Fixed

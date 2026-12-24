@@ -129,7 +129,7 @@ describe("diagnoseGlobalIntegrations", () => {
 
     expect(integrations.map(({ platform, status }) => ({ platform, status }))).toEqual([
       { platform: "kiro", status: "installed" },
-      { platform: "antigravity", status: "precedence-unknown" },
+      { platform: "antigravity", status: "installed" },
       { platform: "codex", status: "installed-pending-trust" },
       { platform: "claude", status: "not-installed" },
       { platform: "opencode", status: "not-installed" },
@@ -140,9 +140,7 @@ describe("diagnoseGlobalIntegrations", () => {
       expect.objectContaining({ code: "codex-trust-pending", severity: "warning" }),
     );
     expect(JSON.stringify(codex)).not.toContain('"active"');
-    expect(integrations.find((integration) => integration.platform === "antigravity")?.findings).toContainEqual(
-      expect.objectContaining({ code: "antigravity-precedence-unknown" }),
-    );
+    expect(integrations.find((integration) => integration.platform === "antigravity")?.findings).toEqual([]);
     expect(JSON.stringify(integrations)).not.toContain(home);
     await expect(Promise.all(paths.map(async (path) => readFile(path, "utf8")))).resolves.toEqual(before);
   });

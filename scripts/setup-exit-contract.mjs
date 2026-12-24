@@ -1,8 +1,8 @@
 // Platforms report their own healthy readiness (src/core/platform/records.ts), so a setup that installed Codex
-// (`installed-pending-trust`) or Antigravity (`precedence-unknown`) writes its informational notice to stderr and
-// still exits 0. The contract therefore is: exit 1 implies a non-empty stderr, never the reverse, and a readiness
+// (`installed-pending-trust`) or Antigravity (`installed`) writes its informational notice to stderr and still exits
+// 0. The contract therefore is: exit 1 implies a non-empty stderr, never the reverse, and a readiness
 // outside the healthy set must exit 1.
-const HEALTHY_READINESS = new Set(["installed", "installed-pending-trust", "precedence-unknown"]);
+const HEALTHY_READINESS = new Set(["installed", "installed-pending-trust"]);
 
 export function assertSetupExitContract({ status, stderr, stdout }) {
   let result;

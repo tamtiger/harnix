@@ -4,8 +4,8 @@
   "id": "20261224-132225-verify-antigravity-and-node18",
   "title": "Kiểm thật hook Antigravity và gói trên Node 18",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Biết chắc hook Antigravity và gói trên Node 18 có chạy thật không, để người dùng quyết sàn Node và công cụ bằng số liệu",
   "nonGoals": [],
   "epicId": "20261224-132221-safe-data-trustworthy-lean",
@@ -13,32 +13,49 @@
     {
       "id": "ac-1",
       "text": "Một phiên agy thật với profile dùng một lần cho biết plugin ở thư mục nào được nạp và PreInvocation có gọi harnix context hay không, bằng log của phiên đó",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-agy-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Trạng thái hook Antigravity trong registry, doctor và PRD khớp với kết quả quan sát được",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-antigravity-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "Profile Antigravity thật của người dùng không đổi sau khi kiểm, và profile tạm cùng tiến trình agy đã được dọn",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-agy-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Gói đã đóng, cài bằng Node hiện tại, chạy init, setup sáu nền tảng, status, preflight, run-check, context và repo-map trên Node 18 với home giả; script nêu tên lệnh lỗi và exit 1 nếu có",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-exercise-node18-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Kết quả hai phép kiểm cùng khuyến nghị về sàn Node, vitest và công cụ build nằm trong docs/HARNESS_RESEARCH.md để người dùng quyết",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-docs-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -157,23 +174,112 @@
       "command": "pnpm exec vitest run test/workflow/docs-task-contract.test.ts"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-antigravity-1",
+      "checkId": "chk-antigravity",
+      "recordedAt": "2026-12-24T15:15:57.862+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/platform/setup-antigravity.test.ts test/unit/core/platform — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bb5cca91dddaf2acc1f81058d46d7274978a1c604b07ade631bcf6b72120cca9",
+      "durationMs": 4272
+    },
+    {
+      "id": "ev-chk-exercise-agy-1",
+      "checkId": "chk-exercise-agy",
+      "recordedAt": "2026-12-24T15:16:22.430+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-antigravity-hook.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3f8154e961e135e0e1cac8d044bf9607b7ee5dc2c8d8d505eeaa1ec21adbfe88",
+      "durationMs": 24052
+    },
+    {
+      "id": "ev-chk-exercise-node18-1",
+      "checkId": "chk-exercise-node18",
+      "recordedAt": "2026-12-24T15:16:46.324+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/smoke-node-floor.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bd23d6a08815ab947037a22ce5cae4631056afb788dd59be5c0f8db5b571dbb7",
+      "durationMs": 23381
+    },
+    {
+      "id": "ev-chk-docs-1",
+      "checkId": "chk-docs",
+      "recordedAt": "2026-12-24T15:16:51.013+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/docs-task-contract.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "25258356e183957df2c85a446c051475bf021d4150c1aea3ff80e06eed0d9a18",
+      "durationMs": 4318
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T15:19:50.443+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2e3f4c805417bc08501b280da66e54da44e3f1537774b16e18afe9b1e7fbf668",
+      "durationMs": 178832
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T15:20:30.556+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9ec28012a141c1e256f22ae3347d9c01efc5089c923a836c826e3556b3525564",
+      "durationMs": 39219
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T15:20:40.127+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2ce1850e474d5e60100ca5af773bd2e98906126a91071b1a1a7cfd543f47d33c",
+      "durationMs": 8634
+    }
+  ],
   "relevantPaths": [
+    "AGENTS.md",
     "CHANGELOG.md",
+    "README.md",
+    "docs/GLOBAL_SETUP_REFACTOR_PLAN.md",
+    "docs/HARNESS_RESEARCH.md",
     "docs/HARNIX_PRD.md",
+    "package.json",
     "scripts",
     "src/commands/internal-context.ts",
     "src/configurators/antigravity.ts",
+    "src/core/doctor",
     "src/core/platform",
-    "test/platform/setup-antigravity.test.ts",
-    "test/unit/core/platform"
+    "src/skills",
+    "test/integration/commands/global-doctor.test.ts",
+    "test/platform",
+    "test/safety",
+    "test/unit/core/doctor",
+    "test/unit/core/platform",
+    "test/workflow"
   ],
   "relevantSpecs": [
     ".harnix/spec/guides/common.md",
     ".harnix/spec/guides/languages/typescript.md"
   ],
   "createdAt": "2026-12-24T13:22:25.023+07:00",
-  "updatedAt": "2026-12-24T13:26:37.339+07:00",
+  "updatedAt": "2026-12-24T15:21:13.047+07:00",
   "decisions": [
     {
       "id": "measure-node-first",
@@ -184,6 +290,11 @@
       "id": "allow-disposable-agy",
       "text": "Được chạy agy thật với profile dùng một lần",
       "rationale": "Người dùng chốt 2026-12-24; tài liệu hiện hành không liệt kê PreInvocation cho plugin"
+    },
+    {
+      "id": "antigravity-readiness-observed",
+      "text": "Bản cài Antigravity lành báo installed, giữ notice nói rõ Desktop và IDE chưa kiểm",
+      "rationale": "Phiên agy 1.6.4 thật cho thấy hook của plugin chạy và context tới model; hook workspace cùng tên không đè nó"
     }
   ],
   "residualRisks": [
@@ -191,6 +302,17 @@
       "id": "risk-agy-login",
       "text": "Profile dùng một lần có thể đòi đăng nhập Antigravity. Khi đó dừng và nhờ người dùng đăng nhập; không chép credential từ profile thật.",
       "severity": "medium"
+    },
+    {
+      "id": "antigravity-desktop-unverified",
+      "text": "Hook Antigravity trên ứng dụng Desktop và IDE chưa được kiểm thật",
+      "severity": "low"
+    },
+    {
+      "id": "antigravity-ephemeral-deprecated",
+      "text": "Trường ephemeralMessage của Antigravity đã deprecated; khi agy bỏ hẳn, context sẽ không tới model (Mitigation: Chạy lại scripts/exercise-antigravity-hook.mjs khi agy lên bản mới rồi mới đổi sang systemMessage)",
+      "severity": "medium"
     }
-  ]
+  ],
+  "completedAt": "2026-12-24T15:21:13.047+07:00"
 }

@@ -40,10 +40,9 @@ describe("global integration status", () => {
     expect(active.findings.map((item) => item.code)).toContain("global-integration-active");
   });
 
-  it("keeps a precedence-unknown platform unknown until external evidence says more", async () => {
-    const unknown = await finalizeInspection(healthy("antigravity"), true, undefined, undefined);
-    expect(unknown.status).toBe("precedence-unknown");
-    expect(unknown.findings.map((item) => item.code)).toContain("antigravity-precedence-unknown");
+  it("reports Antigravity as installed without a warning, and as shadowed only on external evidence", async () => {
+    const plain = await finalizeInspection(healthy("antigravity"), true, undefined, undefined);
+    expect(plain).toMatchObject({ status: "installed", findings: [] });
 
     const shadowed = await finalizeInspection(healthy("antigravity"), true, undefined, () =>
       Promise.resolve("shadowed"),

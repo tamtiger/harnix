@@ -224,6 +224,6 @@ describe("setupPlatforms user-global lifecycle", () => {
     const antigravity = result.platforms.find((platform) => platform.platform === "antigravity");
     expect(codex?.readiness).toBe("installed-pending-trust");
     expect(codex?.warnings.join(" ")).toContain("/hooks");
-    expect(antigravity?.readiness).toBe("precedence-unknown");
+    expect(antigravity?.readiness).toBe("installed");
   });
 });

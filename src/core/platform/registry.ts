@@ -35,7 +35,7 @@ export type GlobalPlatformId =
   "kiro" | "antigravity-desktop" | "antigravity-cli" | "codex" | "claude" | "opencode" | "cursor";
 
 /** What a healthy install reports when no external evidence says more. */
-export type HealthyReadiness = "installed" | "installed-pending-trust" | "precedence-unknown";
+export type HealthyReadiness = "installed" | "installed-pending-trust";
 
 export interface PlatformTarget {
   /** Key of the root (see `roots`) this target writes below. */

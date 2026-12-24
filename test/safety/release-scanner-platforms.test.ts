@@ -21,7 +21,7 @@ describe("assertSetupExitContract", () => {
   it("expects exit 0 when every platform has its own healthy readiness, notices included", () => {
     const stdout = result([
       { platform: "codex", readiness: "installed-pending-trust" },
-      { platform: "antigravity", readiness: "precedence-unknown" },
+      { platform: "antigravity", readiness: "installed" },
       { platform: "opencode", readiness: "installed", warnings: ["a fixed informational notice"] },
       { platform: "cursor", readiness: "installed" },
     ]);

@@ -245,7 +245,7 @@ export const SCORE_CHECKS: readonly ScoreCheck[] = [
     action: "Resolve the shadowing, trust or version finding of the integration.",
     matches: (code) =>
       oneOf("global-binary-unavailable", "global-unsupported-version", "global-integration-shadowed")(code) ||
-      /-(?:trust-pending|trust-evidence|home-ambiguity|precedence-unknown|shadowed)$/u.test(code),
+      /-(?:trust-pending|trust-evidence|home-ambiguity|shadowed)$/u.test(code),
   },
   {
     id: "hook-form",

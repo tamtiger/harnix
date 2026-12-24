@@ -13,8 +13,8 @@ import { getPlatform } from "src/core/platform/registry.js";
 
 /**
  * Turns a healthy inspection into its final status. What a healthy install may claim without external
- * evidence comes from the registry (`healthyReadiness`): trust-gated platforms stay pending until the
- * trust lookup confirms them, and precedence-unknown platforms stay unknown until a capability lookup says more.
+ * evidence comes from the registry (`healthyReadiness`): a trust-gated platform stays pending until the
+ * trust lookup confirms it.
  */
 export async function finalizeInspection(
   inspection: PlatformInspection,
@@ -58,24 +58,6 @@ export async function finalizeInspection(
     return done("binary-unavailable");
   }
   const record = getPlatform(platform);
-  const reportsCapability = (): boolean => {
-    if (capability !== "active" && capability !== "shadowed") return false;
-    findings.push(capabilityFinding(capability));
-    return true;
-  };
-  if (record.healthyReadiness === "precedence-unknown") {
-    if (reportsCapability()) return done(capability as "active" | "shadowed");
-    findings.push(
-      finding(
-        `${platform}-precedence-unknown`,
-        "warning",
-        undefined,
-        `${record.label} plugin-versus-workspace precedence is not verified.`,
-        false,
-      ),
-    );
-    return done("precedence-unknown");
-  }
   if (record.healthyReadiness === "installed-pending-trust") {
     if (findings.some((item) => record.shadowingFiles.some((shadow) => item.code === `${shadow.code}-shadowed`))) {
       return done("shadowed");
@@ -102,8 +84,9 @@ export async function finalizeInspection(
       ),
     );
   }
-  if (reportsCapability()) return done(capability as "active" | "shadowed");
-  return done("installed");
+  if (capability !== "active" && capability !== "shadowed") return done("installed");
+  findings.push(capabilityFinding(capability));
+  return done(capability);
 }
 
 function capabilityFinding(capability: "active" | "shadowed"): DoctorFinding {

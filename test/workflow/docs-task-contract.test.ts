@@ -409,3 +409,20 @@ describe("non-UTF-8 user file documentation parity", () => {
     },
   );
 });
+
+describe("hand-run exercise results", () => {
+  it("records what was observed, what was not checked and a recommendation for each open choice", async () => {
+    const text = await read("docs/HARNESS_RESEARCH.md");
+    const section = text.slice(text.indexOf("## 12. "));
+
+    for (const script of ["scripts/exercise-antigravity-hook.mjs", "scripts/smoke-node-floor.mjs"]) {
+      expect(section).toContain(script);
+      await expect(readFile(join(root, script), "utf8")).resolves.not.toBe("");
+    }
+    expect(section).toMatch(/`agy` \d+\.\d+\.\d+/u);
+    expect(section).toMatch(/Node 18\.\d+\.\d+/u);
+    expect(section).toContain("**Chưa kiểm:**");
+    for (const choice of ["Sàn Node", "vitest", "tsup"])
+      expect(section, choice).toMatch(new RegExp(`^\\| ${choice}[^|]*\\|[^|]+\\|[^|]+\\|\r?$`, "mu"));
+  });
+});

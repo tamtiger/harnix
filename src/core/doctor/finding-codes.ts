@@ -6,12 +6,7 @@ import { PROJECT_FINDING_CODES } from "./finding-codes-project.js";
 import type { RepoMapHealth } from "src/core/repo-map/service.js";
 
 /** Suffixes appended to a platform id: `<platform>-trust-pending`, `<platform>-home-ambiguity`, and so on. */
-export const PLATFORM_FINDING_SUFFIXES = [
-  "home-ambiguity",
-  "precedence-unknown",
-  "trust-evidence",
-  "trust-pending",
-] as const;
+export const PLATFORM_FINDING_SUFFIXES = ["home-ambiguity", "trust-evidence", "trust-pending"] as const;
 
 /** Suffixes appended to a registry shadow-file code: `<shadow.code>-shadowed`, `<shadow.code>-invalid`. */
 export const SHADOW_FINDING_SUFFIXES = ["invalid", "shadowed"] as const;

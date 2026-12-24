@@ -282,7 +282,7 @@ Schema giữ các enum `active`, `shadowed` và `unsupported-version` để nh�
 
 - Với initialized project đã xác định nhưng invocation không còn là lượt đầu hoặc không có context, trả `{ "injectSteps": [] }`. Với workspace non-Harnix hoặc optional event malformed, exit `0` và stdout rỗng; không trả JSON empty và không trả plain text như adapter cũ.
 - Chọn workspace root theo thứ tự: valid `cwd` nằm trong initialized root; nếu không có thì dùng root duy nhất trong `workspacePaths[]`; nếu có nhiều initialized roots mà không xác định được active root, không đọc project data và inject một warning ngắn về ambiguity.
-- Doctor chỉ báo `active` hoặc `shadowed` khi external authoritative evidence xác minh activation/precedence; nếu plugin-vs-workspace precedence không có evidence thì báo `precedence-unknown`. File tồn tại không đủ để claim active, và regular CLI không probe version. Workspace precedence được revalidate từ [Antigravity hooks](https://antigravity.google/docs/hooks) và current product release notes trước khi khóa fixture.
+- Doctor chỉ báo `active` hoặc `shadowed` khi external authoritative evidence xác minh activation/precedence; bản cài Antigravity lành là `installed` vì phiên `agy` 1.6.4 thật cho thấy hook của plugin và hook cùng tên của workspace cùng chạy (`docs/HARNESS_RESEARCH.md` mục 12); `precedence-unknown` còn trong enum nhưng không nền tảng nào sinh ra. File tồn tại không đủ để claim active, và regular CLI không probe version. Workspace precedence được revalidate từ [Antigravity hooks](https://antigravity.google/docs/hooks) và current product release notes trước khi khóa fixture.
 
 ### 7.3 Codex
 

@@ -2,13 +2,13 @@
 
 ## Các slice
 
-- [ ] [chk-exercise-agy] Chạy `agy` thật với profile tạm (ac-1, ac-3)
-- [ ] [chk-antigravity] Sửa registry, adapter và tài liệu theo kết quả (ac-2)
-- [ ] [chk-exercise-node18] Chạy gói trên Node 18 (ac-4)
-- [ ] [chk-docs] Kết quả và khuyến nghị trong tài liệu research (ac-5)
-- [ ] [check-lint] Định dạng và ESLint
-- [ ] [check-typecheck] Kiểm kiểu
-- [ ] [check-suite] Suite đầy đủ
+- [x] [chk-exercise-agy] Chạy `agy` thật với profile tạm (ac-1, ac-3)
+- [x] [chk-antigravity] Sửa registry, adapter và tài liệu theo kết quả (ac-2)
+- [x] [chk-exercise-node18] Chạy gói trên Node 18 (ac-4)
+- [x] [chk-docs] Kết quả và khuyến nghị trong tài liệu research (ac-5)
+- [x] [check-lint] Định dạng và ESLint
+- [x] [check-typecheck] Kiểm kiểu
+- [x] [check-suite] Suite đầy đủ
 
 ## Chi tiết
 

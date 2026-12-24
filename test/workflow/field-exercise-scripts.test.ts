@@ -1,0 +1,111 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { useTemporaryRepositories } from "test/support/temporary-repository.js";
+
+interface Step {
+  name: string;
+  args: string[];
+  input?: string;
+  expect: string;
+  statuses?: number[];
+}
+interface NodeFloor {
+  floorSteps(project: string): Step[];
+  runSteps(
+    steps: Step[],
+    run: (args: string[], input?: string) => { status: number; stdout: string; stderr: string },
+  ): { name: string; ok: boolean; exitCode?: number; output?: string }[];
+}
+interface AntigravityExercise {
+  summarizeCalls(calls: { args: string[]; fields: string[]; stdout: string }[]): {
+    eventsBySource: Record<string, string[]>;
+    shippedHookCalls: number;
+    shippedHookInjected: boolean;
+  };
+  profileFingerprint(root: string): Promise<string[]>;
+  changedEntries(before: string[], after: string[]): string[];
+}
+
+const load = async <T>(name: string) => (await import(new URL(`../../scripts/${name}`, import.meta.url).href)) as T;
+const floor = await load<NodeFloor>("smoke-node-floor.mjs");
+const antigravity = await load<AntigravityExercise>("exercise-antigravity-hook.mjs");
+const temporaryDirectory = useTemporaryRepositories("harnix-field-exercise-");
+
+describe("smoke-node-floor", () => {
+  const ok = (stdout: string) => ({ status: 0, stdout, stderr: "" });
+
+  it("runs every step after a failure and names each command that did not work", () => {
+    const steps = [
+      { name: "crash", args: ["crash"], expect: "x" },
+      { name: "wrong output", args: ["wrong"], expect: "expected text" },
+      { name: "fine", args: ["fine"], expect: "x" },
+      { name: "warnings allowed", args: ["warn"], expect: "x", statuses: [0, 1] },
+    ];
+
+    const results = floor.runSteps(steps, ([name]) => {
+      if (name === "crash") return { status: 1, stdout: "", stderr: "SyntaxError: unexpected token" };
+      return name === "warn" ? { ...ok("x"), status: 1 } : ok("x");
+    });
+
+    expect(results.filter((step) => !step.ok)).toEqual([
+      { name: "crash", ok: false, exitCode: 1, output: "SyntaxError: unexpected token" },
+      { name: "wrong output", ok: false, exitCode: 0, output: "x" },
+    ]);
+    expect(results.filter((step) => step.ok).map((step) => step.name)).toEqual(["fine", "warnings allowed"]);
+  });
+
+  it("covers the commands a user meets first", () => {
+    const commands = floor.floorSteps("/project").map((step) => step.args.slice(0, 2).join(" "));
+
+    expect(commands).toEqual(
+      expect.arrayContaining([
+        "init --user",
+        "setup --kiro",
+        "status",
+        "workflow --preflight",
+        "workflow --run-check",
+        "context --platform",
+        "repo-map --query",
+      ]),
+    );
+  });
+});
+
+describe("exercise-antigravity-hook", () => {
+  it("tells the shipped hook from the probes and names the source of each event", () => {
+    const call = (args: string[], stdout = "") => ({ args, fields: [], stdout });
+
+    const summary = antigravity.summarizeCalls([
+      call(["--version"], "2.0.0"),
+      call(["probe", "config", "Stop"]),
+      call(["probe", "config", "PreInvocation"]),
+      call(["probe", "config", "Stop"]),
+      call(["context", "--platform", "antigravity"], "Title: zebra-quartz-4471"),
+    ]);
+
+    expect(summary).toMatchObject({
+      eventsBySource: { config: ["PreInvocation", "Stop"], "antigravity-cli": [], workspace: [] },
+      shippedHookCalls: 1,
+      shippedHookInjected: true,
+    });
+    expect(antigravity.summarizeCalls([]).shippedHookInjected).toBe(false);
+  });
+
+  it("notices a changed, added or removed profile file by name, and nothing when the profile is untouched", async () => {
+    const root = await temporaryDirectory();
+    await mkdir(join(root, "plugins"));
+    await writeFile(join(root, "plugins", "my hooks.json"), "{}");
+    await writeFile(join(root, "gone.json"), "{}");
+    const before = await antigravity.profileFingerprint(root);
+
+    expect(antigravity.changedEntries(before, await antigravity.profileFingerprint(root))).toEqual([]);
+    await writeFile(join(root, "plugins", "my hooks.json"), '{"a":1}');
+    await writeFile(join(root, "new.json"), "{}");
+    const after = (await antigravity.profileFingerprint(root)).filter((entry) => !entry.startsWith("gone.json "));
+
+    expect(antigravity.changedEntries(before, after)).toEqual(["gone.json", "new.json", "plugins/my hooks.json"]);
+    await expect(antigravity.profileFingerprint(join(root, "missing"))).resolves.toEqual([]);
+  });
+});

@@ -6,7 +6,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 ## Next task
 
-- `20261224-132225-verify-antigravity-and-node18` — Kiểm thật hook Antigravity và gói trên Node 18 (`planning`)
+- `20261224-132224-single-source-docs-task-grouping` — Tài liệu một nguồn và luật gom task rõ ràng (`planning`)
 
 ## Members (4 tasks)
 
@@ -14,7 +14,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 |---|---------|-------|------|--------|
 | 1 | `20261224-132222-preserve-non-utf8-user-files` | Giữ nguyên file người dùng không phải UTF-8 | `full` | `completed` |
 | 2 | `20261224-132223-trustworthy-checks-fast-commands` | Bằng chứng tin được, suite ổn định và lệnh nhanh | `full` | `completed` |
-| 3 | `20261224-132225-verify-antigravity-and-node18` | Kiểm thật hook Antigravity và gói trên Node 18 | `full` | `planning` |
+| 3 | `20261224-132225-verify-antigravity-and-node18` | Kiểm thật hook Antigravity và gói trên Node 18 | `full` | `completed` |
 | 4 | `20261224-132224-single-source-docs-task-grouping` | Tài liệu một nguồn và luật gom task rõ ràng | `full` | `planning` |
 
 ## Task Overview & Scope
@@ -33,7 +33,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 ### 3. `20261224-132225-verify-antigravity-and-node18` — Kiểm thật hook Antigravity và gói trên Node 18
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Biết chắc hook Antigravity và gói trên Node 18 có chạy thật không, để người dùng quyết sàn Node và công cụ bằng số liệu
 - **Tiêu chí nghiệm thu:** 5 tiêu chí
 
