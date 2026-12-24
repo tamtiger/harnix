@@ -1,0 +1,149 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-162941-restore-config-read-errors",
+  "title": "Khôi phục hai điều kiện bị mất ở đợt sửa cuối",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Lỗi đọc config luôn là lỗi có kiểm soát, và script kiểm Antigravity không báo đạt khi phiên thứ hai hỏng hoặc còn sót thư mục tạm",
+  "nonGoals": [],
+  "epicId": "20261224-132221-safe-data-trustworthy-lean",
+  "followUpOf": "20261224-132224-single-source-docs-task-grouping",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Config không đọc được (khác thiếu file) báo ConfigValidationError, không lộ lỗi hệ thống có đường dẫn tuyệt đối",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-focus-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "failedConditions nêu phiên agy thứ hai không kết thúc và thư mục tạm còn sót",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-focus-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-focus",
+      "description": "chk-focus",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/config test/workflow/field-exercise-scripts.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/core/config/**",
+        "test/unit/core/config/**",
+        "test/workflow/field-exercise-scripts.test.ts"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-focus-1",
+      "checkId": "chk-focus",
+      "recordedAt": "2026-12-24T16:30:13.648+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/config test/workflow/field-exercise-scripts.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "cfd847554320c696ca646b827b021301329794c389de17270cfd00c31efbe42f",
+      "durationMs": 4391
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T16:30:59.880+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d9b196a4e105eb8a40b48808427d17d8eafceea070ae6cf68daa277710c21a69",
+      "durationMs": 43049
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T16:34:05.276+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ec4a2cf6db007a4d3d9713dd46d3438eab739814f3c337baf350ab1b7a0fb1ee",
+      "durationMs": 184057
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "README.md",
+    "package.json",
+    "scripts/exercise-antigravity-hook.mjs",
+    "src/core/config",
+    "test/unit/core/config",
+    "test/workflow/field-exercise-scripts.test.ts"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md",
+    ".harnix/spec/guides/languages/typescript.md"
+  ],
+  "createdAt": "2026-12-24T16:29:41.552+07:00",
+  "updatedAt": "2026-12-24T16:35:47.147+07:00",
+  "completedAt": "2026-12-24T16:35:47.147+07:00"
+}

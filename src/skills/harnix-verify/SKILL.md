@@ -2,7 +2,7 @@
 name: harnix-verify
 description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation.
 metadata:
-  version: "2.51.0"
+  version: "2.51.1"
 ---
 
 # Verify and finish Harnix work

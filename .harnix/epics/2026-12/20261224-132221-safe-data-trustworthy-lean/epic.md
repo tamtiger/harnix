@@ -8,7 +8,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 Không còn task nào chưa hoàn tất.
 
-## Members (4 tasks)
+## Members (5 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
@@ -16,6 +16,7 @@ Không còn task nào chưa hoàn tất.
 | 2 | `20261224-132223-trustworthy-checks-fast-commands` | Bằng chứng tin được, suite ổn định và lệnh nhanh | `full` | `completed` |
 | 3 | `20261224-132225-verify-antigravity-and-node18` | Kiểm thật hook Antigravity và gói trên Node 18 | `full` | `completed` |
 | 4 | `20261224-132224-single-source-docs-task-grouping` | Tài liệu một nguồn và luật gom task rõ ràng | `full` | `completed` |
+| 5 | `20261224-162941-restore-config-read-errors` | Khôi phục hai điều kiện bị mất ở đợt sửa cuối | `lite` | `completed` |
 
 ## Task Overview & Scope
 
@@ -42,6 +43,12 @@ Không còn task nào chưa hoàn tất.
 - **Trạng thái:** `completed`
 - **Mục tiêu:** Mỗi hợp đồng còn một bản đúng với mã, AGENTS.md chỉ giữ luật hiện hành, và agent gom việc thành ít task Full thay vì nhiều epic và task Lite
 - **Tiêu chí nghiệm thu:** 8 tiêu chí
+
+### 5. `20261224-162941-restore-config-read-errors` — Khôi phục hai điều kiện bị mất ở đợt sửa cuối
+
+- **Trạng thái:** `completed`
+- **Mục tiêu:** Lỗi đọc config luôn là lỗi có kiểm soát, và script kiểm Antigravity không báo đạt khi phiên thứ hai hỏng hoặc còn sót thư mục tạm
+- **Tiêu chí nghiệm thu:** 2 tiêu chí
 
 ## Supporting Artifacts
 

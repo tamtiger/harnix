@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.51.1] - 2026-12-24
+
+### Fixed
+
+- Lỗi đọc `.harnix/config.yaml` (khác thiếu file) lại là lỗi có kiểm soát thay vì lỗi hệ thống có đường dẫn; script kiểm Antigravity không báo đạt khi phiên thứ hai hỏng hoặc còn sót thư mục tạm
+
 ## [2.51.0] - 2026-12-24
 
 ### Fixed

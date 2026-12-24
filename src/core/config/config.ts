@@ -87,15 +87,16 @@ export async function readProjectTimezone(harnixRoot: string): Promise<string> {
 
 export async function readConfigDocument(path: string): Promise<ConfigDocument> {
   let value: unknown;
-  const text = decodeStrictText(await readFile(path));
-  // `writeConfig` rewrites the whole file, so a value that lost a byte while it was read must not get that far.
-  if (text === undefined) throw new ConfigValidationError(`Harnix config YAML is not UTF-8: ${NOT_UTF8_REMEDY}.`);
+  let text: string | undefined;
   try {
-    value = parse(text);
+    text = decodeStrictText(await readFile(path));
+    if (text !== undefined) value = parse(text);
   } catch (error: unknown) {
     if (isMissingFile(error)) throw error;
     throw new ConfigValidationError("Harnix config YAML is invalid.");
   }
+  // `writeConfig` rewrites the whole file, so a value that lost a byte while it was read must not get that far.
+  if (text === undefined) throw new ConfigValidationError(`Harnix config YAML is not UTF-8: ${NOT_UTF8_REMEDY}.`);
   if (!isRecord(value) || value.generator !== "harnix")
     throw new ConfigValidationError("Unsupported Harnix config generator or schema version.");
   if (value.schemaVersion === 2) return { config: validateConfig(value), sourceSchemaVersion: 2 };

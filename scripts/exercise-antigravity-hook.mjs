@@ -75,14 +75,17 @@ export function changedEntries(before, after) {
 }
 
 /** Every reason the run does not prove what the platform registry says; empty when it does. */
-export function failedConditions({ session, withWorkspaceHook, realProfileChanges, leftoverProcesses }) {
+export function failedConditions(report) {
+  const { session, withWorkspaceHook, realProfileChanges, leftoverProcesses, leftoverFolders } = report;
   const conditions = [
     [session.exitCode === 0, "the agy session did not finish"],
     [session.shippedHookCalls > 0, "the shipped hook did not run"],
     [session.reachedModel, "the injected context did not reach the model"],
+    [withWorkspaceHook?.exitCode === 0, "the second agy session did not finish"],
     [(withWorkspaceHook?.shippedHookCalls ?? 0) > 0, "the shipped hook did not run beside the workspace hook"],
     [realProfileChanges.length === 0, "the real profile changed"],
     [leftoverProcesses === 0, "an agy process was left behind"],
+    [leftoverFolders === 0, "a temporary folder was left behind"],
   ];
   return conditions.flatMap(([held, reason]) => (held ? [] : [reason]));
 }
@@ -198,6 +201,7 @@ async function runSession({ agy, environment, home, project }) {
 async function exercise(cli, agy, keepLogin) {
   const home = await openHome();
   const project = await mkdtemp(join(tmpdir(), "harnix-agy-project-"));
+  const report = { leftoverFolders: 0 };
   let sessionRan = false;
   try {
     await writeShim(join(home, "bin"), cli, join(home, "calls.ndjson"));
@@ -219,16 +223,19 @@ async function exercise(cli, agy, keepLogin) {
     const pluginList = start(agy, ["plugin", "list"]).stdout.trim().slice(0, 300);
     const session = await runSession({ agy, environment, home, project });
     sessionRan = session.exitCode === 0;
-    if (!sessionRan) return { pluginList, session };
+    if (!sessionRan) return Object.assign(report, { pluginList, session });
     await addWorkspaceHook(project);
     const withWorkspaceHook = await runSession({ agy, environment, home, project });
-    return { version: start(agy, ["--version"]).stdout.trim(), pluginList, session, withWorkspaceHook };
+    const version = start(agy, ["--version"]).stdout.trim();
+    return Object.assign(report, { version, pluginList, session, withWorkspaceHook });
   } finally {
     const removable = home !== LOGIN_HOME || (sessionRan && !keepLogin) ? [home, project] : [project];
     const removed = await Promise.allSettled(
       removable.map((path) => rm(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 })),
     );
-    for (const item of removed) if (item.status === "rejected") process.stderr.write("a temporary folder was left\n");
+    // The home can hold the disposable sign-in, so a folder that stays is a failed run, not a detail.
+    report.leftoverFolders = removed.filter((item) => item.status === "rejected").length;
+    if (report.leftoverFolders > 0) process.stderr.write("a temporary folder was left behind\n");
   }
 }
 

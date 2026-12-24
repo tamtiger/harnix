@@ -102,9 +102,21 @@ describe("exercise-antigravity-hook", () => {
 
   it("names every condition that failed, a workspace hook that replaced the shipped one included", () => {
     const session = { exitCode: 0, shippedHookCalls: 1, reachedModel: true };
-    const good = { session, withWorkspaceHook: session, realProfileChanges: [], leftoverProcesses: 0 };
+    const good = {
+      session,
+      withWorkspaceHook: session,
+      realProfileChanges: [],
+      leftoverProcesses: 0,
+      leftoverFolders: 0,
+    };
 
     expect(antigravity.failedConditions(good)).toEqual([]);
+    expect(antigravity.failedConditions({ ...good, withWorkspaceHook: { ...session, exitCode: 1 } })).toEqual([
+      "the second agy session did not finish",
+    ]);
+    expect(antigravity.failedConditions({ ...good, leftoverFolders: 1 })).toEqual([
+      "a temporary folder was left behind",
+    ]);
     expect(antigravity.failedConditions({ ...good, withWorkspaceHook: { ...session, shippedHookCalls: 0 } })).toEqual([
       "the shipped hook did not run beside the workspace hook",
     ]);
@@ -113,8 +125,9 @@ describe("exercise-antigravity-hook", () => {
         session: { exitCode: 1, shippedHookCalls: 0, reachedModel: false },
         realProfileChanges: ["a.json"],
         leftoverProcesses: 2,
+        leftoverFolders: 1,
       }),
-    ).toHaveLength(6);
+    ).toHaveLength(8);
   });
 
   it("notices a changed, added or removed profile file by name, and nothing when the profile is untouched", async () => {

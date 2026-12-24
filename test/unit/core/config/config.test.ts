@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -87,6 +87,15 @@ describe("Harnix config v2", () => {
 
     await expect(readConfig(path)).rejects.toThrow(/not UTF-8: save it as UTF-8/u);
     expect((await readFile(path)).equals(bytes)).toBe(true);
+  });
+
+  it("hides the system error of a config it cannot read, and still reports a missing one as missing", async () => {
+    const root = await createFixture();
+    await mkdir(join(root, "config.yaml"));
+
+    await expect(readConfig(join(root, "config.yaml"))).rejects.toThrow(ConfigValidationError);
+    await expect(readConfig(join(root, "config.yaml"))).rejects.toThrow("Harnix config YAML is invalid.");
+    await expect(readConfig(join(root, "absent.yaml"))).rejects.toMatchObject({ code: "ENOENT" });
   });
 
   it("persists a configured timezone in the written YAML", async () => {
