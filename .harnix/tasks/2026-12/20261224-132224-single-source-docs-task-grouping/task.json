@@ -4,8 +4,8 @@
   "id": "20261224-132224-single-source-docs-task-grouping",
   "title": "Tài liệu một nguồn và luật gom task rõ ràng",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Mỗi hợp đồng còn một bản đúng với mã, AGENTS.md chỉ giữ luật hiện hành, và agent gom việc thành ít task Full thay vì nhiều epic và task Lite",
   "nonGoals": [],
   "epicId": "20261224-132221-safe-data-trustworthy-lean",
@@ -13,50 +13,78 @@
     {
       "id": "ac-1",
       "text": "Mỗi mục từ 1 đến 4.25 xuất hiện đúng một lần trong docs/IMPLEMENTATION_PLAN.md, và test đỏ khi một tiêu đề bị lặp",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-docs-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Mọi câu hợp đồng chỉ có ở một trong hai bản được giữ, hoặc nằm trong bảng đối chiếu kèm chỗ trong mã chứng minh nó đã cũ; field, enum và transition không đổi",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-docs-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "PRD nêu đúng số lệnh public mà CLI có và đúng đường dẫn guide, có test so số đó với CLI; HARNESS_RESEARCH.md không còn hai mục 3.11 và có OpenCode, Cursor",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-docs-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "AGENTS.md không còn dòng kể lịch sử phiên bản kiểu từ 2.x, From 2.x, Since 2.x, nhỏ hơn 46.800 byte, và có test chặn mốc phiên bản quay lại",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-docs-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Mọi luật hiện hành trong AGENTS.md cũ còn trong bản mới hoặc ở tài liệu được trỏ tới, theo bảng đối chiếu; test ghim câu chữ được chuyển theo, không bị xóa",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-docs-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Hướng dẫn epic nêu rõ: một yêu cầu tối đa một epic, việc nhỏ là slice trong một task Full, member Lite chỉ khi tách được bằng rủi ro hoặc thứ tự, mở epic thứ hai phải có người dùng đồng ý",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "--init-epic, kể cả --dry-run, trả lời khuyên gộp trong trường advisories của JSON ở stdout, không chỉ ở stderr",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-epic-advice-1",
+        "ev-chk-exercise-init-epic-1"
+      ]
     },
     {
       "id": "ac-8",
       "text": "--init-epic nêu lời khuyên khi đã có epic khác mà mọi member còn planning, và không nêu khi epic kia đã bắt đầu hoặc đã xong",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-epic-advice-1",
+        "ev-chk-exercise-init-epic-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -192,18 +220,100 @@
       "command": "pnpm run typecheck"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-docs-1",
+      "checkId": "chk-docs",
+      "recordedAt": "2026-12-24T16:13:01.141+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/implementation-plan-integrity.test.ts test/workflow/docs-task-contract.test.ts test/workflow/rule-ownership.test.ts test/workflow/cli-contract.test.ts test/unit/docs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7f18e7ac8b24b7dc5ed96b3a8af77267b5b6f1311251f51fbbb0fc99a77293fe",
+      "durationMs": 18397
+    },
+    {
+      "id": "ev-chk-epic-advice-1",
+      "checkId": "chk-epic-advice",
+      "recordedAt": "2026-12-24T16:13:07.869+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/epic-init-advisory.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/init-epic.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c54ac167c62f529509aa0be757af0b41270fc92ab0e89a15806f07807bac71e6",
+      "durationMs": 6186
+    },
+    {
+      "id": "ev-chk-exercise-init-epic-1",
+      "checkId": "chk-exercise-init-epic",
+      "recordedAt": "2026-12-24T16:13:17.744+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/advisories-exercise.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d1b1bf26d7063758b27bf80770026e25ab482e044601e5947580b99e9b236289",
+      "durationMs": 9209
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-24T16:13:34.474+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3486649c8af7b4383761dc7d050828059e44e5b9cc37c8eb1ac1ae78016abaff",
+      "durationMs": 15887
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T16:15:08.664+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "298d6e1afe693b659f7ce49d5c9e46cd449bd902af0afcc8f32229b882d8bb74",
+      "durationMs": 7414
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T16:15:45.498+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "145f7583adc30e9694979a08b483411353631652e0ea0246aa680d1770d626c7",
+      "durationMs": 35268
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T16:19:47.497+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f6211b7b49242dbf79dcc76ebb6ebb1fb280519234e2f5c164d9507a3ed68a41",
+      "durationMs": 222567
+    }
+  ],
   "relevantPaths": [
     "AGENTS.md",
     "CHANGELOG.md",
     "docs",
-    "src/core/workflow/epic-init-advisory.ts",
-    "src/core/workflow/epic-merge-advisory.ts",
-    "src/core/workflow/init-epic.ts",
-    "src/skills/harnix-plan",
-    "src/templates/harnix",
-    "test/unit/core/workflow",
-    "test/unit/docs",
+    "package.json",
+    "scripts",
+    "src/commands/workflow-lifecycle-handlers.ts",
+    "src/core/config",
+    "src/core/epics",
+    "src/core/tasks",
+    "src/core/workflow",
+    "src/skills",
+    "src/utils",
+    "test/integration/commands/workflow-lifecycle-handlers.test.ts",
+    "test/unit/core",
     "test/workflow"
   ],
   "relevantSpecs": [
@@ -211,7 +321,7 @@
     ".harnix/spec/guides/languages/typescript.md"
   ],
   "createdAt": "2026-12-24T13:22:24.023+07:00",
-  "updatedAt": "2026-12-24T13:26:36.827+07:00",
+  "updatedAt": "2026-12-24T16:27:40.017+07:00",
   "decisions": [
     {
       "id": "move-version-history",
@@ -227,6 +337,21 @@
       "id": "keep-skill-version-stamp",
       "text": "Giữ dấu version trong từng SKILL.md, xem lại khi task này xong",
       "rationale": "Bộ nạp skill đang bắt buộc trường này"
+    },
+    {
+      "id": "dec-reference-split",
+      "text": "AGENTS.md chỉ giữ luật hiện hành, nguyên văn dài nằm trong docs/MAINTAINER_REFERENCE.md và mỗi mục có một dòng trỏ tới.",
+      "rationale": "Agent nạp AGENTS.md mọi phiên nên phần chi tiết chỉ nên đọc khi sửa đúng vùng đó; test giữ hai bên khớp nhau."
+    },
+    {
+      "id": "dec-epic-advice-not-block",
+      "text": "Mở epic thứ hai khi epic trước chưa bắt đầu chỉ sinh advisory, không từ chối lệnh.",
+      "rationale": "CLI không biết hai epic có cùng một yêu cầu hay không, nên chặn cứng sẽ chặn cả trường hợp hợp lệ."
+    },
+    {
+      "id": "dec-non-utf8-config",
+      "text": "Config không phải UTF-8 phải bị từ chối khi đọc, không chỉ khi ghi.",
+      "rationale": "Mọi lần ghi config đều viết lại cả file, nên giá trị đã mất byte lúc đọc sẽ hỏng vĩnh viễn trên đĩa."
     }
   ],
   "residualRisks": [
@@ -234,6 +359,17 @@
       "id": "risk-lost-rule",
       "text": "Gộp hoặc cắt tài liệu làm mất một luật đang có hiệu lực. Dấu hiệu: bảng đối chiếu có dòng không có nơi chứa mới. Dừng khi hai bản mâu thuẫn mà mã không phân xử được, và hỏi người dùng.",
       "severity": "medium"
+    },
+    {
+      "id": "risk-agy-script-not-rerun",
+      "text": "Script exercise-antigravity-hook.mjs được siết điều kiện đạt sau lần chạy agy thật; điều kiện mới chỉ được kiểm bằng unit test. (Mitigation: Chạy lại node scripts/exercise-antigravity-hook.mjs bằng profile tạm khi có đăng nhập.)",
+      "severity": "low"
+    },
+    {
+      "id": "risk-runner-samples",
+      "text": "Mẫu nhận diện lần chạy không có test của cargo, gradle, go, mocha, phpunit, rspec và maven chỉ được kiểm trên output mẫu. (Mitigation: Bổ sung mẫu từ output thật khi gặp báo nhầm.)",
+      "severity": "low"
     }
-  ]
+  ],
+  "completedAt": "2026-12-24T16:27:40.017+07:00"
 }

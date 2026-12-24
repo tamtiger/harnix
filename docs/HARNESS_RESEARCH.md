@@ -243,6 +243,16 @@ Phase 6 revalidated user-global surfaces on 2026-08-11. The project-local adapte
 - Respects `CLAUDE_CONFIG_DIR` to relocate that root.
 - Never touches `~/.claude.json`, credentials, MCP servers, `projects/`, `history` or `todos/`.
 
+### OpenCode
+
+- Global user surface is a marked block in `~/.config/opencode/AGENTS.md`, which takes precedence over the `~/.claude/CLAUDE.md` fallback, plus skills under `~/.config/opencode/skills/`; `XDG_CONFIG_HOME` may relocate it.
+- Hookless: Harnix writes no OpenCode plugin, so the agent reaches the task state through the instruction block and `harnix workflow --preflight`.
+
+### Cursor
+
+- Cursor has no global instruction file (User Rules exist only in its UI), so Harnix ships only skills under `~/.cursor/skills/`.
+- Hookless: injection through its `sessionStart` hook was not verified, and `beforeSubmitPrompt` is not used.
+
 ## 5. Rules strategy
 
 Chỉ chuyển thể nội dung liên quan:
@@ -348,7 +358,7 @@ Khảo sát chỉ đọc cho technique skill `harnix-exercise` (epic `20261119-1
 
 Nguồn, phản biện và bảng quyết định đầy đủ: `.harnix/epics/2026-11/20261119-140811-exercise-skill/research.md`; ghi công theo `docs/UPSTREAM_MAPPING.md` mục 8.5.1a.
 
-### 3.11 Khảo sát Spec Kit 2026-12-11: tiếp thu chọn lọc vào skill hiện có
+### 3.14 Khảo sát Spec Kit 2026-12-11: tiếp thu chọn lọc vào skill hiện có
 
 Nguồn: `github/spec-kit` nhánh `main` (templates/commands `clarify`, `analyze`, `checklist`, `specify`, `tasks`, `implement`, `constitution`; docs `how-to`, `guides`). Quyết định:
 

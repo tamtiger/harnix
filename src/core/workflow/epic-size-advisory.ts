@@ -2,7 +2,7 @@
 export const EPIC_MEMBER_SOFT_LIMIT = 4;
 
 /**
- * Advisory only (printed as `notice:` on stderr by `--init-epic`, also for `--dry-run`): every member pays a full
+ * Advisory only (in `advisories` of `--init-epic` and as `notice:` on stderr, also for `--dry-run`): every member pays a full
  * lifecycle, so many small members of one kind are better merged into one task with several criteria. It changes no
  * result, exit code or record.
  */

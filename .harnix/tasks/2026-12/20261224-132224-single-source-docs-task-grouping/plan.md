@@ -2,13 +2,13 @@
 
 ## Các slice
 
-- [ ] [chk-epic-advice] Lời khuyên gộp trong JSON và cảnh báo epic thứ hai (ac-7, ac-8)
-- [ ] [chk-exercise-init-epic] Kiểm qua CLI (ac-7, ac-8)
-- [ ] [chk-docs] Gộp hợp đồng, sửa dữ kiện, cắt `AGENTS.md` (ac-1, ac-2, ac-3, ac-4, ac-5)
-- [ ] [chk-gates] Luật gom task trong skill, đóng epic ở 2.51.0 và test hợp đồng (ac-6)
-- [ ] [check-lint] Định dạng và ESLint
-- [ ] [check-typecheck] Kiểm kiểu
-- [ ] [check-suite] Suite đầy đủ
+- [x] [chk-epic-advice] Lời khuyên gộp trong JSON và cảnh báo epic thứ hai (ac-7, ac-8)
+- [x] [chk-exercise-init-epic] Kiểm qua CLI (ac-7, ac-8)
+- [x] [chk-docs] Gộp hợp đồng, sửa dữ kiện, cắt `AGENTS.md` (ac-1, ac-2, ac-3, ac-4, ac-5)
+- [x] [chk-gates] Luật gom task trong skill, đóng epic ở 2.51.0 và test hợp đồng (ac-6)
+- [x] [check-lint] Định dạng và ESLint
+- [x] [check-typecheck] Kiểm kiểu
+- [x] [check-suite] Suite đầy đủ
 
 ## Chi tiết
 

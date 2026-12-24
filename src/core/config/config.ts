@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { parse, stringify } from "yaml";
 
+import { NOT_UTF8_REMEDY, decodeStrictText } from "src/utils/filesystem.js";
 import { normalizeLegacyStackIds } from "src/core/stack/stack.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 import { systemTimezone } from "src/utils/clock.js";
@@ -86,8 +87,11 @@ export async function readProjectTimezone(harnixRoot: string): Promise<string> {
 
 export async function readConfigDocument(path: string): Promise<ConfigDocument> {
   let value: unknown;
+  const text = decodeStrictText(await readFile(path));
+  // `writeConfig` rewrites the whole file, so a value that lost a byte while it was read must not get that far.
+  if (text === undefined) throw new ConfigValidationError(`Harnix config YAML is not UTF-8: ${NOT_UTF8_REMEDY}.`);
   try {
-    value = parse(await readFile(path, "utf8"));
+    value = parse(text);
   } catch (error: unknown) {
     if (isMissingFile(error)) throw error;
     throw new ConfigValidationError("Harnix config YAML is invalid.");

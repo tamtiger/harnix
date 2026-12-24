@@ -1,5 +1,4 @@
 import {
-  epicSizeAdvisories,
   initEpicWorkflow,
   initTaskWorkflow,
   scaffoldDocsWorkflow,
@@ -116,9 +115,8 @@ export const LIFECYCLE_HANDLERS: Record<string, Handler> = {
       input: flags.input?.flatMap(splitGlobList),
       dryRun: flags.dryRun === true,
     });
-    const { advisories, task, ...plan } = result;
-    for (const line of [...epicSizeAdvisories(result.members.length), ...advisories])
-      process.stderr.write(`notice: ${line}\n`);
+    const { task, ...plan } = result;
+    for (const line of plan.advisories) process.stderr.write(`notice: ${line}\n`);
     return task === undefined ? plan : { ...plan, task: presentTask(context, task) };
   },
   setMode: async (context) => {

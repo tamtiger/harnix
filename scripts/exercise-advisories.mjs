@@ -199,13 +199,55 @@ export function exerciseCase(root, project, scenario, index) {
   return evaluate(scenario, observed);
 }
 
-export function main(root = resolve(fileURLToPath(new URL("..", import.meta.url)))) {
+const MEMBERS = ["Phần A|part-a", "Phần B|part-b", "Phần C|part-c"].flatMap((spec) => ["--member", spec]);
+const UNSTARTED = /not started yet: \d{8}-\d{6}-first-epic\b/u;
+
+/**
+ * Walks one epic from untouched to a finished member and asks `--init-epic --dry-run` at each point whether a second
+ * epic is questioned. `cli(...args)` answers `{ json, stderr }`, so a test can run the same walk in process.
+ */
+export async function exerciseEpics(cli) {
+  const failures = [];
+  const expectThat = (ok, message) => void (ok || failures.push(message));
+  const initEpic = (slug, ...rest) =>
+    cli("workflow", "--init-epic", "--title", "Epic thử", "--slug", slug, ...MEMBERS, ...rest);
+  const asked = async () =>
+    (await initEpic("second-epic", "--dry-run")).json?.advisories?.join("\n") ?? "no advisories";
+
+  const created = await initEpic("first-epic");
+  const advisories = created.json?.advisories ?? [];
+  expectThat(/--mode full/u.test(advisories.join("\n")), "init-epic: the merge advice is missing from stdout");
+  expectThat(!UNSTARTED.test(advisories.join("\n")), "init-epic: the new epic names itself");
+  for (const line of advisories)
+    expectThat(created.stderr.includes(`notice: ${line}`), "init-epic: an advisory is missing from stderr");
+  expectThat(UNSTARTED.test(await asked()), "an epic nobody started: no advice about a second epic");
+
+  await cli("workflow", "--transition", "ready/ready");
+  await cli("workflow", "--transition", "in_progress/implementing");
+  const started = await asked();
+  expectThat(/--mode full/u.test(started) && !UNSTARTED.test(started), "a started epic: unexpected advice");
+
+  await cli("workflow", "--transition", "verifying/verifying");
+  await cli(
+    ...["workflow", "--evidence", "--check", "check-suite", "--result", "pass", "--exit-code", "0"],
+    ...["--summary", "kiểm bằng CLI thật"],
+  );
+  await cli("workflow", "--criterion", "ac-1", "--met", "--transition", "verifying/finishing");
+  const finished = await cli("workflow", "--finish", "--brief");
+  expectThat(finished.json?.status === "completed", "the first member could not be finished");
+  const done = await asked();
+  expectThat(/--mode full/u.test(done) && !UNSTARTED.test(done), "a partly finished epic: unexpected advice");
+  return failures;
+}
+
+export async function main(root = resolve(fileURLToPath(new URL("..", import.meta.url)))) {
   assertBuilt(root);
   const project = prepareProject(root);
   try {
     const failures = CASES.flatMap((scenario, index) => exerciseCase(root, project, scenario, index + 1) ?? []);
+    failures.push(...(await exerciseEpics((...args) => runCli(root, project, args))));
     process.stdout.write(
-      `exercised ${String(CASES.length)} advisory cases with dist/cli.js in a temporary Git project, ${String(failures.length)} failed\n`,
+      `exercised ${String(CASES.length)} advisory cases and the epic walk with dist/cli.js in a temporary Git project, ${String(failures.length)} failed\n`,
     );
     for (const failure of failures) process.stderr.write(`${failure}\n`);
     return failures.length === 0 ? 0 : 1;
@@ -215,5 +257,5 @@ export function main(root = resolve(fileURLToPath(new URL("..", import.meta.url)
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main();
+  process.exitCode = await main();
 }

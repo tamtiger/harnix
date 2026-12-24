@@ -4,23 +4,17 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [2.51.0-dev.3] - 2026-12-24
+## [2.51.0] - 2026-12-24
+
+### Fixed
+
+- File có sẵn của người dùng không phải UTF-8 (UTF-16, latin1) được giữ nguyên từng byte thay vì bị ghi đè: `setup`, `update`, `doctor --fix` và `uninstall` ở mức global báo `unreadable-encoding`, `harnix update` nêu lý do ở `agentsFile.hint`, `learning --promote/--retire` và `workflow --tick` từ chối ghi kèm cách sửa; `.harnix/config.yaml` không phải UTF-8 bị từ chối kèm cách sửa và epic kiểu cũ không phải UTF-8 được giữ nguyên thay vì bị chép lại với ký tự hỏng
+- lần chạy mà runner báo không có test nào (dotnet, go, cargo, mocha, jest, maven, gradle, phpunit, rspec) không còn được ghi là pass và lần chạy đỏ không còn bị nhận nhầm là không khởi động được; `status`, `workflow --preflight`, `repo-map --query` và `setup` nhanh hơn vì mỗi file input, task, import và đường dẫn chỉ đọc một lần cho một lệnh; ghi chú tự sinh từ tiêu đề task sửa lỗi bị bỏ; repo ghim pnpm 11.29.1
 
 ### Changed
 
 - bản cài Antigravity lành báo `installed` thay cho `precedence-unknown`: phiên `agy` 1.6.4 thật cho thấy hook của plugin chạy, context tới được model và hook workspace cùng tên không đè nó; thêm hai script chạy tay kiểm hook Antigravity và kiểm gói trên Node 18
-
-## [2.51.0-dev.2] - 2026-12-24
-
-### Fixed
-
-- lần chạy mà runner báo không có test nào (dotnet, go, cargo, mocha, jest, maven, gradle, phpunit, rspec) không còn được ghi là pass và lần chạy đỏ không còn bị nhận nhầm là không khởi động được; `status`, `workflow --preflight`, `repo-map --query` và `setup` nhanh hơn vì mỗi file input, task, import và đường dẫn chỉ đọc một lần cho một lệnh; ghi chú tự sinh từ tiêu đề task sửa lỗi bị bỏ; repo ghim pnpm 11.29.1
-
-## [2.51.0-dev.1] - 2026-12-24
-
-### Fixed
-
-- File có sẵn của người dùng không phải UTF-8 (UTF-16, latin1) được giữ nguyên từng byte thay vì bị ghi đè: `setup`, `update`, `doctor --fix` và `uninstall` ở mức global báo `unreadable-encoding`, `harnix update` nêu lý do ở `agentsFile.hint`, `learning --promote/--retire` và `workflow --tick` từ chối ghi kèm cách sửa
+- mỗi hợp đồng còn một bản: `docs/IMPLEMENTATION_PLAN.md` không còn lặp mục 1 đến 4.11, `AGENTS.md` giảm từ 77.892 xuống dưới 46.800 byte và phần chi tiết chuyển sang `docs/MAINTAINER_REFERENCE.md`; `workflow --init-epic` trả `advisories` trong JSON (hơn 4 member, member nên gộp, mọi member đều Lite, epic khác chưa ai bắt đầu); một yêu cầu tối đa một epic, việc nhỏ là slice của task Full; `--finish` và `--cancel` không còn từ chối member vừa tạo có mốc giờ ở vài giây tới
 
 ## [2.50.2] - 2026-12-22
 

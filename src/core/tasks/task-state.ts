@@ -1,4 +1,4 @@
-import { nowInstant } from "src/utils/clock.js";
+import { laterTimestamp, nowInstant } from "src/utils/clock.js";
 import { cancellableStatuses, transitions } from "./task-schema.js";
 import type {
   Evidence,
@@ -58,13 +58,14 @@ export function transitionTask(
     throw new TaskValidationError("A blocker must resume to the status the task was in when it was blocked.");
   const withoutBlocker = { ...task };
   delete withoutBlocker.blocker;
+  const instant = laterTimestamp(task.updatedAt, now);
   return validateTask({
     ...withoutBlocker,
     ...(status === "blocked" ? { blocker } : {}),
     status,
     checkpoint,
-    updatedAt: now,
-    ...(status === "completed" ? { completedAt: now } : {}),
+    updatedAt: instant,
+    ...(status === "completed" ? { completedAt: instant } : {}),
   });
 }
 
@@ -75,18 +76,19 @@ export function cancelTask(task: TaskRecord, cancellation: TaskCancellation, now
   if (!isCancellationReason(reason)) throw new TaskValidationError("Task cancellation reason is invalid.");
   const withoutBlocker = { ...task };
   delete withoutBlocker.blocker;
+  const instant = laterTimestamp(task.updatedAt, now);
   return validateTask({
     ...withoutBlocker,
     status: "cancelled",
     checkpoint: "cancelling",
     cancellation: { reason, authorizedBy: cancellation.authorizedBy },
-    updatedAt: now,
-    cancelledAt: now,
+    updatedAt: instant,
+    cancelledAt: instant,
   });
 }
 
 export function updateTaskCheckpoint(task: TaskRecord, checkpoint: WorkflowCheckpoint, now = nowInstant()): TaskRecord {
   if (task.status === "blocked" || task.status === "completed" || task.status === "cancelled")
     throw new TaskValidationError("Cannot update the checkpoint for blocked or terminal tasks.");
-  return validateTask({ ...task, checkpoint, updatedAt: now });
+  return validateTask({ ...task, checkpoint, updatedAt: laterTimestamp(task.updatedAt, now) });
 }

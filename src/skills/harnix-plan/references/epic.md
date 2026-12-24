@@ -12,7 +12,7 @@ Use when work has 3+ related tasks or the user asks to link it to a larger initi
 
 ## Grouping members
 
-Each member pays a full lifecycle, so size members first. A member is one independently verifiable change: problems in the same module and sharing one focused check go in one member with several criteria. Split only for a different check, cwd, risk or order (a frozen contract, a security path, a separate merge); the same required check means one Full task with several criteria, not several members. Default to 2 to 4 members; past 4 needs a reason; members editing the same file near the 300-code-line cap go together or in a declared order. Members never run can be merged by moving their criteria into a survivor (`--task <id> --batch`) and cancelling the rest.
+One request makes at most one epic; open a second one only when the user agrees. Group first: small work is a slice (a checklist item) of a Full task with several criteria, never a member. A member is one independently verifiable change with its own risk or order (a frozen contract, a security path, a separate merge) or its own check or cwd; a Lite member needs the risk or order reason. The same required check means one Full task. Default to 2 to 4 members; past 4 needs a reason; members editing one near-cap file go together. Read `advisories` of `--init-epic --dry-run` before saving. Members never run can be merged by moving their criteria into a survivor (`--task <id> --batch`) and cancelling the rest.
 
 Review an epic once (`harnix-review`, whole epic diff) after its last member is implemented.
 

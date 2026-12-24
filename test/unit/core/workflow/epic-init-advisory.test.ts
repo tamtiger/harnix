@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { EpicMember } from "src/core/epics/members.js";
-import { epicInitAdvisories } from "src/core/workflow/epic-init-advisory.js";
+import { epicInitAdvisories, unstartedEpicAdvisories } from "src/core/workflow/epic-init-advisory.js";
 
 const member = (overrides: Partial<EpicMember> = {}): EpicMember => ({
   id: "20261201-100000-member",
@@ -34,5 +34,41 @@ describe("epicInitAdvisories", () => {
 
   it("stays silent below three members", () => {
     expect(epicInitAdvisories([member({ id: "a" }), member({ id: "b" })])).toEqual([]);
+  });
+});
+
+describe("unstartedEpicAdvisories", () => {
+  const advise = (...statuses: string[]) =>
+    unstartedEpicAdvisories(new Map([["20261201-090000-other", statuses.map((status) => member({ status }))]]));
+
+  it("names an epic nobody started and asks for the user's agreement before a second one", () => {
+    const [line, ...rest] = advise("planning", "planning", "cancelled");
+
+    expect(rest).toEqual([]);
+    expect(line).toContain("20261201-090000-other");
+    expect(line).toMatch(/one request.*one epic/iu);
+    expect(line).toMatch(/user/u);
+  });
+
+  it.each([
+    ["started", ["in_progress", "planning"]],
+    ["ready for its first member", ["ready", "planning"]],
+    ["partly done", ["completed", "planning"]],
+    ["finished", ["completed", "completed"]],
+    ["cancelled", ["cancelled", "cancelled"]],
+    ["empty", []],
+  ])("stays silent for an epic that is %s", (_name, statuses) => {
+    expect(advise(...statuses)).toEqual([]);
+  });
+
+  it("lists at most three epics, newest first, and counts the rest", () => {
+    const epics = new Map(
+      [1, 2, 3, 4, 5].map((day) => [`2026120${String(day)}-090000-epic`, [member()]] as [string, EpicMember[]]),
+    );
+
+    const [line] = unstartedEpicAdvisories(epics);
+
+    expect(line).toContain("20261205-090000-epic, 20261204-090000-epic, 20261203-090000-epic and 2 more");
+    expect(line).not.toContain("20261202-090000-epic");
   });
 });

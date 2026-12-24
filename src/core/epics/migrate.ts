@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, rm, rmdir } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 
 import { atomicWriteFile } from "src/utils/atomic-write.js";
+import { readStrictText } from "src/utils/filesystem.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { resolveSafeHarnixPath, resolveSafeProjectPath } from "src/utils/paths.js";
 import { EPICS_DIRECTORY, LEGACY_EPICS_DIRECTORY, epicFolder } from "./epic-location.js";
@@ -34,7 +35,10 @@ export async function migrateLegacyEpics(root: string): Promise<EpicMigrationRes
     let content: string;
     let epic;
     try {
-      content = await readFile(legacyPath, "utf8");
+      // The copy replaces the original, so text that lost a byte while it was read must never be written back.
+      const read = await readStrictText(legacyPath);
+      if (read.kind !== "text") throw new Error("not UTF-8");
+      content = read.text;
       epic = validateEpic(JSON.parse(content));
     } catch {
       result.preserved.push(legacyRelative);

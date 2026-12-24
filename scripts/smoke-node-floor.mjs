@@ -71,6 +71,14 @@ export function runSteps(steps, run) {
   });
 }
 
+/** Why this Node says nothing about the floor: its major version is not the lowest one `engines` allows. */
+export function floorProblem(version, engines) {
+  const lowest = /\d+/u.exec(engines)?.[0];
+  return version.replace(/^v/u, "").split(".")[0] === lowest
+    ? undefined
+    : `Node ${version} is not the lowest version of engines "${engines}"`;
+}
+
 /** The executable of the floor version, and the version it reports. */
 function findFloorNode() {
   const floor = join(repository, ".harnix", "tmp", "node-floor");
@@ -113,6 +121,8 @@ async function main() {
   try {
     const installed = await installTarball(project, cache);
     const { engines, version } = JSON.parse(await readFile(join(installed, "package.json"), "utf8"));
+    const problem = floorProblem(node.version, engines.node);
+    if (problem !== undefined) throw new Error(problem);
     await mkdir(join(project, "src"));
     await writeFile(
       join(project, "src", "Billing.cs"),

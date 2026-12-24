@@ -13,6 +13,7 @@ interface Step {
 }
 interface NodeFloor {
   floorSteps(project: string): Step[];
+  floorProblem(version: string, engines: string): string | undefined;
   runSteps(
     steps: Step[],
     run: (args: string[], input?: string) => { status: number; stdout: string; stderr: string },
@@ -26,6 +27,7 @@ interface AntigravityExercise {
   };
   profileFingerprint(root: string): Promise<string[]>;
   changedEntries(before: string[], after: string[]): string[];
+  failedConditions(report: Record<string, unknown>): string[];
 }
 
 const load = async <T>(name: string) => (await import(new URL(`../../scripts/${name}`, import.meta.url).href)) as T;
@@ -54,6 +56,11 @@ describe("smoke-node-floor", () => {
       { name: "wrong output", ok: false, exitCode: 0, output: "x" },
     ]);
     expect(results.filter((step) => step.ok).map((step) => step.name)).toEqual(["fine", "warnings allowed"]);
+  });
+
+  it("refuses to call a newer Node the floor", () => {
+    expect(floor.floorProblem("v18.20.8", ">=18")).toBeUndefined();
+    expect(floor.floorProblem("v25.8.1", ">=18")).toMatch(/v25\.8\.1.*>=18/u);
   });
 
   it("covers the commands a user meets first", () => {
@@ -91,6 +98,23 @@ describe("exercise-antigravity-hook", () => {
       shippedHookInjected: true,
     });
     expect(antigravity.summarizeCalls([]).shippedHookInjected).toBe(false);
+  });
+
+  it("names every condition that failed, a workspace hook that replaced the shipped one included", () => {
+    const session = { exitCode: 0, shippedHookCalls: 1, reachedModel: true };
+    const good = { session, withWorkspaceHook: session, realProfileChanges: [], leftoverProcesses: 0 };
+
+    expect(antigravity.failedConditions(good)).toEqual([]);
+    expect(antigravity.failedConditions({ ...good, withWorkspaceHook: { ...session, shippedHookCalls: 0 } })).toEqual([
+      "the shipped hook did not run beside the workspace hook",
+    ]);
+    expect(
+      antigravity.failedConditions({
+        session: { exitCode: 1, shippedHookCalls: 0, reachedModel: false },
+        realProfileChanges: ["a.json"],
+        leftoverProcesses: 2,
+      }),
+    ).toHaveLength(6);
   });
 
   it("notices a changed, added or removed profile file by name, and nothing when the profile is untouched", async () => {

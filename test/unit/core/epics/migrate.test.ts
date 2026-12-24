@@ -41,6 +41,20 @@ describe("legacy epic migration", () => {
     await expect(readdir(join(root, ".harnix", "roadmaps"))).rejects.toMatchObject({ code: "ENOENT" });
   });
 
+  it("leaves a legacy record that is not UTF-8 where it is, byte for byte", async () => {
+    const { root } = await projectWithLegacyEpic();
+    const legacy = join(root, ".harnix", "roadmaps", "old-epic.json");
+    const bytes = Buffer.from(JSON.stringify(buildEpic({ id: "old-epic", title: "café" })), "latin1");
+    await writeFile(legacy, bytes);
+
+    expect(await migrateLegacyEpics(root)).toEqual({
+      created: [],
+      deleted: [],
+      preserved: [".harnix/roadmaps/old-epic.json"],
+    });
+    expect((await readFile(legacy)).equals(bytes)).toBe(true);
+  });
+
   it("is idempotent once everything has moved", async () => {
     const { root } = await projectWithLegacyEpic();
     await migrateLegacyEpics(root);

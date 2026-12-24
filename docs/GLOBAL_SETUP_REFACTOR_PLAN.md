@@ -151,7 +151,7 @@ harnix setup --kiro|--antigravity|--codex|--claude|--opencode|--cursor [nhiều 
 - Chỉ resolve/validate root của platform flag được chọn; root/config lỗi của platform không được chọn (ví dụ `CODEX_HOME` khi chỉ chọn Kiro) không được chặn lifecycle đó.
 - Rerun là idempotent reconcile/update cho platform đã chọn.
 - Setup kiểm tra constant `harnix` hook command có resolve trong inherited environment qua injected process runner. Khi chạy bằng `node dist/cli.js` hoặc project-local package mà launcher global không có trên PATH, file có thể được cài nhưng result phải là `binary-unavailable` kèm hướng dẫn actionable, không claim ready.
-- Setup không chạy platform-version/capability probe. Các enum `active`, `shadowed` và `unsupported-version` chỉ dùng khi lifecycle boundary nhận external authoritative evidence; standalone CLI không suy chúng từ file hoặc launcher. Không có evidence, status giữ conservative (`installed`, `installed-pending-trust`, `binary-unavailable` hoặc `precedence-unknown`).
+- Setup không chạy platform-version/capability probe. Các enum `active`, `shadowed` và `unsupported-version` chỉ dùng khi lifecycle boundary nhận external authoritative evidence; standalone CLI không suy chúng từ file hoặc launcher. Không có evidence, status giữ conservative (`installed`, `installed-pending-trust` hoặc `binary-unavailable`).
 - Result phải hiển thị per-file status thay vì chỉ `configured`:
 
 ```ts

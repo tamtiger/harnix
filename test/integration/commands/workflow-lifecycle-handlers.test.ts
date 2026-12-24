@@ -107,14 +107,21 @@ const MEMBERS = [
 ];
 
 describe.sequential("workflow --init-epic --mode and --set-mode", () => {
-  it("prints the Full hint on stderr only, and leaves the printed result free of advisories", async () => {
+  it("prints the Full hint on stderr and in the advisories of the result, also for a dry run", async () => {
     await epicProject();
 
     const result = await run(["--init-epic", "--title", "Epic thử", "--slug", "trial-epic", ...MEMBERS]);
 
     expect(result.code).toBe(0);
     expect(result.err).toMatch(/notice: every member is Lite: pass --mode full/u);
-    expect(result.out).not.toContain("advisories");
+    const printed = JSON.parse(result.out) as { advisories: string[] };
+    expect(printed.advisories.join("\n")).toContain("every member is Lite: pass --mode full");
+
+    const preview = await run(["--init-epic", "--dry-run", "--title", "Epic hai", "--slug", "second-epic", ...MEMBERS]);
+    const { advisories } = JSON.parse(preview.out) as { advisories: string[] };
+    expect(advisories.join("\n")).toContain("every member is Lite: pass --mode full");
+    expect(advisories.join("\n")).toMatch(/\d{8}-\d{6}-trial-epic/u);
+    for (const line of advisories) expect(preview.err).toContain(`notice: ${line}`);
   });
 
   it("creates Full members with --mode full and gives no mode hint", async () => {

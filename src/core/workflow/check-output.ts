@@ -67,10 +67,11 @@ const RED_SUMMARIES: readonly RegExp[] = [
  * the check never ran, so the run is not a red test. A report with failing tests is never a launcher error.
  */
 export function launcherFailure(output: string, exitCode: number, executable?: string): string | undefined {
-  if (exitCode === 0 || RED_SUMMARIES.some((pattern) => pattern.test(output))) return undefined;
+  const plain = output.replace(ANSI, "");
+  if (exitCode === 0 || RED_SUMMARIES.some((pattern) => pattern.test(plain))) return undefined;
   for (const { pattern, reason } of LAUNCHER_ERRORS) {
-    if (pattern.test(output)) {
-      if (reason === "command not found" && (executable?.toLowerCase() === "pytest" || /\bpytest\b/iu.test(output))) {
+    if (pattern.test(plain)) {
+      if (reason === "command not found" && (executable?.toLowerCase() === "pytest" || /\bpytest\b/iu.test(plain))) {
         return "command not found (try 'python -m pytest' or ensure Python Scripts is in PATH)";
       }
       return reason;
@@ -102,12 +103,13 @@ const TESTS_PASSED: readonly RegExp[] = [
   /^Tests: [1-9]\d*, Assertions: \d+/mu, // phpunit
   /\b[1-9]\d* examples?, 0 failures\b/u, // rspec
   /\bTests run: [1-9]/u, // maven
+  /^[ \t]*(?:#|ℹ) pass [1-9]|\b[1-9]\d* tests? passed\b/mu, // node:test, ava
 ];
 
-const GRADLE_TEST_WITHOUT_SOURCE = /^> Task :(?:\S+:)?\w*test NO-SOURCE\b/imu;
+const GRADLE_TEST_WITHOUT_SOURCE = /^> Task :(?:\S+:)?\w*tests? NO-SOURCE\b/imu;
 /** A test task that ran or was up to date, or a build: `gradle build` of a module without tests still compiled it. */
 const GRADLE_OTHER_WORK =
-  /^> Task :(?:\S+:)?(?:\w*test(?:[ \t]+(?:UP-TO-DATE|FROM-CACHE))?[ \t]*\r?$|(?:build|assemble|check)\b)/imu;
+  /^> Task :(?:\S+:)?(?:\w*tests?(?:[ \t]+(?:UP-TO-DATE|FROM-CACHE))?[ \t]*\r?$|(?:build|assemble|check)\b)/imu;
 
 function gradleRanNoTest(output: string): boolean {
   return GRADLE_TEST_WITHOUT_SOURCE.test(output) && !GRADLE_OTHER_WORK.test(output);
@@ -119,8 +121,9 @@ function gradleRanNoTest(output: string): boolean {
  * test. A multi-project run where one project has none but another passed is a real run, so any pass keeps it valid.
  */
 export function noTestsRan(output: string, exitCode: number): string | undefined {
-  if (exitCode !== 0 || TESTS_PASSED.some((pattern) => pattern.test(output))) return undefined;
-  return NO_TESTS_RAN.some((pattern) => pattern.test(output)) || gradleRanNoTest(output)
+  const plain = output.replace(ANSI, "");
+  if (exitCode !== 0 || TESTS_PASSED.some((pattern) => pattern.test(plain))) return undefined;
+  return NO_TESTS_RAN.some((pattern) => pattern.test(plain)) || gradleRanNoTest(plain)
     ? "the runner reported no test to run, so exit 0 proves nothing"
     : undefined;
 }

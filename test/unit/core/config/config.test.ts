@@ -12,6 +12,7 @@ import {
   validateConfig,
   writeConfig,
 } from "src/core/config/config.js";
+import { FOREIGN_ENCODINGS, reencodeFile } from "test/support/encodings.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const createFixture = useTemporaryRepositories("harnix-config-");
@@ -77,6 +78,15 @@ describe("Harnix config v2", () => {
     expect(config.timezone).toBeUndefined();
     expect(effectiveTimezone(config)).toBe(effectiveTimezone({}));
     expect(await readFile(path, "utf8")).not.toContain("timezone");
+  });
+
+  it.each(FOREIGN_ENCODINGS)("refuses a %s config instead of reading it with replaced characters", async (encoding) => {
+    const path = join(await createFixture(), "config.yaml");
+    await writeConfig(path, createConfig({ developer: "tam", languages: ["go"] }));
+    const bytes = await reencodeFile(path, encoding);
+
+    await expect(readConfig(path)).rejects.toThrow(/not UTF-8: save it as UTF-8/u);
+    expect((await readFile(path)).equals(bytes)).toBe(true);
   });
 
   it("persists a configured timezone in the written YAML", async () => {

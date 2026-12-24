@@ -150,4 +150,14 @@ describe("task state transitions", () => {
       /completed|terminal/iu,
     );
   });
+
+  it("closes a task whose timestamp is a few seconds ahead, as a later epic member's is right after it is created", () => {
+    const ahead = "2099-01-01T00:00:03.000Z";
+    const now = "2099-01-01T00:00:00.500Z";
+    const member = { ...taskFixture(), createdAt: ahead, updatedAt: ahead };
+
+    const cancelled = cancelTask(member, { reason: "Gộp vào member khác", authorizedBy: "user" }, now);
+    expect(cancelled).toMatchObject({ status: "cancelled", updatedAt: ahead, cancelledAt: ahead });
+    expect(transitionTask(member, "ready", "ready", now).updatedAt).toBe(ahead);
+  });
 });

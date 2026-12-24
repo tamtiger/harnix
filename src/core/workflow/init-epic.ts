@@ -4,7 +4,8 @@ import type { EpicMember } from "src/core/epics/members.js";
 import type { TaskMode, TaskRecord } from "src/core/tasks/task.js";
 import { formatInstant, idPrefix } from "src/utils/clock.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
-import { epicInitAdvisories } from "./epic-init-advisory.js";
+import { epicInitAdvisories, readLiveEpicMembers, unstartedEpicAdvisories } from "./epic-init-advisory.js";
+import { epicSizeAdvisories } from "./epic-size-advisory.js";
 import { flagIssueError } from "./flag-issues.js";
 import { asciiFold, slugOrIssue } from "./init-issues.js";
 import { prepareInitTask, type PreparedInitTask } from "./init-task.js";
@@ -29,7 +30,7 @@ export interface InitEpicResult {
   dryRun: boolean;
   epic: { id: string; title: string; goal: string };
   members: { id: string; title: string; checks: string[] }[];
-  /** Advice for the caller to print as `notice:`; never part of the printed result. */
+  /** Advice printed in the result and as `notice:` on stderr, since a caller may read only one of them. */
   advisories: string[];
   /** The first member, now active; absent for a dry run. */
   task?: TaskRecord;
@@ -110,7 +111,8 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
   const { title, slug, members } = checkParams(options);
   const goal = options.goal?.trim() || title;
   const now = await currentInstant(root, options.injectedNow);
-  const timezone = await readProjectTimezone(await resolveSafeHarnixPath(root));
+  const harnixRoot = await resolveSafeHarnixPath(root);
+  const timezone = await readProjectTimezone(harnixRoot);
   const baseMs = Date.parse(now);
   const epicId = `${idPrefix(baseMs, timezone)}-${slug}`;
   const prepared: PreparedInitTask[] = [];
@@ -144,7 +146,11 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
       checks: candidate.validationPlan.map(({ id }) => id),
     })),
   };
-  const advisories = epicInitAdvisories(prepared.map(({ candidate }) => asMember(candidate)));
+  const advisories = [
+    ...epicSizeAdvisories(prepared.length),
+    ...epicInitAdvisories(prepared.map(({ candidate }) => asMember(candidate))),
+    ...unstartedEpicAdvisories(await readLiveEpicMembers(harnixRoot)),
+  ];
   if (options.dryRun === true) return { dryRun: true, ...summary, advisories };
   const [first, ...rest] = prepared as [PreparedInitTask, ...PreparedInitTask[]];
   const task = await saveWorkflow(root, {

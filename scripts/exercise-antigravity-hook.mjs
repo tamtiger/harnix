@@ -74,6 +74,19 @@ export function changedEntries(before, after) {
   ].sort();
 }
 
+/** Every reason the run does not prove what the platform registry says; empty when it does. */
+export function failedConditions({ session, withWorkspaceHook, realProfileChanges, leftoverProcesses }) {
+  const conditions = [
+    [session.exitCode === 0, "the agy session did not finish"],
+    [session.shippedHookCalls > 0, "the shipped hook did not run"],
+    [session.reachedModel, "the injected context did not reach the model"],
+    [(withWorkspaceHook?.shippedHookCalls ?? 0) > 0, "the shipped hook did not run beside the workspace hook"],
+    [realProfileChanges.length === 0, "the real profile changed"],
+    [leftoverProcesses === 0, "an agy process was left behind"],
+  ];
+  return conditions.flatMap(([held, reason]) => (held ? [] : [reason]));
+}
+
 const SHIM = `import { appendFileSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 const [cli, log, ...args] = process.argv.slice(2);
@@ -211,9 +224,11 @@ async function exercise(cli, agy, keepLogin) {
     const withWorkspaceHook = await runSession({ agy, environment, home, project });
     return { version: start(agy, ["--version"]).stdout.trim(), pluginList, session, withWorkspaceHook };
   } finally {
-    if (home !== LOGIN_HOME || (sessionRan && !keepLogin))
-      await rm(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
-    await rm(project, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+    const removable = home !== LOGIN_HOME || (sessionRan && !keepLogin) ? [home, project] : [project];
+    const removed = await Promise.allSettled(
+      removable.map((path) => rm(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 })),
+    );
+    for (const item of removed) if (item.status === "rejected") process.stderr.write("a temporary folder was left\n");
   }
 }
 
@@ -236,16 +251,10 @@ async function main() {
   const after = await fingerprints();
   const realProfileChanges = before.flatMap((entries, index) => changedEntries(entries, after[index]));
   const leftoverProcesses = Math.max(0, agyProcesses() - running);
-  const { exitCode, shippedHookCalls, reachedModel } = result.session;
-  const ok =
-    exitCode === 0 &&
-    shippedHookCalls > 0 &&
-    reachedModel &&
-    result.withWorkspaceHook.exitCode === 0 &&
-    realProfileChanges.length === 0 &&
-    leftoverProcesses === 0;
-  process.stdout.write(`${JSON.stringify({ ok, ...result, realProfileChanges, leftoverProcesses }, null, 2)}\n`);
-  if (!ok) process.exitCode = 1;
+  const report = { ...result, realProfileChanges, leftoverProcesses };
+  const failed = failedConditions(report);
+  process.stdout.write(`${JSON.stringify({ ok: failed.length === 0, failed, ...report }, null, 2)}\n`);
+  if (failed.length > 0) process.exitCode = 1;
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

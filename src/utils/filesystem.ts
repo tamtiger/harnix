@@ -29,6 +29,16 @@ export type StrictText = { kind: "missing" } | { kind: "text"; text: string } | 
 /** The remedy every refusal of a non-UTF-8 user file ends with. */
 export const NOT_UTF8_REMEDY = "save it as UTF-8, then run the command again";
 
+/** The text that encodes to exactly these bytes, or `undefined` when they are not UTF-8 or hold a NUL (UTF-16). */
+export function decodeStrictText(bytes: Uint8Array): string | undefined {
+  if (bytes.includes(0)) return undefined;
+  try {
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Reads a file that Harnix may write back. `text` encodes to exactly the bytes on disk (a BOM is kept); bytes that are
  * not UTF-8 are `unreadable`, never text with replaced characters and never `missing`, which callers take as leave to
@@ -42,12 +52,8 @@ export async function readStrictText(path: string): Promise<StrictText> {
     if (isMissingPathError(error)) return { kind: "missing" };
     throw error;
   }
-  if (bytes.includes(0)) return { kind: "unreadable" };
-  try {
-    return { kind: "text", text: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes) };
-  } catch {
-    return { kind: "unreadable" };
-  }
+  const text = decodeStrictText(bytes);
+  return text === undefined ? { kind: "unreadable" } : { kind: "text", text };
 }
 
 /** Reads a UTF-8 file no larger than `maximumBytes`; a missing, larger or unreadable file is `undefined`. */

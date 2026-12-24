@@ -104,3 +104,8 @@ export function formatDisplay(instant: string | number, timezone: string): strin
 export function nowInstant(timezone = "UTC", clock: () => number = Date.now): string {
   return formatInstant(clock(), timezone);
 }
+
+/** `now`, unless the record already carries a later instant: a timestamp never moves back, whatever the clock says. */
+export function laterTimestamp(previous: string, now: string): string {
+  return Date.parse(now) > Date.parse(previous) ? now : previous;
+}

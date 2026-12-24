@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { detailPublicEpic } from "src/commands/epic.js";
@@ -91,6 +91,26 @@ describe("initEpicWorkflow", () => {
     await expect(
       initEpicWorkflow(await project(), { title: "Epic", slug: "bad-mode", members: MEMBERS, mode: "medium" }),
     ).rejects.toThrow(/lite or full/u);
+  });
+
+  it("mentions another epic nobody started, never itself, and survives an unreadable epic", async () => {
+    const root = await project();
+    const epic = (slug: string, injectedNow: string, dryRun = false) =>
+      initEpicWorkflow(root, { title: "Epic thử", slug, members: MEMBERS, mode: "full", dryRun, injectedNow });
+
+    expect((await epic("first-epic", NOW)).advisories).toEqual([]);
+    await mkdir(join(root, ".harnix/epics/2026-11/20261124-030000-broken"), { recursive: true });
+    await writeFile(join(root, ".harnix/epics/2026-11/20261124-030000-broken/epic.json"), "{");
+    await rm(join(root, ".harnix/tasks/.active"));
+
+    const preview = await epic("second-epic", "2026-11-24T05:00:00.000Z", true);
+    const created = await epic("second-epic", "2026-11-24T05:00:00.000Z");
+    for (const { advisories } of [preview, created]) {
+      expect(advisories).toHaveLength(1);
+      expect(advisories[0]).toContain("20261124-040000-first-epic");
+      expect(advisories[0]).not.toContain("second-epic");
+      expect(advisories[0]).not.toContain("broken");
+    }
   });
 
   it("returns the advisories for three Lite members and none for Full members", async () => {

@@ -108,6 +108,12 @@ describe("launcherFailure", () => {
     expect(launcherFailure(output, 1)).toBeUndefined();
   });
 
+  it("reads a red summary through terminal colors", () => {
+    const output = "sh: foo: command not found\n\u001b[31m  1 failing\u001b[0m";
+
+    expect(launcherFailure(output, 1)).toBeUndefined();
+  });
+
   it("provides a helpful suggestion when pytest is not found in PATH", () => {
     expect(launcherFailure("'pytest' is not recognized as an internal or external command", 1, "pytest")).toContain(
       "try 'python -m pytest'",
@@ -137,6 +143,10 @@ describe("noTestsRan", () => {
     "No examples found.\n\n0 examples, 0 failures",
     "Tests run: 0, Failures: 0, Errors: 0, Skipped: 0",
     "Test Suites: 0 total\nTests:       0 total",
+    "> Task :integrationTests NO-SOURCE\n\nBUILD SUCCESSFUL in 1s",
+    "\u001b[32m  0 passing\u001b[0m (2ms)",
+    "\u001b[1mTests:\u001b[22m       0 total",
+    "test result: \u001b[32mok\u001b[0m. 0 passed; 0 failed",
   ])("recognizes an empty run in %j", (output) => {
     expect(noTestsRan(output, 0)).toBeDefined();
   });
@@ -155,6 +165,12 @@ describe("noTestsRan", () => {
     ["phpunit single", "No tests executed!\nOK (1 test, 1 assertion)"],
     ["rspec", "0 examples, 0 failures\n4 examples, 0 failures"],
     ["maven", "Tests run: 0, Failures: 0\nTests run: 6, Failures: 0, Errors: 0, Skipped: 0"],
+    ["cargo then node:test", "test result: ok. 0 passed; 0 failed\n# tests 12\n# pass 12\n# fail 0"],
+    ["cargo then node:test spec", "test result: ok. 0 passed; 0 failed\nℹ tests 12\nℹ pass 12\nℹ fail 0"],
+    ["cargo then ava", "test result: ok. 0 passed; 0 failed\n\n  12 tests passed"],
+    ["cargo then coloured vitest", "test result: ok. 0 passed; 0 failed\n Tests  \u001b[32m5 passed\u001b[39m (5)"],
+    ["gradle plural task", "> Task :test NO-SOURCE\n> Task :integrationTests\n\nBUILD SUCCESSFUL in 1s"],
+    ["gradle multiplatform", "> Task :app:test NO-SOURCE\n> Task :lib:allTests UP-TO-DATE\n\nBUILD SUCCESSFUL in 1s"],
     ["a count that only ends in zero", "10 passing\n20 examples, 0 failures\nTotal tests: 10"],
   ])("accepts a run where one part passed and another had no test: %s", (_runner, output) => {
     expect(noTestsRan(output, 0)).toBeUndefined();

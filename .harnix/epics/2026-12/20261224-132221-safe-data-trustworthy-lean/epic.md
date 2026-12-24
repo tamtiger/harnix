@@ -6,7 +6,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 ## Next task
 
-- `20261224-132224-single-source-docs-task-grouping` — Tài liệu một nguồn và luật gom task rõ ràng (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (4 tasks)
 
@@ -15,7 +15,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 | 1 | `20261224-132222-preserve-non-utf8-user-files` | Giữ nguyên file người dùng không phải UTF-8 | `full` | `completed` |
 | 2 | `20261224-132223-trustworthy-checks-fast-commands` | Bằng chứng tin được, suite ổn định và lệnh nhanh | `full` | `completed` |
 | 3 | `20261224-132225-verify-antigravity-and-node18` | Kiểm thật hook Antigravity và gói trên Node 18 | `full` | `completed` |
-| 4 | `20261224-132224-single-source-docs-task-grouping` | Tài liệu một nguồn và luật gom task rõ ràng | `full` | `planning` |
+| 4 | `20261224-132224-single-source-docs-task-grouping` | Tài liệu một nguồn và luật gom task rõ ràng | `full` | `completed` |
 
 ## Task Overview & Scope
 
@@ -39,7 +39,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 ### 4. `20261224-132224-single-source-docs-task-grouping` — Tài liệu một nguồn và luật gom task rõ ràng
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Mỗi hợp đồng còn một bản đúng với mã, AGENTS.md chỉ giữ luật hiện hành, và agent gom việc thành ít task Full thay vì nhiều epic và task Lite
 - **Tiêu chí nghiệm thu:** 8 tiêu chí
 

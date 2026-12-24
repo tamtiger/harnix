@@ -16,3 +16,4 @@ Mỗi nhóm quy tắc có đúng một nơi canonical; các nơi khác chỉ tr�
 | Trần token | `src/templates/harnix/token-budgets.json` | `src/templates/harnix/token-budgets.ts`, `scripts/measure-tokens.mjs`, `test/workflow/instruction-budget.test.ts`, `AGENTS.md` |
 | Chọn Lite hay Full, task blocked | `src/templates/harnix/workflow.md` (mục Route) | `src/skills/harnix-plan/SKILL.md` (Choose Lite or Full) chỉ trỏ tới |
 | Ủy thác đọc khối lượng lớn | `harnix skill harnix-plan --reference delegation` | `src/skills/harnix-plan/SKILL.md`, `src/skills/harnix-implement/SKILL.md` (một dòng trỏ tới), `delegationHint` của preflight |
+| Bản đầy đủ của luật mà `AGENTS.md` chỉ tóm tắt | `docs/MAINTAINER_REFERENCE.md` | `AGENTS.md` (câu tóm tắt, dưới 46.800 byte, không kể mốc phiên bản), `test/workflow/rule-ownership.test.ts`; nhóm quy tắc đã có chủ ở các dòng trên thì chủ đó thắng khi hai nơi khác nhau |

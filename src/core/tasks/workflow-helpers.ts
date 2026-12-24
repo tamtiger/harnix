@@ -11,9 +11,7 @@ export function planHasChecklistItem(plan: string): boolean {
   return PLAN_CHECKLIST_ITEM.test(plan);
 }
 
-export function laterTimestamp(previous: string, now: string): string {
-  return Date.parse(now) > Date.parse(previous) ? now : previous;
-}
+export { laterTimestamp } from "src/utils/clock.js";
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
