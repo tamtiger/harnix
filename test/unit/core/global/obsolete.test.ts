@@ -36,6 +36,17 @@ describe("obsolete global entries", () => {
     expect(result.warnings[0]?.code).toBe("modified");
   });
 
+  it("keeps an entry whose file cannot be read as UTF-8 instead of treating it as gone", () => {
+    const result = emptyResult(manifest);
+
+    expect(
+      removeObsoleteEntry({ ...target(undefined), unreadable: true }, entry, result, defaultJsonMemberMatcher),
+    ).toBe(false);
+
+    expect(result.deleted).toEqual([]);
+    expect(result.warnings[0]?.code).toBe("unreadable-encoding");
+  });
+
   it("treats an already missing file as removed", () => {
     expect(removeObsoleteEntry(target(undefined), entry, emptyResult(manifest), defaultJsonMemberMatcher)).toBe(true);
   });

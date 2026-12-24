@@ -7,6 +7,7 @@ import { promoteLearning, retireLearning } from "src/core/journal/learned-promot
 import { readLearningStates } from "src/core/journal/learning-store.js";
 import { at } from "test/support/builders.js";
 import { buildLearningCandidate, buildLearningEntry, writeJournalFile } from "test/support/learning-fixtures.js";
+import { encodeForeign, FOREIGN_ENCODINGS } from "test/support/encodings.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const temporaryRepository = useTemporaryRepositories("harnix-learning-promote-");
@@ -29,6 +30,27 @@ async function setup(ids: string[] = ["obs-a"]) {
   });
   return { root, journalRoot, base, specPath: join(root, ".harnix", "spec", "learned.md") };
 }
+
+describe("a learned.md that is not UTF-8", () => {
+  it.each(FOREIGN_ENCODINGS)("is refused and kept, and the learning keeps its status: %s", async (encoding) => {
+    const { base, specPath, journalRoot } = await setup(["obs-a", "obs-b"]);
+    await promoteLearning({ ...base("obs-a"), paths: ["src/core"], apply: true });
+    const bytes = encodeForeign(await readFile(specPath, "utf8"), encoding);
+    await writeFile(specPath, bytes);
+
+    await expect(promoteLearning({ ...base("obs-b"), paths: ["src/core"], apply: true })).rejects.toThrow(
+      ".harnix/spec/learned.md is not UTF-8",
+    );
+    await expect(retireLearning(base("obs-a"))).rejects.toThrow(".harnix/spec/learned.md is not UTF-8");
+
+    expect((await readFile(specPath)).equals(bytes)).toBe(true);
+    const states = await readLearningStates(journalRoot);
+    expect([states.get("obs-a")?.candidate.status, states.get("obs-b")?.candidate.status]).toEqual([
+      "promoted",
+      "candidate",
+    ]);
+  });
+});
 
 describe("promoteLearning", () => {
   it("returns only the proposal without apply and writes nothing", async () => {

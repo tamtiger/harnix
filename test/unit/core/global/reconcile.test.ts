@@ -22,6 +22,47 @@ function target(current: string | undefined): TargetState {
   return { relativePath: "a.md", absolutePath: "/unused/a.md", original: current, current };
 }
 
+describe("global reconcile of a file Harnix cannot read as UTF-8", () => {
+  const selector = { type: "markers" as const, begin: "<!-- B -->", end: "<!-- E -->" };
+  const items = {
+    file: fileItem("new"),
+    block: prepareDesired(
+      [{ path: "a.md", sourceId: "b", kind: "managed-block", selector, content: "rule" }],
+      "kiro",
+      "2.0.0",
+    )[0]!,
+    json: prepareDesired(
+      [
+        {
+          path: "a.md",
+          sourceId: "j",
+          kind: "json-member",
+          selector: { type: "json-array-member", pointer: "/hooks", memberId: "harnix" },
+          member: { id: "harnix" },
+        },
+      ],
+      "kiro",
+      "2.0.0",
+    )[0]!,
+  };
+
+  it.each(["file", "block", "json"] as const)("preserves it and keeps the owned entry: %s", (kind) => {
+    const item = items[kind];
+    for (const previous of [undefined, item.entry]) {
+      const result = emptyResult(manifest);
+      const state: TargetState = { ...target(undefined), unreadable: true };
+
+      expect(reconcileDesired(state, item, previous, true, result)).toEqual(previous);
+
+      expect(state.current).toBeUndefined();
+      expect(result.created).toEqual([]);
+      expect(result.preserved).toHaveLength(1);
+      expect(result.warnings[0]).toMatchObject({ code: "unreadable-encoding" });
+      expect(result.warnings[0]?.message).toContain("UTF-8");
+    }
+  });
+});
+
 describe("global reconcile of a whole file", () => {
   it("creates a missing file", () => {
     const result = emptyResult(manifest);

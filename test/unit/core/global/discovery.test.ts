@@ -12,6 +12,7 @@ import {
 import { readOptionalText } from "src/utils/filesystem.js";
 import { createVerifiedUserRoot } from "src/core/platform/user-paths.js";
 import { prepareDesired } from "src/core/global/desired.js";
+import { encodeForeign, FOREIGN_ENCODINGS } from "test/support/encodings.js";
 import { useTemporaryUserHomes } from "test/support/temporary-user-home.js";
 
 const temporaryUserHome = useTemporaryUserHomes("harnix-discovery-");
@@ -35,6 +36,15 @@ describe("global target discovery", () => {
     expect(getTargetState(states, "a.md")).toMatchObject({ original: "A", current: "A" });
     await expect(loadTargetStates(["b.md"], new Map())).rejects.toThrow("Missing resolved");
     expect(() => getTargetState(states, "b.md")).toThrow();
+  });
+
+  it.each(FOREIGN_ENCODINGS)("marks a %s target as unreadable instead of absent", async (encoding) => {
+    const home = await temporaryUserHome();
+    await writeFile(join(home, "a.md"), encodeForeign("A\n", encoding));
+
+    const states = await loadTargetStates(["a.md"], new Map([["a.md", join(home, "a.md")]]));
+
+    expect(getTargetState(states, "a.md").unreadable).toBe(true);
   });
 
   it("flags an existing unowned harnix skill directory as a collision", async () => {

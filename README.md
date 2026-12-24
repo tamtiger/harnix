@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `2.50.2`
+**Version:** `2.51.0-dev.1`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -320,6 +320,7 @@ Không truyền credential vào command line hay output. Harnix không tự gọ
 ## Khắc phục sự cố
 
 - **Mã thoát khác với `error.exitCode` trong JSON (PowerShell 7).** Lỗi công khai luôn in JSON ra stdout và thoát đúng mã trong `error.exitCode`, kèm message thô ở stderr. Quan sát từ người dùng: khi gọi qua wrapper `harnix.ps1` của pnpm trong PowerShell 7 (một lệnh `pwsh -Command`, CI hay subprocess của agent), stderr có thể bị coi là `NativeCommandError` và host báo mã thoát 1 thay vì 2. Hãy đọc `error.exitCode` trong JSON stdout, hoặc chuyển hướng stderr (`harnix repo-map 2>$null`). Harnix giữ nguyên kênh stderr vì agent dựa vào nó.
+- **`setup`, `update` hoặc `learning` báo file không phải UTF-8.** Harnix giữ nguyên từng byte của file có sẵn không phải UTF-8 (thường là UTF-16 do chuyển hướng `>` trong Windows PowerShell 5.1) thay vì ghi đè; với tích hợp global đây là cảnh báo `unreadable-encoding`. Lưu file đó lại ở UTF-8 rồi chạy lại lệnh.
 - **`doctor` thoát 1 khi chỉ có cảnh báo.** Đây là hợp đồng mặc định; dùng `harnix doctor --allow-warnings` để pipeline chỉ thất bại khi có lỗi hoặc state không hợp lệ.
 
 ## Đóng góp / phát triển Harnix

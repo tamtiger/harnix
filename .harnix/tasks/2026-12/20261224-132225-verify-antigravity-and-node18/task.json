@@ -1,0 +1,196 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-132225-verify-antigravity-and-node18",
+  "title": "Kiểm thật hook Antigravity và gói trên Node 18",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Biết chắc hook Antigravity và gói trên Node 18 có chạy thật không, để người dùng quyết sàn Node và công cụ bằng số liệu",
+  "nonGoals": [],
+  "epicId": "20261224-132221-safe-data-trustworthy-lean",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Một phiên agy thật với profile dùng một lần cho biết plugin ở thư mục nào được nạp và PreInvocation có gọi harnix context hay không, bằng log của phiên đó",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Trạng thái hook Antigravity trong registry, doctor và PRD khớp với kết quả quan sát được",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "Profile Antigravity thật của người dùng không đổi sau khi kiểm, và profile tạm cùng tiến trình agy đã được dọn",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Gói đã đóng, cài bằng Node hiện tại, chạy init, setup sáu nền tảng, status, preflight, run-check, context và repo-map trên Node 18 với home giả; script nêu tên lệnh lỗi và exit 1 nếu có",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Kết quả hai phép kiểm cùng khuyến nghị về sàn Node, vitest và công cụ build nằm trong docs/HARNESS_RESEARCH.md để người dùng quyết",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-antigravity",
+      "description": "Adapter và registry Antigravity khớp kết quả quan sát",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "src/commands/internal-context.ts",
+        "src/configurators/antigravity.ts",
+        "src/core/platform/**",
+        "test/platform/setup-antigravity.test.ts",
+        "test/support/**",
+        "test/unit/core/platform/**"
+      ],
+      "command": "pnpm exec vitest run test/platform/setup-antigravity.test.ts test/unit/core/platform"
+    },
+    {
+      "id": "chk-exercise-agy",
+      "description": "Exercise: agy thật với profile dùng một lần, so profile thật trước và sau",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-3"
+      ],
+      "inputs": [
+        "scripts/exercise-antigravity-hook.mjs",
+        "src/**"
+      ],
+      "command": "node scripts/exercise-antigravity-hook.mjs"
+    },
+    {
+      "id": "chk-exercise-node18",
+      "description": "Exercise: gói đã đóng chạy trên Node 18",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**"
+      ],
+      "command": "node scripts/smoke-node-floor.mjs"
+    },
+    {
+      "id": "check-lint",
+      "description": "Định dạng và ESLint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "*.json",
+        "*.mjs",
+        "*.ts",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm kiểu",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "*.json",
+        "*.ts",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run typecheck"
+    },
+    {
+      "id": "chk-docs",
+      "description": "HARNESS_RESEARCH.md có mục kết quả và khuyến nghị",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "docs/**",
+        "test/support/**",
+        "test/workflow/docs-task-contract.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/workflow/docs-task-contract.test.ts"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "docs/HARNIX_PRD.md",
+    "scripts",
+    "src/commands/internal-context.ts",
+    "src/configurators/antigravity.ts",
+    "src/core/platform",
+    "test/platform/setup-antigravity.test.ts",
+    "test/unit/core/platform"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md",
+    ".harnix/spec/guides/languages/typescript.md"
+  ],
+  "createdAt": "2026-12-24T13:22:25.023+07:00",
+  "updatedAt": "2026-12-24T13:26:37.339+07:00",
+  "decisions": [
+    {
+      "id": "measure-node-first",
+      "text": "Chạy gói trên Node 18 trước, chưa đổi sàn Node, vitest hay tsup trong task này",
+      "rationale": "Người dùng chốt 2026-12-24; nâng sàn là thay đổi phá vỡ tương thích và cần số liệu"
+    },
+    {
+      "id": "allow-disposable-agy",
+      "text": "Được chạy agy thật với profile dùng một lần",
+      "rationale": "Người dùng chốt 2026-12-24; tài liệu hiện hành không liệt kê PreInvocation cho plugin"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-agy-login",
+      "text": "Profile dùng một lần có thể đòi đăng nhập Antigravity. Khi đó dừng và nhờ người dùng đăng nhập; không chép credential từ profile thật.",
+      "severity": "medium"
+    }
+  ]
+}

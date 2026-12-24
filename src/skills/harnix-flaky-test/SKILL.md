@@ -2,7 +2,7 @@
 name: harnix-flaky-test
 description: Use when diagnosing, reproducing and stabilizing intermittent, non-deterministic or timing-dependent test failures.
 metadata:
-  version: "2.50.2"
+  version: "2.51.0-dev.1"
 ---
 
 # Flaky test diagnosis and stabilization

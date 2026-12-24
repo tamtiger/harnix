@@ -397,3 +397,15 @@ describe("test-gate rules", () => {
     expect(agents).toContain("DOCTOR_FINDING_CODES");
   });
 });
+
+describe("non-UTF-8 user file documentation parity", () => {
+  it.each(["docs/HARNIX_PRD.md", "docs/GLOBAL_SETUP_REFACTOR_PLAN.md", "README.md"])(
+    "states in %s that such a file keeps its bytes and is never overwritten",
+    async (path) => {
+      const lines = (await read(path)).split("\n").filter((line) => line.includes("không phải UTF-8"));
+
+      expect(lines.join("\n")).toMatch(/nguyên (?:từng )?byte/u);
+      expect(lines.join("\n")).toContain("`unreadable-encoding`");
+    },
+  );
+});

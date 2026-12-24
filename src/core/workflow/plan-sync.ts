@@ -1,6 +1,6 @@
-import { readFile } from "node:fs/promises";
 import { resolveActiveTask } from "src/core/tasks/task.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
+import { NOT_UTF8_REMEDY, readStrictText, type StrictText } from "src/utils/filesystem.js";
 import { resolveSafeHarnixPath, resolveSafeProjectPath } from "src/utils/paths.js";
 import { resolveTaskDirectory } from "src/core/tasks/task-location.js";
 import { noActiveTaskError } from "src/core/workflow/no-active-task.js";
@@ -48,17 +48,20 @@ export function tickPlanChecklist(harnixRoot: string, taskId: string, selector: 
   return withWorkflowLock(harnixRoot, () => tickPlanChecklistLocked(harnixRoot, taskId, selector));
 }
 
+/** A plan that cannot be opened at all is reported like a missing one, as before. */
+async function readPlan(path: string): Promise<StrictText> {
+  return readStrictText(path).catch((): StrictText => ({ kind: "missing" }));
+}
+
 async function tickPlanChecklistLocked(harnixRoot: string, taskId: string, selector: string): Promise<TickPlanResult> {
   const taskDirectory = await resolveTaskDirectory(harnixRoot, taskId);
   const planPath = await resolveSafeProjectPath(taskDirectory, "plan.md");
-  let content: string;
-  try {
-    content = await readFile(planPath, "utf8");
-  } catch {
-    throw new Error(`Cannot tick checklist: plan.md not found for task ${taskId}.`);
-  }
+  const read = await readPlan(planPath);
+  if (read.kind === "unreadable")
+    throw new Error(`Cannot tick checklist: plan.md is not UTF-8 and was left unchanged; ${NOT_UTF8_REMEDY}.`);
+  if (read.kind === "missing") throw new Error(`Cannot tick checklist: plan.md not found for task ${taskId}.`);
 
-  const lines = content.split(/\r?\n/u);
+  const lines = read.text.split(/\r?\n/u);
   const trimmed = selector.trim();
   if (trimmed.length === 0) {
     throw new Error("Selector for --tick cannot be empty.");
@@ -180,18 +183,14 @@ async function syncPlanChecklistPassLocked(harnixRoot: string, taskId: string, c
     return false;
   }
 
-  let content: string;
-  try {
-    content = await readFile(planPath, "utf8");
-  } catch {
-    return false;
-  }
+  const read = await readPlan(planPath);
+  if (read.kind !== "text") return false;
 
   const escaped = escapeRegex(checkId);
   const tagPattern = new RegExp(`\\[${escaped}\\]|\`${escaped}\`|(?<![a-z0-9-])${escaped}(?![a-z0-9-])`, "u");
 
   let changed = false;
-  const lines = content.split(/\r?\n/u);
+  const lines = read.text.split(/\r?\n/u);
   const newLines = lines.map((line) => {
     const match = CHECK_UNCHECKED.exec(line);
     if (!match) return line;

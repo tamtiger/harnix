@@ -1,0 +1,15 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261224-132221-safe-data-trustworthy-lean",
+  "title": "Harnix an toàn dữ liệu, bằng chứng tin được và gọn hơn",
+  "goal": "Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file người dùng, không ghi pass giả, suite xanh ổn định, lệnh hay dùng trả lời quanh một giây, tài liệu một nguồn và số task hợp lý",
+  "createdAt": "2026-12-24T13:22:21.023+07:00",
+  "updatedAt": "2026-12-24T13:26:37.865+07:00",
+  "order": [
+    "20261224-132222-preserve-non-utf8-user-files",
+    "20261224-132223-trustworthy-checks-fast-commands",
+    "20261224-132225-verify-antigravity-and-node18",
+    "20261224-132224-single-source-docs-task-grouping"
+  ]
+}

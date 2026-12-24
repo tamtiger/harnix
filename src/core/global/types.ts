@@ -82,6 +82,7 @@ export interface GlobalManagedWarning {
     | "invalid-json-pointer"
     | "duplicate-json-member"
     | "manifest-conflict"
+    | "unreadable-encoding"
     | "deleted";
   path: string;
   message: string;
@@ -157,6 +158,8 @@ export interface TargetState {
   original: string | undefined;
   current: string | undefined;
   unownedSkillUnit?: boolean;
+  /** The file exists but is not UTF-8: `original` and `current` stay undefined and it must never be written. */
+  unreadable?: boolean;
 }
 
 export interface FileSnapshot {

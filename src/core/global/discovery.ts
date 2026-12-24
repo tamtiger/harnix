@@ -4,7 +4,7 @@ import { type UserPathRoot } from "src/core/platform/user-paths.js";
 import { entryKey, normalizeGlobalPath, resolveSafeGlobalPath } from "src/core/global/manifest.js";
 import { type GlobalManagedEntry, type PreparedDesired, type TargetState } from "src/core/global/types.js";
 import { isMissingPathError } from "src/utils/errno.js";
-import { readOptionalText } from "src/utils/filesystem.js";
+import { readStrictText } from "src/utils/filesystem.js";
 
 export async function loadTargetStates(
   relativePaths: readonly string[],
@@ -16,8 +16,11 @@ export async function loadTargetStates(
       if (absolutePath === undefined) {
         throw new GlobalManagedManifestError("Missing resolved global managed path.");
       }
-      const content = await readOptionalText(absolutePath);
-      return [relativePath, { relativePath, absolutePath, original: content, current: content }] as const;
+      const read = await readStrictText(absolutePath);
+      const content = read.kind === "text" ? read.text : undefined;
+      const state: TargetState = { relativePath, absolutePath, original: content, current: content };
+      if (read.kind === "unreadable") state.unreadable = true;
+      return [relativePath, state] as const;
     }),
   );
   return new Map(states);

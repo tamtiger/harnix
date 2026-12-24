@@ -1,0 +1,239 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-132224-single-source-docs-task-grouping",
+  "title": "Tài liệu một nguồn và luật gom task rõ ràng",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Mỗi hợp đồng còn một bản đúng với mã, AGENTS.md chỉ giữ luật hiện hành, và agent gom việc thành ít task Full thay vì nhiều epic và task Lite",
+  "nonGoals": [],
+  "epicId": "20261224-132221-safe-data-trustworthy-lean",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Mỗi mục từ 1 đến 4.25 xuất hiện đúng một lần trong docs/IMPLEMENTATION_PLAN.md, và test đỏ khi một tiêu đề bị lặp",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Mọi câu hợp đồng chỉ có ở một trong hai bản được giữ, hoặc nằm trong bảng đối chiếu kèm chỗ trong mã chứng minh nó đã cũ; field, enum và transition không đổi",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "PRD nêu đúng số lệnh public mà CLI có và đúng đường dẫn guide, có test so số đó với CLI; HARNESS_RESEARCH.md không còn hai mục 3.11 và có OpenCode, Cursor",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "AGENTS.md không còn dòng kể lịch sử phiên bản kiểu từ 2.x, From 2.x, Since 2.x, nhỏ hơn 46.800 byte, và có test chặn mốc phiên bản quay lại",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Mọi luật hiện hành trong AGENTS.md cũ còn trong bản mới hoặc ở tài liệu được trỏ tới, theo bảng đối chiếu; test ghim câu chữ được chuyển theo, không bị xóa",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Hướng dẫn epic nêu rõ: một yêu cầu tối đa một epic, việc nhỏ là slice trong một task Full, member Lite chỉ khi tách được bằng rủi ro hoặc thứ tự, mở epic thứ hai phải có người dùng đồng ý",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "--init-epic, kể cả --dry-run, trả lời khuyên gộp trong trường advisories của JSON ở stdout, không chỉ ở stderr",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-8",
+      "text": "--init-epic nêu lời khuyên khi đã có epic khác mà mọi member còn planning, và không nêu khi epic kia đã bắt đầu hoặc đã xong",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-docs",
+      "description": "Toàn vẹn hợp đồng, dữ kiện PRD, AGENTS.md và hợp đồng CLI",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "src/**",
+        "test/support/**",
+        "test/unit/docs/**",
+        "test/workflow/**"
+      ],
+      "command": "pnpm exec vitest run test/workflow/implementation-plan-integrity.test.ts test/workflow/docs-task-contract.test.ts test/workflow/rule-ownership.test.ts test/workflow/cli-contract.test.ts test/unit/docs"
+    },
+    {
+      "id": "chk-epic-advice",
+      "description": "Lời khuyên gộp member và cảnh báo epic thứ hai",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/core/epics/**",
+        "src/core/workflow/**",
+        "test/support/**",
+        "test/unit/core/workflow/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow/epic-init-advisory.test.ts test/unit/core/workflow/epic-merge-advisory.test.ts test/unit/core/workflow/init-epic.test.ts"
+    },
+    {
+      "id": "chk-exercise-init-epic",
+      "description": "Exercise: --init-epic qua CLI, chỉ đọc stdout vẫn thấy lời khuyên",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/**",
+        "test/support/**",
+        "test/workflow/advisories-exercise.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/workflow/advisories-exercise.test.ts"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh, gồm trần token và nguồn skill",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "Định dạng và ESLint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "*.json",
+        "*.mjs",
+        "*.ts",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm kiểu",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "*.json",
+        "*.ts",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs",
+    "src/core/workflow/epic-init-advisory.ts",
+    "src/core/workflow/epic-merge-advisory.ts",
+    "src/core/workflow/init-epic.ts",
+    "src/skills/harnix-plan",
+    "src/templates/harnix",
+    "test/unit/core/workflow",
+    "test/unit/docs",
+    "test/workflow"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md",
+    ".harnix/spec/guides/languages/typescript.md"
+  ],
+  "createdAt": "2026-12-24T13:22:24.023+07:00",
+  "updatedAt": "2026-12-24T13:26:36.827+07:00",
+  "decisions": [
+    {
+      "id": "move-version-history",
+      "text": "Chuyển lịch sử phiên bản ra khỏi AGENTS.md, chỉ giữ luật hiện hành",
+      "rationale": "Người dùng chốt 2026-12-24; file 77.892 byte được nạp ở mọi session của repo này"
+    },
+    {
+      "id": "one-epic-few-full",
+      "text": "Một yêu cầu tối đa một epic, ưu tiên ít task Full nhiều slice; hạn chế nhiều task Lite",
+      "rationale": "Người dùng yêu cầu 2026-12-24 sau khi agent tạo 3 epic và 12 task cho một yêu cầu; skill chỉ giới hạn member trong từng epic và cảnh báo chỉ in ở stderr"
+    },
+    {
+      "id": "keep-skill-version-stamp",
+      "text": "Giữ dấu version trong từng SKILL.md, xem lại khi task này xong",
+      "rationale": "Bộ nạp skill đang bắt buộc trường này"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-lost-rule",
+      "text": "Gộp hoặc cắt tài liệu làm mất một luật đang có hiệu lực. Dấu hiệu: bảng đối chiếu có dòng không có nơi chứa mới. Dừng khi hai bản mâu thuẫn mà mã không phân xử được, và hỏi người dùng.",
+      "severity": "medium"
+    }
+  ]
+}

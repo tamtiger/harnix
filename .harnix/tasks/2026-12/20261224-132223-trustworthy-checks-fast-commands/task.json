@@ -1,0 +1,345 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-132223-trustworthy-checks-fast-commands",
+  "title": "Bằng chứng tin được, suite ổn định và lệnh nhanh",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Suite xanh ổn định, lần chạy không có test không được ghi pass, status, preflight và repo-map --query trả lời quanh một giây, và các gate hở có test chặn",
+  "nonGoals": [],
+  "epicId": "20261224-132221-safe-data-trustworthy-lean",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "pnpm run test exit 0 ba lần liên tiếp trên máy này, không test nào chạm timeout 20 giây và coverage đạt sàn hiện tại",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Số test và assertion không giảm, testTimeout toàn cục vẫn là 20 giây, và nguyên nhân đo được của timeout ghi trong test/README.md",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "--run-check từ chối ghi evidence khi dotnet test --filter không khớp test nào",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "--run-check từ chối output 0 test của cargo, go, mocha, gradle, phpunit và rspec",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Lần chạy có ít nhất một package xanh vẫn được ghi pass dù package khác không có test, gồm go test ./... có một dòng ok và một dòng [no test files]",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Lần đỏ có tổng kết của test runner được ghi fail dù output có chữ command not found; lệnh thật sự không tồn tại vẫn báo could not start",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "status, preflight và resume --next đọc mỗi task.json tối đa một lần khi tìm epic, kết quả giữ nguyên kể cả epic có order riêng, epic hỏng và epic rỗng",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-8",
+      "text": "repo-map --query phân giải mỗi tên import của package một lần cho mỗi đồ thị và trả kết quả giống trước",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-9",
+      "text": "Danh sách skill tối đa 520 token và có test đỏ khi vượt trần; sàn skill-routing không giảm",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-10",
+      "text": "Suite gate có test cho nhánh tên thư mục nguồn, và init.test.ts kiểm đúng lỗi ENOENT thay cho rejects.toBeDefined",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-11",
+      "text": "packageManager ghim pnpm từ 11.11.0 trở lên và pnpm install --frozen-lockfile exit 0",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-12",
+      "text": "Task sửa lỗi không có decision, risk hay finding khi finish không sinh ghi chú nào; ghi chú cũ vẫn đọc được; bốn export không dùng đã gỡ",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-slow-files",
+      "description": "13 file từng timeout xanh 3 lần liên tiếp với cấu hình mặc định",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "vitest.config.ts"
+      ],
+      "command": "harnix tool run-summary --repeat 3 --timeout 600 -- pnpm exec vitest run test/integration/commands/global-doctor.test.ts test/integration/scenarios/cli-lifecycle.test.ts test/integration/scenarios/doctor-global.test.ts test/integration/scenarios/global-lifecycle.test.ts test/integration/scenarios/global-uninstall-residue.test.ts test/integration/scenarios/setup-exit-codes.test.ts test/platform/opencode-global.test.ts test/platform/setup-lifecycle.test.ts test/unit/commands/global-uninstall.test.ts test/unit/core/workflow/run-checks.test.ts test/unit/utils/git.test.ts test/workflow/behavior-snapshot.test.ts test/workflow/localized-time.test.ts"
+    },
+    {
+      "id": "chk-check-output",
+      "description": "Phân loại 0 test, lần xanh lẫn package không test, lần đỏ thật và lỗi khởi động",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/core/workflow/check-output.ts",
+        "src/core/workflow/run-check.ts",
+        "test/support/**",
+        "test/unit/core/workflow/check-output.test.ts",
+        "test/unit/core/workflow/run-check.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow/check-output.test.ts test/unit/core/workflow/run-check.test.ts"
+    },
+    {
+      "id": "chk-exercise-zero-test",
+      "description": "Exercise: --run-check qua CLI với output đã ghi từ dotnet thật và mẫu go nhiều package",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/support/**",
+        "test/workflow/run-check-exercise.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/workflow/run-check-exercise.test.ts"
+    },
+    {
+      "id": "chk-scans",
+      "description": "Đếm lượt đọc task và lượt phân giải import bằng loader tiêm vào; golden giữ nguyên",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/epics/**",
+        "src/core/repo-map/**",
+        "src/core/workflow/**",
+        "test/integration/commands/epic.test.ts",
+        "test/integration/scenarios/epic-next-selection.test.ts",
+        "test/support/**",
+        "test/unit/commands/status.test.ts",
+        "test/unit/core/epics/**",
+        "test/unit/core/repo-map/graph.test.ts",
+        "test/unit/core/workflow/epic-context.test.ts",
+        "test/workflow/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow/epic-context.test.ts test/unit/core/epics test/unit/commands/status.test.ts test/integration/commands/epic.test.ts test/integration/scenarios/epic-next-selection.test.ts test/unit/core/repo-map/graph.test.ts test/workflow/behavior-snapshot.test.ts"
+    },
+    {
+      "id": "chk-gaps",
+      "description": "Suite gate, init, trần danh sách skill và nguồn sinh bài học",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-10",
+        "ac-12",
+        "ac-9"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/integration/commands/init.test.ts",
+        "test/support/**",
+        "test/unit/core/journal/**",
+        "test/unit/core/workflow/suite-gate.test.ts",
+        "test/workflow/measure-tokens.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow/suite-gate.test.ts test/integration/commands/init.test.ts test/workflow/measure-tokens.test.ts test/unit/core/journal"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh, gồm sàn skill-routing và cấu trúc test",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2",
+        "ac-9"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "chk-frozen-install",
+      "description": "Lockfile cài được với pnpm mới",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-11"
+      ],
+      "inputs": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "command": "pnpm install --frozen-lockfile"
+    },
+    {
+      "id": "check-lint",
+      "description": "Định dạng và ESLint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "*.json",
+        "*.mjs",
+        "*.ts",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm kiểu, bắt import tới export đã gỡ",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-12"
+      ],
+      "inputs": [
+        "*.json",
+        "*.ts",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run typecheck"
+    },
+    {
+      "id": "chk-suite-repeat",
+      "description": "Suite đầy đủ xanh hai lần liên tiếp; cùng check-suite là ba lần",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "**"
+      ],
+      "command": "harnix tool run-summary --repeat 2 --timeout 850 -- pnpm run test"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "package.json",
+    "pnpm-lock.yaml",
+    "src/commands/epic.ts",
+    "src/commands/global-uninstall.ts",
+    "src/commands/resume.ts",
+    "src/commands/setup.ts",
+    "src/core/journal",
+    "src/core/repo-map/graph.ts",
+    "src/core/workflow/check-output.ts",
+    "src/core/workflow/epic-context.ts",
+    "src/core/workflow/suite-gate.ts",
+    "src/skills",
+    "src/templates/harnix/workflow.ts",
+    "test",
+    "vitest.config.ts"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md",
+    ".harnix/spec/guides/languages/typescript.md"
+  ],
+  "createdAt": "2026-12-24T13:22:23.023+07:00",
+  "updatedAt": "2026-12-24T13:26:36.295+07:00",
+  "decisions": [
+    {
+      "id": "merge-five-drafts",
+      "text": "Gộp timeout suite, phân loại output, vòng lặp thừa, gate hở và gỡ mã thừa vào một task Full, mỗi phần một slice",
+      "rationale": "Người dùng yêu cầu ít task Full thay cho nhiều task Lite; các phần cùng cổng pnpm run test"
+    },
+    {
+      "id": "suite-first",
+      "text": "Slice timeout làm trước, các slice sau dựa vào suite xanh",
+      "rationale": "Mọi task đều phải qua pnpm run test"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-timeout-environment",
+      "text": "Timeout có thể do phần mềm diệt virus hoặc tải máy. Dấu hiệu: số đo I/O lệch lớn giữa các lần. Khi đó dừng slice này và hỏi người dùng về số worker; các slice khác vẫn làm được.",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-over-refuse",
+      "text": "Mẫu 0 test quá rộng chặn nhầm lần xanh thật. Mỗi mẫu phải có một ca dương và một ca âm; cargo, gradle, phpunit, rspec chỉ có mẫu soạn theo tài liệu, chưa chạy runner thật.",
+      "severity": "medium"
+    }
+  ]
+}

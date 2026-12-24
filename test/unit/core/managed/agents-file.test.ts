@@ -5,8 +5,14 @@ import { initializeProject } from "src/commands/init.js";
 import { updateProject } from "src/commands/update.js";
 import { AGENTS_MARKERS, agentsBlockHash } from "src/core/managed/agents-block.js";
 import { readManifest, writeManifest } from "src/core/managed/project-files.js";
-import { AGENTS_PATH, AGENTS_SOURCE_ID, reconcileAgentsFile } from "src/core/managed/agents-file.js";
+import {
+  AGENTS_PATH,
+  AGENTS_SOURCE_ID,
+  agentsOwnershipState,
+  reconcileAgentsFile,
+} from "src/core/managed/agents-file.js";
 import { sha256 } from "src/utils/hashing.js";
+import { encodeForeign, FOREIGN_ENCODINGS } from "test/support/encodings.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const temporaryRepository = useTemporaryRepositories("harnix-agents-file-");
@@ -38,6 +44,21 @@ describe("reconcileAgentsFile", () => {
     const unowned = await reconcileAgentsFile(root, undefined, options);
     expect(unowned).toMatchObject({ state: "preserved", entry: undefined });
     expect(await readFile(join(root, "AGENTS.md"), "utf8")).toBe("# Mine\n");
+  });
+
+  it.each(FOREIGN_ENCODINGS)("leaves a %s file byte for byte, takes no backup and explains why", async (encoding) => {
+    const root = await temporaryRepository();
+    const created = await reconcileAgentsFile(root, undefined, options);
+    const path = join(root, "AGENTS.md");
+    const bytes = encodeForeign(await readFile(path, "utf8"), encoding);
+    await writeFile(path, bytes);
+
+    const result = await reconcileAgentsFile(root, created.entry, { ...options, body: "## Harnix\n\n1. Newer." });
+
+    expect(result).toEqual({ state: "preserved", entry: created.entry, hint: expect.stringContaining("UTF-8") });
+    expect((await readFile(path)).equals(bytes)).toBe(true);
+    expect(await readdir(root)).toEqual(["AGENTS.md"]);
+    expect(await agentsOwnershipState(root, created.entry!)).toBe("modified");
   });
 
   it("names the backup from the injected clock and never writes it on a dry run", async () => {

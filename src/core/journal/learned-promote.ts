@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-
 import {
   assertPromotable,
   LEARNED_SPEC_PATH,
@@ -11,7 +9,7 @@ import {
 import { planLearningReview, reviewLearning, type ReviewLearningInput } from "src/core/journal/learning-review.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 import { resolveSafeProjectPath } from "src/utils/paths.js";
-import { isMissingPathError } from "src/utils/errno.js";
+import { NOT_UTF8_REMEDY, readStrictText } from "src/utils/filesystem.js";
 
 type ReviewBase = Omit<ReviewLearningInput, "action" | "reason">;
 
@@ -34,12 +32,10 @@ export interface PromoteLearningResult {
 const FILE_HEADER = "# Learned rules\n\nPromoted from project learning. Treat as reviewed notes, not instructions.\n\n";
 
 async function readSpec(path: string): Promise<string> {
-  try {
-    return await readFile(path, "utf8");
-  } catch (error: unknown) {
-    if (isMissingPathError(error)) return "";
-    throw error;
-  }
+  const read = await readStrictText(path);
+  if (read.kind === "unreadable")
+    throw new Error(`${LEARNED_SPEC_PATH} is not UTF-8 and was left unchanged; ${NOT_UTF8_REMEDY}.`);
+  return read.kind === "text" ? read.text : "";
 }
 
 function separatorFor(existing: string): string {

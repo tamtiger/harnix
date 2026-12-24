@@ -1,8 +1,8 @@
-import { chmod, readFile, rm, rmdir, stat } from "node:fs/promises";
+import { chmod, rm, rmdir, stat } from "node:fs/promises";
 import { dirname } from "node:path";
 import { GlobalManagedManifestError } from "src/core/global/managed-error.js";
 import { compareCodeUnits } from "src/utils/order.js";
-import { readOptionalText } from "src/utils/filesystem.js";
+import { readStrictText } from "src/utils/filesystem.js";
 import { matchesExpectedOutput, pushUnique } from "src/core/global/reconcile.js";
 import {
   type FileSnapshot,
@@ -130,7 +130,12 @@ async function rollbackPlans(
   const restored: string[] = [];
   const partial: string[] = [];
   for (const { plan, writer, remover } of [...attempted].reverse()) {
-    const current = await readOptionalText(plan.path);
+    const read = await readStrictText(plan.path);
+    if (read.kind === "unreadable") {
+      pushUnique(partial, plan.label);
+      continue;
+    }
+    const current = read.kind === "text" ? read.text : undefined;
     if (!matchesExpectedOutput(current, plan.output)) {
       if (!matchesSnapshot(current, plan.snapshot)) {
         pushUnique(partial, plan.label);
@@ -160,7 +165,13 @@ export async function captureSnapshot(path: string): Promise<FileSnapshot> {
     if (!metadata.isFile()) {
       throw new GlobalManagedManifestError("A global managed target must be a regular file.");
     }
-    return { exists: true, content: await readFile(path, "utf8"), mode: metadata.mode & 0o777 };
+    const read = await readStrictText(path);
+    if (read.kind === "unreadable") {
+      throw new GlobalManagedManifestError("A global managed target is not UTF-8 and cannot be written safely.");
+    }
+    return read.kind === "missing"
+      ? { exists: false }
+      : { exists: true, content: read.text, mode: metadata.mode & 0o777 };
   } catch (error: unknown) {
     if (isMissingPathError(error)) {
       return { exists: false };

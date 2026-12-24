@@ -19,7 +19,7 @@ import { canonicalManagedBlock, locateManagedBlock } from "src/core/global/manag
 import { decideObsoleteFile } from "src/core/managed/decision.js";
 import { sha256 } from "src/utils/hashing.js";
 import { entryLabel } from "src/core/global/manifest.js";
-import { preserve, pushUnique } from "src/core/global/reconcile.js";
+import { preserve, preserveUnreadable, pushUnique } from "src/core/global/reconcile.js";
 import {
   type DesiredGlobalJsonMember,
   type GlobalJsonMemberMatcher,
@@ -140,6 +140,7 @@ export function removeObsoleteEntry(
   jsonMemberMatcher: GlobalJsonMemberMatcher,
 ): boolean {
   const label = entryLabel(entry);
+  if (preserveUnreadable(target, label, result)) return false;
   if (entry.kind === "file") {
     if (decideObsoleteFile(target.current, entry.generatedHash) === "keep-modified") {
       preserve(result, label, "modified", "The obsolete Harnix-owned whole file was modified by the user.");

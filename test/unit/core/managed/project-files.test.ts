@@ -10,6 +10,7 @@ import {
   validateManifest,
   writeManifest,
 } from "src/core/managed/project-files.js";
+import { encodeForeign, FOREIGN_ENCODINGS } from "test/support/encodings.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const temporaryRepository = useTemporaryRepositories();
@@ -30,6 +31,14 @@ describe("managed files", () => {
     expect(await ownershipState(root, entry)).toBe("modified");
     expect(await ownershipState(root, entry, entry)).toBe("unchanged");
     expect(await obsoleteState(root, entry)).toBe("obsolete-unchanged");
+  });
+
+  it.each(FOREIGN_ENCODINGS)("sees an owned file that became %s as modified, never as absent", async (encoding) => {
+    const root = await temporaryRepository();
+    await writeFile(join(root, "README.md"), encodeForeign("hello\n", encoding));
+
+    expect(await ownershipState(root, entry, entry)).toBe("modified");
+    expect(await obsoleteState(root, entry)).toBe("obsolete-modified");
   });
 
   it("rejects corrupt and future managed manifests", () => {

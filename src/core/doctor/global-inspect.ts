@@ -229,6 +229,8 @@ function findingForManagedWarning(root: UserPathRoot, warning: GlobalManagedWarn
     );
   }
   switch (warning.code) {
+    case "unreadable-encoding":
+      return finding("global-fragment-malformed", "warning", path, warning.message, false);
     case "manifest-conflict":
       return finding(
         "global-managed-conflict",

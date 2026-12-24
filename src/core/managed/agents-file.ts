@@ -1,9 +1,8 @@
-import { readFile } from "node:fs/promises";
 import { agentsBlockHash, ownedBlockHash, planAgentsFile, type AgentsPlan } from "src/core/managed/agents-block.js";
 import type { ManagedEntry, OwnershipState } from "src/core/managed/project-files.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 import { idPrefix } from "src/utils/clock.js";
-import { isMissingPathError } from "src/utils/errno.js";
+import { NOT_UTF8_REMEDY, readStrictText } from "src/utils/filesystem.js";
 import { resolveSafeProjectPath } from "src/utils/paths.js";
 
 export const AGENTS_PATH = "AGENTS.md";
@@ -29,15 +28,6 @@ export interface AgentsReconcileResult {
   hint?: string;
 }
 
-async function readCurrent(target: string): Promise<string | undefined> {
-  try {
-    return await readFile(target, "utf8");
-  } catch (error: unknown) {
-    if (isMissingPathError(error)) return undefined;
-    throw error;
-  }
-}
-
 /**
  * Reconciles the project `AGENTS.md` by its managed block (see `agents-block.ts`). An edited legacy file is copied to
  * `.harnix/tmp/backups/` (git-ignored) before it is rewritten, because the file may not be tracked by Git; a dry run
@@ -49,7 +39,15 @@ export async function reconcileAgentsFile(
   options: AgentsReconcileOptions,
 ): Promise<AgentsReconcileResult> {
   const target = await resolveSafeProjectPath(projectRoot, AGENTS_PATH);
-  const current = await readCurrent(target);
+  const read = await readStrictText(target);
+  if (read.kind === "unreadable") {
+    return {
+      state: "preserved",
+      entry: previous,
+      hint: `AGENTS.md is not UTF-8 and was left unchanged; ${NOT_UTF8_REMEDY}.`,
+    };
+  }
+  const current = read.kind === "text" ? read.text : undefined;
   const plan = planAgentsFile({
     current,
     previousHash: previous?.generatedHash,
@@ -84,11 +82,11 @@ export async function reconcileAgentsFile(
 
 /**
  * Ownership of the project AGENTS.md for diagnostics: "unchanged" while the managed block still holds what Harnix last
- * wrote, "modified" when the block was edited by hand, is broken, or the file has no block yet (a legacy file that the
- * next update migrates), "deleted" when the file is gone.
+ * wrote, "modified" when the block was edited by hand, is broken, the file is not UTF-8 or has no block yet (a legacy
+ * file that the next update migrates), "deleted" when the file is gone.
  */
 export async function agentsOwnershipState(projectRoot: string, entry: ManagedEntry): Promise<OwnershipState> {
-  const current = await readCurrent(await resolveSafeProjectPath(projectRoot, AGENTS_PATH));
-  if (current === undefined) return "deleted";
-  return ownedBlockHash(current) === entry.generatedHash ? "unchanged" : "modified";
+  const read = await readStrictText(await resolveSafeProjectPath(projectRoot, AGENTS_PATH));
+  if (read.kind === "missing") return "deleted";
+  return read.kind === "text" && ownedBlockHash(read.text) === entry.generatedHash ? "unchanged" : "modified";
 }

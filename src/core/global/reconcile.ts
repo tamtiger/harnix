@@ -6,6 +6,7 @@ import {
 } from "src/core/global/managed-markers.js";
 import { detectEol, withEol } from "src/core/global/toml-guard.js";
 import { decideWholeFile } from "src/core/managed/decision.js";
+import { NOT_UTF8_REMEDY } from "src/utils/filesystem.js";
 import { sha256 } from "src/utils/hashing.js";
 import { entryLabel, sameEntryShape } from "src/core/global/manifest.js";
 import { reconcileJsonMember } from "src/core/global/obsolete.js";
@@ -28,6 +29,7 @@ export function reconcileDesired(
   result: GlobalManagedReconcileResult,
 ): GlobalManagedEntry | undefined {
   const label = entryLabel(item.entry);
+  if (preserveUnreadable(target, label, result)) return previous;
   if (previous !== undefined && !sameEntryShape(previous, item.entry)) {
     preserve(result, label, "manifest-conflict", "The desired entry no longer matches the owned fragment selector.");
     return previous;
@@ -157,6 +159,13 @@ export function preserve(
 ): void {
   pushUnique(result.preserved, path);
   result.warnings.push({ code, path, message });
+}
+
+/** Must run before any decision on `current`, which is undefined here for a file that does exist. */
+export function preserveUnreadable(target: TargetState, label: string, result: GlobalManagedReconcileResult): boolean {
+  if (target.unreadable !== true) return false;
+  preserve(result, label, "unreadable-encoding", `The file is not UTF-8 and was left unchanged; ${NOT_UTF8_REMEDY}.`);
+  return true;
 }
 
 export function matchesExpectedOutput(current: string | undefined, output: string | undefined): boolean {

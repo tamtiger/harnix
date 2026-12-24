@@ -1,0 +1,417 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-132222-preserve-non-utf8-user-files",
+  "title": "Giữ nguyên file người dùng không phải UTF-8",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Không lệnh Harnix nào đổi một byte của file người dùng mà nó không đọc được như UTF-8; lệnh nêu rõ file và cách xử lý",
+  "nonGoals": [],
+  "epicId": "20261224-132221-safe-data-trustworthy-lean",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix setup --claude, --codex và --opencode để nguyên từng byte của CLAUDE.md, AGENTS.md, config.toml và settings.json khi file đó là latin1 hoặc UTF-16",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-typecheck-1",
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-global-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Khi gặp file như vậy, setup exit 1, liệt kê file trong preserved và cảnh báo nêu tên file cùng cách xử lý là lưu lại thành UTF-8",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-global-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix update để nguyên từng byte AGENTS.md dự án không phải UTF-8, không tạo backup, trả agentsFile.state là preserved kèm hint; exit code vẫn như các ca preserved khác",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-project-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "File UTF-8, có hoặc không có BOM, vẫn được cài như trước: BOM và mọi byte ngoài khối Harnix giữ nguyên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-global-encoding-1",
+        "ev-chk-lifecycle-regression-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Khi một lần ghi lỗi giữa giao dịch, mọi file đã ghi trước đó trở lại đúng byte ban đầu, kể cả BOM",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-global-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "update --global và doctor --fix --global để nguyên từng byte file đó và báo như setup",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-lifecycle-regression-1"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "uninstall --global --yes để nguyên từng byte file đó, liệt kê trong preserved và giữ quyền sở hữu; sau khi người dùng lưu lại UTF-8, chạy lại gỡ được khối Harnix",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-lifecycle-regression-1"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "learning --promote --apply và --retire từ chối với exit khác 0 khi .harnix/spec/learned.md không phải UTF-8, không đổi byte nào và không đổi trạng thái bài học",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-project-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-9",
+      "text": "workflow --tick từ chối khi plan.md không phải UTF-8 và để nguyên từng byte; --run-check vẫn ghi evidence mà không sửa plan.md đó",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-project-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-10",
+      "text": "doctor và doctor --global chạy hết và trả JSON hợp lệ khi gặp các file trên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-encoding-1",
+        "ev-chk-global-encoding-1"
+      ]
+    },
+    {
+      "id": "ac-11",
+      "text": "PRD, GLOBAL_SETUP_REFACTOR_PLAN và README nêu quy tắc từ chối file không phải UTF-8 cùng cách xử lý",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "**"
+      ]
+    },
+    {
+      "id": "chk-global-encoding",
+      "description": "Đọc chặt, đối soát, giao dịch, doctor toàn cục với latin1, UTF-16, BOM",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-2",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/core/doctor/**",
+        "src/core/global/**",
+        "src/utils/**",
+        "test/support/**",
+        "test/unit/core/doctor/**",
+        "test/unit/core/global/**",
+        "test/unit/utils/filesystem.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/utils/filesystem.test.ts test/unit/core/global test/unit/core/doctor"
+    },
+    {
+      "id": "chk-project-encoding",
+      "description": "AGENTS.md dự án, learned.md và plan.md không phải UTF-8",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "src/core/journal/**",
+        "src/core/managed/**",
+        "src/core/workflow/plan-sync.ts",
+        "src/utils/**",
+        "test/support/**",
+        "test/unit/core/journal/learned-promote.test.ts",
+        "test/unit/core/managed/**",
+        "test/unit/core/workflow/plan-sync.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/managed test/unit/core/journal/learned-promote.test.ts test/unit/core/workflow/plan-sync.test.ts"
+    },
+    {
+      "id": "chk-exercise-encoding",
+      "description": "Exercise: chạy CLI thật từ đầu đến cuối với home giả và so từng byte trước, sau",
+      "command": "pnpm exec vitest run test/integration/scenarios/non-utf8-user-files.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "src/**",
+        "test/integration/scenarios/**",
+        "test/support/**"
+      ]
+    },
+    {
+      "id": "chk-lifecycle-regression",
+      "description": "13 file từng timeout, chạy 3 worker và timeout 60 giây, để baseline của suite không che lỗi hồi quy",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm exec vitest run --maxWorkers=3 --testTimeout=60000 test/integration/commands/global-doctor.test.ts test/integration/scenarios/cli-lifecycle.test.ts test/integration/scenarios/doctor-global.test.ts test/integration/scenarios/global-lifecycle.test.ts test/integration/scenarios/global-uninstall-residue.test.ts test/integration/scenarios/setup-exit-codes.test.ts test/platform/opencode-global.test.ts test/platform/setup-lifecycle.test.ts test/unit/commands/global-uninstall.test.ts test/unit/core/workflow/run-checks.test.ts test/unit/utils/git.test.ts test/workflow/behavior-snapshot.test.ts test/workflow/localized-time.test.ts"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh, gồm ca mới kiểm PRD nêu quy tắc UTF-8",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-11"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "Định dạng và ESLint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "*.json",
+        "*.mjs",
+        "*.ts",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm kiểu",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "*.json",
+        "*.ts",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-global-encoding-1",
+      "checkId": "chk-global-encoding",
+      "recordedAt": "2026-12-24T13:37:25.604+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/utils/filesystem.test.ts test/unit/core/global test/unit/core/doctor — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "414533ea59fd68c808270f6cff624d0c1de26bca4c50372a07f2781f59739749",
+      "durationMs": 9289
+    },
+    {
+      "id": "ev-chk-project-encoding-1",
+      "checkId": "chk-project-encoding",
+      "recordedAt": "2026-12-24T13:37:32.106+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/managed test/unit/core/journal/learned-promote.test.ts test/unit/core/workflow/plan-sync.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "751f9efe267cceb0bb99a6b10e24dc8e2170f5f7e7650ab52081993aa11dab52",
+      "durationMs": 5526
+    },
+    {
+      "id": "ev-chk-exercise-encoding-1",
+      "checkId": "chk-exercise-encoding",
+      "recordedAt": "2026-12-24T13:37:53.286+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/scenarios/non-utf8-user-files.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e50316134ef34557610bfef9527e6bbecf9e438bd428ba01e791cdfb8d8dfa47",
+      "durationMs": 20143
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-24T13:38:07.855+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1dd743158313f95b8f6f34ff63b6b9abdc723949b3b8b8b24319e1805f5ff96f",
+      "durationMs": 13148
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T13:38:16.576+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bdda3d8a1b8f2e38e5edddb1533f9da9e422063e98c6302474b6bcdba473e74b",
+      "durationMs": 7217
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T13:38:49.812+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "088eb1a3989e00efa594cd4583791a8c18d5986f7aa8f377c8e549eb3087a4f2",
+      "durationMs": 31899
+    },
+    {
+      "id": "ev-chk-lifecycle-regression-1",
+      "checkId": "chk-lifecycle-regression",
+      "recordedAt": "2026-12-24T13:39:25.571+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run --maxWorkers=3 --testTimeout=60000 test/integration/commands/global-doctor.test.ts test/integration/scenarios/cli-lifecycle.test.ts test/integration/scenarios/doctor-global.tes... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d7d7f8f2b5e2c42cb08ce3034fe3381c3badb66fe5548cbfe9bd06644c9ddb9a",
+      "durationMs": 34361
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T13:43:21.892+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "675557587fcd86bad9ad272ce2d5ef311291b8ba6924ffd2ffb80519516c5dde",
+      "durationMs": 230683
+    }
+  ],
+  "relevantPaths": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/GLOBAL_SETUP_REFACTOR_PLAN.md",
+    "docs/HARNIX_PRD.md",
+    "src/core/doctor",
+    "src/core/global",
+    "src/core/journal/learned-promote.ts",
+    "src/core/managed/agents-block.ts",
+    "src/core/managed/agents-file.ts",
+    "src/core/workflow/plan-sync.ts",
+    "src/utils/filesystem.ts",
+    "test/integration/scenarios/non-utf8-user-files.test.ts",
+    "test/unit/core/global",
+    "test/unit/core/managed",
+    "test/unit/utils/filesystem.test.ts",
+    "test/workflow/docs-task-contract.test.ts"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md",
+    ".harnix/spec/guides/languages/typescript.md"
+  ],
+  "createdAt": "2026-12-24T13:22:22.023+07:00",
+  "updatedAt": "2026-12-24T13:43:51.378+07:00",
+  "decisions": [
+    {
+      "id": "refuse-non-utf8",
+      "text": "Từ chối và giữ nguyên file không phải UTF-8, không tự chuyển mã",
+      "rationale": "Người dùng chốt 2026-12-24; đoán sai bảng mã cũng làm hỏng dữ liệu"
+    },
+    {
+      "id": "separate-strict-reader",
+      "text": "Thêm hàm đọc chặt riêng, không đổi readOptionalText",
+      "rationale": "manifest.ts và save-files.ts cũng dùng hàm cũ; trạng thái không đọc được phải khác undefined, vì undefined nghĩa là file chưa có và sẽ bị tạo đè"
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: revert commit là đủ, không đổi schema hay định dạng dữ liệu",
+      "rationale": "Chỉ thay ghi đè bằng từ chối"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-setup-now-red",
+      "text": "Người đang có file không phải UTF-8 sẽ thấy setup chuyển từ exit 0 sang exit 1. Chủ ý; thông báo phải nêu file và cách lưu lại.",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-baseline-hides",
+      "text": "Baseline timeout có thể che lỗi thật trong đúng các test setup và uninstall. Dấu hiệu: test đỏ không phải timeout. Dừng và sửa khi chk-lifecycle-regression đỏ.",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-24T13:43:51.378+07:00"
+}

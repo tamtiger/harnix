@@ -226,6 +226,13 @@ Phase 6 supersedes every former project-local platform setup path. `init` contin
 - The handler injects only on the initial invocation and outputs `{ "injectSteps": [...] }`. It exits `0` with empty stdout for a non-Harnix workspace or malformed optional event; `{ "injectSteps": [] }` is emitted only after an initialized project is known and the invocation is later or no context applies. It chooses a valid cwd root first, then exactly one initialized `workspacePaths[]` root; ambiguity does not read project data and yields a short warning.
 - File presence alone is not active. Doctor reports `active` or `shadowed` only when authoritative external activation/precedence evidence is supplied; otherwise Antigravity is `precedence-unknown`. The regular CLI does not probe an Antigravity version or infer precedence from files.
 
+#### Bảng mã của file có sẵn
+
+- Harnix chỉ ghi lại một file có sẵn của người dùng khi đọc được file đó dưới dạng UTF-8 (có hoặc không có BOM; BOM và mọi byte ngoài phần Harnix sở hữu được giữ nguyên). File không phải UTF-8 (UTF-16, latin1, hoặc chứa byte NUL) được giữ nguyên từng byte, không tự chuyển mã.
+- Tích hợp global báo cảnh báo `unreadable-encoding` cho file không phải UTF-8 (nằm trong `warnings` và `preserved`, nên `setup` và `update --global` thoát `1`), `doctor --global` báo `global-fragment-malformed`, `uninstall --global` liệt kê file ở `preserved`.
+- File của project: `harnix update` để nguyên `AGENTS.md` và nêu lý do ở `agentsFile.hint`; `harnix learning --promote <id> --apply` và `--retire` từ chối ghi `.harnix/spec/learned.md`; `workflow --tick` từ chối `plan.md`, còn việc tự đánh dấu sau `--run-check` được bỏ qua mà lần pass vẫn được ghi.
+- Cách xử lý: lưu lại file ở UTF-8 rồi chạy lại lệnh.
+
 ### 9.3 Codex
 
 - User skills are `$HOME/.agents/skills/harnix-*/SKILL.md`; they are not repository `.agents/skills` setup output.

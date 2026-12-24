@@ -129,6 +129,7 @@ Ownership rules:
 - Với `file`, `generatedHash` là hash toàn file. Với `managed-block` hoặc `json-member`, hash chỉ bao phủ canonical Harnix-owned fragment được `selector` định danh, không bao phủ unrelated user content. Một path có thể có nhiều entries chỉ khi selector không overlap và có unique `sourceId`/`memberId`.
 - Shared JSON array member được nhận diện bằng stable `memberId` cộng exact structural signature, không bằng array index. User sửa unrelated event/handler không ngăn update fragment Harnix; sửa fragment Harnix chuyển state sang `modified` và được preserve.
 - Preserve và warning khi user đã sửa, marker không cân bằng hoặc shared JSON không hợp lệ.
+- File có sẵn không phải UTF-8 (UTF-16, latin1, hoặc chứa byte NUL) không bao giờ được coi là chưa tồn tại: preserve nguyên byte với warning `unreadable-encoding`, giữ entry ownership cũ, không tự chuyển mã; rollback cũng không ghi đè file như vậy.
 - Uninstall chỉ xóa unchanged Harnix entries/subtrees; không xóa platform root hay unrelated keys.
 - Manifest corrupt/future version làm lệnh fail trước write.
 - Manifest được ghi cuối transaction. Multi-platform setup preflight toàn bộ, acquire lock theo thứ tự ổn định, snapshot affected state và rollback các write đã áp dụng nếu một bước thất bại. Rollback chỉ restore snapshot khi disk hash vẫn bằng exact output Harnix vừa ghi; nếu editor/tool khác đã sửa đồng thời, preserve content mới và report `partial-rollback`.

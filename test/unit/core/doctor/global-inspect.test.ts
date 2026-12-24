@@ -7,6 +7,7 @@ import { setupGlobal } from "src/core/global/setup.js";
 import { globalTargets } from "src/core/global/targets.js";
 import { resolveUserPlatformRoots } from "src/core/platform/user-paths.js";
 import { acquireHarnixFileLock } from "src/utils/file-lock.js";
+import { reencodeFile } from "test/support/encodings.js";
 import { useTemporaryUserHomes } from "test/support/temporary-user-home.js";
 
 const temporaryUserHome = useTemporaryUserHomes("harnix-inspect-");
@@ -39,6 +40,21 @@ const targetsOf = (
 ) => globalTargets([platform], roots).map((target): DoctorTarget => ({ ...target, desired: desired(content) }));
 
 describe("global integration inspection", () => {
+  it("reports an owned file that is not UTF-8 as malformed instead of failing", async () => {
+    const { home, roots } = await install("claude", "x");
+    await reencodeFile(join(home, ".claude", "skills", "harnix-plan", "SKILL.md"), "utf16-bom");
+
+    const result = await inspectPlatform("claude", targetsOf("claude", roots, "x"), roots, "2.0.0");
+
+    expect(result.findings).toContainEqual(
+      expect.objectContaining({
+        code: "global-fragment-malformed",
+        path: "~/.claude/skills/harnix-plan/SKILL.md",
+        message: expect.stringContaining("UTF-8"),
+      }),
+    );
+  });
+
   it("reports not-installed when no target carries a valid sidecar", async () => {
     const home = await temporaryUserHome();
     const roots = await resolveUserPlatformRoots({ homeResolver: () => Promise.resolve(home), environment: {} });

@@ -10,10 +10,28 @@ import {
 import { saveTask, setActiveTask } from "src/core/tasks/task.js";
 import { withWorkflowLock } from "src/core/workflow/workflow-lock.js";
 import { initializeUtcProject, taskV3 } from "test/support/workflow-fixtures.js";
+import { encodeForeign, FOREIGN_ENCODINGS } from "test/support/encodings.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 import { taskMonth } from "test/support/task-paths.js";
 
 const temporaryRepository = useTemporaryRepositories();
+
+describe("a plan.md that is not UTF-8", () => {
+  it.each(FOREIGN_ENCODINGS)("is never rewritten: %s", async (encoding) => {
+    const root = await temporaryRepository();
+    const taskDir = join(root, ".harnix", "tasks", "task-1");
+    await mkdir(taskDir, { recursive: true });
+    const path = join(taskDir, "plan.md");
+    // The latin1 bytes keep the checklist line readable, so only the strict read protects the file.
+    const bytes = encodeForeign("- [ ] [check-1] First item\n", encoding);
+    await writeFile(path, bytes);
+
+    expect(await syncPlanChecklistPass(join(root, ".harnix"), "task-1", "check-1")).toBe(false);
+    await expect(tickPlanChecklist(join(root, ".harnix"), "task-1", "all")).rejects.toThrow("UTF-8");
+
+    expect((await readFile(path)).equals(bytes)).toBe(true);
+  });
+});
 
 describe("syncPlanChecklistPass", () => {
   it("converts unchecked items with [check-id] tag to [x]", async () => {

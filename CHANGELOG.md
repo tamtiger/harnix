@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.51.0-dev.1] - 2026-12-24
+
+### Fixed
+
+- File có sẵn của người dùng không phải UTF-8 (UTF-16, latin1) được giữ nguyên từng byte thay vì bị ghi đè: `setup`, `update`, `doctor --fix` và `uninstall` ở mức global báo `unreadable-encoding`, `harnix update` nêu lý do ở `agentsFile.hint`, `learning --promote/--retire` và `workflow --tick` từ chối ghi kèm cách sửa
+
 ## [2.50.2] - 2026-12-22
 
 ### Fixed
