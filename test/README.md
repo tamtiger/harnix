@@ -72,6 +72,13 @@ must not rely on a fresh module state; run
 
 `maxWorkers: 6` (of 12 cores) keeps the filesystem and process tests from competing for the machine: a file such as `test/unit/utils/git.test.ts` takes about 2 s alone but 29 s in a full run. Interleaved full runs gave 6 workers 75/76/80 s against 12 workers 82/79/80 s; the gain is small, so re-measure (3 runs each, one at a time) before changing it and never run two suites at once.
 
+When tests hit the 20 s `testTimeout`, look at file system calls before the timeout. In one red run (31 timeouts in 13
+files, 647 s) the slow tests all installed platform integrations: `setup` of one platform wrote 72 files but called
+`realpath` 1,500 times, because every target climbed the same missing directories on its own, and a virus scanner makes
+each call expensive. The 13 files took 36 s with 6 workers and 35 s with 3, so they were waiting for the disk, not the
+CPU. Resolving a batch with each directory looked up once (`resolveSafeUserPaths`) brought them to 22 s and the slowest
+test of the whole suite to 7.6 s. A machine with little free memory still runs the suite two to three times slower.
+
 To find the slowest files, run `pnpm exec vitest run --reporter=json --outputFile=<file>` and sort `testResults` by
 `endTime - startTime`. A file that is slow only in the full run is waiting for CPU; look for the work it repeats, such
 as spawning `pnpm` or `prettier` (the version-sync API tests inject a no-op `format` for that reason).

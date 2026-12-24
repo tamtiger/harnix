@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { posix } from "node:path";
+import { describe, expect, it, vi } from "vitest";
 
 import { buildRepoMapGraph } from "src/core/repo-map/graph.js";
 import { searchRepoMap } from "src/core/repo-map/search.js";
@@ -30,6 +31,21 @@ describe("repository map dependency graph ranking", () => {
     expect(graph.adjacency.get("src/ambiguous-user.ts")).toEqual([]);
     expect(graph.nodeCount).toBe(records.length);
     expect(graph.edgeCount).toBe(2);
+  });
+
+  it("scans the paths once for a package name many files import, with the same edges", () => {
+    const importers = 40;
+    const users = Array.from({ length: importers }, (_, index) => record(`src/u${index}.ts`, ["react", "shared/core"]));
+    const records = [record("lib/shared/core.ts"), ...users];
+    const extname = vi.spyOn(posix, "extname");
+
+    const graph = buildRepoMapGraph(records);
+
+    // Two names over 41 paths, a few extension reads per path; one scan per import statement would be 40 times that.
+    expect(extname.mock.calls.length).toBeLessThan(records.length * 2 * 10);
+    expect(graph.edgeCount).toBe(importers);
+    expect(graph.reverseAdjacency.get("lib/shared/core.ts")).toHaveLength(importers);
+    expect(graph.adjacency.get("src/u7.ts")).toEqual(["lib/shared/core.ts"]);
   });
 
   it("expands lexical seeds to dependencies and importers with deterministic capped bonuses", () => {

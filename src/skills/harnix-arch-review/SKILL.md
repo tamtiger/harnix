@@ -1,8 +1,8 @@
 ---
 name: harnix-arch-review
-description: Use when reviewing enterprise system architecture, evaluating WBS estimations, performing three-way requirement gap analysis or separating Backend Core from BFF layers.
+description: Use when reviewing enterprise system architecture, evaluating WBS estimations, analyzing requirement gaps or separating Backend Core from BFF layers.
 metadata:
-  version: "2.51.0-dev.1"
+  version: "2.51.0-dev.2"
 ---
 
 # Architecture design review

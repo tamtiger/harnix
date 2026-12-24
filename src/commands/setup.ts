@@ -4,7 +4,7 @@ import { createCodexGlobalSurfacePlan, matchesCodexGlobalContextHookGroup } from
 import { cursorGlobalDesiredFiles } from "src/configurators/cursor.js";
 import { kiroGlobalDesiredFiles } from "src/configurators/kiro.js";
 import { opencodeGlobalDesiredFiles } from "src/configurators/opencode.js";
-import type { GlobalLock, GlobalLockAcquirer } from "src/core/global/locking.js";
+import type { GlobalLockAcquirer } from "src/core/global/locking.js";
 import {
   setupGlobal,
   type GlobalIntegrationReadiness,
@@ -21,7 +21,6 @@ import { isTestProcess, requireTestEnvironment } from "src/utils/test-process.js
 import { packageVersion } from "src/version.js";
 
 export type GlobalSetupPlatform = PlatformId;
-export type GlobalSetupLock = GlobalLock;
 export type GlobalSetupLockAcquirer = GlobalLockAcquirer;
 export type SetupPlatformsResult = SetupGlobalResult;
 export type { GlobalIntegrationReadiness, GlobalSetupPlatformResult, HookCommandLookup };

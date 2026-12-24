@@ -105,7 +105,14 @@ function assertExactKeys(value: Record<string, unknown>, allowed: ReadonlySet<st
 }
 
 export { EPICS_DIRECTORY, LEGACY_EPICS_DIRECTORY, listEpicIds } from "./epic-location.js";
-export { collectEpicMembers, collectEpicMembersByEpic, nextEpicMember, type EpicMember } from "./members.js";
+export {
+  collectEpicMembers,
+  collectEpicMembersByEpic,
+  lazyEpicMembers,
+  nextEpicMember,
+  type EpicMember,
+  type EpicMemberOptions,
+} from "./members.js";
 
 async function pathExists(path: string): Promise<boolean> {
   try {

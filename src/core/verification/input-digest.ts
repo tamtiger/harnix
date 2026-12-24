@@ -1,18 +1,11 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
-
-import { globby } from "globby";
 
 import { selectLatestEvidence, type TaskRecordV3, type ValidationCheckV3 } from "src/core/tasks/task.js";
-import {
-  buildGlobIgnores,
-  createGuardedDirectoryFilter,
-  targetedSegments,
-} from "src/core/verification/transient-directories.js";
-import { isLineEndingSensitive, normalizeLineEndings } from "src/core/verification/line-endings.js";
+import { readInputFiles, shareInputFiles, type InputFiles } from "src/core/verification/input-files.js";
+import { createGuardedDirectoryFilter, targetedSegments } from "src/core/verification/transient-directories.js";
 import { taskPhysicalPaths } from "src/core/tasks/task-location.js";
 import { missingInputHint } from "src/core/verification/input-hint.js";
-import { normalizeRepositoryPath, resolveSafeProjectPath } from "src/utils/paths.js";
+import { normalizeRepositoryPath } from "src/utils/paths.js";
 import { errorCode } from "src/utils/errno.js";
 import { compareCodeUnits } from "src/utils/order.js";
 
@@ -49,6 +42,7 @@ export async function computeInputDigest(
   projectRoot: string,
   task: TaskRecordV3,
   checkId: string,
+  files: InputFiles = readInputFiles(projectRoot),
 ): Promise<InputDigestSnapshot> {
   const check = task.validationPlan.find((candidate) => candidate.id === checkId);
   if (check === undefined) throw new Error(`Verification input check ${checkId} is not declared.`);
@@ -59,15 +53,7 @@ export async function computeInputDigest(
   const isKept = createGuardedDirectoryFilter(projectRoot);
   for (const input of check.inputs) {
     const targeted = targetedSegments(input);
-    const matches = await globby(input, {
-      absolute: false,
-      cwd: projectRoot,
-      dot: true,
-      followSymbolicLinks: false,
-      gitignore: true,
-      ignore: buildGlobIgnores(targeted),
-      onlyFiles: true,
-    });
+    const matches = await files.match(input);
     if (matches.length === 0)
       throw new Error(
         `Verification input pattern "${input}" for check ${checkId} matched no files.${await missingInputHint(projectRoot, input)}`,
@@ -84,7 +70,7 @@ export async function computeInputDigest(
         `Verification input pattern "${input}" for check ${checkId} matched no files after filtering transient directories.${await missingInputHint(projectRoot, input)}`,
       );
   }
-  const { entries, rawEntries } = await hashEntries(projectRoot, [...paths].sort(compareCodeUnits), checkId);
+  const { entries, rawEntries } = await hashEntries(files, [...paths].sort(compareCodeUnits), checkId);
   const taskContractHash = hashText(canonicalCheckContract(task, check));
   return {
     generator: "harnix",
@@ -142,10 +128,11 @@ export async function assertNewEvidenceDigests(
 
 /** Finish-time gate: every required check's latest pass must still match the current inputs. */
 export async function assertInputDigestsFresh(projectRoot: string, task: TaskRecordV3): Promise<void> {
+  const files = shareInputFiles(readInputFiles(projectRoot));
   for (const check of task.validationPlan.filter((candidate) => candidate.required)) {
     const latest = selectLatestEvidence(task.evidence, check.id);
     if (latest?.result !== "pass") continue;
-    const current = await computeInputDigest(projectRoot, task, check.id);
+    const current = await computeInputDigest(projectRoot, task, check.id, files);
     if (!digestMatches(current, latest.inputDigest)) {
       throw new Error(
         `Verification inputs are stale for check ${check.id}: evidence ${latest.id} recorded at ${latest.recordedAt} no longer matches current content. ` +
@@ -204,7 +191,7 @@ function canonicalCheck(check: ValidationCheckV3) {
 }
 
 async function hashEntries(
-  projectRoot: string,
+  files: InputFiles,
   paths: readonly string[],
   checkId: string,
 ): Promise<{ entries: InputDigestEntry[]; rawEntries: InputDigestEntry[] }> {
@@ -216,12 +203,9 @@ async function hashEntries(
     for (let index = next++; index < paths.length; index = next++) {
       const path = paths[index] as string;
       try {
-        const content = await readFile(await resolveSafeProjectPath(projectRoot, path));
-        entries[index] = {
-          path,
-          sha256: hashBytes(isLineEndingSensitive(path) ? content : normalizeLineEndings(content)),
-        };
-        rawEntries[index] = { path, sha256: hashBytes(content) };
+        const { sha256, rawSha256 } = await files.hash(path);
+        entries[index] = { path, sha256 };
+        rawEntries[index] = { path, sha256: rawSha256 };
       } catch (error: unknown) {
         // Reported below in path order so the failing file is deterministic; the code says why it failed.
         failures[index] = errorCode(error) ?? "unknown";
@@ -237,9 +221,6 @@ async function hashEntries(
   return { entries: entries as InputDigestEntry[], rawEntries: rawEntries as InputDigestEntry[] };
 }
 
-function hashBytes(content: Uint8Array): string {
-  return createHash("sha256").update(content).digest("hex");
-}
 function hashText(content: string): string {
   return createHash("sha256").update(content, "utf8").digest("hex");
 }

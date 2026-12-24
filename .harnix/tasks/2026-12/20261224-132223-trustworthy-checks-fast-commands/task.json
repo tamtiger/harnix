@@ -4,8 +4,8 @@
   "id": "20261224-132223-trustworthy-checks-fast-commands",
   "title": "Bằng chứng tin được, suite ổn định và lệnh nhanh",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Suite xanh ổn định, lần chạy không có test không được ghi pass, status, preflight và repo-map --query trả lời quanh một giây, và các gate hở có test chặn",
   "nonGoals": [],
   "epicId": "20261224-132221-safe-data-trustworthy-lean",
@@ -13,74 +13,117 @@
     {
       "id": "ac-1",
       "text": "pnpm run test exit 0 ba lần liên tiếp trên máy này, không test nào chạm timeout 20 giây và coverage đạt sàn hiện tại",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-slow-files-2",
+        "ev-chk-suite-repeat-2"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Số test và assertion không giảm, testTimeout toàn cục vẫn là 20 giây, và nguyên nhân đo được của timeout ghi trong test/README.md",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-2"
+      ]
     },
     {
       "id": "ac-3",
       "text": "--run-check từ chối ghi evidence khi dotnet test --filter không khớp test nào",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-check-output-1",
+        "ev-chk-exercise-zero-test-2"
+      ]
     },
     {
       "id": "ac-4",
       "text": "--run-check từ chối output 0 test của cargo, go, mocha, gradle, phpunit và rspec",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-check-output-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Lần chạy có ít nhất một package xanh vẫn được ghi pass dù package khác không có test, gồm go test ./... có một dòng ok và một dòng [no test files]",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-check-output-1",
+        "ev-chk-exercise-zero-test-2"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Lần đỏ có tổng kết của test runner được ghi fail dù output có chữ command not found; lệnh thật sự không tồn tại vẫn báo could not start",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-check-output-1",
+        "ev-chk-exercise-zero-test-2"
+      ]
     },
     {
       "id": "ac-7",
       "text": "status, preflight và resume --next đọc mỗi task.json tối đa một lần khi tìm epic, kết quả giữ nguyên kể cả epic có order riêng, epic hỏng và epic rỗng",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-scans-1"
+      ]
     },
     {
       "id": "ac-8",
       "text": "repo-map --query phân giải mỗi tên import của package một lần cho mỗi đồ thị và trả kết quả giống trước",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-scans-1"
+      ]
     },
     {
       "id": "ac-9",
       "text": "Danh sách skill tối đa 520 token và có test đỏ khi vượt trần; sàn skill-routing không giảm",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gaps-2",
+        "ev-chk-gates-2"
+      ]
     },
     {
       "id": "ac-10",
       "text": "Suite gate có test cho nhánh tên thư mục nguồn, và init.test.ts kiểm đúng lỗi ENOENT thay cho rejects.toBeDefined",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gaps-2"
+      ]
     },
     {
       "id": "ac-11",
       "text": "packageManager ghim pnpm từ 11.11.0 trở lên và pnpm install --frozen-lockfile exit 0",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-frozen-install-1"
+      ]
     },
     {
       "id": "ac-12",
       "text": "Task sửa lỗi không có decision, risk hay finding khi finish không sinh ghi chú nào; ghi chú cũ vẫn đọc được; bốn export không dùng đã gỡ",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-gaps-2"
+      ]
     }
   ],
   "validationPlan": [
@@ -230,6 +273,7 @@
     {
       "id": "chk-frozen-install",
       "description": "Lockfile cài được với pnpm mới",
+      "command": "pnpm install --frozen-lockfile",
       "scope": "focused",
       "required": true,
       "criterionIds": [
@@ -237,10 +281,8 @@
       ],
       "inputs": [
         "package.json",
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ],
-      "command": "pnpm install --frozen-lockfile"
+        "pnpm-lock.yaml"
+      ]
     },
     {
       "id": "check-lint",
@@ -290,7 +332,217 @@
       "command": "harnix tool run-summary --repeat 2 --timeout 850 -- pnpm run test"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-slow-files-1",
+      "checkId": "chk-slow-files",
+      "recordedAt": "2026-12-24T14:30:23.381+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "harnix tool run-summary --repeat 3 --timeout 600 -- pnpm exec vitest run test/integration/commands/global-doctor.test.ts test/integration/scenarios/cli-lifecycle.test.ts test/integration/scenarios/... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1e2de7de9e2934bfef8d4dc04bf0cc47851deed6276f48e546f6a5f33b744766",
+      "durationMs": 93857
+    },
+    {
+      "id": "ev-chk-check-output-1",
+      "checkId": "chk-check-output",
+      "recordedAt": "2026-12-24T14:30:39.615+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/check-output.test.ts test/unit/core/workflow/run-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0036cdb1ad243452212c0c897e422e118fb98d0b32134096ade25067dc96fdc9",
+      "durationMs": 15695
+    },
+    {
+      "id": "ev-chk-exercise-zero-test-1",
+      "checkId": "chk-exercise-zero-test",
+      "recordedAt": "2026-12-24T14:30:48.882+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/run-check-exercise.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6b65328f0ddef7f8216b27980d6d9357a6584c5eb7e2786997667656a27160c6",
+      "durationMs": 8632
+    },
+    {
+      "id": "ev-chk-scans-1",
+      "checkId": "chk-scans",
+      "recordedAt": "2026-12-24T14:30:59.458+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/epic-context.test.ts test/unit/core/epics test/unit/commands/status.test.ts test/integration/commands/epic.test.ts test/integration/scenarios/epic-next-... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d324ca5cc6add911ddc6ec141f990582ee7a2690b56440fd762a619993f4ee61",
+      "durationMs": 9866
+    },
+    {
+      "id": "ev-chk-gaps-1",
+      "checkId": "chk-gaps",
+      "recordedAt": "2026-12-24T14:31:09.997+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/suite-gate.test.ts test/integration/commands/init.test.ts test/workflow/measure-tokens.test.ts test/unit/core/journal — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5ab19fb7d26ce3c6e268f2356ce846b4d7b32454b046e7107809c034a082c105",
+      "durationMs": 9728
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-24T14:31:44.350+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "cc0f736afef500961ccb2711f2a0f862bc8af6dbb579048f1bb560ebccc7d7d6",
+      "durationMs": 32116
+    },
+    {
+      "id": "ev-chk-frozen-install-1",
+      "checkId": "chk-frozen-install",
+      "recordedAt": "2026-12-24T14:31:46.355+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm install --frozen-lockfile — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "00ab64c7e3fdd48c8c7c80d20bcfac9eecd262760db80cd655ec08e2c70a80a5",
+      "durationMs": 1073
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T14:35:53.387+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3e8a19734aaf35340f774d0a53f52589dd42363e394fc49964b64e76d67dbca8",
+      "durationMs": 246081
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T14:36:30.101+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2647acfc7f17875693ae509a99e363d183d0136d5e04442d31e9b6e74b9b1e05",
+      "durationMs": 35257
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T14:36:39.262+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e8712acd83c095bf9d4fb0e143e43b47cf97dd890d0c54c42459043d790dffe0",
+      "durationMs": 8370
+    },
+    {
+      "id": "ev-chk-suite-repeat-1",
+      "checkId": "chk-suite-repeat",
+      "recordedAt": "2026-12-24T14:42:38.413+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "harnix tool run-summary --repeat 2 --timeout 850 -- pnpm run test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "485994e58dcf87822b366643eedb2bb2f125b72534c35f0b4a9839761f65d779",
+      "durationMs": 358330
+    },
+    {
+      "id": "ev-chk-exercise-zero-test-2",
+      "checkId": "chk-exercise-zero-test",
+      "recordedAt": "2026-12-24T14:48:58.829+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/run-check-exercise.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1e130d73b41f8e40c9dcd90ec757919fdc45353cadee8efcdffa72bd1dab2f34",
+      "durationMs": 9120
+    },
+    {
+      "id": "ev-chk-gaps-2",
+      "checkId": "chk-gaps",
+      "recordedAt": "2026-12-24T14:49:06.958+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/suite-gate.test.ts test/integration/commands/init.test.ts test/workflow/measure-tokens.test.ts test/unit/core/journal — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0e695b8264177a90ef13954344d076efaab25c74075d3f526b25f02109103e92",
+      "durationMs": 7462
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-24T14:49:23.951+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f9138bf7ba28f65940a5c152dafe87817ff4edf9fb3062e342bd3ff88198c5e5",
+      "durationMs": 16111
+    },
+    {
+      "id": "ev-chk-slow-files-2",
+      "checkId": "chk-slow-files",
+      "recordedAt": "2026-12-24T14:50:37.241+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "harnix tool run-summary --repeat 3 --timeout 600 -- pnpm exec vitest run test/integration/commands/global-doctor.test.ts test/integration/scenarios/cli-lifecycle.test.ts test/integration/scenarios/... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ede3e29250dda28d506976e01ec1e838a1f7ac7d07d7517d7ad9c36ca582f9e8",
+      "durationMs": 72451
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T14:50:46.076+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bb57650b81a622822c355fcf12d8a605560747fcc42af43d1f8039cefe9f63b3",
+      "durationMs": 7853
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T14:51:20.212+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a613c7f0a07d4a79de1b558bcb09d0bd506461e04258d968b68e65e9822a005c",
+      "durationMs": 33277
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T14:54:33.963+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5f7ca504b693c34a4cf0498696b2b9a972a668499afb2dcad9d4647a49e5f8b3",
+      "durationMs": 192815
+    },
+    {
+      "id": "ev-chk-suite-repeat-2",
+      "checkId": "chk-suite-repeat",
+      "recordedAt": "2026-12-24T15:00:30.987+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "harnix tool run-summary --repeat 2 --timeout 850 -- pnpm run test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "04333e54978b816df6ba680212cea4db77cbfb26a3f42476e46111030d81d91c",
+      "durationMs": 355464
+    }
+  ],
   "relevantPaths": [
     "CHANGELOG.md",
     "README.md",
@@ -302,13 +554,19 @@
     "src/commands/global-uninstall.ts",
     "src/commands/resume.ts",
     "src/commands/setup.ts",
+    "src/core/epics",
+    "src/core/global",
     "src/core/journal",
+    "src/core/platform/user-paths.ts",
     "src/core/repo-map/graph.ts",
+    "src/core/verification",
     "src/core/workflow/check-output.ts",
     "src/core/workflow/epic-context.ts",
     "src/core/workflow/suite-gate.ts",
     "src/skills",
     "src/templates/harnix/workflow.ts",
+    "src/utils/paths.ts",
+    "src/utils/real-path.ts",
     "test",
     "vitest.config.ts"
   ],
@@ -317,7 +575,7 @@
     ".harnix/spec/guides/languages/typescript.md"
   ],
   "createdAt": "2026-12-24T13:22:23.023+07:00",
-  "updatedAt": "2026-12-24T13:26:36.295+07:00",
+  "updatedAt": "2026-12-24T15:00:52.771+07:00",
   "decisions": [
     {
       "id": "merge-five-drafts",
@@ -328,6 +586,11 @@
       "id": "suite-first",
       "text": "Slice timeout làm trước, các slice sau dựa vào suite xanh",
       "rationale": "Mọi task đều phải qua pnpm run test"
+    },
+    {
+      "id": "share-input-reads",
+      "text": "Digest của nhiều check trong một báo cáo dùng chung một lần đọc file; snapshot trước và sau --run-check luôn đọc lại đĩa",
+      "rationale": "status đọc 9094 lượt cho 1331 file; dùng chung qua một lần chạy check sẽ che thay đổi do chính check gây ra"
     }
   ],
   "residualRisks": [
@@ -340,6 +603,17 @@
       "id": "risk-over-refuse",
       "text": "Mẫu 0 test quá rộng chặn nhầm lần xanh thật. Mỗi mẫu phải có một ca dương và một ca âm; cargo, gradle, phpunit, rspec chỉ có mẫu soạn theo tài liệu, chưa chạy runner thật.",
       "severity": "medium"
+    },
+    {
+      "id": "runner-patterns",
+      "text": "Câu báo không có test của go, cargo, mocha, gradle, phpunit và rspec chỉ kiểm bằng output mẫu; máy này không có các công cụ đó",
+      "severity": "low"
+    },
+    {
+      "id": "suite-environment",
+      "text": "Suite vẫn phụ thuộc tải máy: 3 worker nhanh ngang 6 worker vì nghẽn ổ đĩa; maxWorkers giữ 6 theo lựa chọn hiện có",
+      "severity": "low"
     }
-  ]
+  ],
+  "completedAt": "2026-12-24T15:00:52.771+07:00"
 }

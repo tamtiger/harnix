@@ -18,6 +18,7 @@ import {
   loadManifestOrEmpty,
   normalizeGlobalPath,
   resolveSafeGlobalPath,
+  resolveSafeGlobalPaths,
   serializeManifest,
   validateGlobalManagedManifest,
 } from "src/core/global/manifest.js";
@@ -142,10 +143,7 @@ async function preflightGlobalManagedFiles(
       ...loadedManifest.manifest.entries.map((entry) => entry.path),
     ]),
   ];
-  const targetPaths = await Promise.all(
-    targetRelativePaths.map(async (path) => [path, await resolveSafeGlobalPath(options.root, path)] as const),
-  );
-  const absoluteByRelativePath = new Map(targetPaths);
+  const absoluteByRelativePath = await resolveSafeGlobalPaths(options.root, targetRelativePaths);
   const previousByKey = new Map(loadedManifest.manifest.entries.map((entry) => [entryKey(entry), entry]));
   const targetStates = await loadTargetStates(targetRelativePaths, absoluteByRelativePath);
   if (options.preserveUnownedSkillDirectories) {

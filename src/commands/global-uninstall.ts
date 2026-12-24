@@ -1,6 +1,6 @@
 import { configuratorPlans } from "src/commands/setup.js";
 import { isTestProcess, requireTestEnvironment } from "src/utils/test-process.js";
-import type { GlobalLock, GlobalLockAcquirer } from "src/core/global/locking.js";
+import type { GlobalLockAcquirer } from "src/core/global/locking.js";
 import {
   uninstallGlobal,
   type GlobalUninstallPlatformResult,
@@ -12,7 +12,6 @@ import { acquireHarnixFileLock } from "src/utils/file-lock.js";
 import { packageVersion } from "src/version.js";
 
 export type GlobalUninstallPlatform = PlatformId;
-export type GlobalUninstallLock = GlobalLock;
 export type GlobalUninstallLockAcquirer = GlobalLockAcquirer;
 export type GlobalUninstallResult = UninstallGlobalResult;
 export type { GlobalUninstallPlatformResult };

@@ -4,8 +4,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { runCli } from "src/cli-program.js";
 import { initializeProject } from "src/commands/init.js";
+import { findNextEpic } from "src/commands/epic.js";
 import { upsertEpic } from "src/core/epics/epic.js";
-import { saveTask } from "src/core/tasks/task.js";
+import { loadTask, saveTask } from "src/core/tasks/task.js";
 import { buildEpic, buildTaskV3 } from "test/support/builders.js";
 import { linkDirectory } from "test/support/symlink-support.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -55,6 +56,24 @@ describe.sequential("newest epic selection", () => {
     await expect(runCli(["node", "harnix", "status"])).resolves.toBe(0);
     expect(JSON.parse(io.out()).epicContext).toMatchObject({ id: "20260301-000000-new" });
     expect(io.err()).toContain("notice: epic 20260401-000000-broken cannot be read");
+  });
+
+  it("reads only the newest epic's months when it has work, and every task at most once otherwise", async () => {
+    const root = await seed();
+    capture();
+    const reads: string[] = [];
+    const load = (path: string) => {
+      reads.push(path.split(/[\\/]/u).at(-2) ?? "");
+      return loadTask(path);
+    };
+
+    await expect(findNextEpic(root, { load })).resolves.toMatchObject({ id: "20260301-000000-new" });
+    expect(reads).toEqual(["20260301-000001-new-task"]);
+
+    reads.length = 0;
+    await upsertEpic(root, buildEpic({ id: "20260315-000000-empty", title: "empty", goal: "goal" }));
+    await expect(findNextEpic(root, { load })).resolves.toMatchObject({ id: "20260301-000000-new" });
+    expect(reads.sort()).toEqual(["20260101-000001-old-task", "20260301-000001-new-task"]);
   });
 
   it("resume --next skips the unreadable epic and resumes the newest readable one", async () => {

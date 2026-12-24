@@ -43,10 +43,17 @@ export function buildRepoMapGraph(
   const adjacencySets = new Map(paths.map((path) => [path, new Set<string>()]));
   const reverseSets = new Map(paths.map((path) => [path, new Set<string>()]));
   let edgeCount = 0;
+  // A package name resolves the same from every file, and resolving one scans every path: remember it for this build.
+  const packageTargets = new Map<string, string[]>();
+  const resolvePackage: PackageResolver = (importTarget) => {
+    const known = packageTargets.get(importTarget) ?? resolvePackageImport(importTarget, paths, indexed);
+    packageTargets.set(importTarget, known);
+    return known;
+  };
   for (const record of selected) {
     for (const target of [...record.importTargets].sort(compareCodeUnits)) {
       if (edgeCount >= limits.maxEdges) break;
-      const resolved = resolveImportTarget(record.path, target, paths, indexed);
+      const resolved = resolveImportTarget(record.path, target, paths, indexed, resolvePackage);
       if (resolved.length === 0 || resolved.length > limits.maxAmbiguousMatches) continue;
       for (const destination of resolved) {
         if (edgeCount >= limits.maxEdges) break;
@@ -67,11 +74,14 @@ export function buildRepoMapGraph(
   };
 }
 
+type PackageResolver = (importTarget: string) => string[];
+
 function resolveImportTarget(
   sourcePath: string,
   importTarget: string,
   paths: readonly string[],
   indexed: ReadonlySet<string>,
+  resolvePackage: PackageResolver,
 ): string[] {
   if (
     importTarget.includes("\0") ||
@@ -82,7 +92,7 @@ function resolveImportTarget(
     return [];
   return /^(?:\.\/|\.\.\/)/u.test(importTarget)
     ? resolveRelativeImport(sourcePath, importTarget, paths, indexed)
-    : resolvePackageImport(importTarget, paths, indexed);
+    : resolvePackage(importTarget);
 }
 
 function resolveRelativeImport(

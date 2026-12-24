@@ -1,8 +1,8 @@
 import { realpath } from "node:fs/promises";
-import { dirname, isAbsolute, relative, resolve, sep, win32 } from "node:path";
+import { isAbsolute, relative, resolve, sep, win32 } from "node:path";
 
 import { runGit } from "src/utils/git.js";
-import { isMissingPathError } from "src/utils/errno.js";
+import { findRealExistingAncestor } from "src/utils/real-path.js";
 
 export class UnsafeProjectPathError extends Error {
   override name = "UnsafeProjectPathError";
@@ -123,24 +123,4 @@ export function isContainedPath(root: string, candidate: string): boolean {
     pathToCandidate === "" ||
     (!pathToCandidate.startsWith(`..${sep}`) && pathToCandidate !== ".." && !isAbsolute(pathToCandidate))
   );
-}
-
-async function findRealExistingAncestor(candidate: string): Promise<string> {
-  let current = candidate;
-
-  while (true) {
-    try {
-      return await realpath(current);
-    } catch (error: unknown) {
-      if (!isMissingPathError(error)) {
-        throw error;
-      }
-
-      const parent = dirname(current);
-      if (parent === current) {
-        throw error;
-      }
-      current = parent;
-    }
-  }
 }

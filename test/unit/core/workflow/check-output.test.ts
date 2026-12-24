@@ -67,6 +67,7 @@ describe("launcherFailure", () => {
     [" ERR_PNPM_NO_SCRIPT  Missing script: test", "missing script"],
     ["'pnpm' is not recognized as an internal or external command,", "command not found"],
     ["bash: pnpm: command not found", "command not found"],
+    ["sh: vitest: command not found\n NX   Ran target test\n ✖  1/1 failed", "command not found"],
     ["npm error code ENOENT\nnpm error enoent Could not read package.json", "no package.json"],
   ])("recognizes the launcher error in %j", (output, reason) => {
     expect(launcherFailure(output, 1)).toContain(reason);
@@ -89,6 +90,24 @@ describe("launcherFailure", () => {
     expect(launcherFailure(output, 0, "sqlcmd")).toBeUndefined();
   });
 
+  it.each([
+    ["pytest", "sh: foo: command not found\n==== 1 failed, 4 passed in 0.12s ===="],
+    ["unittest", "sh: foo: command not found\nRan 5 tests in 0.010s\n\nFAILED (failures=1)"],
+    ["dotnet", "sh: foo: command not found\nFailed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5"],
+    ["dotnet detailed", "Missing script: seed\nTotal tests: 5\n     Passed: 4\n     Failed: 1"],
+    ["cargo", "sh: foo: command not found\ntest result: FAILED. 4 passed; 1 failed; 0 ignored"],
+    ["go", "sh: foo: command not found\n--- FAIL: TestA (0.00s)\nFAIL\nFAIL\texample.com/app\t0.01s"],
+    ["mocha", "sh: foo: command not found\n  4 passing (12ms)\n  1 failing"],
+    ["jest", "sh: foo: command not found\nTests:       1 failed, 4 passed, 5 total"],
+    ["gradle", "sh: foo: command not found\n5 tests completed, 1 failed"],
+    ["maven", "sh: foo: command not found\n[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0"],
+    ["phpunit", "sh: foo: command not found\nTests: 5, Assertions: 7, Failures: 1."],
+    ["playwright", "sh: foo: command not found\n  1 failed\n    a.spec.ts:3:1\n  4 passed (3.1s)"],
+    ["rspec", "sh: foo: command not found\n5 examples, 1 failure"],
+  ])("treats a red %s summary as a red test even when the output names a missing command", (_runner, output) => {
+    expect(launcherFailure(output, 1)).toBeUndefined();
+  });
+
   it("provides a helpful suggestion when pytest is not found in PATH", () => {
     expect(launcherFailure("'pytest' is not recognized as an internal or external command", 1, "pytest")).toContain(
       "try 'python -m pytest'",
@@ -106,8 +125,39 @@ describe("noTestsRan", () => {
     "collected 0 items",
     "No tests found, exiting with code 0",
     "?   	example.com/app	[no test files]",
+    "Test summary: total: 0, failed: 0, succeeded: 0, skipped: 0, duration: 0.5s",
+    "No test matches the given testcase filter `Name=x` in App.Tests.dll",
+    "running 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out",
+    "testing: warning: no tests to run\nPASS\nok  \texample.com/app\t0.01s [no tests to run]",
+    "ok  \texample.com/app\t(cached) [no tests to run]",
+    "  0 passing (2ms)",
+    "> Task :test NO-SOURCE\n\nBUILD SUCCESSFUL in 1s",
+    "No tests executed!",
+    "OK, but no tests executed!",
+    "No examples found.\n\n0 examples, 0 failures",
+    "Tests run: 0, Failures: 0, Errors: 0, Skipped: 0",
+    "Test Suites: 0 total\nTests:       0 total",
   ])("recognizes an empty run in %j", (output) => {
     expect(noTestsRan(output, 0)).toBeDefined();
+  });
+
+  it.each([
+    ["go", "ok  \texample.com/app\t0.012s\n?   \texample.com/app/cmd\t[no test files]"],
+    ["go cached", "?   \texample.com/app/cmd\t[no test files]\nok  \texample.com/app\t(cached)"],
+    ["go coverage", "ok  \texample.com/app\t0.01s\tcoverage: 80.0% of statements\n?   \ta/b\t[no test files]"],
+    ["cargo", "test result: ok. 3 passed; 0 failed\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed"],
+    ["dotnet detailed", "No test matches the given testcase filter `x` in A.dll\nTotal tests: 4\n     Passed: 4"],
+    ["mocha", "  0 passing (1ms)\n  12 passing (30ms)"],
+    ["gradle", "> Task :lib:test NO-SOURCE\n> Task :app:test\n\nBUILD SUCCESSFUL in 1s"],
+    ["gradle build", "> Task :compileJava\n> Task :test NO-SOURCE\n> Task :check UP-TO-DATE\n> Task :build"],
+    ["dotnet terminal logger", "No test matches the given testcase filter `x`\nTest summary: total: 5, failed: 0"],
+    ["phpunit", "No tests executed!\nOK (3 tests, 5 assertions)"],
+    ["phpunit single", "No tests executed!\nOK (1 test, 1 assertion)"],
+    ["rspec", "0 examples, 0 failures\n4 examples, 0 failures"],
+    ["maven", "Tests run: 0, Failures: 0\nTests run: 6, Failures: 0, Errors: 0, Skipped: 0"],
+    ["a count that only ends in zero", "10 passing\n20 examples, 0 failures\nTotal tests: 10"],
+  ])("accepts a run where one part passed and another had no test: %s", (_runner, output) => {
+    expect(noTestsRan(output, 0)).toBeUndefined();
   });
 
   it("stays silent for a failed run, a run with passing tests and plain output", () => {

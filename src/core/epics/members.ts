@@ -81,6 +81,33 @@ export async function collectEpicMembersByEpic(
   return grouped;
 }
 
+/**
+ * Members of epics asked for one by one, for a search that usually stops at the first epic: that epic is scanned alone
+ * (only its own months), the next question scans all the others together, and no task file is read twice.
+ */
+export function lazyEpicMembers(
+  harnixRoot: string,
+  epicIds: readonly string[],
+  options: EpicMemberOptions = {},
+): (epicId: string) => Promise<EpicMember[]> {
+  const load = options.load ?? loadTask;
+  const tasks = new Map<string, Promise<TaskRecord>>();
+  const loadOnce = (path: string): Promise<TaskRecord> => {
+    const pending = tasks.get(path) ?? load(path);
+    tasks.set(path, pending);
+    return pending;
+  };
+  const known = new Map<string, EpicMember[]>();
+  return async (epicId) => {
+    if (!known.has(epicId)) {
+      const wanted = known.size === 0 ? [epicId] : epicIds.filter((id) => !known.has(id));
+      const members = await collectEpicMembersByEpic(harnixRoot, wanted, { load: loadOnce });
+      for (const [id, own] of members) known.set(id, own);
+    }
+    return known.get(epicId) ?? [];
+  };
+}
+
 /** Tasks (schema v2+) that carry this epicId, live or archived, ordered by task ID; unreadable records are skipped. */
 export async function collectEpicMembers(harnixRoot: string, epicId: string): Promise<EpicMember[]> {
   return (await collectEpicMembersByEpic(harnixRoot, [epicId])).get(epicId) ?? [];

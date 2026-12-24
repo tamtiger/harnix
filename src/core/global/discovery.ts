@@ -34,6 +34,7 @@ export async function markUnownedSkillUnitCollisions(
 ): Promise<void> {
   // A skill unit that already has an entry in the sidecar is Harnix's own, so a new file added to it is not a collision.
   const ownedUnits = new Set([...previousByKey.values()].flatMap((entry) => harnixSkillUnitPath(entry.path) ?? []));
+  const existingUnits = new Map<string, boolean>();
   for (const item of prepared) {
     if (item.entry.kind !== "file" || previousByKey.has(entryKey(item.entry))) {
       continue;
@@ -46,9 +47,12 @@ export async function markUnownedSkillUnitCollisions(
     if (target.current !== undefined) {
       continue;
     }
-    if (await pathExists(await resolveSafeGlobalPath(root, unitPath))) {
-      target.unownedSkillUnit = true;
+    let exists = existingUnits.get(unitPath);
+    if (exists === undefined) {
+      exists = await pathExists(await resolveSafeGlobalPath(root, unitPath));
+      existingUnits.set(unitPath, exists);
     }
+    if (exists) target.unownedSkillUnit = true;
   }
 }
 

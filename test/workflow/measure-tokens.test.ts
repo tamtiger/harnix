@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { canonicalSkills } from "src/skills/catalog.js";
+
 interface Step {
   label: string;
   inputTokens: number;
@@ -43,7 +45,13 @@ interface MeasureTokens {
     root: string,
     estimate: (text: string) => number,
   ): Promise<{ workflow: number; skills: Record<string, number>; references: Record<string, number> }>;
-  loadTokenBudgets(): Promise<{ skill: number; reference: number; workflow: number; skills: Record<string, number> }>;
+  loadTokenBudgets(): Promise<{
+    skill: number;
+    skillListing: number;
+    reference: number;
+    workflow: number;
+    skills: Record<string, number>;
+  }>;
   TOKEN_APPROXIMATION: number;
   sessionLiteTokens(report: unknown): number;
   estimateTokens(text: string): number;
@@ -100,6 +108,14 @@ describe("measure-tokens helpers", () => {
     ]);
 
     expect(usage).toEqual({ tokens: 75, budget: 100, percent: 75 });
+  });
+
+  it("keeps the descriptions of the shipped skills within the listing ceiling", async () => {
+    const budgets = await script.loadTokenBudgets();
+
+    const usage = script.listingUsage(budgets, [...canonicalSkills]);
+
+    expect(usage.tokens).toBeLessThanOrEqual(budgets.skillListing);
   });
 
   it("measures the SKILL.md, reference and workflow.md files of a source tree", async () => {

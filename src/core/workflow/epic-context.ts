@@ -1,4 +1,4 @@
-import { collectEpicMembers, listEpicIds, loadEpicRecord } from "src/core/epics/epic.js";
+import { collectEpicMembersByEpic, listEpicIds, loadEpicRecord, type EpicMemberOptions } from "src/core/epics/epic.js";
 import { orderEpicMembers } from "src/core/epics/order.js";
 
 export interface EpicContext {
@@ -9,12 +9,20 @@ export interface EpicContext {
 }
 
 /** Quiet by default: only an epic with a task already in progress is worth resuming. Best effort. */
-export async function findEpicContext(root: string, harnixRoot: string): Promise<EpicContext | undefined> {
+export async function findEpicContext(
+  root: string,
+  harnixRoot: string,
+  options: EpicMemberOptions = {},
+): Promise<EpicContext | undefined> {
   try {
-    for (const epicId of await listEpicIds(harnixRoot)) {
+    const epicIds = await listEpicIds(harnixRoot);
+    if (epicIds.length === 0) return undefined;
+    // One scan for all of them: the search starts at the oldest epic, whose months already span every task.
+    const membersByEpic = await collectEpicMembersByEpic(harnixRoot, epicIds, options);
+    for (const epicId of epicIds) {
       const epic = await loadEpicRecord(root, epicId);
       if (epic === undefined) continue;
-      const members = orderEpicMembers(await collectEpicMembers(harnixRoot, epicId), epic.order);
+      const members = orderEpicMembers(membersByEpic.get(epicId) ?? [], epic.order);
       const next = members.find((member) => member.status === "in_progress");
       if (next !== undefined) {
         return {

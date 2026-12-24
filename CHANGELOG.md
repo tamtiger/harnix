@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [2.51.0-dev.2] - 2026-12-24
+
+### Fixed
+
+- lần chạy mà runner báo không có test nào (dotnet, go, cargo, mocha, jest, maven, gradle, phpunit, rspec) không còn được ghi là pass và lần chạy đỏ không còn bị nhận nhầm là không khởi động được; `status`, `workflow --preflight`, `repo-map --query` và `setup` nhanh hơn vì mỗi file input, task, import và đường dẫn chỉ đọc một lần cho một lệnh; ghi chú tự sinh từ tiêu đề task sửa lỗi bị bỏ; repo ghim pnpm 11.29.1
+
 ## [2.51.0-dev.1] - 2026-12-24
 
 ### Fixed

@@ -3,9 +3,12 @@ import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import {
   collectEpicMembers,
   collectEpicMembersByEpic,
+  lazyEpicMembers,
   listEpicIds,
   nextEpicMember,
   loadEpicOrThrow,
+  type EpicMember,
+  type EpicMemberOptions,
   type EpicRecord,
 } from "src/core/epics/epic.js";
 import { sortEpicIdsNewestFirst } from "src/core/epics/epic-location.js";
@@ -92,17 +95,21 @@ export async function detailPublicEpic(
 ): Promise<PublicEpicDetailResult | PublicEpicBriefResult> {
   const harnixRoot = await resolveSafeHarnixPath(root);
   const epic = await loadEpicOrThrow(harnixRoot, epicId);
-  const members = orderEpicMembers(await collectEpicMembers(harnixRoot, epicId), epic.order).map(
-    ({ id, status, mode, title, goal }) => ({
-      id,
-      status,
-      mode,
-      title,
-      goal,
-    }),
-  );
+  const own = await collectEpicMembers(harnixRoot, epicId);
+  if (brief) return briefEpic(epic, own);
+  const members = orderEpicMembers(own, epic.order).map(({ id, status, mode, title, goal }) => ({
+    id,
+    status,
+    mode,
+    title,
+    goal,
+  }));
+  return { generator: "harnix", schemaVersion: 1, epic, members, nextTask: nextEpicMember(members) };
+}
+
+function briefEpic(epic: EpicRecord, own: readonly EpicMember[]): PublicEpicBriefResult {
+  const members = orderEpicMembers(own, epic.order);
   const nextTask = nextEpicMember(members);
-  if (!brief) return { generator: "harnix", schemaVersion: 1, epic, members, nextTask };
   const counts: Record<string, number> = {};
   for (const { status } of members) counts[status] = (counts[status] ?? 0) + 1;
   return {
@@ -131,11 +138,14 @@ export function noticeUnreadableEpic(epicId: string, error: unknown): void {
 /** The newest epic that still has an unfinished task; unreadable epics are skipped with a notice. */
 export async function findNextEpic(
   root: string,
+  options: EpicMemberOptions = {},
 ): Promise<{ readonly id: string; readonly detail: PublicEpicBriefResult } | undefined> {
   const harnixRoot = await resolveSafeHarnixPath(root);
-  for (const id of sortEpicIdsNewestFirst(await listEpicIds(harnixRoot))) {
+  const ids = sortEpicIdsNewestFirst(await listEpicIds(harnixRoot));
+  const membersOf = lazyEpicMembers(harnixRoot, ids, options);
+  for (const id of ids) {
     try {
-      const detail = (await detailPublicEpic(root, id, true)) as PublicEpicBriefResult;
+      const detail = briefEpic(await loadEpicOrThrow(harnixRoot, id), await membersOf(id));
       if (detail.nextTask !== null) return { id, detail };
     } catch (error) {
       noticeUnreadableEpic(id, error);

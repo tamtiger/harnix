@@ -1,4 +1,4 @@
-import { mkdir, symlink, writeFile } from "node:fs/promises";
+import { mkdir, realpath, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -6,6 +6,7 @@ import {
   UnsafeUserPathError,
   resolveSelectedUserPlatformRoots,
   resolveSafeUserPath,
+  resolveSafeUserPaths,
   resolveUserPlatformRoots,
 } from "src/core/platform/user-paths.js";
 import { useTemporaryUserHomes } from "test/support/temporary-user-home.js";
@@ -74,6 +75,35 @@ describe("user-global paths", () => {
       await expect(resolveSafeUserPath(roots.kiro, unsafePath)).rejects.toBeInstanceOf(UnsafeUserPathError);
     },
   );
+
+  it("resolves many paths of one root looking up each directory once, with the same result as one by one", async () => {
+    const home = await temporaryUserHome();
+    const { claude } = await resolveUserPlatformRoots({ homeResolver: async () => home, environment: {} });
+    const paths = Array.from({ length: 30 }, (_, index) => `skills/harnix-plan/references/topic-${index}.md`);
+    const lookups: string[] = [];
+
+    const resolved = await resolveSafeUserPaths(claude, paths, async (path) => {
+      lookups.push(path);
+      return realpath(path);
+    });
+
+    expect(resolved).toEqual(await Promise.all(paths.map((path) => resolveSafeUserPath(claude, path))));
+    expect(new Set(lookups).size).toBe(lookups.length);
+    // The 30 files, their three missing directories, the missing root and the home.
+    expect(lookups).toHaveLength(35);
+  });
+
+  it("rejects the whole batch when one path escapes through a symbolic link", async () => {
+    const home = await temporaryUserHome();
+    const outside = await temporaryUserHome();
+    const { claude } = await resolveUserPlatformRoots({ homeResolver: async () => home, environment: {} });
+    await mkdir(claude.path, { recursive: true });
+    await symlink(outside, join(claude.path, "skills"), "junction");
+
+    await expect(resolveSafeUserPaths(claude, ["CLAUDE.md", "skills/a.md"])).rejects.toBeInstanceOf(
+      UnsafeUserPathError,
+    );
+  });
 
   it("rejects a user-root path that escapes through a symbolic link", async () => {
     const home = await temporaryUserHome();

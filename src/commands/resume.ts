@@ -9,14 +9,6 @@ import { withWorkflowLock } from "src/core/workflow/workflow-lock.js";
 import { briefTask, type BriefTask } from "src/core/workflow/brief.js";
 import { taskFilePath } from "src/core/tasks/task-location.js";
 
-export interface ResumeProjectTaskOptions {
-  dryRun?: boolean;
-  epic?: string;
-  force?: boolean;
-  next?: boolean;
-  brief?: boolean;
-}
-
 /** Resumes an exact task, or the next unfinished member of an epic. */
 export async function resumeProjectTask(
   cwd: string,
@@ -45,13 +37,13 @@ export async function resumeProjectTask(
 
   if (next) {
     if (taskId !== undefined) throw new Error("resume --next does not accept a task id.");
-    let targetEpic = epicId;
-    if (targetEpic === undefined) {
-      targetEpic = (await findNextEpic(project.root))?.id;
-      if (targetEpic === undefined) throw new Error("No unfinished epic task found to resume with --next.");
-    }
-    const { nextTask } = (await detailPublicEpic(project.root, targetEpic, true)) as PublicEpicBriefResult;
-    if (nextTask === null) throw new Error(`Epic ${targetEpic} has no unfinished task to resume.`);
+    const detail =
+      epicId === undefined
+        ? (await findNextEpic(project.root))?.detail
+        : ((await detailPublicEpic(project.root, epicId, true)) as PublicEpicBriefResult);
+    if (detail === undefined) throw new Error("No unfinished epic task found to resume with --next.");
+    const { nextTask } = detail;
+    if (nextTask === null) throw new Error(`Epic ${detail.epic.id} has no unfinished task to resume.`);
     return returnResult(await locked(() => resumeTask(harnixRoot, nextTask.id, dryRun, undefined, force)));
   }
 

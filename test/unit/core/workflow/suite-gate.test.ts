@@ -50,6 +50,13 @@ describe("Suite Gate (ac-suite-gate)", () => {
     expect(coversSourceAndTest(["domain/**/*.java", "test/**"])).toBe(true);
   });
 
+  it("counts a file glob as source only below a directory named like source code", () => {
+    expect(coversSourceAndTest(["assets/**/*.json", "test/**"])).toBe(false);
+    expect(coversSourceAndTest(["fixtures/data/**/*.csv", "test/**"])).toBe(false);
+    expect(coversSourceAndTest(["packages/web/Src/**/*.ts", "test/**"])).toBe(true);
+    expect(coversSourceAndTest(["docs/src/**/*.ts", "test/**"])).toBe(false);
+  });
+
   it("coversSourceAndTest refuses a bare * and single-file inputs, and keeps the usual tree forms", () => {
     expect(coversSourceAndTest(["*"])).toBe(false);
     expect(coversSourceAndTest(["*", "test/**"])).toBe(false);

@@ -6,14 +6,14 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 ## Next task
 
-- `20261224-132223-trustworthy-checks-fast-commands` — Bằng chứng tin được, suite ổn định và lệnh nhanh (`planning`)
+- `20261224-132225-verify-antigravity-and-node18` — Kiểm thật hook Antigravity và gói trên Node 18 (`planning`)
 
 ## Members (4 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
 | 1 | `20261224-132222-preserve-non-utf8-user-files` | Giữ nguyên file người dùng không phải UTF-8 | `full` | `completed` |
-| 2 | `20261224-132223-trustworthy-checks-fast-commands` | Bằng chứng tin được, suite ổn định và lệnh nhanh | `full` | `planning` |
+| 2 | `20261224-132223-trustworthy-checks-fast-commands` | Bằng chứng tin được, suite ổn định và lệnh nhanh | `full` | `completed` |
 | 3 | `20261224-132225-verify-antigravity-and-node18` | Kiểm thật hook Antigravity và gói trên Node 18 | `full` | `planning` |
 | 4 | `20261224-132224-single-source-docs-task-grouping` | Tài liệu một nguồn và luật gom task rõ ràng | `full` | `planning` |
 
@@ -27,7 +27,7 @@ Xử lý toàn bộ kết quả review 2026-12-24: không làm hỏng file ngư�
 
 ### 2. `20261224-132223-trustworthy-checks-fast-commands` — Bằng chứng tin được, suite ổn định và lệnh nhanh
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Suite xanh ổn định, lần chạy không có test không được ghi pass, status, preflight và repo-map --query trả lời quanh một giây, và các gate hở có test chặn
 - **Tiêu chí nghiệm thu:** 12 tiêu chí
 

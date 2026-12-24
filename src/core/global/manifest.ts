@@ -4,7 +4,12 @@ import { GlobalManagedManifestError } from "src/core/global/managed-error.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { parseCanonicalJsonPointer } from "src/core/global/managed-json.js";
 import { markersOverlap, markerTokensOverlap } from "src/core/global/managed-markers.js";
-import { normalizeUserRelativePath, resolveSafeUserPath, type UserPathRoot } from "src/core/platform/user-paths.js";
+import {
+  normalizeUserRelativePath,
+  resolveSafeUserPath,
+  resolveSafeUserPaths,
+  type UserPathRoot,
+} from "src/core/platform/user-paths.js";
 import { readOptionalText } from "src/utils/filesystem.js";
 import {
   type GlobalManagedEntry,
@@ -76,6 +81,18 @@ export async function writeGlobalManagedManifest(
   writer: GlobalManagedWriter = atomicWriteFile,
 ): Promise<void> {
   await writer(path, serializeManifest(validateGlobalManagedManifest(manifest)));
+}
+
+/** The absolute path of every global path, resolved in one pass (see `resolveSafeUserPaths`). */
+export async function resolveSafeGlobalPaths(
+  root: UserPathRoot,
+  globalPaths: readonly string[],
+): Promise<Map<string, string>> {
+  const resolved = await resolveSafeUserPaths(
+    root,
+    globalPaths.map((path) => normalizeGlobalPath(path)),
+  );
+  return new Map(globalPaths.map((path, index) => [path, resolved[index]!]));
 }
 
 /**

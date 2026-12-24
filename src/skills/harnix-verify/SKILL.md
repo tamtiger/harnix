@@ -1,8 +1,8 @@
 ---
 name: harnix-verify
-description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation with an evidence-based handoff.
+description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation.
 metadata:
-  version: "2.51.0-dev.1"
+  version: "2.51.0-dev.2"
 ---
 
 # Verify and finish Harnix work

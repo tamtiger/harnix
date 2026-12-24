@@ -48,18 +48,26 @@ export function summarizeCheckOutput(output: string): string {
   return `${failures.slice(0, MAX_ITEMS).join("\n")}${extra}`.slice(0, MAX_SUMMARY);
 }
 
+/** The summary a test runner prints for a red run: it started, whatever else a script or a test wrote to the output. */
+const RED_SUMMARIES: readonly RegExp[] = [
+  /^\s*FAIL\s/mu, // vitest, jest, go
+  /\b(?:RUN\s+v\d|Test Files\s+\d|\bTests\s+\d|\s*[✓×]\s+\S+)/u, // vitest
+  /\b[1-9]\d* failed(?:[,;]| in \d)/u, // pytest, cargo, jest
+  /^[ \t]*[1-9]\d* fail(?:ed|ing)\b[ \t]*\r?$/mu, // playwright, mocha
+  /^FAILED \((?:failures|errors)=/mu, // unittest
+  /^[ \t]*Failed![ \t]+- Failed:|^[ \t]*Total tests: [1-9]|\bTest summary: total: [1-9]/mu, // dotnet
+  /\b\d+ tests? completed, [1-9]\d* failed/u, // gradle
+  /\bTests run: \d+, Failures: \d+/u, // maven
+  /^Tests: \d+, Assertions: \d+/mu, // phpunit
+  /\b\d+ examples?, \d+ failures?\b/u, // rspec
+];
+
 /**
  * A narrow match of launcher errors (pnpm or npm cannot find the project or script, the command does not exist):
  * the check never ran, so the run is not a red test. A report with failing tests is never a launcher error.
  */
 export function launcherFailure(output: string, exitCode: number, executable?: string): string | undefined {
-  if (
-    exitCode === 0 ||
-    /^\s*FAIL\s/mu.test(output) ||
-    /\b(?:RUN\s+v\d|Test Files\s+\d|\bTests\s+\d|\s*[✓×]\s+\S+)/u.test(output)
-  ) {
-    return undefined;
-  }
+  if (exitCode === 0 || RED_SUMMARIES.some((pattern) => pattern.test(output))) return undefined;
   for (const { pattern, reason } of LAUNCHER_ERRORS) {
     if (pattern.test(output)) {
       if (reason === "command not found" && (executable?.toLowerCase() === "pytest" || /\bpytest\b/iu.test(output))) {
@@ -78,18 +86,41 @@ const NO_TESTS_RAN: readonly RegExp[] = [
   /^\s*Total tests:\s*0\s*$/imu,
   /\bRan 0 tests\b/u,
   /\bcollected 0 items\b/u,
+  /\bNo test matches the given testcase filter\b|\bTest summary: total: 0\b/u, // dotnet
+  /^test result: ok\. 0 passed\b/mu, // cargo
+  /\bno tests to run\b/u, // go
+  /^[ \t]*0 passing\b/mu, // mocha
+  /\bno tests executed!/iu, // phpunit
+  /^0 examples, 0 failures\b/mu, // rspec
+  /\bTests run: 0,/u, // maven
+  /^Tests:[ \t]+0 total\b/mu, // jest
 ];
-const TESTS_PASSED =
-  /\bPassed!|\b[1-9]\d*\s+passing\b|\b[1-9]\d*\s+passed\b|\bRan [1-9]\d* tests?\b|\bOK \(\d+ tests?\)/u;
+const TESTS_PASSED: readonly RegExp[] = [
+  /\bPassed!|\b[1-9]\d*\s+passing\b|\b[1-9]\d*\s+passed\b|\bRan [1-9]\d* tests?\b|\bOK \([1-9]\d* tests?\b/u,
+  /^[ \t]*Total tests: [1-9]|\bTest summary: total: [1-9]/mu, // dotnet
+  /^ok[ \t]+\S+[ \t]+(?:\(cached\)|[\d.]+s)(?!.*\[no tests to run\])/mu, // go
+  /^Tests: [1-9]\d*, Assertions: \d+/mu, // phpunit
+  /\b[1-9]\d* examples?, 0 failures\b/u, // rspec
+  /\bTests run: [1-9]/u, // maven
+];
+
+const GRADLE_TEST_WITHOUT_SOURCE = /^> Task :(?:\S+:)?\w*test NO-SOURCE\b/imu;
+/** A test task that ran or was up to date, or a build: `gradle build` of a module without tests still compiled it. */
+const GRADLE_OTHER_WORK =
+  /^> Task :(?:\S+:)?(?:\w*test(?:[ \t]+(?:UP-TO-DATE|FROM-CACHE))?[ \t]*\r?$|(?:build|assemble|check)\b)/imu;
+
+function gradleRanNoTest(output: string): boolean {
+  return GRADLE_TEST_WITHOUT_SOURCE.test(output) && !GRADLE_OTHER_WORK.test(output);
+}
 
 /**
  * Why a run that exited 0 proved nothing: the runner said no test was discovered (a `dotnet test` on a solution without
- * a test project, a vitest or pytest run that matched no file) and printed no passing test. A multi-project run where
- * one project has none but another passed is a real run, so any pass keeps it valid.
+ * a test project, a filter that matched nothing, a vitest or pytest run that matched no file) and printed no passing
+ * test. A multi-project run where one project has none but another passed is a real run, so any pass keeps it valid.
  */
 export function noTestsRan(output: string, exitCode: number): string | undefined {
-  if (exitCode !== 0 || TESTS_PASSED.test(output)) return undefined;
-  return NO_TESTS_RAN.some((pattern) => pattern.test(output))
+  if (exitCode !== 0 || TESTS_PASSED.some((pattern) => pattern.test(output))) return undefined;
+  return NO_TESTS_RAN.some((pattern) => pattern.test(output)) || gradleRanNoTest(output)
     ? "the runner reported no test to run, so exit 0 proves nothing"
     : undefined;
 }

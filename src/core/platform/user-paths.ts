@@ -1,9 +1,15 @@
 import { realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join, parse, resolve, win32 } from "node:path";
+import { isAbsolute, join, parse, resolve, win32 } from "node:path";
 import { getPlatform, PLATFORM_IDS, type PlatformId, type PlatformRoot } from "src/core/platform/registry.js";
 import { isMissingPathError } from "src/utils/errno.js";
 import { isContainedPath } from "src/utils/paths.js";
+import {
+  findRealExistingAncestor,
+  realPathIfExists,
+  rememberRealPaths,
+  type RealPathLookup,
+} from "src/utils/real-path.js";
 import { PATH_LINK_MESSAGE, ROOT_LINK_MESSAGE } from "./user-path-hints.js";
 
 export class UnsafeUserPathError extends Error {
@@ -250,19 +256,37 @@ function createUserPathRoot(
   };
 }
 
+/**
+ * Resolves many paths of one root, in order, looking up each directory once: a skill tree of 70 files otherwise climbs
+ * the same missing directories 70 times. The lookups are shared only inside this call, so a later call (after a write,
+ * or when something changed on disk) checks the file system again.
+ */
+export async function resolveSafeUserPaths(
+  root: UserPathRoot,
+  userRelativePaths: readonly string[],
+  lookup: RealPathLookup = realpath,
+): Promise<string[]> {
+  const once = rememberRealPaths(lookup);
+  return Promise.all(userRelativePaths.map((path) => resolveSafeUserPath(root, path, once)));
+}
+
 /** Resolves a POSIX relative path under a previously verified user-global root. */
-export async function resolveSafeUserPath(root: UserPathRoot, userRelativePath: string): Promise<string> {
+export async function resolveSafeUserPath(
+  root: UserPathRoot,
+  userRelativePath: string,
+  lookup: RealPathLookup = realpath,
+): Promise<string> {
   const normalizedPath = normalizeUserRelativePath(userRelativePath);
   const candidate = resolve(root.path, ...normalizedPath.split("/"));
   if (!isContainedPath(root.path, candidate)) {
     throw new UnsafeUserPathError("The requested path escapes the user root.");
   }
 
-  const realRoot = await realpathIfExists(root.path);
+  const realRoot = await realPathIfExists(root.path, lookup);
   if (realRoot !== undefined && !isContainedPath(root.containmentAnchor, realRoot)) {
     throw new UnsafeUserPathError(ROOT_LINK_MESSAGE);
   }
-  const realExistingAncestor = await findRealExistingAncestor(candidate);
+  const realExistingAncestor = await findRealExistingAncestor(candidate, lookup);
   const containmentBoundary = realRoot ?? root.containmentAnchor;
   const linkedInsideHome = root.linkBoundary !== undefined && isContainedPath(root.linkBoundary, realExistingAncestor);
   if (!isContainedPath(containmentBoundary, realExistingAncestor) && !linkedInsideHome) {
@@ -329,29 +353,6 @@ function isFilesystemRoot(value: string): boolean {
   if (!win32.isAbsolute(value)) return false;
   const normalized = win32.normalize(value);
   return normalized === win32.parse(normalized).root;
-}
-
-async function findRealExistingAncestor(candidate: string): Promise<string> {
-  let current = candidate;
-  while (true) {
-    try {
-      return await realpath(current);
-    } catch (error: unknown) {
-      if (!isMissingPathError(error)) throw error;
-      const parent = dirname(current);
-      if (parent === current) throw error;
-      current = parent;
-    }
-  }
-}
-
-async function realpathIfExists(path: string): Promise<string | undefined> {
-  try {
-    return await realpath(path);
-  } catch (error: unknown) {
-    if (isMissingPathError(error)) return undefined;
-    throw error;
-  }
 }
 
 /**

@@ -1,5 +1,6 @@
 import { selectLatestEvidence, type EvidenceFindingV1, type TaskRecord } from "src/core/tasks/task.js";
 import { computeInputDigest, digestMatches } from "./input-digest.js";
+import { readInputFiles, shareInputFiles, type InputFiles } from "./input-files.js";
 import { computeDigestChanges, loadInputDigestSnapshot } from "./snapshot-cache.js";
 
 export type RequiredCheckState = "passed" | "failed" | "stale" | "pending";
@@ -39,7 +40,9 @@ export async function inspectRequiredChecks(
   harnixRoot: string,
   task: TaskRecord,
   now = Date.now(),
+  files: InputFiles = readInputFiles(projectRoot),
 ): Promise<RequiredCheckInspection[]> {
+  const shared = shareInputFiles(files);
   return Promise.all(
     task.validationPlan
       .filter((check) => check.required)
@@ -55,7 +58,7 @@ export async function inspectRequiredChecks(
           return inspection(check.id, "stale", ["evidence-expired"], [], findings);
         if (task.schemaVersion !== 3) return inspection(check.id, "stale", ["legacy-schema"], [], findings);
         try {
-          const current = await computeInputDigest(projectRoot, task, check.id);
+          const current = await computeInputDigest(projectRoot, task, check.id, shared);
           if (digestMatches(current, evidence.inputDigest)) {
             return inspection(check.id, "passed", [], [], findings);
           }

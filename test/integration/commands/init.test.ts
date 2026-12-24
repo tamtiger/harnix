@@ -122,7 +122,7 @@ describe("initializeProject", () => {
       unchanged: [],
       preserved: [],
     });
-    await expect(access(join(dryRunRoot, ".harnix"))).rejects.toBeDefined();
+    await expect(access(join(dryRunRoot, ".harnix"))).rejects.toMatchObject({ code: "ENOENT" });
     const performanceRoot = await fixture();
     const startedAt = performance.now();
     await initializeProject({ developer: "tam", root: performanceRoot, yes: true });

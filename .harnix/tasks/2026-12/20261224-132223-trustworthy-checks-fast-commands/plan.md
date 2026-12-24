@@ -2,17 +2,17 @@
 
 ## Các slice
 
-- [ ] [chk-slow-files] Tìm nguyên nhân timeout rồi sửa (ac-1, ac-2)
-- [ ] [chk-check-output] Phân loại output (ac-3, ac-4, ac-5, ac-6)
-- [ ] [chk-exercise-zero-test] Kiểm phân loại qua CLI (ac-3, ac-5, ac-6)
-- [ ] [chk-scans] Bỏ hai vòng lặp thừa (ac-7, ac-8)
-- [ ] [chk-gaps] Vá gate hở, gỡ nguồn bài học rỗng và export thừa (ac-9, ac-10, ac-12)
-- [ ] [chk-frozen-install] Nâng pnpm đang ghim (ac-11)
-- [ ] [chk-gates] Tài liệu, bump 2.51.0-dev.2 và test hợp đồng (ac-2, ac-9)
-- [ ] [check-lint] Định dạng và ESLint
-- [ ] [check-typecheck] Kiểm kiểu
-- [ ] [chk-suite-repeat] Suite đầy đủ xanh hai lần liên tiếp (ac-1)
-- [ ] [check-suite] Suite đầy đủ, lần thứ ba (ac-1)
+- [x] [chk-slow-files] Tìm nguyên nhân timeout rồi sửa (ac-1, ac-2)
+- [x] [chk-check-output] Phân loại output (ac-3, ac-4, ac-5, ac-6)
+- [x] [chk-exercise-zero-test] Kiểm phân loại qua CLI (ac-3, ac-5, ac-6)
+- [x] [chk-scans] Bỏ hai vòng lặp thừa (ac-7, ac-8)
+- [x] [chk-gaps] Vá gate hở, gỡ nguồn bài học rỗng và export thừa (ac-9, ac-10, ac-12)
+- [x] [chk-frozen-install] Nâng pnpm đang ghim (ac-11)
+- [x] [chk-gates] Tài liệu, bump 2.51.0-dev.2 và test hợp đồng (ac-2, ac-9)
+- [x] [check-lint] Định dạng và ESLint
+- [x] [check-typecheck] Kiểm kiểu
+- [x] [chk-suite-repeat] Suite đầy đủ xanh hai lần liên tiếp (ac-1)
+- [x] [check-suite] Suite đầy đủ, lần thứ ba (ac-1)
 
 ## Chi tiết
 
