@@ -7,7 +7,7 @@
  *
  * A disposable profile has no account. `--login` signs in to a separate one below the system temporary folder (its
  * credentials never touch the real profile); the next run uses it and deletes it once a session has run, unless
- * `--keep-login` is given.
+ * `--keep-login` is given. `--field <name>` sends the context under that field instead of `ephemeralMessage`.
  *
  * Exit 0: the session ran and the shipped hook behaved as the platform registry says. Exit 1: it did not, or no session
  * could run (for example `agy` asks for a login).
@@ -90,9 +90,24 @@ export function failedConditions(report) {
   return conditions.flatMap(([held, reason]) => (held ? [] : [reason]));
 }
 
+/** The hook output with its context under another field, so a candidate field can be tried before the product changes. */
+export function renameContextField(stdout, field) {
+  try {
+    const output = JSON.parse(stdout);
+    const steps = output.injectSteps.map((step) => {
+      const { ephemeralMessage, ...rest } = step;
+      return ephemeralMessage === undefined ? step : { ...rest, [field]: ephemeralMessage };
+    });
+    return field === "ephemeralMessage" ? stdout : JSON.stringify({ ...output, injectSteps: steps });
+  } catch {
+    return stdout;
+  }
+}
+
 const SHIM = `import { appendFileSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 const [cli, log, ...args] = process.argv.slice(2);
+${renameContextField.toString()}
 let input = "";
 // Only a hook call sends an event; the launcher probe of \`harnix setup\` leaves its pipe open.
 if (args[0] === "context" || args[0] === "probe") try { input = readFileSync(0, "utf8"); } catch {}
@@ -102,7 +117,7 @@ let stdout = "";
 let status = 0;
 if (args[0] !== "probe") {
   const run = spawnSync(process.execPath, [cli, ...args], { input, encoding: "utf8" });
-  stdout = run.stdout ?? "";
+  stdout = renameContextField(run.stdout ?? "", process.env.HARNIX_EXERCISE_FIELD || "ephemeralMessage");
   status = run.status ?? 1;
 }
 appendFileSync(log, JSON.stringify({ args, fields, stdout }) + "\\n");
@@ -198,6 +213,12 @@ async function runSession({ agy, environment, home, project }) {
   };
 }
 
+/** `--field <name>` tries another context field; without it the shipped one is exercised. */
+function contextField(argv) {
+  const at = argv.indexOf("--field");
+  return at === -1 ? "ephemeralMessage" : argv[at + 1];
+}
+
 async function exercise(cli, agy, keepLogin) {
   const home = await openHome();
   const project = await mkdtemp(join(tmpdir(), "harnix-agy-project-"));
@@ -206,6 +227,7 @@ async function exercise(cli, agy, keepLogin) {
   try {
     await writeShim(join(home, "bin"), cli, join(home, "calls.ndjson"));
     const environment = createIsolatedUserEnvironment(home, { pathPrefix: join(home, "bin") });
+    environment.HARNIX_EXERCISE_FIELD = contextField(process.argv);
     const start = (executable, args) =>
       spawnSync(executable, args, { cwd: project, env: environment, encoding: "utf8", timeout: 60_000 });
     for (const args of [
@@ -258,7 +280,7 @@ async function main() {
   const after = await fingerprints();
   const realProfileChanges = before.flatMap((entries, index) => changedEntries(entries, after[index]));
   const leftoverProcesses = Math.max(0, agyProcesses() - running);
-  const report = { ...result, realProfileChanges, leftoverProcesses };
+  const report = { field: contextField(process.argv), ...result, realProfileChanges, leftoverProcesses };
   const failed = failedConditions(report);
   process.stdout.write(`${JSON.stringify({ ok: failed.length === 0, failed, ...report }, null, 2)}\n`);
   if (failed.length > 0) process.exitCode = 1;

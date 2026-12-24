@@ -27,6 +27,7 @@ interface AntigravityExercise {
   };
   profileFingerprint(root: string): Promise<string[]>;
   changedEntries(before: string[], after: string[]): string[];
+  renameContextField(stdout: string, field: string): string;
   failedConditions(report: Record<string, unknown>): string[];
 }
 
@@ -128,6 +129,16 @@ describe("exercise-antigravity-hook", () => {
         leftoverFolders: 1,
       }),
     ).toHaveLength(8);
+  });
+
+  it("renames only the context field when another one is being tried", () => {
+    const stdout = '{"injectSteps":[{"ephemeralMessage":"a \\"ephemeralMessage\\": b"}]}';
+
+    expect(JSON.parse(antigravity.renameContextField(stdout, "systemMessage"))).toEqual({
+      injectSteps: [{ systemMessage: 'a "ephemeralMessage": b' }],
+    });
+    expect(antigravity.renameContextField(stdout, "ephemeralMessage")).toBe(stdout);
+    expect(antigravity.renameContextField("not json", "systemMessage")).toBe("not json");
   });
 
   it("notices a changed, added or removed profile file by name, and nothing when the profile is untouched", async () => {

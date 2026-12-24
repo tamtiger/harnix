@@ -1,0 +1,243 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-163930-antigravity-context-field-single-plugin",
+  "title": "Antigravity: đổi trường context và bỏ plugin thừa khi có bằng chứng",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Adapter Antigravity dùng trường context còn được hỗ trợ và chỉ cài plugin ở thư mục được agy và Desktop thật sự nạp",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Hook context Antigravity phát systemMessage khi phiên agy thật chứng minh model nhận được, ngược lại giữ ephemeralMessage, và kết quả thử được ghi trong research/",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-antigravity-1",
+        "ev-chk-exercise-agy-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Plugin antigravity-cli chỉ bị bỏ khi có bằng chứng cả agy và Antigravity Desktop nạp plugin config/plugins; thiếu bằng chứng Desktop thì giữ nguyên và ghi rõ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-antigravity-1",
+        "ev-chk-exercise-agy-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Nếu bỏ plugin, update --global gỡ file Harnix chưa bị sửa ở antigravity-cli, giữ file người dùng đã sửa và doctor --global vẫn báo installed",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-antigravity-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsup.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-antigravity",
+      "description": "chk-antigravity",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/platform test/unit/core/platform test/unit/core/global test/integration/commands/global-doctor.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/integration/commands/global-doctor.test.ts",
+        "test/platform/**",
+        "test/unit/core/global/**",
+        "test/unit/core/platform/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-agy",
+      "description": "chk-exercise-agy",
+      "scope": "focused",
+      "required": true,
+      "command": "node scripts/exercise-antigravity-hook.mjs",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "scripts/exercise-antigravity-hook.mjs",
+        "src/commands/internal-context.ts",
+        "src/core/platform/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "check-typecheck",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run typecheck",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-exercise-agy-1",
+      "checkId": "chk-exercise-agy",
+      "recordedAt": "2026-12-24T16:46:00.014+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "mode: full. Đã chạy node scripts/exercise-antigravity-hook.mjs --field ephemeralMessage --keep-login: exit 0, context tới model ở cả hai phiên agy 1.6.4. Đối chứng --field systemMessage exit 1: model không nhận được.",
+      "artifactPaths": [],
+      "inputDigest": "5e168b083310eaed2fbc2bbbf7c94dd410073be3bce060ec5ed3228c2fa70583"
+    },
+    {
+      "id": "ev-chk-antigravity-1",
+      "checkId": "chk-antigravity",
+      "recordedAt": "2026-12-24T16:46:36.684+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/platform test/unit/core/platform test/unit/core/global test/integration/commands/global-doctor.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "54e82f03c8f86195a7c3efbcca707f99422b18fa612b8d72228e56ccb91fb4ec",
+      "durationMs": 12035
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T16:47:14.655+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ee17613a1eb96d29ba4bba552ef27e0ae28326115f726c620d03cff90112de72",
+      "durationMs": 37167
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T16:50:25.320+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f484d013361ee3653dcdf55cb94d62b4f742196a8187a13285ac3022169fc5da",
+      "durationMs": 189867
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T16:50:38.653+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "05589f50eab87f2768587693f04091d68fca1c12870df41f1709d1c9fcb0f037",
+      "durationMs": 12413
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "README.md",
+    "docs",
+    "scripts/exercise-antigravity-hook.mjs",
+    "src/commands/internal-context.ts",
+    "src/core/global",
+    "src/core/platform",
+    "test/platform",
+    "test/unit/core/platform"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-24T16:39:30.132+07:00",
+  "updatedAt": "2026-12-24T16:50:53.618+07:00",
+  "residualRisks": [
+    {
+      "id": "risk-desktop-unverified",
+      "text": "Desktop chỉ nạp antigravity-cli/plugins thì bỏ plugin làm mất hook trên Desktop; chỉ bỏ khi người dùng xác nhận Desktop chạy hook từ config/plugins (Mitigation: thiếu bằng chứng thì giữ)",
+      "severity": "high"
+    },
+    {
+      "id": "risk-system-message",
+      "text": "systemMessage có thể hiện cho người dùng hoặc không tới model; chỉ đổi khi phiên agy thật cho thấy model nhận được (Mitigation: giữ ephemeralMessage)",
+      "severity": "medium"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "keep-ephemeral-message",
+      "text": "Giữ ephemeralMessage vì agy 1.6.4 không chuyển systemMessage tới model.",
+      "rationale": "Hai phiên thật với systemMessage đều trả NONE."
+    },
+    {
+      "id": "keep-cli-plugin",
+      "text": "Giữ plugin antigravity-cli vì không có bằng chứng từ Antigravity Desktop; người dùng không dùng Desktop.",
+      "rationale": "Bỏ nhầm làm mất hook của người dùng Desktop."
+    },
+    {
+      "id": "ac3-not-applicable",
+      "text": "ac-3 không phát sinh: plugin antigravity-cli không bị bỏ nên không có gì phải gỡ.",
+      "rationale": "Tiêu chí có điều kiện 'nếu bỏ plugin'."
+    }
+  ],
+  "completedAt": "2026-12-24T16:50:53.618+07:00"
+}
