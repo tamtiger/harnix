@@ -6,8 +6,10 @@ import {
   UnsafeProjectPathError,
   normalizeRepositoryPath,
   resolveProjectRoot,
+  resolveSafeFilePath,
   resolveSafeProjectPath,
 } from "src/utils/paths.js";
+import { linkDirectory } from "test/support/symlink-support.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const temporaryRepository = useTemporaryRepositories("harnix-path-");
@@ -88,5 +90,30 @@ describe("resolveSafeProjectPath", () => {
     await symlink(external, join(root, "linked"), "junction");
 
     await expect(resolveSafeProjectPath(root, "linked/secret.txt")).rejects.toBeInstanceOf(UnsafeProjectPathError);
+  });
+});
+
+describe("resolveSafeFilePath", () => {
+  it("accepts a relative path and an absolute path inside the project root", async () => {
+    const root = await temporaryRepository();
+
+    await expect(resolveSafeFilePath(root, "a/new.txt")).resolves.toBe(join(root, "a", "new.txt"));
+    await expect(resolveSafeFilePath(root, join(root, "b.txt"))).resolves.toBe(join(root, "b.txt"));
+  });
+
+  it("rejects an empty path, a control character and a path outside the root", async () => {
+    const root = await temporaryRepository();
+
+    for (const path of ["", "a\u0000b", join("..", "outside.txt"), join(root, "..", "outside.txt")]) {
+      await expect(resolveSafeFilePath(root, path)).rejects.toBeInstanceOf(UnsafeProjectPathError);
+    }
+  });
+
+  it("rejects a file reached through a directory link that leaves the project root", async () => {
+    const root = await temporaryRepository();
+    const outside = await temporaryRepository();
+    await linkDirectory(outside, join(root, "linked"));
+
+    await expect(resolveSafeFilePath(root, "linked/file.txt")).rejects.toThrow(/symbolic link/);
   });
 });

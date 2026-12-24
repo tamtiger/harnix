@@ -1,0 +1,157 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-193726-branch-coverage-without-symlinks",
+  "title": "Coverage branches đạt sàn khi máy không tạo được symlink",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "pnpm test đạt sàn coverage trên máy Windows không có quyền tạo symlink file, và tài liệu nêu đúng sàn hiện hành",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "pnpm test thoát 0 với sàn coverage giữ nguyên trên máy không tạo được symlink file",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-cov-1",
+        "ev-chk-lint-1",
+        "ev-chk-suite-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "docs/IMPLEMENTATION_PLAN.md và test/README.md nêu đúng sàn coverage trong vitest.config.ts",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-1",
+        "ev-chk-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "chk-cov",
+      "description": "chk-cov",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/spec/project-skills.test.ts test/unit/utils",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-suite",
+      "description": "chk-suite",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "chk-lint",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-cov-1",
+      "checkId": "chk-cov",
+      "recordedAt": "2026-12-24T19:39:11.789+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/spec/project-skills.test.ts test/unit/utils — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7e45d17fdf1538463d1c706462efcf2ea9380cf5f3dd1876d20268d5c4203c07",
+      "durationMs": 26302
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-24T19:39:20.200+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c0e27d0b989457d0e72b9e8eefdd7f0925afcf8491a0cf19cb8915e840535852",
+      "durationMs": 36146
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-24T19:41:48.069+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "710e8121c2545b0007b0d2c2c40223d2ee98bf47fda64b23b841caba8562f0e0",
+      "durationMs": 144183
+    },
+    {
+      "id": "ev-chk-suite-1",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-24T19:44:11.120+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a78172cafb78b9d363b941fa4a094b61a189aca6f1b71d2f22178b27d6433fb3",
+      "durationMs": 282306
+    }
+  ],
+  "relevantPaths": [
+    "docs/IMPLEMENTATION_PLAN.md",
+    "test/README.md",
+    "test/unit/core/spec/project-skills.test.ts",
+    "test/unit/utils/atomic-write.test.ts",
+    "test/unit/utils/paths.test.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-24T19:37:26.186+07:00",
+  "updatedAt": "2026-12-24T19:44:53.509+07:00",
+  "decisions": [
+    {
+      "id": "link-free-coverage",
+      "text": "Nhánh chống thoát thư mục gốc được test bằng junction thư mục, vì symlink file cần quyền riêng trên Windows và làm coverage phụ thuộc vào máy.",
+      "rationale": "Sàn coverage không còn phụ thuộc quyền tạo symlink của terminal."
+    }
+  ],
+  "completedAt": "2026-12-24T19:44:53.509+07:00"
+}

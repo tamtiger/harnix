@@ -98,4 +98,65 @@ describe("discoverProjectSkills", () => {
     expect(discovered.map((skill) => skill.name)).toEqual(["x"]);
     expect(Object.keys(discovered[0]!.references)).toEqual(["fine"]);
   });
+
+  it("ignores references reached through a directory link that leaves the project root", async () => {
+    const root = await createTestProject(await temporaryRepository());
+    const outside = await temporaryRepository();
+    await writeFile(join(outside, "leak.md"), "secret");
+    const dir = join(root, ".harnix", "spec", "skills", "x");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "SKILL.md"), SKILL);
+    await linkDirectory(outside, join(dir, "references"));
+
+    const discovered = await discoverProjectSkills(root);
+
+    expect(discovered.map((skill) => skill.name)).toEqual(["x"]);
+    expect(discovered[0]!.references).toEqual({});
+  });
+
+  it("loads only Markdown references whose name is a valid topic", async () => {
+    const root = await createTestProject(await temporaryRepository());
+    const references = join(root, ".harnix", "spec", "skills", "x", "references");
+    await mkdir(references, { recursive: true });
+    await writeFile(join(references, "..", "SKILL.md"), SKILL);
+    await writeFile(join(references, "fine.md"), "fine");
+    await writeFile(join(references, "notes.txt"), "not Markdown");
+    await writeFile(join(references, "Bad_Topic.md"), "invalid topic");
+
+    const discovered = await discoverProjectSkills(root);
+
+    expect(discovered[0]!.references).toEqual({ fine: "fine\n" });
+  });
+
+  it("skips stray files and invalid skill sources but keeps the valid skills", async () => {
+    const root = await createTestProject(await temporaryRepository());
+    const skills = join(root, ".harnix", "spec", "skills");
+    const sources = {
+      "no-frontmatter": "# Only a body\n",
+      "list-frontmatter": "---\n- a\n- b\n---\n\n# Body\n",
+      valid: SKILL,
+    };
+    for (const [name, source] of Object.entries(sources)) {
+      await mkdir(join(skills, name), { recursive: true });
+      await writeFile(join(skills, name, "SKILL.md"), source);
+    }
+    await writeFile(join(skills, "README.md"), "a stray file");
+
+    const discovered = await discoverProjectSkills(root);
+
+    expect(discovered.map((skill) => skill.name)).toEqual(["x"]);
+  });
+
+  it("falls back to the folder name and defaults when the frontmatter names nothing", async () => {
+    const root = await createTestProject(await temporaryRepository());
+    const dir = join(root, ".harnix", "spec", "skills", "unnamed");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "SKILL.md"), "---\nlicense: MIT\n---\n\n# Body\n");
+
+    const discovered = await discoverProjectSkills(root);
+
+    expect(discovered).toMatchObject([
+      { name: "unnamed", description: "Project custom skill.", version: "1.0.0", references: {} },
+    ]);
+  });
 });

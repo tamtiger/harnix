@@ -176,4 +176,26 @@ describe("atomicWriteFile symlink handling through an injected filesystem", () =
 
     expect(filesystem.rename).toHaveBeenCalledWith("/home/new.fixed.tmp", "/home/new");
   });
+
+  it("rejects retry delays outside the bounded schedule before writing anything", async () => {
+    for (const renameRetryDelaysMs of [[-1], [1.5], [1_001], Array<number>(11).fill(0)]) {
+      const filesystem = base();
+
+      await expect(atomicWriteFile("/home/file", "new", { filesystem, renameRetryDelaysMs })).rejects.toThrow(
+        /retry delays/,
+      );
+      expect(filesystem.writeFile).not.toHaveBeenCalled();
+    }
+  });
+
+  it("does not write when the destination cannot be inspected", async () => {
+    const denied = Object.assign(new Error("denied"), { code: "EACCES" });
+    const unreadableLink: AtomicFileSystem = { ...base(), lstat: vi.fn().mockRejectedValue(denied), realpath: vi.fn() };
+    const unreadableMode: AtomicFileSystem = { ...base(), chmod: vi.fn(), stat: vi.fn().mockRejectedValue(denied) };
+
+    for (const filesystem of [unreadableLink, unreadableMode]) {
+      await expect(atomicWriteFile("/home/file", "new", { filesystem })).rejects.toBe(denied);
+      expect(filesystem.writeFile).not.toHaveBeenCalled();
+    }
+  });
 });
