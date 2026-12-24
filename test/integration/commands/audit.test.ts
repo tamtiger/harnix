@@ -20,7 +20,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("status --explain (audit projection)", () => {
+describe("status --explain (audit projection)", () => {
   it("returns no-active success without changing project files", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

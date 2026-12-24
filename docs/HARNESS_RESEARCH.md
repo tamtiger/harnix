@@ -391,7 +391,7 @@ Tarball cài bằng Node hiện tại, rồi 15 lệnh chạy bằng Node 18.20.
 
 | Hạng mục | Dữ kiện (đọc ngày 2026-12-24) | Khuyến nghị |
 | --- | --- | --- |
-| Sàn Node | Node 18 hết hỗ trợ từ 2025-04-30, Node 20 từ 2026-04-30; Node 22 còn tới 2027-04-30 (`nodejs/Release`) | Giữ `>=18` trong dòng 2.x vì gói vẫn chạy; nâng lên `>=22` ở bản major kế tiếp |
-| vitest 3.2.7 | `GHSA-82fw-gwwq-j7x9` (Moderate) không được vá ở 3.x; cần kẻ tấn công với tới được dev server, còn repo này chỉ chạy `vitest run` | Nâng lên 5.x, đòi Node `>=22.12`; không gấp, làm thành task riêng |
-| tsup 8.5.1 | README ghi không còn được bảo trì tích cực và khuyên dùng tsdown; bản mới đòi Node `>=22.18` | Chuyển sang tsdown cùng lúc với vitest; so tarball trước và sau |
+| Sàn Node | Node 18 hết hỗ trợ từ 2025-04-30, Node 20 từ 2026-04-30; Node 22 còn tới 2027-04-30 (`nodejs/Release`) | **Đã nâng** lên `>=22` ở 3.0.0; gói chạy đạt trên Node 22.0.0 |
+| vitest 3.2.7 | `GHSA-82fw-gwwq-j7x9` (Moderate) không được vá ở 3.x; cần kẻ tấn công với tới được dev server, còn repo này chỉ chạy `vitest run` | **Đã nâng** lên 5.1.2 ở 3.0.0; ngưỡng coverage đo lại theo provider mới, được người dùng đồng ý |
+| tsup 8.5.1 | README ghi không còn được bảo trì tích cực và khuyên dùng tsdown; bản mới đòi Node `>=22.18` | **Đã thay** bằng tsdown 0.23.11 ở 3.0.0; `dist/` giữ cùng các file vào, chỉ khác tên chunk |
 | Máy phát triển | pnpm 11 đòi Node `>=22.13`, nên bộ công cụ đã không chạy trên Node 18 | Không cần chờ việc nâng sàn Node của gói |

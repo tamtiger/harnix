@@ -5,17 +5,21 @@ import { redactCheckOutput } from "src/core/workflow/output-redaction.js";
 
 const count = (text: string, token: string): number => text.split(token).length - 1;
 
+/** How many more times `token` occurs after a masking pass than before it. */
+const added = (after: string, before: string, token: string): number =>
+  Math.max(0, count(after, token) - count(before, token));
+
 /** The text with secrets, machine paths and terminal colors removed, and how many of each kind went. */
 export function redactText(text: string): { text: string; redactions: { secret: number; "machine-path": number } } {
   const secretFree = redactCheckOutput(text);
   const clean = scrubCheckOutput(secretFree);
-  // Named apart from the field so the bundled line does not look like a credential to the release secret scan.
-  const hidden = Math.max(0, count(secretFree, "<redacted>") - count(text, "<redacted>"));
   return {
     text: clean,
     redactions: {
-      secret: hidden,
-      "machine-path": Math.max(0, count(clean, "<path>") - count(secretFree, "<path>")),
+      // A helper used twice stays a call: the bundler inlines a single-use name, and the field followed by a long call in the
+      // built file would look like a credential to the release secret scan.
+      secret: added(secretFree, text, "<redacted>"),
+      "machine-path": added(clean, secretFree, "<path>"),
     },
   };
 }

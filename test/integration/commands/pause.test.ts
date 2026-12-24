@@ -22,7 +22,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("pause command", () => {
+describe("pause command", () => {
   it("previews without writing, then atomically pauses an active task from a nested directory", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });
@@ -131,7 +131,7 @@ async function snapshotTree(root: string): Promise<Record<string, string>> {
   return files;
 }
 
-describe.sequential("pause and resume take the workflow lock", () => {
+describe("pause and resume take the workflow lock", () => {
   it("makes pause wait for a writer that holds the lock and then clears the pointer", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

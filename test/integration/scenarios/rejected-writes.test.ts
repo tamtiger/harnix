@@ -130,7 +130,7 @@ const cases: RejectedCase[] = [
   },
 ];
 
-describe.sequential("rejected workflow writes", () => {
+describe("rejected workflow writes", () => {
   it.each(cases)("should_leave_the_harnix_tree_byte_identical_when_$name_is_rejected", async (rejected) => {
     const root = await fixture();
     const attempt = await rejected.prepare(root);

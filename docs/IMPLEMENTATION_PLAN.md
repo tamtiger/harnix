@@ -16,7 +16,7 @@ Plan này là checkpoint bắt buộc trước code. Checkpoint đã pass tại 
 - Repository: `https://github.com/tamtiger/harnix.git`; active repo chỉ có `origin`. Trellis/ECC/Superpowers tồn tại dưới dạng frozen external research checkouts/records, không phải active remotes.
 - Package/executable: `@tamtiger/harnix` / `harnix`.
 - Project data/generator/skills: `.harnix/` / `harnix` / `harnix-*`.
-- TypeScript ESM, Node.js `>=18`, pnpm, Commander.js, Inquirer, tsup, Vitest.
+- TypeScript ESM, Node.js `>=22`, pnpm, Commander.js, Inquirer, tsdown, Vitest.
 - Một publishable `package.json`; không workspace/core package phụ.
 - Chỉ Kiro, Antigravity, Codex, Claude Code, OpenCode và Cursor.
 - Runtime nằm trong package; không sinh runtime scripts vào consumer.
@@ -62,7 +62,7 @@ harnix/
 ├── docs/
 ├── package.json
 ├── tsconfig.json
-├── tsup.config.ts
+├── tsdown.config.ts
 ├── vitest.config.ts
 └── pnpm-lock.yaml
 ```
@@ -725,7 +725,7 @@ Phase 1–5 task checkmarks below are historical delivery evidence. Their former
 
 ### Task 1.1: Package/tooling scaffold
 
-**Create:** root `package.json`, TypeScript/tsup/Vitest/ESLint config, `src/{cli,index}.ts`, license/notice/readme.
+**Create:** root `package.json`, TypeScript/tsdown/Vitest/ESLint config, `src/{cli,index}.ts`, license/notice/readme.
 
 - [x] Write packaging invariant test first: exactly one publishable `package.json`, no workspace file, one `harnix` bin.
 - [x] Scaffold package with Node >=18 and ESM.

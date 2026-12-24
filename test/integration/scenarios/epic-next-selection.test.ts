@@ -49,7 +49,7 @@ function capture(): { out: () => string; err: () => string } {
   };
 }
 
-describe.sequential("newest epic selection", () => {
+describe("newest epic selection", () => {
   it("status picks the newest epic with work and notes the unreadable one instead of stopping", async () => {
     await seed();
     const io = capture();

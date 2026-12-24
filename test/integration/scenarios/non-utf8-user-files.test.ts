@@ -56,7 +56,7 @@ const SHARED_FILES = [
   ["opencode", ".config/opencode/AGENTS.md", "# My rules\n"],
 ] as const;
 
-describe.sequential("user files that are not UTF-8", () => {
+describe("user files that are not UTF-8", () => {
   it.each(SHARED_FILES)("setup --%s refuses %s in every foreign encoding", async (platform, path, text) => {
     for (const encoding of FOREIGN_ENCODINGS) {
       const home = await temporaryUserHome();

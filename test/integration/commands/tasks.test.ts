@@ -19,7 +19,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("tasks command", () => {
+describe("tasks command", () => {
   it("lists task metadata from a nested directory without writing or exposing private prose", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

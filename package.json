@@ -1,6 +1,6 @@
 {
   "name": "@tamtiger/harnix",
-  "version": "2.51.1",
+  "version": "3.0.0",
   "description": "Coding-agent harness with project-local workflow data and user-global Kiro, Antigravity, Codex, Claude Code, OpenCode, and Cursor integrations.",
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -20,13 +20,13 @@
     "NOTICE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsdown",
     "lint": "pnpm format:check && eslint .",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.mjs tsup.config.ts vitest.config.ts",
-    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.mjs tsup.config.ts vitest.config.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.mjs tsdown.config.ts vitest.config.ts",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.mjs tsdown.config.ts vitest.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
     "test:unit": "vitest run test/unit",
@@ -59,15 +59,15 @@
   "devDependencies": {
     "@eslint/js": "^9.21.0",
     "@types/node": "^22.13.5",
-    "@vitest/coverage-v8": "3.2.7",
+    "@vitest/coverage-v8": "5.1.2",
     "@vscode/tree-sitter-wasm": "0.3.1",
     "eslint": "^9.21.0",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.9.9",
-    "tsup": "^8.3.6",
+    "tsdown": "^0.23.11",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.24.0",
-    "vitest": "^3.0.5"
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.29.1"
 }

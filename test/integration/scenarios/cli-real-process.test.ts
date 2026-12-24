@@ -36,7 +36,7 @@ async function project(): Promise<void> {
   process.chdir(root);
 }
 
-describe.sequential("real-process workflow commands", () => {
+describe("real-process workflow commands", () => {
   it("creates a task from flags and runs its checks with real processes, stopping at the first failure", async () => {
     await project();
 

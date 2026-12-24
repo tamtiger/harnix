@@ -32,7 +32,7 @@ async function run(argv: string[], options: Parameters<typeof runCli>[1] = {}) {
   return result;
 }
 
-describe.sequential("hidden workflow flag transports", () => {
+describe("hidden workflow flag transports", () => {
   it("records evidence from flags and prints only the brief state", async () => {
     const root = await fixture();
     await implementingTaskV3(root);
@@ -343,7 +343,7 @@ describe.sequential("hidden workflow flag transports", () => {
   });
 });
 
-describe.sequential("workflow project root discovery", () => {
+describe("workflow project root discovery", () => {
   it("finds the initialized ancestor from a nested git repository without writing into it", async () => {
     const root = await fixture();
     await initializeUtcProject(root);

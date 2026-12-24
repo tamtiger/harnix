@@ -1,6 +1,5 @@
 const auditedResolutions = [
   { packageName: "postcss", packageVersion: "8.5.25", dependencyName: "nanoid", vulnerableRange: "^3.3.16", patchedVersion: "3.3.18" },
-  { packageName: "tsup", packageVersion: "8.5.1", dependencyName: "esbuild", vulnerableRange: "^0.27.0", patchedVersion: "0.28.1" },
 ];
 
 function readPackage(pkg) {

@@ -1,4 +1,4 @@
-import { defineConfig } from "tsup";
+import { defineConfig } from "tsdown";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 
@@ -43,11 +43,12 @@ function copyToolScripts(): void {
 export default defineConfig({
   entry: ["src/index.ts", "src/cli.ts"],
   format: ["esm"],
-  target: "node18",
+  target: "node22",
   clean: true,
-  dts: true,
+  dts: { sourcemap: false },
   sourcemap: true,
-  splitting: true,
+  // `.js` and `.d.ts` as the `bin` and `exports` of package.json name them, not `.mjs`.
+  fixedExtension: false,
   loader: { ".md": "text" },
   onSuccess: () => {
     copyGrammars();

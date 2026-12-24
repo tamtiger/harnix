@@ -13,7 +13,7 @@ import { saveWorkflow } from "src/core/workflow/save.js";
 
 const temporaryRepository = useTemporaryRepositories();
 
-describe.sequential("workflow command unit", () => {
+describe("workflow command unit", () => {
   it("registers workflow command and options on commander", () => {
     const program = new Command();
     registerWorkflowCommand(program, {});

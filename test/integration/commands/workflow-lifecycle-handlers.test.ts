@@ -106,7 +106,7 @@ const MEMBERS = [
   "Phát hành|release",
 ];
 
-describe.sequential("workflow --init-epic --mode and --set-mode", () => {
+describe("workflow --init-epic --mode and --set-mode", () => {
   it("prints the Full hint on stderr and in the advisories of the result, also for a dry run", async () => {
     await epicProject();
 

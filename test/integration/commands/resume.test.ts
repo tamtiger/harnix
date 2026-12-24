@@ -22,7 +22,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("resume command", () => {
+describe("resume command", () => {
   it("previews without writing, then atomically activates an unfinished task from a nested directory", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });
@@ -175,7 +175,7 @@ describe.sequential("resume command", () => {
   });
 });
 
-describe.sequential("resume --epic", () => {
+describe("resume --epic", () => {
   const EPIC = "20260826-150000-resume-epic";
 
   async function epicProject(statuses: Array<"done" | "planning" | "ready" | "in_progress">): Promise<string[]> {

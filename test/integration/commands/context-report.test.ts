@@ -22,7 +22,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("context-report command", () => {
+describe("context-report command", () => {
   it("reports effective bounded selection metadata without exposing selected content or raw reasons", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

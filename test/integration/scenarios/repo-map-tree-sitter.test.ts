@@ -41,7 +41,7 @@ async function repositoryWithSources(): Promise<string> {
 
 const names = (result: unknown): string[] => (result as OutlineOutput).symbols.map((s) => s.name);
 
-describe.sequential("repo-map outline with the tree-sitter layer", () => {
+describe("repo-map outline with the tree-sitter layer", () => {
   it("reads Rust functions that the regex extractor cannot see", async () => {
     const root = await repositoryWithSources();
     const result = (await runRepoMapCommand(root, { outline: "src/lib.rs" }, { grammarDir })) as OutlineOutput;

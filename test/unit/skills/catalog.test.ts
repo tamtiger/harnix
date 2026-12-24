@@ -84,9 +84,9 @@ describe("skill catalog references", () => {
     for (const skill of workflowSkills) expect(renderSkill(skill)).toBe(skill.content);
   });
 
-  it("package version is a valid semver in 2.x series", async () => {
+  it("package version is a valid semver in 3.x series", async () => {
     const { readFile } = await import("node:fs/promises");
     const pkg = JSON.parse(await readFile("package.json", "utf8"));
-    expect(pkg.version).toMatch(/^2\.\d+\.\d+(?:-[a-z0-9.]+)?$/u);
+    expect(pkg.version).toMatch(/^3\.\d+\.\d+(?:-[a-z0-9.]+)?$/u);
   });
 });

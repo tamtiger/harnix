@@ -43,7 +43,7 @@ async function run(args: string[]): Promise<{ code: number; stdout: string; stde
   return result;
 }
 
-describe.sequential("status --task", () => {
+describe("status --task", () => {
   it.each([
     ["--criteria", (json: { taskId: string }) => json.taskId],
     ["--checks", (json: { taskId: string }) => json.taskId],

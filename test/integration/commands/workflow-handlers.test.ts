@@ -29,7 +29,7 @@ async function run(argv: string[], options: Parameters<typeof runCli>[1] = {}) {
   stderr.mockRestore();
   return result;
 }
-describe.sequential("workflow --run-checks", () => {
+describe("workflow --run-checks", () => {
   it("runs the pending checks through the injected runner and keeps the failing tail with --brief", async () => {
     const root = await fixture();
     await implementingTaskV3(root);
@@ -69,7 +69,7 @@ describe.sequential("workflow --run-checks", () => {
   });
 });
 
-describe.sequential("workflow --init with repeated --text and --with-check", () => {
+describe("workflow --init with repeated --text and --with-check", () => {
   async function initializedProject(): Promise<string> {
     const root = await fixture();
     await initializeUtcProject(root);
@@ -181,7 +181,7 @@ describe.sequential("workflow --init with repeated --text and --with-check", () 
   });
 });
 
-describe.sequential("workflow --finish secret advisory", () => {
+describe("workflow --finish secret advisory", () => {
   async function finishableWithSecret(): Promise<void> {
     const root = await fixture();
     await initializeUtcProject(root);
@@ -217,7 +217,7 @@ describe.sequential("workflow --finish secret advisory", () => {
   });
 });
 
-describe.sequential("workflow --inspect --task", () => {
+describe("workflow --inspect --task", () => {
   it("reads another unfinished task without moving the active pointer, and refuses a terminal or missing one", async () => {
     const root = await fixture();
     const active = await implementingTaskV3(root);
@@ -244,7 +244,7 @@ describe.sequential("workflow --inspect --task", () => {
   });
 });
 
-describe.sequential("workflow --cancel --task", () => {
+describe("workflow --cancel --task", () => {
   it("cancels another unfinished task, keeps the active pointer and refuses a finished task with a hint", async () => {
     const root = await fixture();
     const active = await implementingTaskV3(root);
@@ -267,7 +267,7 @@ describe.sequential("workflow --cancel --task", () => {
   });
 });
 
-describe.sequential("workflow --reason hint", () => {
+describe("workflow --reason hint", () => {
   it("names the running flag and a runnable --reason example when the reason is missing after planning", async () => {
     const root = await fixture();
     await implementingTaskV3(root);
@@ -283,7 +283,7 @@ describe.sequential("workflow --reason hint", () => {
   });
 });
 
-describe.sequential("workflow --set-criterion", () => {
+describe("workflow --set-criterion", () => {
   it("rewrites a criterion from flags with accented text and keeps the flag rules", async () => {
     const root = await fixture();
     await initializeUtcProject(root);
@@ -305,7 +305,7 @@ describe.sequential("workflow --set-criterion", () => {
   });
 });
 
-describe.sequential("workflow --transition --dry-run --task", () => {
+describe("workflow --transition --dry-run --task", () => {
   it("checks another planning task read-only and refuses --task for a real state change", async () => {
     const root = await fixture();
     const active = await implementingTaskV3(root);
@@ -333,7 +333,7 @@ describe.sequential("workflow --transition --dry-run --task", () => {
   });
 });
 
-describe.sequential("workflow note flags without an id", () => {
+describe("workflow note flags without an id", () => {
   it.each([
     ["--add-decision", ["--rationale", "why"]],
     ["--add-risk", []],

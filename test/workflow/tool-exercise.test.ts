@@ -20,10 +20,10 @@ function fakeRoot(cliAge: "missing" | "old" | "new"): string {
   mkdirSync(join(root, "src"));
   mkdirSync(join(root, "dist"));
   writeFileSync(join(root, "src", "a.ts"), "x");
-  writeFileSync(join(root, "tsup.config.ts"), "x");
+  writeFileSync(join(root, "tsdown.config.ts"), "x");
   const past = new Date(Date.now() - 60_000);
   utimesSync(join(root, "src", "a.ts"), past, past);
-  utimesSync(join(root, "tsup.config.ts"), past, past);
+  utimesSync(join(root, "tsdown.config.ts"), past, past);
   if (cliAge !== "missing") {
     writeFileSync(join(root, "dist", "cli.js"), "x");
     const when = cliAge === "old" ? new Date(Date.now() - 120_000) : new Date();

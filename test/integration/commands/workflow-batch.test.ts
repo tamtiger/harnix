@@ -64,7 +64,7 @@ describe("workflow --run-checks in a finish batch: selection", () => {
   });
 });
 
-describe.sequential("workflow --run-check without a command", () => {
+describe("workflow --run-check without a command", () => {
   it("runs the declared command through the injected runner", async () => {
     const root = await fixture();
     await implementingTaskV3(root);
@@ -98,7 +98,7 @@ describe.sequential("workflow --run-check without a command", () => {
   });
 });
 
-describe.sequential("workflow --run-checks in a finish batch", () => {
+describe("workflow --run-checks in a finish batch", () => {
   it("runs the checks, marks the criteria, moves to finishing and finishes in one command", async () => {
     const root = await fixture();
     await implementingTaskV3(root);

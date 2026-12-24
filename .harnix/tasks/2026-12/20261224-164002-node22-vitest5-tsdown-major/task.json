@@ -1,0 +1,318 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261224-164002-node22-vitest5-tsdown-major",
+  "title": "Bản major: Node tối thiểu 22, vitest 5 và build bằng tsdown",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Phát hành 3.0.0 yêu cầu Node từ 22, chạy test bằng vitest 5 và đóng gói bằng tsdown mà gói cài không đổi nội dung",
+  "nonGoals": [],
+  "followUpOf": "20261224-163930-antigravity-context-field-single-plugin",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "package.json engines là >=22, README, PRD, IMPLEMENTATION_PLAN và AGENTS.md nêu cùng mức đó, phiên bản là 3.0.0 và CHANGELOG nói rõ Node 18 đến 21 không còn được hỗ trợ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Gói cài chạy đạt trên bản Node 22 thấp nhất qua scripts/smoke-node-floor.mjs",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-floor-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Build bằng tsdown cho dist/cli.js và mọi dist/tools/*.mjs như trước, pack:check và smoke:tarball đạt, không còn phụ thuộc tsup",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-pack-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Toàn bộ suite đạt trên vitest 5 với ngưỡng coverage đo lại theo provider của vitest 5 (người dùng đồng ý 2026-12-24)",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-pack",
+      "description": "chk-pack",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm pack:check",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-floor",
+      "description": "chk-floor",
+      "scope": "focused",
+      "required": true,
+      "command": "node scripts/smoke-node-floor.mjs",
+      "criterionIds": [
+        "ac-2"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "check-typecheck",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run typecheck",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-24T17:28:04.561+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng chọn đặt lại ngưỡng vì vitest 5 đếm cùng mã và test thấp hơn",
+      "artifactPaths": [
+        ".harnix/tasks/20261224-164002-node22-vitest5-tsdown-major/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-24T17:28:21.661+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: File cấu hình build đổi tên từ tsup.config.ts sang tsdown.config.ts",
+      "artifactPaths": [
+        ".harnix/tasks/20261224-164002-node22-vitest5-tsdown-major/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2026-12-24T17:28:22.499+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: File cấu hình build đổi tên từ tsup.config.ts sang tsdown.config.ts",
+      "artifactPaths": [
+        ".harnix/tasks/20261224-164002-node22-vitest5-tsdown-major/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-pack-1",
+      "checkId": "chk-pack",
+      "recordedAt": "2026-12-24T17:28:28.311+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm pack:check — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bff01a80b1033c4a84f09049585b202543e4d5c4dc974b5dfc78611ace6a4753",
+      "durationMs": 1375
+    },
+    {
+      "id": "ev-chk-floor-1",
+      "checkId": "chk-floor",
+      "recordedAt": "2026-12-24T17:28:52.078+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/smoke-node-floor.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d36f052aac93b96bc01c54fbf1d85b3b886a97e0c83749a67fb720a0e78fee50",
+      "durationMs": 23253
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-24T17:29:03.261+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7233f81cd91da58312b223c7d5ea06ace36d2eb174faf6c8f574559a77643ce5",
+      "durationMs": 10480
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-24T17:29:32.493+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "253e6773b2f4d4d6a55b7adbb847846bc18355ff1a3e4b09fc661762a66b140f",
+      "durationMs": 28365
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-24T17:31:43.179+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9c65674757bb377ec88c84ed73648da31130b2008a1bf188965e0d6ccb34da80",
+      "durationMs": 129858
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-24T17:31:50.955+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "164e5d9e8f5cc4f85960750af92c8b46812e348c3fcb1deb7b8dca0bf0c31e69",
+      "durationMs": 6996
+    }
+  ],
+  "relevantPaths": [
+    ".pnpmfile.mjs",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs",
+    "package.json",
+    "pnpm-lock.yaml",
+    "scripts",
+    "src/core/tools/redact.ts",
+    "src/core/workflow/init-default-inputs.ts",
+    "src/skills",
+    "test",
+    "tsconfig.json",
+    "tsdown.config.ts",
+    "vitest.config.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-24T16:40:02.093+07:00",
+  "updatedAt": "2026-12-24T17:32:06.301+07:00",
+  "residualRisks": [
+    {
+      "id": "risk-vitest5-coverage",
+      "text": "vitest 5 đếm coverage khác làm ngưỡng đỏ (Mitigation: không hạ ngưỡng, dừng và báo người dùng)",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-node22-users",
+      "text": "Người dùng còn Node 18 đến 21 không cài được 3.0.0 (Mitigation: nêu rõ trong CHANGELOG và README)",
+      "severity": "medium"
+    },
+    {
+      "id": "vitest5-coverage-gap",
+      "text": "vitest 5 đo cùng mã và test ra lines 95,91 / statements 94,47 / functions 98,08 / branches 88,81, dưới ngưỡng hiện tại; cần người dùng quyết (Mitigation: patch lưu ở .harnix/tmp/major/vitest5.patch)",
+      "severity": "high"
+    },
+    {
+      "id": "tsdown-blocked",
+      "text": "Cài tsdown bị EPERM: file trong kho pnpm bị từ chối truy cập dù ACL cho phép, nghi phần mềm bảo vệ máy chặn (Mitigation: không lách, chờ người dùng xử lý)",
+      "severity": "high"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "rebaseline-coverage",
+      "text": "Đặt lại ngưỡng coverage theo số đo vitest 5: lines 95.9, statements 94.4, functions 98, branches 88.8.",
+      "rationale": "Người dùng đồng ý; cùng mã và test, chỉ cách đo khác."
+    },
+    {
+      "id": "older-tsdown",
+      "text": "Ghim tsdown 0.23.11 (rolldown 1.5.x) thay vì 0.23.12 mới phát hành dưới một ngày.",
+      "rationale": "Không miễn trừ chính sách minimumReleaseAge của pnpm."
+    }
+  ],
+  "completedAt": "2026-12-24T17:32:06.301+07:00"
+}

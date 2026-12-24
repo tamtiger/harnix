@@ -16,7 +16,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("CLI lifecycle commands", () => {
+describe("CLI lifecycle commands", () => {
   it("accepts independent language and technology overrides", async () => {
     const root = await fixture();
     process.chdir(root);

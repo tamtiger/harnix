@@ -18,12 +18,12 @@ function newest(directory) {
   return latest;
 }
 
-/** Builds dist when it is missing or older than src/tsup config, so the exercise never runs a stale bundle. */
+/** Builds dist when it is missing or older than src/tsdown config, so the exercise never runs a stale bundle. */
 export function ensureFreshBuild(root, run = spawnSync) {
   const cli = join(root, "dist", "cli.js");
   const stale =
     !existsSync(cli) ||
-    statSync(cli).mtimeMs < Math.max(newest(join(root, "src")), statSync(join(root, "tsup.config.ts")).mtimeMs);
+    statSync(cli).mtimeMs < Math.max(newest(join(root, "src")), statSync(join(root, "tsdown.config.ts")).mtimeMs);
   if (!stale) return false;
   const build = run("pnpm build", { cwd: root, encoding: "utf8", shell: true });
   if (build.status !== 0) throw new Error(`pnpm build failed: ${String(build.stderr ?? build.error)}`);

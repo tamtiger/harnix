@@ -114,7 +114,7 @@ describe("workflow flag validation", () => {
   });
 });
 
-describe.sequential("hidden workflow plan-edit transports", () => {
+describe("hidden workflow plan-edit transports", () => {
   it("edits checks, criteria and paths from flags, keeping Vietnamese text intact", async () => {
     const root = await fixture();
     await implementingTaskV3(root);
@@ -360,7 +360,7 @@ describe("workflow note flags", () => {
   });
 });
 
-describe.sequential("hidden workflow note transports", () => {
+describe("hidden workflow note transports", () => {
   it("records notes from flags and reports the learning captured at finish", async () => {
     const root = await fixture();
     await implementingTaskV3(root);

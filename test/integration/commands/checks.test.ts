@@ -21,7 +21,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("status --explain (checks projection)", () => {
+describe("status --explain (checks projection)", () => {
   it("classifies and sorts required v1 checks without exposing private check or evidence prose", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

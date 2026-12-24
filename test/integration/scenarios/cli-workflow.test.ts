@@ -19,7 +19,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("CLI doctor, context and hidden workflow", () => {
+describe("CLI doctor, context and hidden workflow", () => {
   it("should_emit_doctor_json_by_default", async () => {
     const root = await fixture();
     const home = await temporaryUserHome();

@@ -54,7 +54,7 @@ async function run(...args: string[]): Promise<{ code: number; output: Record<st
   return { code, output: JSON.parse(text) as Record<string, unknown> };
 }
 
-describe.sequential("archive command", () => {
+describe("archive command", () => {
   it("lists what it would archive and writes nothing by default", async () => {
     const { harnixRoot } = await project();
 

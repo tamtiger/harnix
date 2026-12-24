@@ -23,7 +23,7 @@ describe("language tables", () => {
   });
 
   it("ships every grammar through the build and the package check", () => {
-    const build = readFileSync("tsup.config.ts", "utf8");
+    const build = readFileSync("tsdown.config.ts", "utf8");
     const packCheck = readFileSync("scripts/pack-check.mjs", "utf8");
     for (const table of languageTables) {
       expect(build, table.grammar).toContain(table.grammar);

@@ -19,7 +19,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("verify-plan command", () => {
+describe("verify-plan command", () => {
   it("outputs verify plan in json format", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

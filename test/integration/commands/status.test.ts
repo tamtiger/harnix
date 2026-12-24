@@ -31,7 +31,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("status command", () => {
+describe("status command", () => {
   it("should_reject_the_removed_human_flag_on_status_and_status_explain_without_writing", async () => {
     // `--human` was removed: task review happens by opening the task's
     // generated `review.md`, not by running a CLI summary flag. This guards
@@ -335,7 +335,7 @@ function digestTask(now: number): TaskRecordV3 {
   });
 }
 
-describe.sequential("status without an initialized project", () => {
+describe("status without an initialized project", () => {
   it("keeps the original message and lists initialized child projects", async () => {
     const root = await temporaryRepository();
     await mkdir(join(root, "ledger"), { recursive: true });

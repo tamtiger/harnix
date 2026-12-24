@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `2.51.1`
+**Version:** `3.0.0`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -36,7 +36,7 @@ Khi làm việc với một coding agent, hai vấn đề hay gặp là: agent q
 
 ## Yêu cầu hệ thống
 
-- Node.js `>=18` để chạy lệnh `harnix`; cài và build từ source cần Node.js `>=22.13` vì pnpm 11 đòi bản đó
+- Node.js `>=22` để chạy lệnh `harnix`; cài và build từ source cần Node.js `^22.18.0`, `^24.11.0` hoặc `>=26` (tsdown và vitest 5 đòi bản mới hơn)
 - pnpm `11.29.1` (tối thiểu `11.11.0`, vì các bản cũ hơn có lỗ hổng đã công bố)
 - Một repository dự án có quyền đọc/ghi
 
@@ -325,7 +325,7 @@ Không truyền credential vào command line hay output. Harnix không tự gọ
 
 ## Đóng góp / phát triển Harnix
 
-Toolchain: Node.js `>=18`, pnpm, TypeScript, tsup, ESLint, Commander.js, Inquirer, Vitest.
+Toolchain: Node.js `>=22`, pnpm, TypeScript, tsdown, ESLint, Commander.js, Inquirer, Vitest.
 
 Không sửa tay version trong `package.json` hay `metadata.version` của skill. Dùng script đồng bộ:
 

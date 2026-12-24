@@ -120,9 +120,6 @@ describe("package invariant", () => {
     };
 
     expect(
-      hooks.readPackage({ name: "tsup", version: "8.5.1", dependencies: { esbuild: "^0.27.0" } }).dependencies,
-    ).toEqual({ esbuild: "0.28.1" });
-    expect(
       hooks.readPackage({ name: "postcss", version: "8.5.25", dependencies: { nanoid: "^3.3.16" } }).dependencies,
     ).toEqual({ nanoid: "3.3.18" });
     expect(

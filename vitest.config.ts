@@ -42,9 +42,10 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**/*.ts"],
       reporter: ["text-summary", "json-summary"],
-      // Floor = coverage measured when `standardize-tests` finished (rounded down). It only ever goes up:
-      // raise it when coverage improves, never lower it to make a change pass.
-      thresholds: { lines: 96, statements: 96, functions: 98.8, branches: 90.5 },
+      // Floor = measured coverage, rounded down. It only ever goes up: raise it when coverage improves, never lower it
+      // to make a change pass. Re-measured once for Vitest 5, whose v8 provider counts the same code and tests lower
+      // (96.9/96.9/99.08/91.37 before, 95.91/94.47/98.08/88.81 after).
+      thresholds: { lines: 95.9, statements: 94.4, functions: 98, branches: 88.8 },
     },
   },
 });

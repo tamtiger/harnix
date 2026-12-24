@@ -20,7 +20,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("epic command", () => {
+describe("epic command", () => {
   it("lists epics with task counts by status", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

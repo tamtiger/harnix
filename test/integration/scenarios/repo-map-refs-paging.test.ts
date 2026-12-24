@@ -22,7 +22,7 @@ async function refs(args: string[]): Promise<Record<string, unknown>> {
   return JSON.parse(text) as Record<string, unknown>;
 }
 
-describe.sequential("repo-map --refs --offset", () => {
+describe("repo-map --refs --offset", () => {
   it("lists every caller across pages and rejects --offset without --refs", async () => {
     const root = await temporaryRepository();
     await mkdir(join(root, "src"), { recursive: true });

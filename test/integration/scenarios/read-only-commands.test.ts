@@ -33,7 +33,7 @@ const READ_ONLY_COMMANDS: string[][] = [
   ["workflow", "--schema"],
 ];
 
-describe.sequential("read-only commands outside an initialized project", () => {
+describe("read-only commands outside an initialized project", () => {
   it.each(READ_ONLY_COMMANDS.map((argv) => [argv.join(" "), argv] as const))(
     "answers harnix %s without creating or changing any file",
     async (_title, argv) => {

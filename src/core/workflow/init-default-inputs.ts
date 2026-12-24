@@ -17,7 +17,7 @@ const MANIFESTS = [
 ];
 /** Root files that configure the test runner, the linter, the dependency set or the .NET build, matched by file name. */
 const CONFIG_FILES = [
-  /^(?:vitest|vite|jest|eslint|prettier|tsup|playwright)\.config\.[cm]?[jt]s$/u,
+  /^(?:vitest|vite|jest|eslint|prettier|tsup|tsdown|playwright)\.config\.[cm]?[jt]s$/u,
   /^\.eslintrc(?:\.[a-z]+)?$/u,
   /^\.prettierrc(?:\.[a-z]+)?$/u,
   /^(?:pnpm-lock\.yaml|package-lock\.json|yarn\.lock|Cargo\.lock|go\.sum|poetry\.lock|uv\.lock)$/u,

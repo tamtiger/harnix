@@ -22,7 +22,7 @@ When requirements conflict, follow PRD product behavior, then the canonical work
 
 - Only when the user requests implementation, proceed to implement authorized tasks.
 - Do not invent a second package, workspace, service, or compatibility surface.
-- TypeScript ESM, Node.js `>=18`, pnpm, Commander.js, Inquirer, tsup, and Vitest.
+- TypeScript ESM, Node.js `>=22`, pnpm, Commander.js, Inquirer, tsdown, and Vitest.
 - Exactly one publishable `package.json` and one `harnix` bin.
 - Supported platforms are Kiro, Antigravity, Codex, Claude Code, OpenCode, and Cursor only.
 - Antigravity public identity/flag is `antigravity`/`--antigravity`; its executable is `agy`. The physical `.gemini` namespace does not make Gemini CLI a supported platform.

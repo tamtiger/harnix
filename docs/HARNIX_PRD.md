@@ -77,7 +77,7 @@ Harnix được phát triển từ baseline kỹ thuật [mindfold-ai/Trellis](h
 
 - Public package duy nhất: `@tamtiger/harnix`.
 - Executable duy nhất: `harnix`.
-- Node.js `>=18`; pnpm; TypeScript ESM; Commander.js; Inquirer; tsup; Vitest.
+- Node.js `>=22`; pnpm; TypeScript ESM; Commander.js; Inquirer; tsdown; Vitest.
 - `src/core` là internal boundary, không phải package.
 - New-project output dùng `.harnix/`; không tạo legacy project-data directory.
 - Public help, README, examples, config, generated files và errors dùng Harnix branding.
@@ -108,7 +108,7 @@ harnix/
 ├── docs/
 ├── package.json
 ├── tsconfig.json
-├── tsup.config.ts
+├── tsdown.config.ts
 ├── vitest.config.ts
 └── pnpm-lock.yaml
 ```

@@ -45,7 +45,7 @@ const setCheck = (criteria: string) =>
     ),
   );
 
-describe.sequential("id lists in workflow flags", () => {
+describe("id lists in workflow flags", () => {
   it.each(["a+b", "a,b", "a b", "a + b"])("reads %j as the two criterion ids a and b", async (criteria) => {
     await taskWithTwoCriteria();
 

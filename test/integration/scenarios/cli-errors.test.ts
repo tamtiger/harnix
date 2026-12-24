@@ -18,7 +18,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("CLI errors and exit codes", () => {
+describe("CLI errors and exit codes", () => {
   it("should_return_usage_exit_without_stack_when_public_input_is_invalid", async () => {
     const root = await fixture();
     process.chdir(root);

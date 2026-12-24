@@ -31,7 +31,7 @@ async function run(cwd: string, args: string[]): Promise<Record<string, unknown>
   return JSON.parse(text) as Record<string, unknown>;
 }
 
-describe.sequential("repo-map paths typed from a sub-directory", () => {
+describe("repo-map paths typed from a sub-directory", () => {
   it("reads a path relative to the current directory as a path relative to the project root", async () => {
     const root = await project();
     await run(root, ["--refresh"]);

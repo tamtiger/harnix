@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.0.0] - 2026-12-24
+
+### Changed
+
+- Đổi phá hợp đồng: cần Node `>=22` (Node 18 đến 21 không còn được hỗ trợ). Build bằng tsdown thay tsup và test bằng vitest 5, hành vi CLI không đổi; ngưỡng coverage được đo lại theo cách đo của vitest 5
+
 ## [2.51.1] - 2026-12-24
 
 ### Fixed

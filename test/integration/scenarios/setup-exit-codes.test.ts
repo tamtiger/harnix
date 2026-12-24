@@ -29,7 +29,7 @@ async function run(home: string, argv: string[]): Promise<number> {
   return code;
 }
 
-describe.sequential("exit codes of setup and update --global", () => {
+describe("exit codes of setup and update --global", () => {
   it.each(PLATFORMS)("a clean setup, its dry-run and an idempotent rerun all exit 0: %s", async (platform) => {
     const home = await temporaryUserHome();
 

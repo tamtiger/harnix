@@ -16,7 +16,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.sequential("repository-map operations", () => {
+describe("repository-map operations", () => {
   it("initializes and supports query or refresh as exclusive repo-map actions", async () => {
     const root = await temporaryRepository();
     await mkdir(join(root, "src"), { recursive: true });

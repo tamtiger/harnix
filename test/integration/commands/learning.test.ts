@@ -70,7 +70,7 @@ async function learning(...args: string[]): Promise<{ code: number; json: Record
 
 type Item = { id: string; status: string };
 
-describe.sequential("learning command", () => {
+describe("learning command", () => {
   it("lists learning with the effective status, the spec size and honours --status and --limit", async () => {
     await project();
 
