@@ -11,7 +11,7 @@ Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists eve
 | Implement | `office-text` | the input is a `.docx` or `.xlsx` | the text as Markdown; macros and links are never read |
 | Exercise | `browser` | a page needs a login to exercise | login, text, screenshot or eval result; http and https only |
 | Exercise | `e2e-all` | every e2e script of a folder must run in a real browser | pass and fail per script |
-| Verify | `precommit` | before you show a commit proposal | merge-conflict markers, secret patterns, non-registry lockfile sources |
+| Verify | `precommit` | before you show a commit proposal | merge-conflict markers, secret patterns, non-registry lockfile sources; a file it could not read is in `skipped` and makes `ok` false (a binary one does not) |
 | Verify | `text-check` | after editing text with accents, or when a file looks garbled | mojibake, U+FFFD, mixed line endings and invisible characters, each with `file:line` |
 | Verify | `redact` | before pasting a log or output into a report | the masked text and the count masked |
 | Verify | `run-summary` | a test or build output is too long to read | exit code, a short tail and a log path |

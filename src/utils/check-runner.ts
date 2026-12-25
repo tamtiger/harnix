@@ -264,6 +264,8 @@ export function runCheckProcess(
       cwd,
       shell: false,
       windowsHide: true,
+      // Nobody can answer a prompt here: a closed stdin ends a program that reads it instead of holding the whole run.
+      stdio: ["ignore", "pipe", "pipe"],
       ...(dependencies.env === undefined ? {} : { env: { ...process.env, ...dependencies.env } }),
       // On POSIX the child leads a process group so a timeout can end it together with everything it started.
       ...(platform === "win32" ? {} : { detached: true }),

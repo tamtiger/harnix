@@ -6,6 +6,7 @@ const specs = [
   { name: "--only", type: "string", description: "Subset." },
   { name: "--force", type: "boolean", description: "Force." },
   { name: "--must", type: "string", required: true, description: "Required." },
+  { name: "[path]", type: "positional", description: "Path." },
 ] as const;
 
 describe("parseToolArgs", () => {
@@ -15,6 +16,18 @@ describe("parseToolArgs", () => {
       positionals: ["p"],
       rest: [],
     });
+  });
+
+  it("refuses an argument the tool does not take and names it", () => {
+    const one = [{ name: "<file>", type: "positional", description: "File." }] as const;
+    const many = [{ name: "<file...>", type: "positional", description: "Files." }] as const;
+    const command = [{ name: "-- <exe> [args...]", type: "positional", description: "Command." }] as const;
+    expect(() => parseToolArgs(["a", "b"], one, "t")).toThrow(/Tool t does not take the argument "b"/u);
+    expect(() => parseToolArgs(["x"], [], "t")).toThrow(/does not take the argument "x"/u);
+    expect(() => parseToolArgs(["a", "--", "x"], one, "t")).toThrow(/does not take the argument "x"/u);
+    expect(() => parseToolArgs(["x", "--", "npm"], command, "t")).toThrow(/does not take the argument "x"/u);
+    expect(parseToolArgs(["a", "b"], many, "t").positionals).toEqual(["a", "b"]);
+    expect(parseToolArgs(["--", "npm", "test"], command, "t").rest).toEqual(["npm", "test"]);
   });
 
   it("requires a declared required option", () => {

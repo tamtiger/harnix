@@ -21,6 +21,8 @@ export const BROWSER_TOOL: ToolDefinition = {
       required: true,
       description: "login, text, shot or eval; then the URL, then (eval) the expression.",
     },
+    { name: "[url]", type: "positional", description: "The page to open." },
+    { name: "[value]", type: "positional", description: "eval: the expression to run." },
     { name: "--sel", type: "string", description: "text: CSS selector whose matches are listed." },
     { name: "--rows", type: "string", description: "text: most matches listed (default 20)." },
     { name: "--max", type: "string", description: "text: most characters of page text (default 4000)." },

@@ -13,6 +13,7 @@ const echo: ToolDefinition = {
     { name: "--shout", type: "boolean", description: "Upper-case the text." },
     { name: "--times", type: "string", description: "Repeat count." },
     { name: "<text...>", type: "positional", required: true, description: "Text." },
+    { name: "-- [args...]", type: "positional", description: "Passed through." },
   ],
   run: (context) =>
     Promise.resolve({

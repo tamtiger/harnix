@@ -1,5 +1,24 @@
 import { ToolUsageError, type ParsedToolArgs, type ToolArgSpec } from "src/core/tools/types.js";
 
+/** An argument the tool would ignore is refused: silence reads as "it was used". */
+function rejectExtra(
+  positionals: readonly string[],
+  rest: readonly string[],
+  specs: readonly ToolArgSpec[],
+  tool: string,
+): void {
+  const names = specs.filter((spec) => spec.type === "positional").map((spec) => spec.name);
+  const values = names.filter((name) => !name.startsWith("--"));
+  const extra = values.some((name) => name.includes("...")) ? undefined : positionals[values.length];
+  const extraRest = names.length === values.length ? rest[0] : undefined;
+  const unused = extra ?? extraRest;
+  if (unused === undefined) return;
+  throw new ToolUsageError(
+    `Tool ${tool} does not take the argument ${JSON.stringify(unused)}.`,
+    `harnix tool ${tool} --help lists the arguments.`,
+  );
+}
+
 /** Splits a tool's arguments by its declared options; an unknown option or a missing value is a usage error. */
 export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSpec[], tool: string): ParsedToolArgs {
   const separator = argv.indexOf("--");
@@ -40,5 +59,6 @@ export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSp
   if (positional !== undefined && positionals.length === 0) {
     throw new ToolUsageError(`Tool ${tool} needs ${positional.name}.`, `harnix tool ${tool} --help`);
   }
+  rejectExtra(positionals, rest, specs, tool);
   return { options, positionals, rest };
 }

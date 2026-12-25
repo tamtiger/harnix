@@ -1,9 +1,14 @@
+import { resolve } from "node:path";
+
 import { CONFLICT_START, PLACEHOLDER_VALUE, SECRET_RULES } from "src/core/tools/precommit-rules.js";
 import { lockfileFindings, manifestFindings } from "src/core/tools/lockfile-sources.js";
-import { readTextFile } from "src/core/tools/text-files.js";
+import { inspectTextFile, type SkipReason, type TextFile } from "src/core/tools/text-files.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
+import { MAX_TOOL_OUTPUT } from "src/utils/tool-process.js";
 
 const MAX_FILES = 500;
+/** Larger than the shared text limit, because lockfiles of a normal repository exceed 1 MiB. */
+const MAX_BYTES = 8 * 1024 * 1024;
 const MAX_FINDINGS = 50;
 
 interface Finding {
@@ -20,27 +25,75 @@ function secretRule(line: string): string | undefined {
   })?.name;
 }
 
-/** The files to read: the given paths, or the staged files from `git diff --cached` through the tool process runner. */
-async function targets(context: ToolContext): Promise<string[]> {
-  if (context.parsed.positionals.length > 0) return context.parsed.positionals;
-  const result = await context.runProcess("git", ["diff", "--cached", "--name-only", "--diff-filter=ACMR"], {
+interface Targets {
+  /** The directory the paths are relative to. */
+  base: string;
+  paths: string[];
+  /** Given by the caller, so a path that is not a file is a mistake to report, not a file to skip. */
+  explicit: boolean;
+}
+
+interface Skipped {
+  file: string;
+  reason: SkipReason | "over-file-limit" | "outside-repository";
+}
+
+/** A binary file or a submodule folder cannot hold what the steps look for; any other unread file is not known clean. */
+const HARMLESS: ReadonlySet<string> = new Set(["binary", "directory"]);
+
+async function gitOutput(context: ToolContext, args: readonly string[]): Promise<string> {
+  const result = await context.runProcess("git", args, {
     cwd: context.cwd,
     timeoutMs: 15_000,
+    outputLimit: MAX_TOOL_OUTPUT,
   });
-  if (result.exitCode !== 0) {
+  // The runner keeps only the tail of a long output, so a full buffer means the first names are gone.
+  if (result.exitCode !== 0 || result.output.length >= MAX_TOOL_OUTPUT)
     throw new ToolUsageError(
       "No path given and the staged files could not be read.",
       "harnix tool precommit <path...>",
     );
-  }
-  return result.output.split(/\r?\n/u).filter((line) => line.trim() !== "");
+  return result.output;
 }
 
-function scan(context: ToolContext, paths: readonly string[]): Record<string, Finding[]> {
+/** The files to read: the given paths, or the staged files, which Git names from the repository root (`-z`: unquoted). */
+async function targets(context: ToolContext): Promise<Targets> {
+  const given = context.parsed.positionals;
+  if (given.length > 0) return { base: context.cwd, paths: given, explicit: true };
+  const up = (await gitOutput(context, ["rev-parse", "--show-cdup"])).trim();
+  const staged = await gitOutput(context, ["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]);
+  return { base: resolve(context.cwd, up), paths: staged.split("\0").filter((path) => path !== ""), explicit: false };
+}
+
+function read(from: Targets, path: string): TextFile | Skipped["reason"] {
+  if (from.explicit) {
+    const file = inspectTextFile(from.base, path, MAX_BYTES);
+    if (file === "missing" || file === "directory")
+      throw new ToolUsageError(
+        file === "missing" ? `File not found: ${path}` : `Not a file: ${path}`,
+        "harnix tool precommit <path...> takes files; with no path it reads the staged files.",
+      );
+    return file;
+  }
+  try {
+    return inspectTextFile(from.base, path, MAX_BYTES);
+  } catch (error: unknown) {
+    if (error instanceof ToolUsageError) return "outside-repository";
+    throw error;
+  }
+}
+
+function scan(from: Targets): { steps: Record<string, Finding[]>; skipped: Skipped[]; files: number } {
   const steps: Record<string, Finding[]> = { "conflict-markers": [], secrets: [], "lockfile-sources": [] };
-  for (const path of paths.slice(0, MAX_FILES)) {
-    const file = readTextFile(context.cwd, path);
-    if (file === undefined) continue;
+  const skipped: Skipped[] = from.paths.slice(MAX_FILES).map((file) => ({ file, reason: "over-file-limit" }));
+  let files = 0;
+  for (const path of from.paths.slice(0, MAX_FILES)) {
+    const file = read(from, path);
+    if (typeof file === "string") {
+      skipped.push({ file: path, reason: file });
+      continue;
+    }
+    files += 1;
     file.text.split(/\r?\n/u).forEach((line, index) => {
       if (CONFLICT_START.test(line))
         steps["conflict-markers"]!.push({ file: file.name, line: index + 1, rule: "conflict-marker" });
@@ -56,7 +109,7 @@ function scan(context: ToolContext, paths: readonly string[]): Record<string, Fi
           : [];
     for (const found of sources) steps["lockfile-sources"]!.push({ file: file.name, ...found });
   }
-  return steps;
+  return { steps, skipped, files };
 }
 
 export const PRECOMMIT_TOOL: ToolDefinition = {
@@ -66,14 +119,21 @@ export const PRECOMMIT_TOOL: ToolDefinition = {
   requires: [],
   args: [{ name: "<path...>", type: "positional", description: "Files to check; default: the staged files." }],
   run: async (context): Promise<ToolOutput> => {
-    const paths = await targets(context);
-    const steps = scan(context, paths);
+    const { steps, skipped, files } = scan(await targets(context));
     const report = Object.entries(steps).map(([name, findings]) => ({
       name,
       ok: findings.length === 0,
       count: findings.length,
       findings: findings.slice(0, MAX_FINDINGS),
     }));
-    return { ok: report.every((step) => step.ok), files: Math.min(paths.length, MAX_FILES), steps: report };
+    // What blocks comes first, so the bounded list never hides it behind harmless entries.
+    const unread = skipped.filter((entry) => !HARMLESS.has(entry.reason));
+    const listed = [...unread, ...skipped.filter((entry) => HARMLESS.has(entry.reason))];
+    return {
+      ok: unread.length === 0 && report.every((step) => step.ok),
+      files,
+      ...(skipped.length === 0 ? {} : { skipped: listed.slice(0, MAX_FINDINGS), skippedCount: skipped.length }),
+      steps: report,
+    };
   },
 };

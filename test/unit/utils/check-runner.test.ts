@@ -160,6 +160,13 @@ describe("check runner on Windows", () => {
     expect(options).toMatchObject({ shell: false, windowsVerbatimArguments: true });
   });
 
+  it("closes the stdin of a check, so a program that reads it ends instead of holding the run", async () => {
+    const reader = "process.stdin.resume(); process.stdin.on('end', () => console.log('eof'))";
+    const result = await runCheckProcess(process.execPath, ["-e", reader], process.cwd(), { timeoutMs: 5000 });
+    expect(result.exitCode).toBe(0);
+    expect(result.output.trim()).toBe("eof");
+  });
+
   it("names the error code and the real program to run when a launcher cannot start", async () => {
     const child = fakeChild();
     const spawner: ProcessSpawner = vi.fn(() => child as never);

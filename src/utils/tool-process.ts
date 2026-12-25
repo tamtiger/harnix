@@ -112,6 +112,7 @@ export function startToolProcess(
       ? win32.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "cmd.exe")
       : invocation.executable;
   let output = "";
+  // Unlike a check, stdin stays open: some dev servers and watchers stop as soon as it closes, and `stop` ends the tree.
   const child = spawn(file, invocation.args, {
     cwd: options.cwd,
     shell: false,

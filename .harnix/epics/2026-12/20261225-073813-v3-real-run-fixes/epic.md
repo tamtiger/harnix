@@ -6,14 +6,14 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 
 ## Next task
 
-- `20261225-073815-trustworthy-checks-and-tools` — Precommit, check và tool không báo xanh giả, không treo (`planning`)
+- `20261225-094155-spec-and-skills-reach-agents` — Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task (`planning`)
 
 ## Members (4 tasks)
 
 | # | Task ID | Title | Mode | Status |
 |---|---------|-------|------|--------|
 | 1 | `20261225-073814-recover-broken-state` | Phục hồi trạng thái khi con trỏ hoặc config hỏng | `full` | `completed` |
-| 2 | `20261225-073815-trustworthy-checks-and-tools` | Precommit, check và tool không báo xanh giả, không treo | `full` | `planning` |
+| 2 | `20261225-073815-trustworthy-checks-and-tools` | Precommit, check và tool không báo xanh giả, không treo | `full` | `completed` |
 | 3 | `20261225-094155-spec-and-skills-reach-agents` | Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task | `full` | `planning` |
 | 4 | `20261225-073816-reduce-cli-friction` | Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python | `full` | `planning` |
 
@@ -27,7 +27,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 
 ### 2. `20261225-073815-trustworthy-checks-and-tools` — Precommit, check và tool không báo xanh giả, không treo
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** `precommit` đọc đúng file đã stage và nói rõ file nào chưa đọc; tiến trình con của check và tool nhận stdin đã đóng; tool từ chối đối số thừa
 - **Tiêu chí nghiệm thu:** 6 tiêu chí
 

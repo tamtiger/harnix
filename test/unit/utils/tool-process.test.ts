@@ -30,6 +30,13 @@ describe("runToolProcess", () => {
     expect(result.output.trim()).toBe("$(echo injected);x");
   });
 
+  it("gives a program that reads stdin an end of file at once", async () => {
+    const reader = "process.stdin.resume(); process.stdin.on('end', () => console.log('eof'))";
+    const result = await runToolProcess(node, ["-e", reader], { cwd: process.cwd(), timeoutMs: 5000 });
+    expect(result).toMatchObject({ exitCode: 0, timedOut: false });
+    expect(result.output.trim()).toBe("eof");
+  });
+
   it("ends a process that exceeds the time limit", async () => {
     const result = await runToolProcess(node, ["-e", "setTimeout(()=>{}, 60000)"], {
       cwd: process.cwd(),

@@ -1,5 +1,10 @@
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { PRECOMMIT_TOOL } from "src/core/tools/precommit.js";
+import { runTool } from "src/core/tools/run.js";
+import { MAX_TOOL_OUTPUT, runToolProcess, type ToolProcessRunner } from "src/utils/tool-process.js";
 import { useToolWorkspace } from "test/support/tool-run.js";
 
 const workspace = useToolWorkspace();
@@ -65,7 +70,11 @@ describe("harnix tool precommit", () => {
   it("skips binary files and refuses a path outside the working directory", async () => {
     const ws = workspace();
     ws.write("b.bin", `\u0000${AWS_KEY}`);
-    expect((await ws.run(["precommit", "b.bin"])).output).toMatchObject({ ok: true });
+    expect((await ws.run(["precommit", "b.bin"])).output).toMatchObject({
+      ok: true,
+      files: 0,
+      skipped: [{ file: "b.bin", reason: "binary" }],
+    });
     await expect(ws.run(["precommit", "../x"])).rejects.toThrow(/outside the working directory/u);
   });
 
@@ -75,12 +84,76 @@ describe("harnix tool precommit", () => {
     const calls: string[][] = [];
     const runProcess = (exe: string, args: readonly string[]) => {
       calls.push([exe, ...args]);
-      return Promise.resolve({ exitCode: 0, output: "s.ts\n", timedOut: false, durationMs: 1 });
+      return Promise.resolve({
+        exitCode: 0,
+        output: args[0] === "diff" ? "s.ts\0" : "\n",
+        timedOut: false,
+        durationMs: 1,
+      });
     };
     const { exitCode } = await ws.run(["precommit"], { runProcess });
-    expect(calls[0]).toEqual(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"]);
+    expect(calls).toEqual([
+      ["git", "rev-parse", "--show-cdup"],
+      ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
+    ]);
     expect(exitCode).toBe(1);
     const failing = () => Promise.resolve({ exitCode: 128, output: "", timedOut: false, durationMs: 1 });
     await expect(ws.run(["precommit"], { runProcess: failing })).rejects.toThrow(/staged files could not be read/u);
+  });
+
+  it("finds a staged secret from the root, from a subdirectory and under any file name", async () => {
+    const ws = workspace();
+    const names = ["khóa.js", "two words.js", "it's.js", "sub/deep.js"];
+    for (const name of names) ws.write(name, `const key = "${AWS_KEY}";\n`);
+    execFileSync("git", ["init", "-q"], { cwd: ws.cwd });
+    execFileSync("git", ["add", "."], { cwd: ws.cwd });
+
+    for (const cwd of [ws.cwd, join(ws.cwd, "sub")]) {
+      const runProcess: ToolProcessRunner = (exe, args, options) => runToolProcess(exe, args, { ...options, cwd });
+      const { output, exitCode } = await runTool({
+        registry: [PRECOMMIT_TOOL],
+        argv: ["precommit"],
+        context: { cwd, runProcess } as unknown as Parameters<typeof runTool>[0]["context"],
+      });
+      expect(exitCode).toBe(1);
+      expect(output.files).toBe(names.length);
+      const secrets = (output.steps as { name: string; findings: { file: string }[] }[]).find(
+        (step) => step.name === "secrets",
+      );
+      expect(secrets?.findings.map((finding) => finding.file).sort()).toEqual([...names].sort());
+    }
+  });
+
+  it("exits as a usage error for a given path that is missing or a directory", async () => {
+    const ws = workspace();
+    ws.write("dir/a.ts", "ok\n");
+    await expect(ws.run(["precommit", "gone.ts"])).rejects.toThrow(/File not found: gone\.ts/u);
+    await expect(ws.run(["precommit", "dir"])).rejects.toThrow(/Not a file: dir/u);
+  });
+
+  it("is not ok when a file is too large, gone from the working tree or over the file limit", async () => {
+    const ws = workspace();
+    ws.write("big.log", "x".repeat(8 * 1024 * 1024 + 1));
+    ws.write("a.ts", "ok\n");
+    expect(await ws.run(["precommit", "a.ts", "big.log"])).toMatchObject({
+      exitCode: 1,
+      output: { ok: false, files: 1, skipped: [{ file: "big.log", reason: "too-large" }], skippedCount: 1 },
+    });
+
+    const staged = (paths: string[]) => (_exe: string, args: readonly string[]) =>
+      Promise.resolve({
+        exitCode: 0,
+        output: args[0] === "diff" ? paths.map((path) => `${path}\0`).join("") : "",
+        timedOut: false,
+        durationMs: 1,
+      });
+    expect((await ws.run(["precommit"], { runProcess: staged(["gone.ts"]) })).output).toMatchObject({
+      ok: false,
+      skipped: [{ file: "gone.ts", reason: "missing" }],
+    });
+    const many = await ws.run(["precommit"], { runProcess: staged(Array.from({ length: 501 }, () => "a.ts")) });
+    expect(many.output).toMatchObject({ ok: false, files: 500, skipped: [{ reason: "over-file-limit" }] });
+    const flood = staged(["a".repeat(MAX_TOOL_OUTPUT)]);
+    await expect(ws.run(["precommit"], { runProcess: flood })).rejects.toThrow(/could not be read/u);
   });
 });

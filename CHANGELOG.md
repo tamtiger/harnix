@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.1.0-dev.2] - 2026-12-25
+
+### Fixed
+
+- `harnix tool precommit` tìm đúng file đã stage từ thư mục con và với tên có dấu, liệt kê file chưa đọc trong `skipped` thay vì báo sạch; check và tool chạy chương trình đọc stdin không còn treo; tool từ chối đối số thừa
+
 ## [3.1.0-dev.1] - 2026-12-25
 
 ### Fixed

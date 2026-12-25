@@ -2,12 +2,12 @@
 
 ## Execution Slices
 
-- [ ] [chk-precommit] Slice 1: RED rồi GREEN: `src/core/tools/precommit.ts` `targets()` dùng `git diff --cached -z`, đổi đường dẫn từ gốc repo và đọc file ở gốc đó
-- [ ] [chk-precommit] Slice 2: RED rồi GREEN: `src/core/tools/text-files.ts` trả lý do không đọc được; `scan()` gom vào `skipped` và quyết định `ok`
-- [ ] [chk-precommit] Slice 3: RED rồi GREEN: bộ đọc đối số trong `src/core/tools` từ chối đối số không được khai báo
-- [ ] [chk-stdin] Slice 4: RED rồi GREEN: `src/utils/check-runner.ts` và `src/utils/tool-process.ts` đặt `stdio` là `ignore`, `pipe`, `pipe`
-- [ ] [chk-gates] Slice 5: Cập nhật mô tả tool trong `docs/MAINTAINER_REFERENCE.md`, CHANGELOG và `pnpm version:sync 3.1.0-dev.2`
-- [ ] [check-suite] Slice 6: Chạy toàn bộ suite
+- [x] [chk-precommit] Slice 1: RED rồi GREEN: `src/core/tools/precommit.ts` `targets()` dùng `git diff --cached -z`, đổi đường dẫn từ gốc repo và đọc file ở gốc đó
+- [x] [chk-precommit] Slice 2: RED rồi GREEN: `src/core/tools/text-files.ts` trả lý do không đọc được; `scan()` gom vào `skipped` và quyết định `ok`
+- [x] [chk-precommit] Slice 3: RED rồi GREEN: bộ đọc đối số trong `src/core/tools` từ chối đối số không được khai báo
+- [x] [chk-stdin] Slice 4: RED rồi GREEN: `src/utils/check-runner.ts` và `src/utils/tool-process.ts` đặt `stdio` là `ignore`, `pipe`, `pipe`
+- [x] [chk-gates] Slice 5: Cập nhật mô tả tool trong `docs/MAINTAINER_REFERENCE.md`, CHANGELOG và `pnpm version:sync 3.1.0-dev.2`
+- [x] [check-suite] Slice 6: Chạy toàn bộ suite
 
 ## Patterns to Mirror
 - `src/core/tools/text-check.ts` (đếm `skipped`) và `src/core/tools/skill-scan.ts` (đường dẫn không tồn tại thì thoát 2)

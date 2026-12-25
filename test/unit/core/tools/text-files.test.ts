@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { readTextFile } from "src/core/tools/text-files.js";
+import { inspectTextFile, readTextFile } from "src/core/tools/text-files.js";
 import { useToolWorkspace } from "test/support/tool-run.js";
 
 const workspace = useToolWorkspace();
@@ -16,5 +16,9 @@ describe("readTextFile", () => {
     expect(readTextFile(ws.cwd, "b.bin")).toBeUndefined();
     expect(readTextFile(ws.cwd, "big.txt", 10)).toBeUndefined();
     expect(readTextFile(ws.cwd, "missing.txt")).toBeUndefined();
+    expect(inspectTextFile(ws.cwd, "dir")).toBe("directory");
+    expect(inspectTextFile(ws.cwd, "b.bin")).toBe("binary");
+    expect(inspectTextFile(ws.cwd, "big.txt", 10)).toBe("too-large");
+    expect(inspectTextFile(ws.cwd, "missing.txt")).toBe("missing");
   });
 });
