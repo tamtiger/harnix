@@ -1,7 +1,5 @@
 import { clearActiveTask, validateTask, type TaskRecord } from "./task.js";
-import { loadBoundedActiveTask } from "./task-resume.js";
-
-const terminalStatuses = new Set<TaskRecord["status"]>(["completed", "cancelled"]);
+import { activeStateError, assertActiveUnfinished, loadBoundedActiveTask } from "./task-resume.js";
 
 export type TaskPauseOutcome = "would-pause" | "paused" | "no-active-task";
 
@@ -37,13 +35,10 @@ export async function pauseTask(
   try {
     const loaded = await dependencies.loadActive(harnixRoot);
     active = loaded === null ? null : validateTask(loaded);
-  } catch {
-    throw new Error("Active task state is unavailable; run harnix doctor.");
+  } catch (error: unknown) {
+    throw activeStateError(error);
   }
-
-  if (active !== null && terminalStatuses.has(active.status)) {
-    throw new Error("Active task state is unavailable; run harnix doctor.");
-  }
+  assertActiveUnfinished(active);
 
   if (active === null) {
     return {

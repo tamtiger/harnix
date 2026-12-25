@@ -1,0 +1,238 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261225-094155-spec-and-skills-reach-agents",
+  "title": "Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Guide, skill dự án và luật đã duyệt tới được agent ở cả việc nhỏ không có task; gợi ý skill hiểu tiếng Việt; bỏ một ngõ cụt ở planning",
+  "nonGoals": [],
+  "epicId": "20261225-073813-v3-real-run-fixes",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Trong project đã khởi tạo mà không có task active, hook context nêu các guide đang có, tên skill dự án và luật đã duyệt trong learned.md, trong tối đa 600 ký tự và chỉ gửi một lần mỗi phiên; project không có các file đó thì không thêm gì",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Khi có task active, hook context nêu thêm skill dự án; các phần đang có giữ nguyên",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "Luật được duyệt bằng harnix learning --promote --apply ghi vào learned.md với nhãn đã duyệt, không còn chữ Proposed hay CANDIDATE; learned.md cũ vẫn đọc, gỡ và kiểm trùng được mà không phải sửa tay",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix workflow --init in các skill kỹ thuật phù hợp với title và goal vừa tạo, bằng cùng bộ từ khóa với harnix skill --suggest và preflight",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Với bộ 12 câu tiếng Việt và 6 câu tiếng Anh của lần chạy thứ 3, skill đúng đứng đầu ở ít nhất 16 câu, và câu không liên quan không gợi ý skill nào",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Task ở planning đã có bằng chứng của một check vẫn thêm được tiêu chí và check còn thiếu để qua cổng ready; check đã pass và tiêu chí của nó không sửa được",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "harnix tool run-summary không coi dòng tổng kết có số lỗi bằng 0 là dòng lỗi",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-8",
+      "text": "Phiên bản là 3.1.0-dev.3, CHANGELOG và tài liệu nêu đúng hành vi mới, test hợp đồng nhanh xanh",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-context",
+      "description": "Spec tới agent qua hook",
+      "command": "pnpm exec vitest run test/unit/core/context test/unit/commands/internal-context.test.ts test/workflow/internal-context-hooks.test.ts test/workflow/internal-context-knowledge.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-learned",
+      "description": "Nhãn của luật đã duyệt",
+      "command": "pnpm exec vitest run test/unit/core/journal/learned-blocks.test.ts test/unit/core/journal/learned-promote.test.ts test/unit/core/journal/learned-spec.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-suggest",
+      "description": "Gợi ý skill và run-summary",
+      "command": "pnpm exec vitest run test/unit/commands/skills-suggest.test.ts test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/init-task.test.ts test/unit/core/tools",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-5",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-planning",
+      "description": "Không kẹt khi chạy check ở planning",
+      "command": "pnpm exec vitest run test/unit/core/workflow/obligations.test.ts test/unit/core/workflow/save.test.ts test/unit/core/workflow/run-check.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-8"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và định dạng",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-25T09:41:55.175+07:00",
+  "updatedAt": "2026-12-25T09:42:09.855+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Hoàn tác bằng một lần revert; learned.md theo nhãn mới vẫn phải đọc được bằng bộ đọc cũ.",
+      "rationale": "Bộ đọc nhận khối theo marker và Statement-JSON, không theo nhãn."
+    },
+    {
+      "id": "spec-pointer",
+      "text": "Hook chỉ đường tới spec khi không có task, thay vì ép tạo task hay chép nội dung spec vào khối luôn nạp.",
+      "rationale": "Người dùng muốn việc nhỏ không tạo task. Trong thử nghiệm, luật ở guide được theo 4/4 phiên khi có dòng chỉ đường và 0/4 khi không có."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-injection",
+      "text": "Tên và mô tả skill dự án là nội dung repo nên có thể chèn lệnh vào hook. Giảm thiểu: chỉ in tên đã qua kiểm slug ở phần chữ cố định, mô tả và luật nằm trong khung không tin cậy và qua bộ lọc hiện có. Dừng: nếu phải bỏ bộ lọc để test xanh thì quay lại planning.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-trust-label",
+      "text": "Bỏ nhãn CANDIDATE có thể làm agent tin quá mức một khối bị sửa tay. Giảm thiểu: vẫn qua passesSafetyScreen và khung dữ liệu của hook. Dấu hiệu: test learned-spec về khối bị sửa tay đỏ.",
+      "severity": "low"
+    }
+  ]
+}

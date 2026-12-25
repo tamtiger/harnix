@@ -11,8 +11,8 @@ import {
 } from "src/commands/workflow-flags.js";
 import { prepareBatch, stoppedBatch } from "src/commands/workflow-batch.js";
 import { reasonHint, ruleHint } from "src/commands/workflow-error-hints.js";
+import { requireReadableProject } from "src/core/config/readable-project.js";
 import { resolveProjectRoot } from "src/utils/paths.js";
-import { requireInitializedProject } from "src/utils/project-discovery.js";
 
 export type { WorkflowCommandOptions } from "src/commands/workflow-handlers.js";
 
@@ -196,7 +196,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
       // The envelope schema is static and must stay printable outside a project; everything else needs the nearest one.
       const root = actions.every((action) => action === "schema")
         ? await resolveProjectRoot(process.cwd())
-        : await requireInitializedProject(process.cwd());
+        : await requireReadableProject(process.cwd());
       const commandOptions = { ...options };
       let result: unknown;
       try {

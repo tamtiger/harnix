@@ -84,7 +84,7 @@ describe("two actions and waiving", () => {
     ]);
 
     expect(errorOf(result.out).message).toContain("requires exactly one of");
-    expect(errorOf(result.out).hint).toMatch(/từng action.*người dùng cho phép/su);
+    expect(errorOf(result.out).hint).toMatch(/từng action.*người dùng nói rõ là reset/su);
   });
 
   it("does not mention the breaker for two other actions", async () => {

@@ -10,6 +10,7 @@ import {
   type RequiredCheckState,
   type VerificationInputChange,
 } from "src/core/verification/check-report.js";
+import { ActivePointerError } from "src/core/tasks/active-pointer.js";
 import { TaskValidationError } from "src/core/tasks/task.js";
 import { resolveReadableTask } from "src/core/workflow/index.js";
 import { compareCodeUnits } from "src/utils/order.js";
@@ -146,6 +147,7 @@ function serializedBytes(value: ChecksReportResultV1): number {
 }
 
 function redactChecksParserError(error: unknown): never {
+  if (error instanceof ActivePointerError) throw error;
   if (error instanceof SyntaxError || (error instanceof TaskValidationError && error.cause instanceof SyntaxError)) {
     throw new Error("Checks task state is unavailable; run harnix doctor.");
   }

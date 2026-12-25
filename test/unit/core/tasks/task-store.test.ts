@@ -65,7 +65,7 @@ describe("task store", () => {
     await writeFile(taskJsonPath, '{"generator":"harnix","schemaVersion":2,"id":"20260807-1200', "utf8"); // truncated mid-string
 
     await expect(resolveActiveTask(root)).rejects.toThrow(TaskValidationError);
-    await expect(resolveActiveTask(root)).rejects.toThrow(taskJsonPath);
+    await expect(resolveActiveTask(root)).rejects.toThrow(/20260807-120000-x is invalid.*harnix doctor --fix/u);
     await expect(loadTask(taskJsonPath)).rejects.toThrow(TaskValidationError);
   });
 

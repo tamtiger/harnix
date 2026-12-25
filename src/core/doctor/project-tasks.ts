@@ -40,11 +40,13 @@ export async function inspectTaskRecords(
         const task = await readTaskRecord(root, entry.name, logicalPath, activeId, findings);
         tasks.set(task.id, task);
         await inspectTaskState(root, task, entry.name === activeId, logicalPath, findings);
-        if (entry.name === activeId) activeFound = true;
+        if (entry.name === activeId && task.id === entry.name) activeFound = true;
       } catch (error: unknown) {
         const active = entry.name === activeId;
         if (isReadFailure(error)) {
-          // The record could not be read at all (permissions, a directory in its place): that is not an invalid record.
+          // The record could not be read at all (permissions, a directory in its place): that is not an invalid record,
+          // and the pointer to it may be good.
+          if (active) activeFound = true;
           findings.push(
             finding(
               "task-unreadable",
@@ -62,9 +64,9 @@ export async function inspectTaskRecords(
             active ? "error" : "warning",
             logicalPath,
             active
-              ? "The active task record is invalid and continuation must fail closed."
+              ? "The active task record is invalid and continuation must fail closed; doctor --fix clears the active pointer and keeps the record."
               : "A historical task record is invalid and was preserved without rewrite.",
-            false,
+            active,
           ),
         );
       }
@@ -75,8 +77,8 @@ export async function inspectTaskRecords(
           "active-pointer-missing-task",
           "error",
           "tasks/.active",
-          "The active pointer does not identify a readable task record.",
-          false,
+          "The active pointer does not identify a readable task record; run doctor --fix to clear it.",
+          true,
         ),
       );
   } catch (error: unknown) {

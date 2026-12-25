@@ -12,7 +12,7 @@ import { checkFactsStale, FACTS_HINT } from "./facts-hint.js";
 import { baselineHint } from "./baseline-hint.js";
 import { DELEGATION_HINT } from "./delegation-hint.js";
 import { needsSequentialThinking, TECHNIQUE_HINT } from "./technique-hint.js";
-import { verificationRetryDisposition } from "./completion.js";
+import { checksAtRetryLimit, RETRY_HINT } from "./retry-limit.js";
 import { stageOwnerFor } from "./routing.js";
 import type { LearningSummaryItem } from "src/core/journal/learning-summary.js";
 import { knowledgeSummary, type KnowledgeSummary } from "src/core/knowledge/store.js";
@@ -40,6 +40,8 @@ export interface WorkflowPreflightResultV1 {
   factsHint?: string;
   /** Present only when `nextStage` is `await`: one line saying to stop and wait for the user's approval. */
   awaitHint?: string;
+  /** Present only when the retry limit is why `nextStage` is `stop`: what "go on" allows and what it does not. */
+  retryHint?: string;
   /** Present when --expected-task was passed; true if active task changed or is missing. */
   taskSwitched?: boolean;
   /** Authoritative time source for agents: current instant and ID prefix in the configured zone. */
@@ -112,13 +114,19 @@ export async function preflightWorkflow(
     ...(knowledge === undefined ? {} : { knowledge }),
     ...(factsStale === undefined ? {} : { projectFactsStale: factsStale }),
     ...(factsStale === true ? { factsHint: FACTS_HINT } : {}),
-    ...(nextStage === "await" ? { awaitHint: AWAIT_HINT } : {}),
+    ...stopHint(nextStage, taskSwitched !== true && result.retryLimitReached.length > 0),
   };
 }
 
 /** Said exactly when `nextStage` is `await`: the task is ready and waits for the user, not for the agent. */
 const AWAIT_HINT =
   "Dừng: task đã ready, chờ người dùng duyệt kế hoạch. Chỉ chạy harnix workflow --transition in_progress/implementing sau khi yêu cầu mới nhất của người dùng cho phép triển khai.";
+
+/** The one line that explains a mandatory stop: waiting for approval, or a check at the retry limit. */
+function stopHint(nextStage: string, atRetryLimit: boolean): { awaitHint?: string; retryHint?: string } {
+  if (nextStage === "await") return { awaitHint: AWAIT_HINT };
+  return nextStage === "stop" && atRetryLimit ? { retryHint: RETRY_HINT } : {};
+}
 
 /** Read-only and best effort: any problem just means no hint. */
 async function recordedBaselineHint(root: string): Promise<string | undefined> {
@@ -169,10 +177,7 @@ async function routePreflight(root: string, now: number): Promise<WorkflowPrefli
   if (task.status === "completed" || task.status === "cancelled" || task.status === "blocked")
     return { ...base, activeTask, nextStage: stageOf(task) };
   const contextDrift = (await taskContextDrift(root, harnixRoot, task)).state;
-  const retryLimitReached = task.validationPlan
-    .filter((check) => check.required && verificationRetryDisposition(task, check.id, now) === "stop")
-    .map((check) => check.id)
-    .sort(compareCodeUnits);
+  const retryLimitReached = await checksAtRetryLimit(root, task, now);
   if (contextDrift === "stale" || retryLimitReached.length > 0) {
     return {
       ...base,

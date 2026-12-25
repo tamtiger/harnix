@@ -117,7 +117,7 @@ export function ruleHint(message: string): string | undefined {
  */
 export function conflictHint(selected: readonly string[]): string {
   const reset = selected.includes("resetBreaker")
-    ? ' --reset-breaker chỉ chạy khi người dùng cho phép: harnix workflow --reset-breaker <check-id> --reason "<lý do>" --brief, rồi mới --run-check.'
+    ? ' --reset-breaker chỉ chạy khi người dùng nói rõ là reset ("làm tiếp" không phải là cho phép): harnix workflow --reset-breaker <check-id> --reason "<lý do>" --brief, rồi mới --run-check.'
     : "";
   return `Gợi ý: chạy từng action trong một lệnh riêng (đang có: ${selected.map(flagOf).join(", ")}).${reset}`;
 }

@@ -1,5 +1,6 @@
 import { sortFindings, finding, redact } from "src/core/doctor/findings.js";
 import { scoreDoctor, type DoctorScore } from "src/core/doctor/score.js";
+import { clearBrokenActivePointer } from "src/core/doctor/active-pointer-fix.js";
 import { restoreFullArtifacts } from "src/core/doctor/restore-artifacts.js";
 import { diagnoseGlobal, type DiagnoseGlobalDeps } from "src/core/doctor/global.js";
 import type {
@@ -64,12 +65,21 @@ export async function runDoctor(options: DoctorRunOptions, deps: DoctorDeps): Pr
   if (!options.fix) return report(project, globalIntegrations, 0, options.score === true);
 
   let fixed = 0;
-  let fixFailures: string[] = [];
+  const fixFailures: string[] = [];
   let globalRollbackPartial: string[] = [];
-  if (!options.global && project.status === "ready") {
-    const outcome = await fixProjectState(options.root, deps);
-    fixed += outcome.fixed;
-    fixFailures = outcome.failures;
+  if (!options.global) {
+    // A broken pointer makes the whole project invalid, so it is repaired before the steps that need a ready project.
+    if (project.findings.some((item) => item.fixable && POINTER_CODES.has(item.code))) {
+      const outcome = await repairActivePointer(options.root);
+      fixed += outcome.fixed;
+      fixFailures.push(...outcome.failures);
+      project = await diagnoseProjectSection(options.root, deps.desiredPaths, deps.generatorVersion);
+    }
+    if (project.status === "ready") {
+      const outcome = await fixProjectState(options.root, deps);
+      fixed += outcome.fixed;
+      fixFailures.push(...outcome.failures);
+    }
   }
   if (options.global) {
     try {
@@ -114,9 +124,13 @@ interface ProjectFixOutcome {
   failures: string[];
 }
 
-async function fixProjectState(root: string, deps: DoctorDeps): Promise<ProjectFixOutcome> {
+const POINTER_CODES = new Set(["active-pointer-missing-task", "task-invalid-active"]);
+
+type FixStep = (step: string, run: () => Promise<number>, ignoreMissing?: boolean) => Promise<void>;
+
+function fixSteps(root: string): { outcome: ProjectFixOutcome; attempt: FixStep } {
   const outcome: ProjectFixOutcome = { fixed: 0, failures: [] };
-  const attempt = async (step: string, run: () => Promise<number>, ignoreMissing = false): Promise<void> => {
+  const attempt: FixStep = async (step, run, ignoreMissing = false) => {
     try {
       outcome.fixed += await run();
     } catch (error: unknown) {
@@ -125,6 +139,17 @@ async function fixProjectState(root: string, deps: DoctorDeps): Promise<ProjectF
       outcome.failures.push(`${step} failed: ${withoutMachinePaths(redact(error, root))}`);
     }
   };
+  return { outcome, attempt };
+}
+
+async function repairActivePointer(root: string): Promise<ProjectFixOutcome> {
+  const { outcome, attempt } = fixSteps(root);
+  await attempt("Clearing the broken active pointer", () => clearBrokenActivePointer(root));
+  return outcome;
+}
+
+async function fixProjectState(root: string, deps: DoctorDeps): Promise<ProjectFixOutcome> {
+  const { outcome, attempt } = fixSteps(root);
   await attempt("Restoring Full task artifacts", () => restoreFullArtifacts(root), true);
   await attempt("Reconciling managed project files", () => deps.fixProject(root));
   await attempt("Refreshing the repository map", async () => {

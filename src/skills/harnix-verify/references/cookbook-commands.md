@@ -14,7 +14,7 @@ harnix workflow --tick <chk-id|N|all> [--brief]  # tick plan.md items by exact c
 harnix workflow --set-title | --set-goal "<t>" | --set-mode full | --set-paths --relevant-path <p> --brief
 harnix workflow --remove-risk <id> --brief   # drop a settled residual risk
 harnix repo-map --query|--impact|--tests|--outline|--refs <x>   # navigation hints; verify the source yourself
-harnix workflow --reset-breaker <check-id> --reason "<why, 10-1000 characters>" --brief   # user-authorized; the other exits are a new input digest and --replace-check
+harnix workflow --reset-breaker <check-id> --reason "<why, 10-1000 characters>" --brief   # only when the user explicitly says reset, "go on" is not enough; the other exits are a new input digest and --replace-check
 ```
 
 - `--run-checks` runs every required check that is not passing (focused first, suite last) with its declared command

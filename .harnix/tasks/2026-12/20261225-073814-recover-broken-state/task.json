@@ -1,0 +1,392 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261225-073814-recover-broken-state",
+  "title": "Phục hồi trạng thái khi con trỏ hoặc config hỏng",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "`doctor --fix` xóa con trỏ hỏng; thông báo lỗi nêu đúng lệnh sửa; `workflow` từ chối config không hợp lệ",
+  "nonGoals": [],
+  "epicId": "20261225-073813-v3-real-run-fixes",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Với `.active` không phải task ID, trỏ task không tồn tại, hoặc trỏ `task.json` hỏng, `harnix doctor --fix` xóa con trỏ và báo đã sửa; sau đó `harnix status` và `harnix workflow --init` thoát 0",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-pointer-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "`doctor --fix` giữ nguyên từng byte của `task.json` hỏng và vẫn báo task đó không hợp lệ; `doctor` không có `--fix` không ghi gì",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-pointer-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Khi con trỏ hỏng, lỗi của `status`, `workflow --preflight`, `pause`, `resume` và `workflow --init` nêu `harnix doctor --fix`",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-pointer-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Với `config.yaml` rỗng, bị cắt, không phải UTF-8 hoặc sai schema, mọi lệnh `workflow` thoát 2 với cùng lý do như `harnix status` và không tạo hay đổi file nào",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-config-1",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Phiên bản là 3.1.0-dev.1, CHANGELOG và tài liệu nêu đúng hành vi mới, test hợp đồng nhanh xanh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-1",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Khi một check đã đỏ hai lần: preflight báo stop kèm hướng dẫn rằng chỉ khi yêu cầu mới nhất của người dùng nói làm tiếp thì được sửa và chạy lại một vòng, vẫn đỏ thì dừng và báo; khi inputs của check đã đổi, preflight không còn báo stop, khớp với --run-check",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-breaker-1",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Hướng dẫn và thông báo của --reset-breaker nêu rõ chỉ dùng khi người dùng nói rõ là reset; câu làm tiếp không phải là cho phép reset",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-breaker-1",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Chạy toàn bộ suite",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-pointer",
+      "description": "Phục hồi con trỏ và thông báo lỗi",
+      "command": "pnpm exec vitest run test/unit/core/doctor test/unit/core/tasks test/integration/commands/pause.test.ts test/integration/commands/resume.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-config",
+      "description": "Workflow từ chối config hỏng",
+      "command": "pnpm exec vitest run test/unit/core/config test/unit/core/workflow/preflight.test.ts test/integration/commands/workflow-command.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và định dạng",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-breaker",
+      "description": "Dừng khi check đỏ hai lần và quyền reset",
+      "command": "pnpm exec vitest run test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/completion.test.ts test/unit/core/workflow/retry-guard.test.ts test/workflow/reference-rules.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-25T09:14:44.852+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng đồng ý thêm mục này sau lần chạy kịch bản thứ hai.",
+      "artifactPaths": [
+        ".harnix/tasks/20261225-073814-recover-broken-state/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-25T09:16:02.335+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng đồng ý thêm mục này sau lần chạy kịch bản thứ hai.",
+      "artifactPaths": [
+        ".harnix/tasks/20261225-073814-recover-broken-state/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2026-12-25T09:16:03.227+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng đồng ý thêm mục này sau lần chạy kịch bản thứ hai.",
+      "artifactPaths": [
+        ".harnix/tasks/20261225-073814-recover-broken-state/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-04",
+      "recordedAt": "2026-12-25T09:16:04.074+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng đồng ý thêm mục này sau lần chạy kịch bản thứ hai.",
+      "artifactPaths": [
+        ".harnix/tasks/20261225-073814-recover-broken-state/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-05",
+      "recordedAt": "2026-12-25T09:16:05.068+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng đồng ý thêm mục này sau lần chạy kịch bản thứ hai.",
+      "artifactPaths": [
+        ".harnix/tasks/20261225-073814-recover-broken-state/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-06",
+      "recordedAt": "2026-12-25T09:16:06.028+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng đồng ý thêm mục này sau lần chạy kịch bản thứ hai.",
+      "artifactPaths": [
+        ".harnix/tasks/20261225-073814-recover-broken-state/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-pointer-1",
+      "checkId": "chk-pointer",
+      "recordedAt": "2026-12-25T10:42:21.885+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/doctor test/unit/core/tasks test/integration/commands/pause.test.ts test/integration/commands/resume.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5cdb47aec931ac8c2f81f1020bf9c362b60ee4afe241e433badd5898f29d00e3",
+      "durationMs": 9680
+    },
+    {
+      "id": "ev-chk-config-1",
+      "checkId": "chk-config",
+      "recordedAt": "2026-12-25T10:42:35.291+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/config test/unit/core/workflow/preflight.test.ts test/integration/commands/workflow-command.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "852e14e62ef14659aea866d14abd5da71708f37269b690d3340ce171d18c9bd5",
+      "durationMs": 12169
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T10:42:47.181+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "04df0a5f4095b4d3b3fa8270120e923092c27bf7a5c8490683ffe60ed5039607",
+      "durationMs": 10575
+    },
+    {
+      "id": "ev-chk-breaker-1",
+      "checkId": "chk-breaker",
+      "recordedAt": "2026-12-25T10:42:55.138+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/completion.test.ts test/unit/core/workflow/retry-guard.test.ts test/workflow/reference-rules.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "773f17399f821d6ac15aeaab7956cbc8fbea5f59ee05fe2f7437c94b928d3427",
+      "durationMs": 6736
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T10:45:34.801+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "764274edaed65df42dd468312668d32cc911a03d34441c948ac88798099c5e5a",
+      "durationMs": 158497
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T10:47:51.691+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "764274edaed65df42dd468312668d32cc911a03d34441c948ac88798099c5e5a",
+      "durationMs": 128449
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-25T10:48:29.299+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "18165162712204c9d93852079a14c6b743390d697124ae7848d25250fc174169",
+      "durationMs": 36068
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-25T10:48:38.334+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "26a8bc575bca76062f542c8db66706e4512ac12cea56d1b13051cb3066d81eec",
+      "durationMs": 7915
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-25T07:38:14.079+07:00",
+  "updatedAt": "2026-12-25T10:48:57.897+07:00",
+  "decisions": [
+    {
+      "id": "pointer-repair",
+      "text": "Đường sửa con trỏ hỏng là `harnix doctor --fix`, chỉ xóa con trỏ và không đụng task.json.",
+      "rationale": "Mọi thông báo và bảng điểm doctor hiện đã chỉ về doctor; thêm cờ --force cho pause sẽ tạo đường thứ hai."
+    },
+    {
+      "id": "trace-door",
+      "text": "Hoàn tác bằng một lần revert, không có dữ liệu phải chuyển đổi.",
+      "rationale": "Không đổi schema TaskRecord, config hay manifest."
+    },
+    {
+      "id": "continue-one-round",
+      "text": "Người dùng nói làm tiếp thì agent được sửa thêm một vòng; reset breaker chỉ khi người dùng nói rõ.",
+      "rationale": "Trong lần chạy thật, cùng một câu làm tiếp có agent dừng, có agent sửa tiếp, có agent tự reset."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-pointer-race",
+      "text": "Xóa nhầm con trỏ vừa được tiến trình khác ghi đúng. Dấu hiệu: test ghi song song mất task active. Giảm thiểu: giữ khóa workflow và đọc lại trước khi xóa. Dừng: nếu doctor không lấy được khóa thì không sửa.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-a4-rerun",
+      "text": "Chưa chạy lại kịch bản A4 bằng agent thật trên bốn nền tảng sau khi đổi câu chữ về làm tiếp và reset; việc này làm một lần khi epic xong, sau khi bản mới được cài. Tick của Slice 5 chỉ phủ phần mã và câu chữ.",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-25T10:48:57.897+07:00"
+}

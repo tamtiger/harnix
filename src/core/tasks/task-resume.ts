@@ -3,12 +3,12 @@ import { readFile, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { resolveSafeProjectPath } from "src/utils/paths.js";
-import { setActiveTask, validateTask, type TaskRecord } from "./task.js";
+import { ActivePointerError, activeRecordError } from "./active-pointer.js";
+import { setActiveTask, TaskValidationError, validateTask, type TaskRecord } from "./task.js";
 import { taskFilePath } from "src/core/tasks/task-location.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
 const MAX_TASK_RECORD_BYTES = 1_048_576;
-const MAX_ACTIVE_POINTER_BYTES = 1_024;
 const taskIdPattern = /^\d{8}-\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const terminalStatuses = new Set<TaskRecord["status"]>(["completed", "cancelled"]);
 
@@ -104,6 +104,22 @@ async function loadAndValidateCandidate(
   return candidate;
 }
 
+/** Names the repair for a broken pointer; anything else (a locked file, no permission) goes to the diagnosis. */
+export function activeStateError(error: unknown): Error {
+  return error instanceof ActivePointerError
+    ? error
+    : new Error("Active task state is unavailable; run harnix doctor.", { cause: error });
+}
+
+/** A finished task that is still active is an interrupted `--finish` or `--cancel`: repeating that command completes it. */
+export function assertActiveUnfinished(active: TaskRecord | null): void {
+  if (active === null || !terminalStatuses.has(active.status)) return;
+  const command = active.status === "completed" ? "--finish" : '--cancel --reason "<why>"';
+  throw new Error(
+    `Active task is ${active.status} but still active; run harnix workflow ${command} to complete that step.`,
+  );
+}
+
 async function loadAndValidateActive(
   dependencies: TaskResumeDependencies,
   harnixRoot: string,
@@ -114,12 +130,10 @@ async function loadAndValidateActive(
   try {
     const loaded = await dependencies.loadActive(harnixRoot);
     active = loaded === null ? null : validateTask(loaded);
-  } catch {
-    throw new Error("Active task state is unavailable; run harnix doctor.");
+  } catch (error: unknown) {
+    throw activeStateError(error);
   }
-  if (active !== null && terminalStatuses.has(active.status)) {
-    throw new Error("Active task state is unavailable; run harnix doctor.");
-  }
+  assertActiveUnfinished(active);
   if (active !== null && active.id !== candidateId && !force) {
     throw new Error("Resume cannot replace another active task.");
   }
@@ -177,31 +191,36 @@ export async function resumeTask(
   };
 }
 
-export async function loadBoundedActiveTask(harnixRoot: string): Promise<TaskRecord | null> {
+/** The trimmed text of the pointer; empty when there is no pointer. */
+export async function readActivePointer(harnixRoot: string): Promise<string> {
   const pointerPath = await resolveSafeProjectPath(harnixRoot, "tasks/.active");
-  let source: string;
   try {
-    if ((await stat(pointerPath)).size > MAX_ACTIVE_POINTER_BYTES) throw new Error("Active task pointer is oversized.");
-    source = await readFile(pointerPath, "utf8");
+    return (await readFile(pointerPath, "utf8")).trim();
   } catch (error: unknown) {
-    if (isMissingPathError(error)) return null;
+    if (isMissingPathError(error)) return "";
     throw error;
   }
-  if (Buffer.byteLength(source, "utf8") > MAX_ACTIVE_POINTER_BYTES)
-    throw new Error("Active task pointer is oversized.");
-  const taskId = source.trim();
+}
+
+export async function loadBoundedActiveTask(harnixRoot: string): Promise<TaskRecord | null> {
+  const taskId = await readActivePointer(harnixRoot);
   if (taskId.length === 0) return null;
-  if (!taskIdPattern.test(taskId)) throw new Error("Active task pointer is invalid.");
-  return loadBoundedTask(harnixRoot, taskId);
+  if (!taskIdPattern.test(taskId)) throw new ActivePointerError("Active task pointer is not a task ID.");
+  try {
+    return await loadBoundedTask(harnixRoot, taskId);
+  } catch (error: unknown) {
+    throw activeRecordError(taskId, error);
+  }
 }
 
 async function loadBoundedTask(harnixRoot: string, taskId: string): Promise<TaskRecord> {
   if (!taskIdPattern.test(taskId)) throw new Error("Task ID is invalid.");
   const path = await taskFilePath(harnixRoot, taskId, "task.json");
-  if ((await stat(path)).size > MAX_TASK_RECORD_BYTES) throw new Error("Task record is oversized.");
+  if ((await stat(path)).size > MAX_TASK_RECORD_BYTES) throw new TaskValidationError("Task record is oversized.");
   const source = await readFile(path, "utf8");
-  if (Buffer.byteLength(source, "utf8") > MAX_TASK_RECORD_BYTES) throw new Error("Task record is oversized.");
+  if (Buffer.byteLength(source, "utf8") > MAX_TASK_RECORD_BYTES)
+    throw new TaskValidationError("Task record is oversized.");
   const task = validateTask(JSON.parse(source) as unknown);
-  if (task.id !== taskId) throw new Error("Task directory and record IDs differ.");
+  if (task.id !== taskId) throw new TaskValidationError("Task directory and record IDs differ.");
   return task;
 }

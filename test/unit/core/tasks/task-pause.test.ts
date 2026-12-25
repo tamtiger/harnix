@@ -72,7 +72,7 @@ describe("task pause", () => {
     };
 
     await expect(pauseTask("unused", false, dependencies)).rejects.toThrow(
-      "Active task state is unavailable; run harnix doctor.",
+      "Active task is completed but still active; run harnix workflow --finish to complete that step.",
     );
     expect(deactivate).not.toHaveBeenCalled();
   });

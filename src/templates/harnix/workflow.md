@@ -61,7 +61,7 @@ harnix workflow --transition ready/ready [--reviewed] [--dry-run] --brief
 harnix workflow --run-checks --brief         # verify: every required check not passing, stops at the first failure; add --criterion <ids> --met --transition verifying/finishing --finish to end the task in one command
 harnix workflow --run-check <check-id> --brief   # runs the declared command (or repeat it after --); a failure keeps its output at logPath
 harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--finish] --brief
-harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # user-authorized circuit-breaker reset
+harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # only when the user explicitly says reset
 harnix workflow --replace-check <old> <new> --reason "<why>" [--command --input --criteria --cwd] --brief
 harnix workflow --set-check <id> --description "<t>" --scope focused --command "<cmd>" [--cwd <p>] --criteria <ids> --input "src/**" --reason "<why>" --brief
 harnix workflow --add-criterion <id> --text "<t>" --check <check-id> --reason "<why>" --brief

@@ -168,7 +168,7 @@ describe("resume command", () => {
     const raw = output(stdout.mock.calls);
     expect(JSON.parse(raw)).toMatchObject({
       ok: false,
-      error: { message: "Active task state is unavailable; run harnix doctor." },
+      error: { message: expect.stringContaining("harnix doctor --fix") as string },
     });
     expect(raw).not.toContain("PRIVATE_POINTER_CANARY");
     await expect(snapshotTree(root)).resolves.toEqual(before);

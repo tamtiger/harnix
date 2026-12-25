@@ -9,6 +9,7 @@ import {
   type StatusSummaryResultV1,
 } from "src/core/status.js";
 import { detailPublicEpic, findNextEpic, type PublicEpicDetailResult } from "src/commands/epic.js";
+import { ActivePointerError } from "src/core/tasks/active-pointer.js";
 import { TaskValidationError, type TaskRecord, type ValidationCheck } from "src/core/tasks/task.js";
 import { suiteGateProblem } from "src/core/workflow/suite-gate.js";
 import { baselineAssessment, type BaselineAssessment } from "src/core/workflow/baseline-status.js";
@@ -115,6 +116,7 @@ export async function explainProjectStatus(
   } catch (error: unknown) {
     // Preserve the redaction the former `checks`/`audit` commands guaranteed: a corrupt
     // task record must never surface its raw bytes through the explain projection.
+    if (error instanceof ActivePointerError) throw error;
     if (error instanceof SyntaxError || (error instanceof TaskValidationError && error.cause instanceof SyntaxError)) {
       throw new Error("Status task state is unavailable; run harnix doctor.");
     }

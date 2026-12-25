@@ -12,10 +12,11 @@ import {
 } from "src/core/context/selection-freshness.js";
 import { readCodeImpact, type CodeImpactGitRunner } from "./code-impact.js";
 import { extractCodeImpactSection, renderTaskReview, type ReviewArtifacts } from "./task-review.js";
+import { ActivePointerError, activeRecordError } from "./active-pointer.js";
 import { noteTaskRead } from "./read-tracker.js";
 import type { TaskRecord } from "./task-schema.js";
 import { validateTask } from "./task-validate.js";
-import { TaskValidationError, validateTaskId } from "./task-validate-common.js";
+import { TaskValidationError, taskIdPattern, validateTaskId } from "./task-validate-common.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
 async function exists(path: string): Promise<boolean> {
@@ -178,13 +179,11 @@ export async function resolveActiveTask(harnixRoot: string): Promise<TaskRecord 
     throw error;
   }
   if (taskId.length === 0) return undefined;
-  validateTaskId(taskId);
+  if (!taskIdPattern.test(taskId)) throw new ActivePointerError("Active task pointer is not a task ID.");
   try {
     return await loadTask(await taskFilePath(harnixRoot, taskId, "task.json"));
   } catch (error: unknown) {
-    if (isMissingPathError(error))
-      throw new TaskValidationError("Active task pointer references a missing task record.");
-    throw error;
+    throw activeRecordError(taskId, error, true);
   }
 }
 export async function clearActiveTask(harnixRoot: string, taskId: string): Promise<void> {

@@ -3,6 +3,7 @@ import { Buffer } from "node:buffer";
 import { readConfig, type PlatformId } from "src/core/config/config.js";
 import { buildEffectiveContext, type EffectiveContextReasonCode } from "src/core/context/effective-context.js";
 import type { ContextChange, ContextDrift, ContextManifest } from "src/core/context/context.js";
+import { ActivePointerError } from "src/core/tasks/active-pointer.js";
 import { resolveActiveTask, TaskValidationError } from "src/core/tasks/task.js";
 import { taskContextDrift } from "src/core/workflow/index.js";
 import { findInitializedProject, missingProjectError } from "src/utils/project-discovery.js";
@@ -130,6 +131,7 @@ function serializedBytes(value: ContextReportResultV1): number {
 }
 
 function redactContextReportParserError(error: unknown): never {
+  if (error instanceof ActivePointerError) throw error;
   if (error instanceof SyntaxError || (error instanceof TaskValidationError && error.cause instanceof SyntaxError)) {
     throw new Error("Context report state is unavailable; run harnix doctor.");
   }

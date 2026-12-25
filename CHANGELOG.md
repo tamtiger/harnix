@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.1.0-dev.1] - 2026-12-25
+
+### Fixed
+
+- `harnix doctor --fix` gỡ được con trỏ task hỏng (không đụng `task.json`) và mọi lệnh nêu đúng lệnh sửa đó; lệnh `workflow` từ chối `config.yaml` hỏng thay vì tạo task sai múi giờ; preflight không còn báo `stop` khi check đỏ hai lần đã đổi input, kèm `retryHint` nêu "làm tiếp" không phải là cho phép reset
+
 ## [3.0.0] - 2026-12-24
 
 ### Changed

@@ -1,0 +1,15 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261225-073813-v3-real-run-fixes",
+  "title": "Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi chạy thật v3",
+  "goal": "Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi chạy thật v3",
+  "createdAt": "2026-12-25T07:38:13.079+07:00",
+  "updatedAt": "2026-12-25T09:42:11.853+07:00",
+  "order": [
+    "20261225-073814-recover-broken-state",
+    "20261225-073815-trustworthy-checks-and-tools",
+    "20261225-094155-spec-and-skills-reach-agents",
+    "20261225-073816-reduce-cli-friction"
+  ]
+}

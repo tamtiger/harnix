@@ -4,6 +4,7 @@ import { inspectRequiredChecks } from "src/core/verification/check-report.js";
 import { type CheckRunner } from "src/utils/check-runner.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { verificationRetryDisposition } from "./completion.js";
+import { retryStopAdvice } from "./retry-guard.js";
 import { splitCommand } from "./command-match.js";
 import { orderChecks } from "./check-order.js";
 import { runCheckWorkflow } from "./run-check.js";
@@ -64,9 +65,7 @@ export async function runChecksWorkflow(
         digest,
       ) === "stop"
     )
-      throw new Error(
-        `Check ${check.id} failed twice in a row; nothing was run. Stop and report to the user. Continue only with code changes (new input digest), user-authorized reset: harnix workflow --reset-breaker ${check.id} --reason "<why>", or replace check: harnix workflow --replace-check ${check.id} <new-id> --reason "<why>".`,
-      );
+      throw new Error(`Check ${check.id} failed twice in a row; nothing was run: ${retryStopAdvice(check.id)}`);
     if (check.command === undefined)
       throw new Error(`Check ${check.id} declares no command; nothing was run. Declare it with --set-check --command.`);
   }

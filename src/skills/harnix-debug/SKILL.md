@@ -2,7 +2,7 @@
 name: harnix-debug
 description: Use when a Harnix implementation or verification has a reproducible bug, failing test, unexpected behavior, loop or repeated unsuccessful fix.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0-dev.1"
 ---
 
 # Debug with evidence
@@ -26,7 +26,7 @@ Before reproducing anything compare the failure with the latest request, goal an
 
 ## Capture
 
-A check that failed twice in a row is a circuit breaker, not a retry prompt: `--run-check` refuses further evidence and prints `stop`. Stop and report; the way forward is modifying code (so its `inputDigest` changes), user-authorized reset via `harnix workflow --reset-breaker <check-id> --reason "<why>"`, or a user-authorized `--replace-check` (`harnix skill harnix-verify --reference evidence`). Before retrying record: expected and actual behavior, the exact command and result and the smallest reproducer, the last good and first bad boundary, environment assumptions and changed files, earlier attempts, and whether it is deterministic, intermittent, environmental or policy-related. Failed check evidence may carry structured `findings`; `harnix status --explain` gives stable reason codes. Reproduce with the narrowest command; if that is unsafe or external, inspect read-only and say so.
+A check that failed twice in a row is a circuit breaker, not a retry prompt: `--run-check` refuses further evidence and prints `stop`. Stop and report. When the user's latest request says to go on, make one round of code changes (a new `inputDigest`) and rerun; still red means stop and report again. "Go on" does not authorize a reset: run `harnix workflow --reset-breaker <check-id> --reason "<why>"` only when the user explicitly says to reset, and `--replace-check` only when the user authorizes it (`harnix skill harnix-verify --reference evidence`). Before retrying record: expected and actual behavior, the exact command and result and the smallest reproducer, the last good and first bad boundary, environment assumptions and changed files, earlier attempts, and whether it is deterministic, intermittent, environmental or policy-related. Failed check evidence may carry structured `findings`; `harnix status --explain` gives stable reason codes. Reproduce with the narrowest command; if that is unsafe or external, inspect read-only and say so.
 
 ## Find the root cause
 

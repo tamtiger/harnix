@@ -185,7 +185,7 @@ describe("status --explain (checks projection)", () => {
       generator: "harnix",
       schemaVersion: 1,
       ok: false,
-      error: { exitCode: 2, message: "Status task state is unavailable; run harnix doctor." },
+      error: { exitCode: 2, message: expect.stringContaining("harnix doctor --fix") as string },
     });
     expect(raw).not.toContain("PRIVATE_TASK_PARSE_CANARY");
     expect(raw).not.toContain(root);
