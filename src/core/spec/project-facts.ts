@@ -79,6 +79,23 @@ export function renderProjectFacts(input: ProjectFactsInput, plan: ProjectFactsP
   return result;
 }
 
+const COMMIT_LINE = /\n*<!-- git-commit: [a-f0-9]+ -->\s*$/u;
+const facts = (text: string): string => text.replaceAll("\r\n", "\n").replace(COMMIT_LINE, "").trimEnd();
+
+/**
+ * True when the stored facts no longer say what the project says now. The recorded commit is left out: a commit that
+ * changes no stack and no command makes nothing stale. Undefined when there is no file or it cannot be compared.
+ */
+export async function projectFactsStale(root: string): Promise<boolean | undefined> {
+  try {
+    const stored = await readFile(await resolveSafeProjectPath(root, PROJECT_FACTS_PATH), "utf8");
+    const config = await readConfig(await resolveSafeHarnixPath(root, "config.yaml"));
+    return facts(stored) !== facts(renderProjectFacts(config, await buildVerifyPlan(root)));
+  } catch {
+    return undefined;
+  }
+}
+
 /** Writes `.harnix/spec/project-facts.md` from the confirmed config and the detected verify plan. */
 export async function writeProjectFacts(root: string): Promise<"created" | "updated" | "unchanged"> {
   const config = await readConfig(await resolveSafeHarnixPath(root, "config.yaml"));

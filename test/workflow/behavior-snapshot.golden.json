@@ -21,7 +21,8 @@
         "retryLimitReached": [],
         "delegationHint": "Delegate bulk collection (reading, searching, long check runs) to the cheapest-model subagent with `harnix skill harnix-plan --reference delegation`; the main model synthesizes, decides and writes workflow state. A subagent prompt names its first `harnix repo-map` command.",
         "activeTask": null,
-        "nextStage": "plan"
+        "nextStage": "plan",
+        "projectFactsStale": false
       }
     },
     {
@@ -179,6 +180,7 @@
           "checkpoint": "ready"
         },
         "nextStage": "await",
+        "projectFactsStale": false,
         "awaitHint": "Dừng: task đã ready, chờ người dùng duyệt kế hoạch. Chỉ chạy harnix workflow --transition in_progress/implementing sau khi yêu cầu mới nhất của người dùng cho phép triển khai."
       }
     },
@@ -458,7 +460,8 @@
           "status": "verifying",
           "checkpoint": "finishing"
         },
-        "nextStage": "verify"
+        "nextStage": "verify",
+        "projectFactsStale": false
       }
     },
     {

@@ -10,7 +10,7 @@ import type { ToolProcessRunner, ToolProcessStarter } from "src/utils/tool-proce
 
 export interface ToolWorkspace {
   cwd: string;
-  write: (path: string, content: string) => void;
+  write: (path: string, content: string | Buffer) => void;
   run: (
     argv: string[],
     overrides?: {

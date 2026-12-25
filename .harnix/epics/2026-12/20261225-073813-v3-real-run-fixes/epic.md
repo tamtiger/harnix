@@ -6,7 +6,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 
 ## Next task
 
-- `20261225-073816-reduce-cli-friction` — Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (4 tasks)
 
@@ -15,7 +15,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 | 1 | `20261225-073814-recover-broken-state` | Phục hồi trạng thái khi con trỏ hoặc config hỏng | `full` | `completed` |
 | 2 | `20261225-073815-trustworthy-checks-and-tools` | Precommit, check và tool không báo xanh giả, không treo | `full` | `completed` |
 | 3 | `20261225-094155-spec-and-skills-reach-agents` | Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task | `full` | `completed` |
-| 4 | `20261225-073816-reduce-cli-friction` | Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python | `full` | `planning` |
+| 4 | `20261225-073816-reduce-cli-friction` | Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python | `full` | `completed` |
 
 ## Task Overview & Scope
 
@@ -39,7 +39,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 
 ### 4. `20261225-073816-reduce-cli-friction` — Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** bỏ check mặc định khi đã khai báo check tương đương; facts stale theo nội dung; `epic`, `update`, `verify-plan --path`, pipe đóng sớm; nhận diện `unittest`
 - **Tiêu chí nghiệm thu:** 9 tiêu chí
 

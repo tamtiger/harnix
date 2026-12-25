@@ -10,6 +10,12 @@ export interface PlatformFact {
 export const KIRO_FACTS: readonly PlatformFact[] = [
   {
     claim:
+      "Kiro CLI 3.14.0 runs ~/.kiro/hooks/*.json only on engine v3 (the interactive default, or --v3); engine v2, the default of --no-interactive, loads steering and AGENTS.md but never the hook, so no hook context reaches the model there (observed in real sessions, not documented)",
+    source: "https://kiro.dev/docs/hooks/types/",
+    verifiedOn: "2026-12-25",
+  },
+  {
+    claim:
       "Kiro documents a Prompt Submit hook trigger with command actions; the exact JSON trigger spelling UserPromptSubmit is not quoted on the public page (documented limit)",
     source: "https://kiro.dev/docs/hooks/types/",
     verifiedOn: "2026-10-01",

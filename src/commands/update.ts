@@ -31,8 +31,19 @@ import {
 } from "src/core/managed/agents-file.js";
 import { agentsBlockHash, renderAgentsFile } from "src/core/managed/agents-block.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { missingProjectError } from "src/utils/project-discovery.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { isMissingPathError } from "src/utils/errno.js";
+
+async function isPresent(path: string): Promise<boolean> {
+  try {
+    await access(path);
+    return true;
+  } catch (error: unknown) {
+    if (isMissingPathError(error)) return false;
+    throw error;
+  }
+}
 
 export interface UpdateProjectOptions {
   root: string;
@@ -59,6 +70,7 @@ export interface UpdateProjectResult {
 /** Reconciles complete, Harnix-owned files only. Injection surfaces stay user-owned. */
 export async function updateProject(options: UpdateProjectOptions): Promise<UpdateProjectResult> {
   const configPath = await resolveSafeHarnixPath(options.root, "config.yaml");
+  if (!(await isPresent(configPath))) throw await missingProjectError("Update", options.root);
   const manifestPath = await resolveSafeHarnixPath(options.root, ".template-hashes.json");
   const migrated = (await migrateConfig(configPath)).config;
   const { config, refreshed } = await refreshProjectConfig(options.root, configPath, migrated, options.dryRun === true);

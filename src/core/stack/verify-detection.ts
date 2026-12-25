@@ -2,6 +2,7 @@ import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { readTextInside } from "src/utils/safe-read.js";
 import type { VerifyCommandConfig } from "src/core/config/config-schema.js";
+import { pythonTestCommand } from "./python-tests.js";
 import { inspectDotnetDirectory, isDotnetProjectFile, isSolutionFile } from "./dotnet-projects.js";
 
 export interface EcosystemVerifyResult {
@@ -130,7 +131,7 @@ async function detectPythonVerify(
 
   const hasTests =
     fileSet.has("tests") || fileSet.has("test") || pyproject.includes("[tool.pytest]") || fileSet.has("pytest.ini");
-  if (hasTests) commands.test = `${runner}pytest`;
+  if (hasTests) commands.test = `${runner}${await pythonTestCommand(projectRoot, dir, fileSet)}`;
   if (hasRuff) {
     commands.lint = `${runner}ruff check`;
     commands.format = `${runner}ruff format --check`;

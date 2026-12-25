@@ -2,7 +2,7 @@
 name: harnix-sequential-thinking
 description: Use when analyzing complex architectural tradeoffs, multi-step refactoring paths or elusive edge-case hypotheses.
 metadata:
-  version: "3.1.0-dev.3"
+  version: "3.1.0"
 ---
 
 # Sequential thinking and dynamic hypothesis revision

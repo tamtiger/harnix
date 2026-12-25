@@ -86,17 +86,30 @@ export async function buildVerifyPlan(projectRoot: string, options?: VerifyPlanO
     impact = await computeImpactVerification(root, options.impact, rootDetected, commands.test);
   }
 
+  const scoped = await scopePackages(root, packages, options);
+  warnings.push(...unmatchedPathWarning(packages, options?.path));
+
   const runbook = await findExerciseRunbook(root);
   return {
     generator: "harnix",
     schemaVersion: 1,
     hasTests,
     commands,
-    packages: await scopePackages(root, packages, options),
+    packages: scoped,
     warnings,
     ...(runbook ? { runbook } : {}),
     ...(impact ? { impact } : {}),
   };
+}
+
+/** A package inside the scope, the scope itself, or the package that contains it. */
+const isWithinScope = (path: string, scope: string): boolean =>
+  path === scope || path.startsWith(`${scope}/`) || scope.startsWith(`${path}/`);
+
+function unmatchedPathWarning(packages: readonly PackageVerifyPlan[], path: string | undefined): string[] {
+  const scope = scopePath(path);
+  if (scope === undefined || packages.some((pkg) => isWithinScope(pkg.path, scope))) return [];
+  return [`--path ${scope} matches no detected package; the project commands above still apply.`];
 }
 
 async function scopePackages(
@@ -107,9 +120,7 @@ async function scopePackages(
   let scoped = packages;
   const scope = scopePath(options?.path);
   if (scope !== undefined) {
-    scoped = scoped.filter(
-      (pkg) => pkg.path === scope || pkg.path.startsWith(`${scope}/`) || scope.startsWith(`${pkg.path}/`),
-    );
+    scoped = scoped.filter((pkg) => isWithinScope(pkg.path, scope));
   }
   if (options?.changed === true) {
     const reported = await changedFiles(root);
@@ -237,7 +248,10 @@ function formatTestCommand(
 ): string {
   const testList = tests.join(" ");
   if (rootDetected?.ecosystem === "node") return formatNodeTestCommand(baseTestCommand, testList);
-  if (rootDetected?.ecosystem === "python") return `pytest ${testList}`;
+  if (rootDetected?.ecosystem === "python")
+    return /\bunittest\b/u.test(rootDetected.commands.test ?? "")
+      ? `python -m unittest ${testList}`
+      : `pytest ${testList}`;
   if (rootDetected?.ecosystem === "go") return `go test ${testList}`;
   if (rootDetected?.ecosystem === "rust") return `cargo test ${testList}`;
   if (baseTestCommand) return `${baseTestCommand} ${testList}`;

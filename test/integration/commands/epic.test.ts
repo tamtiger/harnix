@@ -48,6 +48,34 @@ describe("epic command", () => {
     });
   });
 
+  it("answers the same from a subdirectory and asks for init outside a project", async () => {
+    const root = await temporaryRepository();
+    await initializeProject({ developer: "tam", root, yes: true });
+    await upsertEpic(root, epicRecord("my-epic", "Epic title", "Epic goal"));
+    await mkdir(join(root, "src", "deep"), { recursive: true });
+    const outside = await temporaryRepository();
+    const run = async (cwd: string, ...args: string[]) => {
+      const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      process.chdir(cwd);
+      const code = await runCli(["node", "harnix", ...args]);
+      const result = { code, out: stdout.mock.calls.join(""), err: stderr.mock.calls.join("") };
+      vi.restoreAllMocks();
+      return result;
+    };
+
+    expect((await run(root, "epic")).out).toContain('"my-epic"');
+    expect(await run(join(root, "src", "deep"), "epic")).toEqual(await run(root, "epic"));
+    expect(await run(join(root, "src", "deep"), "epic", "my-epic")).toEqual(await run(root, "epic", "my-epic"));
+    for (const command of ["epic", "update"]) {
+      const failed = await run(outside, command);
+      expect(failed.code).not.toBe(0);
+      expect(failed.err).toContain("requires an initialized Harnix project");
+      expect(failed.err).toContain("harnix init");
+      expect(failed.err).not.toContain("ENOENT");
+    }
+  });
+
   it("lists the newest epics first and reports the total number of epics, not the page size", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

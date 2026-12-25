@@ -12,9 +12,21 @@ describe("matchTechniques", () => {
     ["cho phép upload ảnh đại diện", "harnix-security-lens"],
     ["test này không ổn định trên CI", "harnix-flaky-test"],
     ["đổi cấu trúc bảng đơn hàng", "harnix-migration-safety"],
+    ["thêm cột mới vào schema bảng đơn hàng", "harnix-migration-safety"],
     ["sửa lỗi làm tròn, giữ nguyên hành vi còn lại", "harnix-bugfix-preserve"],
   ])("reads %s as %s", (text, skill) => {
     expect(matchTechniques(text)).toEqual([skill]);
+  });
+
+  it.each([
+    "Đổi kiểu hiển thị cột ngày trên bảng báo cáo",
+    "Đổi định dạng ngày trên trang chủ",
+    "Kiểm tra sai số của bộ đo nhiệt độ",
+    "Review giao diện đăng nhập nhanh",
+    "Timing của banner quảng cáo",
+    "Hiển thị giá trị gap giữa hai cột",
+  ])("finds nothing in the unrelated request %s", (text) => {
+    expect(matchSkills(text)).toEqual([]);
   });
 
   it("ignores words that only contain a trigger", () => {

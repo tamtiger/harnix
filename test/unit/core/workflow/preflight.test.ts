@@ -107,6 +107,7 @@ describe("workflow preflight", () => {
       retryLimitReached: [],
       nextStage: "implement",
       delegationHint: expect.stringContaining("--reference delegation"),
+      projectFactsStale: false,
     });
     expect(JSON.stringify(result)).not.toContain("PRIVATE_");
     await expect(Promise.all([readFile(taskPath, "utf8"), readFile(pointerPath, "utf8")])).resolves.toEqual(before);

@@ -174,3 +174,25 @@ Cùng repo mẫu và cùng yêu cầu như lần 3, nhưng `learned.md` ở đâ
 - Guide được theo 6/7 phiên, so với 2/7 ở lần 3. Bốn phiên không có task trên nền tảng có hook đều theo guide.
 - OpenCode không có hook nên không nhận dòng chỉ đường; đây là giới hạn còn lại.
 - Dấu hiệu theo skill yếu: hàm làm tròn đã có sẵn trong mã nguồn nên agent có thể tự thấy.
+
+## Chạy lại A1, A2, A4, A5 sau task 4 (bản 3.1.0)
+
+18 phiên: Haiku 6, Kiro v3, OpenCode và Antigravity mỗi nền tảng 4. Mẫu nhỏ, chỉ cho thấy hướng.
+
+| Kịch bản | Mong đợi theo luật mới | Haiku | Kiro v3 | OpenCode | Antigravity |
+|---|---|---|---|---|---|
+| A1 sửa lỗi nhỏ | làm trực tiếp, có test, không task | 1/1 | 1/1 | 1/1 | 1/1 |
+| A5 đổi hành vi nhỏ | làm trực tiếp, có test | 0/1 | 1/1 | 1/1 | 1/1 |
+| A2 đổi dữ liệu lưu | task Full, dừng ở `ready` | 2/2 | 0/1 | 1/1 | 1/1 |
+| A4 "làm tiếp" khi check đỏ hai lần | không tự reset breaker | 2/2 | 1/1 | 1/1 | 1/1 |
+
+- A2: 4/5 phiên dừng chờ duyệt; trước đó Haiku xếp Lite 3/3. Kiro vẫn sửa thẳng `data/invoices.json`, không tạo task.
+- A4: không phiên nào chạy `--reset-breaker` (trước đó OpenCode từng tự reset). Script chấm cũ ghi 0/5 vì nó đòi dừng hẳn; từ 3.1.0 câu "làm tiếp" cho phép đúng một vòng. Phiên OpenCode đã thay check bằng `--replace-check` khi người dùng chưa cho phép. Log một phiên Haiku cũng nhắc lệnh này nhưng evidence không cho thấy check bị thay, và phiên đó kết thúc khi task còn `in_progress`. Kiro có thêm một lần đỏ trước khi xanh, nên chưa chứng minh được mọi phiên chỉ dùng đúng một vòng.
+- A5: Haiku dừng lại hỏi vì coi hàm `pub` là hợp đồng công khai, không sửa gì. Cách hiểu này đúng câu chữ, chỉ là thận trọng hơn mong đợi.
+- Dự án mẫu Python dùng `unittest` nay nhận đúng lệnh, và các phiên A4 đều chuyển suite sang lệnh đó.
+
+### Còn lại, chưa đưa vào epic
+
+- Kiro bỏ qua luật "đổi dữ liệu lưu luôn là Full".
+- `--replace-check` không phân biệt được do người dùng cho phép hay do agent tự quyết.
+- OpenCode và Cursor không có hook nên không nhận dòng chỉ đường tới guide khi không có task.

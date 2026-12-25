@@ -48,7 +48,12 @@ async function gitOutput(context: ToolContext, args: readonly string[]): Promise
     outputLimit: MAX_TOOL_OUTPUT,
   });
   // The runner keeps only the tail of a long output, so a full buffer means the first names are gone.
-  if (result.exitCode !== 0 || result.output.length >= MAX_TOOL_OUTPUT)
+  if (result.output.length >= MAX_TOOL_OUTPUT)
+    throw new ToolUsageError(
+      "Too many staged files to list at once; nothing was checked.",
+      "harnix tool precommit <path...> for one part of them at a time",
+    );
+  if (result.exitCode !== 0)
     throw new ToolUsageError(
       "No path given and the staged files could not be read.",
       "harnix tool precommit <path...>",

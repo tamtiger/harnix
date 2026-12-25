@@ -11,6 +11,7 @@ import { asciiFold, slugOrIssue } from "./init-issues.js";
 import { checksNotice } from "./init-checks-notice.js";
 import { defaultCheckInputs } from "./init-default-inputs.js";
 import { buildLintCheck, LINT_CHECK_ID } from "./init-lint-check.js";
+import { SUITE_CHECK_ID, withoutDuplicateSuite } from "./init-suite-check.js";
 import { resolveLineage } from "./init-lineage.js";
 import type { InitCheckSpec } from "./init-spec.js";
 import { saveWorkflow } from "./save.js";
@@ -108,7 +109,7 @@ function defaultCheck(
 ): ValidationCheckV3 {
   const isSuite = projectTest !== undefined && equivalentCommand(command, projectTest);
   return {
-    id: isSuite ? "check-suite" : "check-1",
+    id: isSuite ? SUITE_CHECK_ID : "check-1",
     description: isSuite ? SUITE_DESCRIPTION : `Kiểm chứng: ${title}`,
     scope: isSuite ? "full" : "focused",
     required: true,
@@ -204,8 +205,9 @@ export async function prepareInitTask(root: string, options: InitTaskOptions): P
   const { followUpOf, relevantPaths, relevantSpecs } = lineage;
   const epicId = options.epicPending ?? lineage.epicId;
 
-  const declared = (options.checks ?? []).map((spec) => declaredCheck(spec, cwd));
-  const base = command === undefined ? undefined : defaultCheck(title, command, projectTest, criteria, inputs, cwd);
+  const asked = (options.checks ?? []).map((spec) => declaredCheck(spec, cwd));
+  const fallback = command === undefined ? undefined : defaultCheck(title, command, projectTest, criteria, inputs, cwd);
+  const { declared, base } = withoutDuplicateSuite(asked, fallback);
   const lint = await resolveLintCheck(root, options, declared, criteria, inputs, cwd);
 
   const candidate: TaskRecordV3 = {

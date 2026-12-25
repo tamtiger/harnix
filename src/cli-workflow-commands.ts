@@ -32,7 +32,7 @@ import { inspectVerifyPlan } from "./commands/verify-plan.js";
 import { registerRepoMapCommand } from "./cli-repo-map-command.js";
 import { parsePlatformId } from "./core/platform/registry.js";
 import { readBoundedInput } from "./utils/bounded-input.js";
-import { requireInitializedProject } from "./utils/project-discovery.js";
+import { requireInitializedProject, requireProject } from "./utils/project-discovery.js";
 import { parseReportLimit, parseTaskLimit, type ProgramOptions, type StatusCliOptions } from "./cli-helpers.js";
 import { registerTasksCommand } from "./cli-tasks-command.js";
 
@@ -126,10 +126,11 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
     .option("--brief", "In the detail view, print only ids, titles, status counts and the next task (no goals)")
     .option("--archived", "In the list view, list the read-only archive instead of the live epics")
     .action(async (epicId: string | undefined, options: { limit: string; brief?: boolean; archived?: boolean }) => {
+      const root = await requireProject("Epic", process.cwd());
       const result =
         epicId === undefined
-          ? await listPublicEpics(process.cwd(), parseTaskLimit(options.limit), options.archived === true)
-          : await detailPublicEpic(process.cwd(), epicId, options.brief === true);
+          ? await listPublicEpics(root, parseTaskLimit(options.limit), options.archived === true)
+          : await detailPublicEpic(root, epicId, options.brief === true);
       process.stdout.write(`${JSON.stringify(result)}\n`);
     });
 

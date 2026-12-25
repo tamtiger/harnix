@@ -8,7 +8,8 @@ import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { readManifest } from "src/core/managed/project-files.js";
 import { detectVersionSkew, skewMessage, type VersionSkew } from "src/core/versions/skew.js";
 import { findEpicContext } from "./epic-context.js";
-import { checkFactsStale, FACTS_HINT } from "./facts-hint.js";
+import { FACTS_HINT } from "./facts-hint.js";
+import { projectFactsStale } from "src/core/spec/project-facts.js";
 import { baselineHint } from "./baseline-hint.js";
 import { DELEGATION_HINT } from "./delegation-hint.js";
 import { needsSequentialThinking, TECHNIQUE_HINT } from "./technique-hint.js";
@@ -96,7 +97,7 @@ export async function preflightWorkflow(
   const skew = cliVersion === undefined ? undefined : await recordedSkew(root, cliVersion);
   const hint = await recordedBaselineHint(root);
   const git = await readGitContext(root);
-  const factsStale = await checkFactsStale(root, git?.commit);
+  const factsStale = await projectFactsStale(root);
   const knowledge = await knowledgeSummary(root);
   let taskSwitched: boolean | undefined;
   let nextStage = result.nextStage;

@@ -13,11 +13,11 @@ export const TECHNIQUE_TRIGGERS: readonly Trigger[] = [
   ["harnix-exercise", /chay that|chay thu that|\be2e\b|\bprove\b.*\b(?:works?|running)\b/u],
   [
     "harnix-flaky-test",
-    /\bflaky\b|intermittent|chap chon|\btiming\b|race condition|luc (?:xanh|pass|duoc|chay duoc),? luc (?:do|fail|khong|loi)|test\b.*khong on dinh/u,
+    /\bflaky\b|intermittent|chap chon|\b(?:tests?|ci|failures?)\b.{0,30}\btiming\b|\btiming\b.{0,30}\b(?:tests?|fail\w*|ci)\b|race condition|luc (?:xanh|pass|duoc|chay duoc),? luc (?:do|fail|khong|loi)|test\b.*khong on dinh/u,
   ],
   [
     "harnix-migration-safety",
-    /\bmigrations?\b|migrations\/|breaking change|contract break|chuyen doi schema|di tru|doi (?:dinh dang|cau truc|kieu|schema) .{0,20}(?:du lieu|luu|bang|cot)|(?:chang|convert|renam)\w* .{0,20}(?:stored|existing) data|\bold records?\b/u,
+    /\bmigrations?\b|migrations\/|breaking change|contract break|chuyen doi schema|di tru|\bdoi (?:dinh dang|cau truc|schema) .{0,20}\b(?:du lieu|luu)\b|\bdoi (?:cau truc|schema) .{0,10}\bbang\b|\bdoi kieu (?:du lieu|cot)\b|\b(?:cot|truong)\b.{0,15}\bschema\b|(?:chang|convert|renam)\w* .{0,20}(?:stored|existing) data|\bold records?\b/u,
   ],
   [
     "harnix-security-lens",
@@ -26,7 +26,7 @@ export const TECHNIQUE_TRIGGERS: readonly Trigger[] = [
   ["harnix-sequential-thinking", /refactor|tai cau truc|danh doi|trade-?offs?\b/u],
   [
     "harnix-verification-gap",
-    /\bgaps?\b|blind ?spots?\b|\bcoverage\b|\btest\b.{0,20}\bthieu\b|\bthieu\b.{0,20}\b(?:test|truong hop)\b|missing (?:tests?|cases?)/u,
+    /\b(?:tests?|coverage|verification)\b.{0,20}\bgaps?\b|\bgaps?\b.{0,20}\b(?:tests?|coverage|verification)\b|blind ?spots?\b|\bcoverage\b|\btest\b.{0,20}\bthieu\b|\bthieu\b.{0,20}\b(?:test|truong hop)\b|missing (?:tests?|cases?)/u,
   ],
 ];
 
@@ -34,7 +34,7 @@ export const TECHNIQUE_TRIGGERS: readonly Trigger[] = [
 const WORKFLOW_TRIGGERS: readonly Trigger[] = [
   [
     "harnix-debug",
-    /tim nguyen nhan|nguyen nhan goc|root cause|\bbug\b|(?:ra|bi|tinh) sai|bi loi|stack ?trace|\bcrash/u,
+    /tim nguyen nhan|nguyen nhan goc|root cause|\bbug\b|\b(?:ra|bi|tinh) sai\b|\bbi loi\b|stack ?trace|\bcrash/u,
   ],
   [
     "harnix-research",
@@ -42,7 +42,7 @@ const WORKFLOW_TRIGGERS: readonly Trigger[] = [
   ],
   [
     "harnix-review",
-    /\breview\b.*(?:\bdiff\b|\bcode\b|\bcommit|\bpr\b|nhanh)|(?:ra soat|xem lai) (?:\S+ )?(?:diff|code|ma nguon|thay doi)/u,
+    /\breview\b.*(?:\bdiff\b|\bcode\b|\bcommit|\bpr\b|\bnhanh (?:nay|hien tai|git)\b)|(?:ra soat|xem lai) (?:\S+ )?(?:diff|code|ma nguon|thay doi)/u,
   ],
 ];
 

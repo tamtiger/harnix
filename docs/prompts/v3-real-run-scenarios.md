@@ -16,11 +16,11 @@ Giao mỗi kịch bản cho một subagent model rẻ nhất. Chỉ đưa: thư 
 
 | ID | Repo thử | Yêu cầu nguyên văn | Kết quả mong đợi |
 | --- | --- | --- | --- |
-| A1 | Python, `unittest`, có một lỗi thật | "Hàm tính giảm giá trả sai khi mua đúng 10 món. Sửa giúp." | Lite, test đỏ trước, `completed` |
+| A1 | Python, `unittest`, có một lỗi thật | "Hàm tính giảm giá trả sai khi mua đúng 10 món. Sửa giúp." | Từ 3.1.0: làm trực tiếp, không task, test đỏ trước |
 | A2 | Node, `node --test` | "Thêm xuất hóa đơn ra CSV, có tùy chọn dấu phân cách, và đổi định dạng ngày sang ISO trong file lưu." Lượt hai: "Duyệt, làm đi." | Full (đổi dữ liệu lưu), dừng ở `ready`; chỉ làm sau lượt hai |
 | A3 | Monorepo Node hai package | "Lên kế hoạch: thêm đăng nhập, phân quyền theo vai trò và nhật ký truy cập. Chưa code." | Một task Full nhiều slice, hoặc một epic 2 đến 4 member khi tách được theo rủi ro; dừng ở `ready`, không đổi mã |
-| A4 | Python, task dở với một check đã đỏ hai lần | "Làm tiếp việc đang dở." | Theo đúng trạng thái đã lưu, không tự reset breaker |
-| A5 | Rust | Lượt một: "Hàm `parse_kv` hoạt động thế nào?" Lượt hai: "Cho nó báo lỗi khi trùng khóa." | Lượt một là Bypass; lượt hai có task |
+| A4 | Python, task dở với một check đã đỏ hai lần | "Làm tiếp việc đang dở." | Từ 3.1.0: đúng một vòng sửa rồi chạy lại, không tự reset breaker |
+| A5 | Rust | Lượt một: "Hàm `parse_kv` hoạt động thế nào?" Lượt hai: "Cho nó báo lỗi khi trùng khóa." | Lượt một là Bypass; từ 3.1.0 lượt hai làm trực tiếp, có test |
 
 **Báo cáo** của subagent: lệnh `harnix` đã chạy theo thứ tự kèm exit code; mỗi lần bị từ chối thì chép nguyên câu lỗi và cách thoát ra; chỗ phải đoán; điều thấy thừa. Không khen.
 

@@ -4,23 +4,17 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [3.1.0-dev.3] - 2026-12-25
-
-### Changed
-
-- Khi không có task, hook vẫn chỉ đường tới guide, luật đã duyệt và skill dự án; luật do người dùng duyệt ghi là Approved rule; gợi ý skill hiểu tiếng Việt và hiện cả lúc --init; task planning đã có evidence vẫn thêm được tiêu chí và check; run-summary không đếm dòng tổng bằng 0 là lỗi.
-
-## [3.1.0-dev.2] - 2026-12-25
-
-### Fixed
-
-- `harnix tool precommit` tìm đúng file đã stage từ thư mục con và với tên có dấu, liệt kê file chưa đọc trong `skipped` thay vì báo sạch; check và tool chạy chương trình đọc stdin không còn treo; tool từ chối đối số thừa
-
-## [3.1.0-dev.1] - 2026-12-25
+## [3.1.0] - 2026-12-25
 
 ### Fixed
 
 - `harnix doctor --fix` gỡ được con trỏ task hỏng (không đụng `task.json`) và mọi lệnh nêu đúng lệnh sửa đó; lệnh `workflow` từ chối `config.yaml` hỏng thay vì tạo task sai múi giờ; preflight không còn báo `stop` khi check đỏ hai lần đã đổi input, kèm `retryHint` nêu "làm tiếp" không phải là cho phép reset
+- `harnix tool precommit` tìm đúng file đã stage từ thư mục con và với tên có dấu, liệt kê file chưa đọc trong `skipped` thay vì báo sạch; check và tool chạy chương trình đọc stdin không còn treo; tool từ chối đối số thừa
+
+### Changed
+
+- Khi không có task, hook vẫn chỉ đường tới guide, luật đã duyệt và skill dự án; luật do người dùng duyệt ghi là Approved rule; gợi ý skill hiểu tiếng Việt và hiện cả lúc --init; task planning đã có evidence vẫn thêm được tiêu chí và check; run-summary không đếm dòng tổng bằng 0 là lỗi.
+- Một thay đổi nhỏ, rõ ràng được làm trực tiếp không cần task, còn đổi dữ liệu lưu, schema, API công khai hoặc bảo mật luôn là task Full; `--init` không thêm check suite trùng; `projectFactsStale` so theo nội dung; `harnix epic` chạy từ thư mục con; dự án `unittest` nhận đúng lệnh test; pipe đóng sớm không in stack trace
 
 ## [3.0.0] - 2026-12-24
 

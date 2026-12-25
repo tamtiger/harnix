@@ -173,6 +173,19 @@ describe("buildVerifyPlan (ac-no-tests & verify-plan)", () => {
     expect(JSON.stringify(plan)).not.toContain(root.replaceAll("\\", "\\\\"));
   });
 
+  it("warns when --path matches no package and names the unittest command for impacted tests", async () => {
+    const root = await createFixture();
+    await writeFixture(root, "requirements.txt", "flask\n");
+    await writeFixture(root, "app.py", "def total():\n    return 1\n");
+    await writeFixture(root, "tests/__init__.py", "");
+    await writeFixture(root, "tests/test_app.py", "import unittest\nfrom app import total\n");
+
+    expect((await buildVerifyPlan(root, { path: "nowhere" })).warnings.join()).toContain("--path nowhere matches no");
+    expect((await buildVerifyPlan(root, { path: "." })).warnings).toEqual([]);
+    const plan = await buildVerifyPlan(root, { impact: "tests/test_app.py" });
+    expect(plan.impact?.command).toBe("python -m unittest tests/test_app.py");
+  });
+
   it("computes impact-driven verification for an exact target file", async () => {
     const root = await createFixture();
     await writeFixture(

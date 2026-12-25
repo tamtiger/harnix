@@ -131,6 +131,16 @@ describe("harnix tool precommit", () => {
     await expect(ws.run(["precommit", "dir"])).rejects.toThrow(/Not a file: dir/u);
   });
 
+  it("is not ok for UTF-16 text, which it cannot read, unlike a real binary", async () => {
+    const ws = workspace();
+    const token = `ghp_${"a1B2".repeat(9)}`;
+    ws.write("utf16.txt", Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(token, "utf16le")]));
+    expect((await ws.run(["precommit", "utf16.txt"])).output).toMatchObject({
+      ok: false,
+      skipped: [{ file: "utf16.txt", reason: "utf-16" }],
+    });
+  });
+
   it("is not ok when a file is too large, gone from the working tree or over the file limit", async () => {
     const ws = workspace();
     ws.write("big.log", "x".repeat(8 * 1024 * 1024 + 1));
@@ -154,6 +164,6 @@ describe("harnix tool precommit", () => {
     const many = await ws.run(["precommit"], { runProcess: staged(Array.from({ length: 501 }, () => "a.ts")) });
     expect(many.output).toMatchObject({ ok: false, files: 500, skipped: [{ reason: "over-file-limit" }] });
     const flood = staged(["a".repeat(MAX_TOOL_OUTPUT)]);
-    await expect(ws.run(["precommit"], { runProcess: flood })).rejects.toThrow(/could not be read/u);
+    await expect(ws.run(["precommit"], { runProcess: flood })).rejects.toThrow(/Too many staged files/u);
   });
 });

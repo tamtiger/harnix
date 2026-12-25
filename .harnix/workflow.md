@@ -18,7 +18,7 @@ Run `harnix workflow --preflight` for project-scoped Lite/Full work or an explic
 
 `harnix-review` and `harnix-research` own no task state (Bypass). One active task moves `planning → ready → in_progress → verifying → completed`; `cancelled` is a separate terminal state. Debugging, replan, finishing and cancelling are checkpoints, not workflows. A task is blocked only by a concrete decision, authority, credential, external dependency or repository condition.
 
-- **Lite:** localized, low-risk, obvious contract, one focused check; a compact `task.json` only. **Full:** cross-layer, security-sensitive, migration-heavy or uncertain; also non-empty `prd.md` and `plan.md` with a `- [ ]` item.
+- **Lite:** localized, low-risk, obvious contract, one focused check; a compact `task.json` only. **Full:** cross-layer or uncertain, and always a change to stored data, schema, public API or security; also non-empty `prd.md` and `plan.md` with a `- [ ]` item.
 
 Plan-only requests stop at `ready`. Full tasks and Epics stop at `ready`/`await` for user review; only a Lite task whose latest request already authorized implementation goes straight to `in_progress`.
 

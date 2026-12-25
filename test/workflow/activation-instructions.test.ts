@@ -277,10 +277,20 @@ describe("Harnix target authority instructions", () => {
 
     expect(route).toContain("a standalone review (`harnix-review`) or research (`harnix-research`)");
     expect(route).toContain("leaves an unrelated active task unchanged");
-    expect(route).toContain("Any other repository change is Lite or Full");
+    expect(route).toContain("Any other change is Lite or Full");
     expect(route).toContain("`await` and `stop` are mandatory stops");
     expect(route.indexOf("classify the latest request")).toBeLessThan(route.indexOf("Bypass"));
     expect(route).toContain("before reading any active task");
+  });
+
+  it("lets a small, clear change go without a task and keeps stored data, contracts and security Full", () => {
+    const route = HARNIX_RULES[1];
+
+    expect(route).toContain("one behavior, at most three files with tests");
+    expect(route).toContain("test first");
+    expect(route).toContain("say no task was made");
+    expect(route).toContain("stored data, schema, public contract or security");
+    expect(route).toContain("always Full: stop at `ready` for user approval before code");
   });
 
   it("models classified target scenarios without granting ambient or untrusted hints authority", () => {

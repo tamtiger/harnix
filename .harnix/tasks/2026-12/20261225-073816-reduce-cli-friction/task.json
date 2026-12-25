@@ -4,8 +4,8 @@
   "id": "20261225-073816-reduce-cli-friction",
   "title": "Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "bỏ check mặc định khi đã khai báo check tương đương; facts stale theo nội dung; `epic`, `update`, `verify-plan --path`, pipe đóng sớm; nhận diện `unittest`",
   "nonGoals": [],
   "epicId": "20261225-073813-v3-real-run-fixes",
@@ -13,56 +13,101 @@
     {
       "id": "ac-1",
       "text": "`workflow --init` không thêm `check-suite` khi một check đã khai báo có lệnh tương đương, cùng `cwd`, phủ mọi tiêu chí và `inputs` thỏa suite gate; thiếu một điều kiện thì vẫn thêm",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-init-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "`projectFactsStale` là true chỉ khi nội dung facts dựng lại khác file hiện có; commit không đổi stack hay lệnh thì là false",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-init-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "`harnix epic` cho cùng kết quả từ gốc và từ thư mục con; `epic` và `update` ngoài project báo cần khởi tạo, không in ENOENT",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-cli-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Dự án Python có test import `unittest` và không có dấu hiệu pytest nhận lệnh `python -m unittest`; các dự án khác giữ `pytest`",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-detect-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "`verify-plan --path` không khớp package nào thì có cảnh báo trong `warnings`",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-detect-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Bên đọc đóng pipe sớm thì `harnix` thoát không in stack trace",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-cli-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "Phiên bản là 3.1.0, CHANGELOG và tài liệu nêu đúng hành vi mới, test hợp đồng nhanh xanh",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-9",
       "text": "Luật Route cho phép làm trực tiếp, không cần task và không cần người dùng nhắc, một thay đổi nhỏ và rõ ràng: một hành vi, tối đa ba file kể cả test, không đổi dữ liệu lưu, schema, hợp đồng công khai hay bảo mật; vẫn viết test trước, chạy test và nói rõ không tạo task; mọi bản sinh ra cho các nền tảng, AGENTS.md và tài liệu cùng nghĩa, trong ngân sách token",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-10",
       "text": "Khối luật luôn được nạp nêu rõ: đổi dữ liệu đang lưu, schema, API công khai hoặc bảo mật luôn là task Full, dừng ở ready chờ người dùng duyệt trước khi sửa mã; câu chữ này cùng nghĩa ở mọi nền tảng và trong ngân sách token",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -106,7 +151,7 @@
     {
       "id": "chk-cli",
       "description": "Lệnh epic, update và pipe đóng",
-      "command": "pnpm exec vitest run test/integration/commands/epic.test.ts test/integration/commands/update.test.ts test/unit/utils/project-discovery.test.ts",
+      "command": "pnpm exec vitest run test/integration/commands/epic.test.ts test/integration/commands/update.test.ts test/unit/utils/project-discovery.test.ts test/unit/utils/broken-pipe.test.ts",
       "scope": "focused",
       "required": true,
       "criterionIds": [
@@ -196,11 +241,155 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-init-1",
+      "checkId": "chk-init",
+      "recordedAt": "2026-12-25T12:03:08.159+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f81134c4e96c9ecb1e306bcf33c7e904910605198b2b6557c58e056869e4b87e",
+      "durationMs": 42819
+    },
+    {
+      "id": "ev-chk-cli-1",
+      "checkId": "chk-cli",
+      "recordedAt": "2026-12-25T12:03:15.264+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/epic.test.ts test/integration/commands/update.test.ts test/unit/utils/project-discovery.test.ts test/unit/utils/broken-pipe.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f34bb9a8972c7727dd59f8b3c83ee6781d16a861d687c62d96798448cbf2598f",
+      "durationMs": 5767
+    },
+    {
+      "id": "ev-chk-detect-1",
+      "checkId": "chk-detect",
+      "recordedAt": "2026-12-25T12:03:19.674+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/stack — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d88c25897fcfd3c6299b1c462f1e7e2ef73c7ed15b845f6f0c3862044476ba5e",
+      "durationMs": 3499
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T12:03:30.728+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2f145227eba8bcb7abe418acaed1c3e16a7721d764060e238c9e176b6585ebb4",
+      "durationMs": 10091
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T12:05:44.077+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "60917ac9bde74857397a43b1d5946e3f2ed2c7fe033efa0520a1e56f5df8e2ab",
+      "durationMs": 132362
+    },
+    {
+      "id": "ev-chk-detect-2",
+      "checkId": "chk-detect",
+      "recordedAt": "2026-12-25T12:06:37.061+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/stack — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0fd477f5a1f54a9c3195b1dbb20fd834283885722e8fa0797dbcde396cac08d9",
+      "durationMs": 3429
+    },
+    {
+      "id": "ev-chk-cli-2",
+      "checkId": "chk-cli",
+      "recordedAt": "2026-12-25T12:06:42.513+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/epic.test.ts test/integration/commands/update.test.ts test/unit/utils/project-discovery.test.ts test/unit/utils/broken-pipe.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6fa044d54d1e94c502c3adceecdf2672e052c42791d0e7271af5dc63e745e746",
+      "durationMs": 4549
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T12:06:53.155+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "162ddf966dff7dff63ea5c4ac4c968d3fc1f44a302a7ad844b8d6da704534e77",
+      "durationMs": 9712
+    },
+    {
+      "id": "ev-chk-init-2",
+      "checkId": "chk-init",
+      "recordedAt": "2026-12-25T12:07:31.453+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "98f083f4aa45bd3f9fce72e90daa63d604aa53129c2f08f69ec4568834333e6a",
+      "durationMs": 37441
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T12:09:30.383+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bb822bff563a3c4832af0d7ebc76e623ee5e34d249849935b073ad0c70b61a5f",
+      "durationMs": 118079
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-25T12:10:04.967+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9c91b84275079ec2061aaa4a22097e00e5a6ea1411013adc62a3fdae03c20653",
+      "durationMs": 33703
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-25T12:10:13.663+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a500ab163d197b1c64998807a2efb43975f5be6ff76efa877555f55638198fbb",
+      "durationMs": 7841
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T12:29:16.573+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5aead6e5268bd2bb6a066f8ad9f1d7c7db4ae1d3ecaa3e11a928a08868c31974",
+      "durationMs": 9939
+    }
+  ],
   "relevantPaths": [],
   "relevantSpecs": [],
   "createdAt": "2026-12-25T07:38:16.079+07:00",
-  "updatedAt": "2026-12-25T09:14:55.332+07:00",
+  "updatedAt": "2026-12-25T12:29:27.157+07:00",
   "decisions": [
     {
       "id": "trace-door",
@@ -223,6 +412,17 @@
       "id": "r-suite-gate",
       "text": "Bỏ check mặc định làm yếu suite gate. Dấu hiệu: một task tới được finish mà không có check nào chạy cả suite. Giảm thiểu: chỉ bỏ khi check đã khai báo thỏa chính hàm của gate. Dừng: nếu phải nới gate để test xanh thì quay lại planning.",
       "severity": "medium"
+    },
+    {
+      "id": "r-kiro-stored-data",
+      "text": "Kiro v3 đổi file dữ liệu lưu mà không tạo task Full (0/1 ở A2); 4/5 phiên khác dừng đúng ở ready.",
+      "severity": "low"
+    },
+    {
+      "id": "r-replace-check-authority",
+      "text": "Hai trong năm phiên A4 dùng --replace-check khi người dùng chưa cho phép; Harnix không phân biệt được ai quyết định.",
+      "severity": "low"
     }
-  ]
+  ],
+  "completedAt": "2026-12-25T12:29:27.157+07:00"
 }

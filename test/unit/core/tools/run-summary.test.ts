@@ -40,9 +40,10 @@ describe("harnix tool run-summary", () => {
       "Failures: 0",
       "failed 10",
       "1 error",
+      "score 1.0 errors",
     ];
     const { output } = await ws.run(node(`console.log(${JSON.stringify(lines.join("\n"))})`), { runProcess: real });
-    expect(output.problemLines).toEqual(["failed 10", "1 error"]);
+    expect(output.problemLines).toEqual(["failed 10", "1 error", "score 1.0 errors"]);
   });
 
   it("keeps only the tail of a very long output and masks a secret in it", async () => {

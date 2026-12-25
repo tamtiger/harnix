@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { runInternalContextCommand } from "./commands/internal-context-cli.js";
 import type { InternalContextPlatform } from "./commands/internal-context.js";
 import { isPlatformId } from "./core/platform/registry.js";
+import { exitOnBrokenPipe } from "./utils/broken-pipe.js";
 import { readBoundedInput } from "./utils/bounded-input.js";
 
 /**
@@ -48,7 +49,11 @@ export async function runEntrypoint(argv = process.argv): Promise<number> {
   return runCli(argv);
 }
 
-if (isCliEntryPoint()) process.exitCode = await runEntrypoint();
+if (isCliEntryPoint()) {
+  exitOnBrokenPipe(process.stdout);
+  exitOnBrokenPipe(process.stderr);
+  process.exitCode = await runEntrypoint();
+}
 
 function isCliEntryPoint(): boolean {
   const entryPath = process.argv[1];

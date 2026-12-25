@@ -98,6 +98,13 @@ export async function requireInitializedProject(cwd: string): Promise<string> {
   throw new Error(`${MISSING_PROJECT_MESSAGE}${await initializedChildrenHint(cwd)}`);
 }
 
+/** Like {@link requireInitializedProject} with the labelled error and its `Gợi ý:` line. */
+export async function requireProject(label: string, cwd: string): Promise<string> {
+  const project = await findInitializedProject({ cwd });
+  if (project.kind !== "ready") throw await missingProjectError(label, cwd);
+  return project.root;
+}
+
 async function nearestInitializedRoot(start: string): Promise<InitializedProjectResolution> {
   let current = resolve(start);
   while (true) {

@@ -8,7 +8,7 @@ import { atomicWriteFile } from "src/utils/atomic-write.js";
 const PROBLEM_LINE = /\b(?:error|errors|fail|failed|failure|exception|fatal|panic|traceback|npm err)\b/iu;
 /** Totals of a clean run ("ℹ fail 0", "0 errors", "failed: 0") name a failure word without reporting one. */
 const ZERO_TOTAL =
-  /\b(?:errors?|fail(?:ed|ures?)?|exceptions?)\b\s*[:=]?\s*0\b(?![.:])|\b0 (?:errors?|fail(?:ed|ures?)?|exceptions?)\b/giu;
+  /\b(?:errors?|fail(?:ed|ures?)?|exceptions?)\b\s*[:=]?\s*0\b(?![.:])|(?<![\d.])0 (?:errors?|fail(?:ed|ures?)?|exceptions?)\b/giu;
 const MAX_REPEAT = 10;
 
 const isProblem = (line: string): boolean => PROBLEM_LINE.test(line.replace(ZERO_TOTAL, ""));
