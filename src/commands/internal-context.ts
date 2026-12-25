@@ -4,6 +4,7 @@ import { isAbsolute, win32 } from "node:path";
 import { readConfig } from "src/core/config/config.js";
 import { UNTRUSTED_CONTEXT_PREFIX, UNTRUSTED_CONTEXT_SUFFIX } from "src/core/context/context.js";
 import { KNOWLEDGE_TIP, REPO_MAP_TIP, buildEffectiveContext } from "src/core/context/effective-context.js";
+import { projectSkillPointer, specPointers } from "src/core/context/spec-pointers.js";
 import { hasKnowledgeEntries } from "src/core/knowledge/presence.js";
 import { shouldElideContext } from "src/core/context/session-cache.js";
 import { getPlatform, type PlatformId } from "src/core/platform/registry.js";
@@ -56,7 +57,10 @@ export async function renderInternalContext(
   const active = await resolveActiveTask(harnixRoot);
   // Static Harnix text, so it sits outside the untrusted repository frame. The knowledge line appears only while the
   // store holds an entry, and says nothing about which one.
-  const tip = (await hasKnowledgeEntries(root)) ? `${REPO_MAP_TIP}\n${KNOWLEDGE_TIP}` : REPO_MAP_TIP;
+  const tips = (await hasKnowledgeEntries(root)) ? [REPO_MAP_TIP, KNOWLEDGE_TIP] : [REPO_MAP_TIP];
+  // With no task the spec is only pointed at; with one, guides and approved rules are already in the context below.
+  const pointer = active ? await projectSkillPointer(root) : await specPointers(root);
+  const tip = [...tips, pointer].filter((line) => line.length > 0).join("\n");
   if (!active) return formatPlatformPayload(platform, tip);
 
   const output = await buildEffectiveContext({

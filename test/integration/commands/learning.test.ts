@@ -95,7 +95,7 @@ describe("learning command", () => {
 
     expect(result.code).toBe(0);
     expect(result.json).toMatchObject({ action: "promote", id: "obs-a", applied: false, blocks: 1 });
-    expect(String(result.json.proposal)).toContain("Candidate: obs-a");
+    expect(String(result.json.proposal)).toContain("Approved rule: obs-a");
     await expect(readFile(join(root, ".harnix", "spec", "learned.md"), "utf8")).rejects.toThrow();
     expect(((await learning("--status", "candidate")).json.items as Item[]).map((item) => item.id)).toEqual(["obs-a"]);
   });

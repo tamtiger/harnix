@@ -59,7 +59,7 @@ describe("promoteLearning", () => {
     const result = await promoteLearning({ ...base("obs-a"), paths: ["src/core"], apply: false });
 
     expect(result.applied).toBe(false);
-    expect(result.content).toContain("Candidate: obs-a");
+    expect(result.content).toContain("Approved rule: obs-a");
     await expect(readFile(specPath, "utf8")).rejects.toThrow();
     expect((await readLearningStates(journalRoot)).get("obs-a")?.candidate.status).toBe("candidate");
   });

@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -8,6 +8,7 @@ import {
   renderLearnedBlock,
   withoutLearnedBlock,
 } from "src/core/journal/learned-blocks.js";
+import { statementOf } from "src/core/journal/learned-spec.js";
 import { buildLearningCandidate } from "test/support/learning-fixtures.js";
 
 describe("learnedPathPrefixes", () => {
@@ -28,6 +29,15 @@ describe("learned blocks", () => {
   const first = buildLearningCandidate({ id: "obs-a", statement: "First lesson" });
   const second = buildLearningCandidate({ id: "obs-b", statement: "Second lesson" });
 
+  it("still reads and removes blocks written with the older proposal wording", () => {
+    // The rules this repository promoted before 3.1.0; read only, the file belongs to the user.
+    const old = readFileSync(".harnix/spec/learned.md", "utf8");
+    const blocks = parseLearnedBlocks(old);
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const block of blocks) expect(statementOf(block)).toBeTruthy();
+    expect(parseLearnedBlocks(withoutLearnedBlock(old, blocks[0]!.id) ?? "")).toHaveLength(blocks.length - 1);
+  });
+
   it("renders a block that parses back with its id and paths", () => {
     const content = renderLearnedBlock(first, ["src/core"]) + "\n" + renderLearnedBlock(second, []);
 
@@ -38,6 +48,8 @@ describe("learned blocks", () => {
       ["obs-b", []],
     ]);
     expect(blocks[0]?.text).toContain('Statement-JSON: "First lesson"');
+    expect(content).toContain("## Approved rule: obs-a");
+    expect(content).not.toMatch(/Proposed|CANDIDATE|UNTRUSTED/u);
   });
 
   it("ignores a start marker without its end marker", () => {
@@ -146,11 +158,7 @@ describe("learned blocks", () => {
       ...items.map((item) => renderLearnedBlock(item.candidate, item.paths)),
     ].join("\n");
 
-    const specPath = ".harnix/spec/learned.md";
-    mkdirSync(".harnix/spec", { recursive: true });
-    writeFileSync(specPath, rendered, "utf8");
-
-    const parsed = parseLearnedBlocks(readFileSync(specPath, "utf8"));
+    const parsed = parseLearnedBlocks(rendered);
     expect(parsed.map((block) => block.id)).toEqual([
       "obs-0a61a11247e91169",
       "obs-d6bfc77223f86a42",

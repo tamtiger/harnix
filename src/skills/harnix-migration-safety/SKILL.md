@@ -2,7 +2,7 @@
 name: harnix-migration-safety
 description: Use when designing or reviewing schema migrations, contract breaking changes, data transitions or structural refactorings that must preserve data and backward compatibility.
 metadata:
-  version: "3.1.0-dev.2"
+  version: "3.1.0-dev.3"
 ---
 
 # Migration safety and data preservation

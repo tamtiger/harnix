@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.1.0-dev.3] - 2026-12-25
+
+### Changed
+
+- Khi không có task, hook vẫn chỉ đường tới guide, luật đã duyệt và skill dự án; luật do người dùng duyệt ghi là Approved rule; gợi ý skill hiểu tiếng Việt và hiện cả lúc --init; task planning đã có evidence vẫn thêm được tiêu chí và check; run-summary không đếm dòng tổng bằng 0 là lỗi.
+
 ## [3.1.0-dev.2] - 2026-12-25
 
 ### Fixed

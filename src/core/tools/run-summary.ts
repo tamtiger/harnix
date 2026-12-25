@@ -6,7 +6,12 @@ import { ToolUsageError, type ToolDefinition, type ToolOutput } from "src/core/t
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 
 const PROBLEM_LINE = /\b(?:error|errors|fail|failed|failure|exception|fatal|panic|traceback|npm err)\b/iu;
+/** Totals of a clean run ("ℹ fail 0", "0 errors", "failed: 0") name a failure word without reporting one. */
+const ZERO_TOTAL =
+  /\b(?:errors?|fail(?:ed|ures?)?|exceptions?)\b\s*[:=]?\s*0\b(?![.:])|\b0 (?:errors?|fail(?:ed|ures?)?|exceptions?)\b/giu;
 const MAX_REPEAT = 10;
+
+const isProblem = (line: string): boolean => PROBLEM_LINE.test(line.replace(ZERO_TOTAL, ""));
 export const TOOL_LOG_PATH = ".harnix/tmp/tool-logs/run-summary.log";
 
 function positive(value: string | true | undefined, fallback: number, max: number, name: string): number {
@@ -69,7 +74,7 @@ export const RUN_SUMMARY_TOOL: ToolDefinition = {
     const firstFailure = exitCodes.find((code) => code !== 0);
     const safe = redactText(shown.output).text;
     const lines = safe.split(/\r?\n/u);
-    const problems = lines.filter((line) => PROBLEM_LINE.test(line)).map((line) => line.trim().slice(0, 300));
+    const problems = lines.filter(isProblem).map((line) => line.trim().slice(0, 300));
     const output: ToolOutput = {
       ok: firstFailure === undefined,
       exitCode: firstFailure ?? 0,

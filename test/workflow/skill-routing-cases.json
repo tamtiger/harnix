@@ -1,6 +1,6 @@
 {
   "note": "Routing cases for suggestSkills over the canonical skills only. Prompts are written the way a person asks, not copied from a skill description. A near-miss case (shouldTrigger false) names the skill that must NOT come first. Floors only ever rise: raise them when the scorer improves, never lower one to make a change pass, and never add words to a skill description just to win a case. Cases with holdout true are a frozen slice: do not read or run them while editing a skill description or the scorer, only after, so a change is judged on prompts it was not tuned on; a holdout case never moves in or out to make a change pass.",
-  "floors": { "hit1": 0.54, "hit3": 0.79, "falseTrigger": 0.2 },
+  "floors": { "hit1": 0.66, "hit3": 0.79, "falseTrigger": 0.2 },
   "cases": [
     { "query": "tests pass sometimes and fail on rerun", "expect": "harnix-flaky-test", "shouldTrigger": true },
     {

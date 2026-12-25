@@ -4,8 +4,8 @@
   "id": "20261225-094155-spec-and-skills-reach-agents",
   "title": "Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Guide, skill dự án và luật đã duyệt tới được agent ở cả việc nhỏ không có task; gợi ý skill hiểu tiếng Việt; bỏ một ngõ cụt ở planning",
   "nonGoals": [],
   "epicId": "20261225-073813-v3-real-run-fixes",
@@ -13,50 +13,90 @@
     {
       "id": "ac-1",
       "text": "Trong project đã khởi tạo mà không có task active, hook context nêu các guide đang có, tên skill dự án và luật đã duyệt trong learned.md, trong tối đa 600 ký tự và chỉ gửi một lần mỗi phiên; project không có các file đó thì không thêm gì",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-context-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Khi có task active, hook context nêu thêm skill dự án; các phần đang có giữ nguyên",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-context-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "Luật được duyệt bằng harnix learning --promote --apply ghi vào learned.md với nhãn đã duyệt, không còn chữ Proposed hay CANDIDATE; learned.md cũ vẫn đọc, gỡ và kiểm trùng được mà không phải sửa tay",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-learned-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "harnix workflow --init in các skill kỹ thuật phù hợp với title và goal vừa tạo, bằng cùng bộ từ khóa với harnix skill --suggest và preflight",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-3",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Với bộ 12 câu tiếng Việt và 6 câu tiếng Anh của lần chạy thứ 3, skill đúng đứng đầu ở ít nhất 16 câu, và câu không liên quan không gợi ý skill nào",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-3",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Task ở planning đã có bằng chứng của một check vẫn thêm được tiêu chí và check còn thiếu để qua cổng ready; check đã pass và tiêu chí của nó không sửa được",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-planning-3",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "harnix tool run-summary không coi dòng tổng kết có số lỗi bằng 0 là dòng lỗi",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-3",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-8",
       "text": "Phiên bản là 3.1.0-dev.3, CHANGELOG và tài liệu nêu đúng hành vi mới, test hợp đồng nhanh xanh",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-gates-3",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -206,11 +246,228 @@
       ]
     }
   ],
-  "evidence": [],
-  "relevantPaths": [],
+  "evidence": [
+    {
+      "id": "ev-chk-context-1",
+      "checkId": "chk-context",
+      "recordedAt": "2026-12-25T11:31:43.515+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/context test/unit/commands/internal-context.test.ts test/workflow/internal-context-hooks.test.ts test/workflow/internal-context-knowledge.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f3f596859e44558f44bc489798920cb2ed71d0cb2225ec40c923d3a3851fae3d",
+      "durationMs": 4488
+    },
+    {
+      "id": "ev-chk-learned-1",
+      "checkId": "chk-learned",
+      "recordedAt": "2026-12-25T11:31:48.509+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/journal/learned-blocks.test.ts test/unit/core/journal/learned-promote.test.ts test/unit/core/journal/learned-spec.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "42090598e074afd936add82b356c9461c421124c22fde3db045bcf4171d5e321",
+      "durationMs": 3742
+    },
+    {
+      "id": "ev-chk-suggest-1",
+      "checkId": "chk-suggest",
+      "recordedAt": "2026-12-25T11:32:01.085+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/skills-suggest.test.ts test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/init-task.test.ts test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f8a1bee17ad6deb408b2e9e7a6b0027eb217214920898d1e7670981f74b167bb",
+      "durationMs": 11469
+    },
+    {
+      "id": "ev-chk-planning-1",
+      "checkId": "chk-planning",
+      "recordedAt": "2026-12-25T11:32:27.263+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/obligations.test.ts test/unit/core/workflow/save.test.ts test/unit/core/workflow/run-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b1cb7752365597556f0e31cd15dcf1a380dfdea3b3a17fd8ad315a8d88a34774",
+      "durationMs": 24287
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T11:32:48.148+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test:gates — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "7280264fb05ae3b2744f3c783f2d1e3ce0885008272a72d7c994dde86247f40e",
+      "durationMs": 17157
+    },
+    {
+      "id": "ev-chk-context-2",
+      "checkId": "chk-context",
+      "recordedAt": "2026-12-25T11:33:45.666+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/context test/unit/commands/internal-context.test.ts test/workflow/internal-context-hooks.test.ts test/workflow/internal-context-knowledge.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ebbf8057746b861598c709e98b37ed838476302491dfbe88bb3f995484c18315",
+      "durationMs": 12108
+    },
+    {
+      "id": "ev-chk-learned-2",
+      "checkId": "chk-learned",
+      "recordedAt": "2026-12-25T11:34:06.496+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/journal/learned-blocks.test.ts test/unit/core/journal/learned-promote.test.ts test/unit/core/journal/learned-spec.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2e86dc252479698d75549dc3960bc33dfaf97d09047a526101fe0bc9183ebcbb",
+      "durationMs": 14304
+    },
+    {
+      "id": "ev-chk-suggest-2",
+      "checkId": "chk-suggest",
+      "recordedAt": "2026-12-25T11:34:41.609+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/skills-suggest.test.ts test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/init-task.test.ts test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "aa2e92d97cd45336158ebe6b3711426b7fca6e2a4d56aa51feb457b1bc6151f6",
+      "durationMs": 29356
+    },
+    {
+      "id": "ev-chk-planning-2",
+      "checkId": "chk-planning",
+      "recordedAt": "2026-12-25T11:34:58.536+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/obligations.test.ts test/unit/core/workflow/save.test.ts test/unit/core/workflow/run-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3c68e514bfb7dcff4394db3a2955e04f26f235c529ede9895876b2a1912183fb",
+      "durationMs": 15465
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T11:35:22.233+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b77656357b99abfd0fed0dfd1e3d140502b63aec17999650c088fd1eea4ee664",
+      "durationMs": 22046
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T11:39:22.218+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "7d0746eb3f952571103bbb755e08c2815358f136e4a2dd9da566cadfd4de2be7",
+      "durationMs": 238151
+    },
+    {
+      "id": "ev-chk-context-3",
+      "checkId": "chk-context",
+      "recordedAt": "2026-12-25T11:40:20.191+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/context test/unit/commands/internal-context.test.ts test/workflow/internal-context-hooks.test.ts test/workflow/internal-context-knowledge.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "628419fa0e3259e2bf7cc13f7e2652f3c42eae0239f37f94b81ea5b9b2f9d700",
+      "durationMs": 3130
+    },
+    {
+      "id": "ev-chk-learned-3",
+      "checkId": "chk-learned",
+      "recordedAt": "2026-12-25T11:40:23.900+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/journal/learned-blocks.test.ts test/unit/core/journal/learned-promote.test.ts test/unit/core/journal/learned-spec.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "60ea0b7d92e646786c4c71e937846d6c736d4ae9ac49cace176fd00280622683",
+      "durationMs": 2832
+    },
+    {
+      "id": "ev-chk-planning-3",
+      "checkId": "chk-planning",
+      "recordedAt": "2026-12-25T11:40:33.686+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/obligations.test.ts test/unit/core/workflow/save.test.ts test/unit/core/workflow/run-check.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "01d858d5064649eb97271b54e51eb6c978d9032f7fd535a72a31ce0ff76d2792",
+      "durationMs": 8973
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T11:40:44.565+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1b1f15ef656250a98df1dcaf206e344e726c960e9ca62ba4b7d1ed2fb6ced508",
+      "durationMs": 9951
+    },
+    {
+      "id": "ev-chk-suggest-3",
+      "checkId": "chk-suggest",
+      "recordedAt": "2026-12-25T11:40:54.165+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/skills-suggest.test.ts test/unit/core/workflow/preflight.test.ts test/unit/core/workflow/init-task.test.ts test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3ea7a7887f31706af23c1dac11436a2b5a940db4f7a7422a90be5f9493192b9c",
+      "durationMs": 8731
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T11:43:09.052+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bc858b9e405c91b0dc6799f740add10ebef089dee3ef960105b9e7e5477987b6",
+      "durationMs": 133730
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-25T11:43:44.949+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "795a1c50ba51c3531c6e5e8545b072fd029639fff990ff31e5fe952cabdd3991",
+      "durationMs": 34824
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-25T11:43:53.681+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bbeda9c6cb2bb71532ebade7d61fb27d41f65efa06b27245f833cb212c112036",
+      "durationMs": 7898
+    }
+  ],
+  "relevantPaths": [
+    "src/commands/internal-context.ts",
+    "src/commands/skills-suggest.ts",
+    "src/core/context/**",
+    "src/core/journal/learned-blocks.ts",
+    "src/core/tools/run-summary.ts",
+    "src/core/workflow/**"
+  ],
   "relevantSpecs": [],
   "createdAt": "2026-12-25T09:41:55.175+07:00",
-  "updatedAt": "2026-12-25T09:42:09.855+07:00",
+  "updatedAt": "2026-12-25T11:48:25.065+07:00",
   "decisions": [
     {
       "id": "trace-door",
@@ -234,5 +491,6 @@
       "text": "Bỏ nhãn CANDIDATE có thể làm agent tin quá mức một khối bị sửa tay. Giảm thiểu: vẫn qua passesSafetyScreen và khung dữ liệu của hook. Dấu hiệu: test learned-spec về khối bị sửa tay đỏ.",
       "severity": "low"
     }
-  ]
+  ],
+  "completedAt": "2026-12-25T11:48:25.065+07:00"
 }

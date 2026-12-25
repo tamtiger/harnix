@@ -6,7 +6,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 
 ## Next task
 
-- `20261225-094155-spec-and-skills-reach-agents` — Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task (`planning`)
+- `20261225-073816-reduce-cli-friction` — Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python (`planning`)
 
 ## Members (4 tasks)
 
@@ -14,7 +14,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 |---|---------|-------|------|--------|
 | 1 | `20261225-073814-recover-broken-state` | Phục hồi trạng thái khi con trỏ hoặc config hỏng | `full` | `completed` |
 | 2 | `20261225-073815-trustworthy-checks-and-tools` | Precommit, check và tool không báo xanh giả, không treo | `full` | `completed` |
-| 3 | `20261225-094155-spec-and-skills-reach-agents` | Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task | `full` | `planning` |
+| 3 | `20261225-094155-spec-and-skills-reach-agents` | Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task | `full` | `completed` |
 | 4 | `20261225-073816-reduce-cli-friction` | Bớt ma sát CLI: check trùng, facts, epic và lệnh test Python | `full` | `planning` |
 
 ## Task Overview & Scope
@@ -33,7 +33,7 @@ Phục hồi được, kết quả tin được và bớt ma sát CLI sau khi ch
 
 ### 3. `20261225-094155-spec-and-skills-reach-agents` — Spec, skill và luật đã duyệt tới được agent, kể cả khi không tạo task
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Guide, skill dự án và luật đã duyệt tới được agent ở cả việc nhỏ không có task; gợi ý skill hiểu tiếng Việt; bỏ một ngõ cụt ở planning
 - **Tiêu chí nghiệm thu:** 8 tiêu chí
 

@@ -44,12 +44,25 @@ export function assertPromotable(candidate: LearningCandidate): void {
     throw new Error(`Learning ${candidate.id} contains marker text and cannot be promoted.`);
 }
 
+/**
+ * The block `--promote --apply` writes. The user has approved it by then, so it must not repeat the wording of the
+ * proposal: agents skip a rule that still calls itself a candidate. Blocks written before keep working, since readers go
+ * by the markers and the `Statement-JSON` line.
+ */
 export function renderLearnedBlock(candidate: LearningCandidate, paths: readonly string[]): string {
-  const proposal = promotionProposal(candidate, LEARNED_SPEC_PATH);
+  const { review } = promotionProposal(candidate, LEARNED_SPEC_PATH);
   const suffix = paths.length === 0 ? "" : ` paths=${paths.join(",")}`;
   return [
     `<!-- harnix-learning:${candidate.id}${suffix} -->`,
-    proposal.content.trimEnd(),
+    `## Approved rule: ${candidate.id}`,
+    "",
+    "Approved by the user with `harnix learning --promote --apply`.",
+    "",
+    `Statement-SHA256: ${review.statementHash}`,
+    `Source-Tasks: ${review.sourceTaskIds.join(", ") || "none"}`,
+    `Evidence: ${review.evidenceIds.join(", ") || "none"}`,
+    `Findings: ${review.findings.join(", ") || "none"}`,
+    `Statement-JSON: ${JSON.stringify(candidate.statement)}`,
     `<!-- /harnix-learning:${candidate.id} -->`,
     "",
   ].join("\n");

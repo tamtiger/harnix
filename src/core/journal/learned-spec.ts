@@ -105,6 +105,11 @@ export async function learnedSpecStats(projectRoot: string): Promise<LearnedSpec
   }
 }
 
+/** How many rules the hook would load for some task: approved, readable and past the safety screen. */
+export async function countPromotedRules(projectRoot: string): Promise<number> {
+  return (await readLearnedRules(projectRoot)).filter((rule) => passesSafetyScreen(rule.statement)).length;
+}
+
 export interface LearnedRule {
   id: string;
   paths: string[];

@@ -1,4 +1,5 @@
 import { reportSkillCatalog, type SkillCatalogOptions } from "./skills.js";
+import { matchSkills } from "src/core/workflow/technique-triggers.js";
 import { compareCodeUnits } from "src/utils/order.js";
 
 export interface SkillSuggestion {
@@ -24,6 +25,7 @@ const STOPWORDS = new Set(
 );
 
 const MIN_PREFIX_LENGTH = 4;
+const TRIGGER_SCORE = 20;
 
 /** Light stem: a plural `s`, then `-ing` or `-ed` with a doubled final letter undone (`debugging` becomes `debug`). */
 function stem(word: string): string {
@@ -64,9 +66,11 @@ export function suggestSkills(query: string, options?: SkillCatalogOptions): Ski
   }
 
   const suggestions: SkillSuggestion[] = [];
+  const matched = new Set(matchSkills(query));
 
   for (const item of catalog.skills) {
-    let score = 0;
+    // The keyword table knows wording the English description lacks, Vietnamese above all, so it outweighs shared words.
+    let score = matched.has(item.name) ? TRIGGER_SCORE : 0;
     const nameWords = tokenize(item.name);
     const descWords = tokenize(item.description);
     const matchedRefs: string[] = [];

@@ -14,6 +14,7 @@ import { buildLintCheck, LINT_CHECK_ID } from "./init-lint-check.js";
 import { resolveLineage } from "./init-lineage.js";
 import type { InitCheckSpec } from "./init-spec.js";
 import { saveWorkflow } from "./save.js";
+import { initSkillHints } from "./skill-hints.js";
 import { loadSimilarTasks, similarTaskNotice } from "./similar-tasks.js";
 import { currentInstant } from "./support.js";
 import { loadTaskCluster, taskClusterNotice } from "./task-cluster-advisory.js";
@@ -250,5 +251,6 @@ export async function initTaskWorkflow(root: string, options: InitTaskOptions): 
   const clusterNotice = taskClusterNotice(cluster);
   if (clusterNotice !== undefined) process.stderr.write(clusterNotice);
   process.stderr.write(checksNotice(candidate.validationPlan, autoId));
+  for (const hint of initSkillHints(candidate)) process.stderr.write(`notice: ${hint}\n`);
   return saved;
 }

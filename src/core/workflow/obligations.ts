@@ -22,10 +22,7 @@ export function preserveObligations(previous: TaskRecord, next: TaskRecord, revi
     return next;
   }
   if (isEditablePlanningDraft(previous)) {
-    if (previous.evidence.some((evidence) => evidence.checkId !== undefined))
-      throw new Error(
-        'Workflow planning obligations with check evidence are already frozen.\nGợi ý: check đã fail thì thay bằng harnix workflow --replace-check <old> <new> --reason "<lý do>"; muốn đổi tiêu chí hãy chuyển ready/ready rồi sửa kèm --reason. Chạy --run-check khi còn planning sẽ đóng băng obligations.',
-      );
+    assertEvidencedDraftKept(previous, next);
     if (revision !== undefined)
       throw new Error("Workflow planning obligations do not require contractRevision before first ready.");
     return next;
@@ -147,6 +144,29 @@ function isEditablePlanningDraft(task: TaskRecord): boolean {
     ) &&
     (task.status === "planning" || (task.status === "blocked" && task.blocker?.resumeStatus === "planning"))
   );
+}
+
+/**
+ * A planning draft stays open until ready, so anything missing may still be added. A check that ran is history and is
+ * retained as after ready; the criteria a passed check covers keep the text they were proven with.
+ */
+function assertEvidencedDraftKept(previous: TaskRecord, next: TaskRecord): void {
+  if (previous.schemaVersion !== 3 || next.schemaVersion !== 3) return;
+  const passed = new Set(
+    previous.evidence.flatMap((evidence) => (evidence.result === "pass" ? (evidence.checkId ?? []) : [])),
+  );
+  const covered = new Set(
+    previous.validationPlan.filter((check) => passed.has(check.id)).flatMap((check) => check.criterionIds),
+  );
+  const kept = new Map(next.acceptanceCriteria.map((criterion) => [criterion.id, criterion.text]));
+  const changed = previous.acceptanceCriteria.find(
+    (criterion) => covered.has(criterion.id) && kept.get(criterion.id) !== criterion.text,
+  );
+  if (changed !== undefined)
+    throw new Error(
+      `Workflow planning cannot change criterion ${changed.id}: a check that covers it already passed.\nGợi ý: thêm tiêu chí mới bằng harnix workflow --add-criterion <id> --text "<tiêu chí>" --check <check chưa chạy>; muốn sửa đúng tiêu chí này thì sửa kèm --reason sau khi đã ready.`,
+    );
+  assertEvidencedChecksRetained(previous, next);
 }
 
 function preserveProvenObligations(previous: TaskRecordV3, next: TaskRecordV3): void {

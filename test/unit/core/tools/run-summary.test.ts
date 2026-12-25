@@ -31,6 +31,20 @@ describe("harnix tool run-summary", () => {
     expect(output.problemLines).toHaveLength(2);
   });
 
+  it("does not count the zero totals of a clean run as problems", async () => {
+    const ws = workspace();
+    const lines = [
+      "ℹ fail 0",
+      "Tests: 0 failed, 12 passed",
+      "0 errors, 0 warnings",
+      "Failures: 0",
+      "failed 10",
+      "1 error",
+    ];
+    const { output } = await ws.run(node(`console.log(${JSON.stringify(lines.join("\n"))})`), { runProcess: real });
+    expect(output.problemLines).toEqual(["failed 10", "1 error"]);
+  });
+
   it("keeps only the tail of a very long output and masks a secret in it", async () => {
     const ws = workspace();
     const token = `ghp_${"b".repeat(36)}`;

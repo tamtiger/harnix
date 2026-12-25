@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { assertFlagGroups } from "src/commands/workflow-flags.js";
 import { upsertEpic } from "src/core/epics/epic.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
@@ -81,6 +81,17 @@ describe("initTaskWorkflow", () => {
         description: "Toàn bộ test của dự án phải xanh",
         criterionIds: ["ac-1"],
       });
+  });
+
+  it("names the technique skills the title and goal call for", async () => {
+    const root = await temporaryRepository();
+    await initializeUtcProject(root);
+    await writeTestProject(root);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+    await initTaskWorkflow(root, { title: "Sửa test lúc xanh lúc đỏ", slug: "fix-flaky" });
+    const said = stderr.mock.calls.join("");
+    stderr.mockRestore();
+    expect(said).toContain("harnix skill harnix-flaky-test --raw");
   });
 
   it("creates one criterion per text in order and lets the default check cover all of them", async () => {

@@ -2,7 +2,7 @@ import type { TaskRecord } from "src/core/tasks/task.js";
 
 import { hasExerciseCheck, surfacePaths } from "./exercise-advisory.js";
 import { needsSequentialThinking } from "./technique-hint.js";
-import { TECHNIQUE_TRIGGERS } from "./technique-triggers.js";
+import { matchTechniques } from "./technique-triggers.js";
 
 /**
  * Just-in-time pointers to a skill, printed where the decision happens instead of in a list at the end of a skill text
@@ -45,9 +45,19 @@ export function brownfieldSkillHints(existingPaths: readonly string[], declaredP
 /** Technique skills that match the task, named at ready where criteria and paths are known (preflight reads less). */
 export function techniqueSkillHints(task: TaskRecord): string[] {
   const criteria = task.acceptanceCriteria.map((criterion) => criterion.text);
-  const text = [task.title, task.goal, ...criteria, ...task.relevantPaths].join(" ").toLowerCase();
-  const skills = TECHNIQUE_TRIGGERS.filter(([, pattern]) => pattern.test(text)).map(([skill]) => skill);
-  if (needsSequentialThinking(task)) skills.push("harnix-sequential-thinking");
+  const text = [task.title, task.goal, ...criteria, ...task.relevantPaths].join(" ");
+  // Running the real thing has its own advisory at ready.
+  const skills = new Set(matchTechniques(text).filter((skill) => skill !== "harnix-exercise"));
+  if (needsSequentialThinking(task)) skills.add("harnix-sequential-thinking");
+  return techniqueLine([...skills]);
+}
+
+/** Printed right after `--init`: agents run preflight before the task exists, so its suggestions come too late. */
+export function initSkillHints(task: Pick<TaskRecord, "title" | "goal">): string[] {
+  return techniqueLine(matchTechniques(`${task.title} ${task.goal}`));
+}
+
+function techniqueLine(skills: readonly string[]): string[] {
   if (skills.length === 0) return [];
   const loads = skills.map((skill) => `\`harnix skill ${skill} --raw\``).join(", ");
   return [`This task matches technique skills: load ${loads} before implementing.`];

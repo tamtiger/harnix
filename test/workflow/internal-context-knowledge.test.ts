@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { renderInternalContext } from "src/commands/internal-context.js";
+import { renderInternalContext, renderInternalContextForHook } from "src/commands/internal-context.js";
 import { createConfig, writeConfig } from "src/core/config/config.js";
 import { KNOWLEDGE_TIP, REPO_MAP_TIP } from "src/core/context/effective-context.js";
 import { saveTask, setActiveTask } from "src/core/tasks/task.js";
@@ -42,6 +42,41 @@ async function activate(root: string): Promise<void> {
 
 const text = (payload: string): string =>
   (JSON.parse(payload) as { hookSpecificOutput: { additionalContext: string } }).hookSpecificOutput.additionalContext;
+
+describe("hook context and the project's own rules", () => {
+  async function withSpec(): Promise<string> {
+    const root = await initialized();
+    await mkdir(join(root, ".harnix", "spec", "guides"), { recursive: true });
+    await mkdir(join(root, ".harnix", "spec", "skills", "kho-money"), { recursive: true });
+    await writeFile(join(root, ".harnix", "spec", "guides", "common.md"), "GUIDE_BODY_CANARY\n");
+    await writeFile(join(root, ".harnix", "spec", "skills", "kho-money", "SKILL.md"), "SKILL_BODY_CANARY\n");
+    return root;
+  }
+
+  it("points at guides and project skills with no active task, and once per session", async () => {
+    const root = await withSpec();
+    const ask = () =>
+      renderInternalContextForHook({ platform: "codex", fallbackCwd: root, event: { cwd: root, session_id: "s-1" } });
+    const context = text(await ask());
+    expect(context).toContain("`.harnix/spec/guides/` (common.md)");
+    expect(context).toContain("Project skills: kho-money.");
+    expect(context).not.toContain("CANARY");
+    expect(await ask()).toBe("");
+  });
+
+  it("names the project skills outside the untrusted frame while a task is active", async () => {
+    const root = await withSpec();
+    await activate(root);
+    const context = text(await renderInternalContext(root, "codex"));
+    expect(context.split("Project skills: kho-money.")).toHaveLength(2);
+    expect(context.indexOf("Project skills")).toBeLessThan(context.indexOf("Active Task"));
+    expect(context).not.toContain("with or without a task");
+  });
+
+  it("adds nothing for a project without rules of its own", async () => {
+    expect(text(await renderInternalContext(await initialized(), "codex"))).toBe(REPO_MAP_TIP);
+  });
+});
 
 describe("hook context and the knowledge store", () => {
   it("adds one static line with no active task when the store has an entry", async () => {

@@ -6,7 +6,7 @@ import { inspectWorkflow } from "src/core/workflow/inspect.js";
 import { saveWorkflow } from "src/core/workflow/save.js";
 import { snapshotWorkflow } from "src/core/workflow/snapshot.js";
 import { saveTask, setActiveTask, type TaskRecordV3 } from "src/core/tasks/task.js";
-import { buildEvidence } from "test/support/builders.js";
+import { buildCheck, buildCriterion, buildEvidence } from "test/support/builders.js";
 import {
   finishingTask,
   implementingTaskV3,
@@ -257,5 +257,46 @@ describe("workflow save", () => {
         task: { ...full, mode: "lite", status: "ready", checkpoint: "ready", updatedAt: "2026-08-13T00:01:00.000Z" },
       }),
     ).rejects.toThrow(/Full.*Lite|downgrade.*mode/iu);
+  });
+});
+
+describe("a planning draft whose check already ran", () => {
+  const evidence = buildEvidence({ checkId: "check", recordedAt: "2026-08-13T00:00:30.000Z" });
+  const suite = buildCheck({ id: "suite", criterionIds: ["a", "b"], inputs: ["src/**", "test/**"] });
+
+  async function ran() {
+    const root = await temporaryRepository();
+    await initializeUtcProject(root);
+    const harnixRoot = join(root, ".harnix");
+    const draft: TaskRecordV3 = { ...taskV3("planning", "planning"), evidence: [evidence] };
+    await saveTask(harnixRoot, draft);
+    await setActiveTask(harnixRoot, draft.id);
+    const save = (change: Partial<TaskRecordV3>) =>
+      saveWorkflow(root, { task: { ...draft, ...change, updatedAt: "2026-08-13T00:01:00.000Z" } });
+    return { draft, save };
+  }
+
+  it("still takes a missing criterion and check, so it can reach ready", async () => {
+    const { draft, save } = await ran();
+
+    const saved = await save({
+      acceptanceCriteria: [...draft.acceptanceCriteria, buildCriterion({ id: "b", text: "also done" })],
+      validationPlan: [...draft.validationPlan, suite],
+    });
+
+    expect(saved).toMatchObject({ status: "planning", evidence: [{ id: evidence.id }] });
+    expect(saved?.validationPlan.map((check) => check.id)).toContain("suite");
+  });
+
+  it("keeps the check that ran and the criterion it covers", async () => {
+    const { draft, save } = await ran();
+    const [criterion] = draft.acceptanceCriteria;
+    const [check] = draft.validationPlan;
+
+    await expect(save({ acceptanceCriteria: [{ ...criterion!, text: "weaker" }] })).rejects.toThrow(
+      /cannot change criterion a.*--add-criterion/su,
+    );
+    await expect(save({ validationPlan: [{ ...check!, command: "echo weaker" }] })).rejects.toThrow(/must retain/u);
+    await expect(save({ validationPlan: [{ ...suite, criterionIds: ["a"] }] })).rejects.toThrow(/check reference/u);
   });
 });

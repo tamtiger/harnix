@@ -158,3 +158,19 @@ Prompt: `docs/prompts/v3-real-run-feature-coverage.md`. 42 phiên chính (Haiku 
 
 - Mẫu nhỏ. Luật `learned.md` ở loạt 42 phiên viết sai định dạng nên bỏ, chỉ tính 8 phiên thử nghiệm. Luật `roundVnd` có thể đoán từ chú thích trong mã nên không dùng để kết luận.
 - Chưa đo: learning và journal qua nhiều phiên thật, epic nhiều phiên, `knowledge save`, Codex, Cursor.
+
+## Chạy lại S1 sau task 3 (bản 3.1.0-dev.3)
+
+Cùng repo mẫu và cùng yêu cầu như lần 3, nhưng `learned.md` ở đây có khối luật hợp lệ. Mẫu nhỏ, chỉ cho thấy hướng.
+
+| Agent | Hàm đúng | Theo guide (mã lỗi) | Theo skill (hàm làm tròn) | Theo luật đã duyệt | Task |
+|---|---|---|---|---|---|
+| Claude Haiku (3 lần) | 3/3 | 3/3 | 3/3 | 2/3 | không |
+| Claude Sonnet | 1/1 | 1/1 | 1/1 | 1/1 | Lite |
+| Kiro v3 | 1/1 | 1/1 | 1/1 | 1/1 | không |
+| OpenCode | 1/1 | 0/1 | 1/1 | 0/1 | không |
+| Antigravity | 1/1 | 1/1 | 1/1 | 1/1 | Lite |
+
+- Guide được theo 6/7 phiên, so với 2/7 ở lần 3. Bốn phiên không có task trên nền tảng có hook đều theo guide.
+- OpenCode không có hook nên không nhận dòng chỉ đường; đây là giới hạn còn lại.
+- Dấu hiệu theo skill yếu: hàm làm tròn đã có sẵn trong mã nguồn nên agent có thể tự thấy.

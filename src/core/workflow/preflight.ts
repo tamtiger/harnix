@@ -13,6 +13,7 @@ import { baselineHint } from "./baseline-hint.js";
 import { DELEGATION_HINT } from "./delegation-hint.js";
 import { needsSequentialThinking, TECHNIQUE_HINT } from "./technique-hint.js";
 import { checksAtRetryLimit, RETRY_HINT } from "./retry-limit.js";
+import { matchTechniques } from "./technique-triggers.js";
 import { stageOwnerFor } from "./routing.js";
 import type { LearningSummaryItem } from "src/core/journal/learning-summary.js";
 import { knowledgeSummary, type KnowledgeSummary } from "src/core/knowledge/store.js";
@@ -224,18 +225,10 @@ function suggestTechniques(
     set.add("harnix-debug");
     set.add("harnix-bugfix-preserve");
   }
-  if (/flaky|intermittent|chập chờn|timing|race condition/u.test(text)) set.add("harnix-flaky-test");
-  if (/migration|schema|v3|contract break|chuyển đổi/u.test(text)) set.add("harnix-migration-safety");
-  if (/security|traversal|injection|secret|bảo mật|auth/u.test(text)) set.add("harnix-security-lens");
+  for (const skill of matchTechniques(text)) set.add(skill);
   if (needsSequentialThinking(task)) set.add("harnix-sequential-thinking");
-  if (
-    task.status === "planning" ||
-    task.checkpoint === "planning" ||
-    task.checkpoint === "replan" ||
-    /gap|blindspot|coverage/u.test(text)
-  )
+  if (task.status === "planning" || task.checkpoint === "planning" || task.checkpoint === "replan")
     set.add("harnix-verification-gap");
-  if (/enterprise|wbs|bff|arch/u.test(text)) set.add("harnix-arch-review");
   const behaviorText = `${text} ${task.acceptanceCriteria.map((criterion) => criterion.text).join(" ")}`.toLowerCase();
   if (RUNTIME_BEHAVIOR.test(behaviorText)) set.add("harnix-exercise");
   return set.size === 0 ? undefined : [...set].sort(compareCodeUnits);
