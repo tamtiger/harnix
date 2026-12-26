@@ -24,6 +24,14 @@ describe("shouldElideContext", () => {
     expect(await shouldElideContext(tmp, "sess-a", "h2")).toBe(true);
   });
 
+  it("records nothing when told the payload may not arrive, and keeps the earlier record", async () => {
+    const tmp = join(await temporaryRepository(), ".harnix", "tmp");
+    expect(await shouldElideContext(tmp, "sess-a", "h1")).toBe(false);
+    expect(await shouldElideContext(tmp, "sess-a", "h2", { record: false })).toBe(false);
+    expect(await shouldElideContext(tmp, "sess-a", "h2")).toBe(false);
+    expect(await shouldElideContext(tmp, "sess-a", "h2")).toBe(true);
+  });
+
   it("keeps sessions independent when they interleave (A, B, A, B)", async () => {
     const tmp = join(await temporaryRepository(), ".harnix", "tmp");
     expect(await shouldElideContext(tmp, "A", "h")).toBe(false);

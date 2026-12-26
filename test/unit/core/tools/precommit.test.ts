@@ -163,7 +163,45 @@ describe("harnix tool precommit", () => {
     });
     const many = await ws.run(["precommit"], { runProcess: staged(Array.from({ length: 501 }, () => "a.ts")) });
     expect(many.output).toMatchObject({ ok: false, files: 500, skipped: [{ reason: "over-file-limit" }] });
-    const flood = staged(["a".repeat(MAX_TOOL_OUTPUT)]);
-    await expect(ws.run(["precommit"], { runProcess: flood })).rejects.toThrow(/Too many staged files/u);
+  });
+
+  it("reads what it can of a staged list too long to hold, and never calls it clean", async () => {
+    const ws = workspace();
+    ws.write("hóa-đơn.ts", `const key = "${AWS_KEY}";\n`);
+    ws.write("cut.ts", "ok\n");
+    // The process runner keeps the tail, so the first name of a full buffer may be half a name.
+    const flood =
+      (paths: readonly string[], exitCode = 0) =>
+      (_exe: string, args: readonly string[]) =>
+        Promise.resolve({
+          exitCode,
+          output:
+            args[0] === "diff"
+              ? paths
+                  .map((path) => `${path}\0`)
+                  .join("")
+                  .slice(-MAX_TOOL_OUTPUT)
+              : "",
+          timedOut: false,
+          durationMs: 1,
+        });
+    const unlisted = { file: "(staged files not listed)", reason: "not-listed" };
+
+    const few = await ws.run(["precommit"], { runProcess: flood(["x".repeat(MAX_TOOL_OUTPUT), "hóa-đơn.ts"]) });
+    expect(few).toMatchObject({ exitCode: 1, output: { ok: false, files: 1, skipped: [unlisted], skippedCount: 1 } });
+    expect(JSON.stringify(few.output)).toContain("aws-access-key");
+
+    const clean = await ws.run(["precommit"], { runProcess: flood(["x".repeat(MAX_TOOL_OUTPUT), "cut.ts"]) });
+    expect(clean).toMatchObject({ exitCode: 1, output: { ok: false, files: 1, skipped: [unlisted] } });
+
+    const many = await ws.run(["precommit"], { runProcess: flood(Array.from({ length: 20_000 }, () => "cut.ts")) });
+    expect(many.output).toMatchObject({ ok: false, files: 500 });
+    expect((many.output.skipped as unknown[]).slice(0, 2)).toMatchObject([unlisted, { reason: "over-file-limit" }]);
+
+    const oneName = await ws.run(["precommit"], { runProcess: flood(["x".repeat(MAX_TOOL_OUTPUT * 2)]) });
+    expect(oneName.output).toMatchObject({ ok: false, files: 0, skipped: [unlisted] });
+    await expect(ws.run(["precommit"], { runProcess: flood(["x".repeat(MAX_TOOL_OUTPUT)], 128) })).rejects.toThrow(
+      /staged files could not be read/u,
+    );
   });
 });

@@ -46,8 +46,11 @@ const SPECIFIC_OPTION_HINTS: Readonly<Record<string, Readonly<Record<string, str
   },
 };
 
+/** `workflow` options that take a value but share a name with a listing `harnix status` prints without one. */
+const STATUS_LISTINGS: ReadonlySet<string> = new Set(["--criteria", "--summary"]);
+
 /** Hints for an unknown command (the nearest real one) and for surplus arguments (the command takes none). */
-function argumentHints(program: Command, message: string): string[] {
+function argumentHints(program: Command, message: string, invoked: string | undefined): string[] {
   const unknown = /unknown command '([^']+)'/u.exec(message);
   if (unknown !== null) {
     const replacement = RENAMED_COMMANDS[unknown[1]!];
@@ -64,7 +67,11 @@ function argumentHints(program: Command, message: string): string[] {
   if (missing !== null) {
     const flag = missing[1]!;
     const example =
-      flag === "--with-check" ? ' Ví dụ: --with-check "id=chk-1;command=pnpm test;criteria=ac-1;input=src/**".' : "";
+      flag === "--with-check"
+        ? ' Ví dụ: --with-check "id=chk-1;command=pnpm test;criteria=ac-1;input=src/**".'
+        : invoked === "workflow" && STATUS_LISTINGS.has(flag)
+          ? ` Để xem task, dùng harnix status ${flag}.`
+          : "";
     return [`${flag} cần một giá trị ngay sau cờ (${flag} ${missing[2]!}).${example}`];
   }
   const surplus = /too many arguments for '([\w-]+)'\. Expected (\d+) arguments? but got/u.exec(message);
@@ -100,7 +107,7 @@ export function commandHints(program: Command, argv: readonly string[], message:
     if (invoked === "workflow" && argv.includes("--run-check") && !argv.includes("--"))
       hints.push("Đặt lệnh cần chạy sau dấu --: harnix workflow --run-check <check-id> -- <exe> [args...].");
   }
-  hints.push(...argumentHints(program, message));
+  hints.push(...argumentHints(program, message, invoked));
   if (hints.length === 0) return message;
   const { message: base, hint } = splitHint(message);
   // Commander's own "Did you mean" names a sibling option of the wrong command; the owner hint replaces it.

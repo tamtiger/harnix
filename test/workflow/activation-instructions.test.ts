@@ -293,6 +293,19 @@ describe("Harnix target authority instructions", () => {
     expect(route).toContain("always Full: stop at `ready` for user approval before code");
   });
 
+  it("defines stored data, a public contract and approval, so an agent cannot argue its way past the stop", () => {
+    const route = HARNIX_RULES[1];
+
+    expect(route).toContain("Stored data includes the format of any value written to a file or database");
+    expect(route).toContain("a public contract is a published API, CLI output or file format people outside use");
+    expect(route).toContain(
+      "changing how one exported or `pub` function behaves stays Bypass unless it changes stored data",
+    );
+    expect(route).toContain("Approval is a later user message about the plan");
+    expect(route).toMatch(/never the original request.*non-interactive session/u);
+    expect(route.indexOf("Approval is")).toBeGreaterThan(route.indexOf("always Full"));
+  });
+
   it("models classified target scenarios without granting ambient or untrusted hints authority", () => {
     expect(targetAuthorityScenarios.map((scenario) => scenario.id)).toEqual([
       "explicit-other-root",

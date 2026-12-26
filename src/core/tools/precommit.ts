@@ -31,11 +31,13 @@ interface Targets {
   paths: string[];
   /** Given by the caller, so a path that is not a file is a mistake to report, not a file to skip. */
   explicit: boolean;
+  /** Some staged names did not fit in the listing, so the result can never be clean. */
+  partial: boolean;
 }
 
 interface Skipped {
   file: string;
-  reason: SkipReason | "over-file-limit" | "outside-repository";
+  reason: SkipReason | "over-file-limit" | "outside-repository" | "not-listed";
 }
 
 /** A binary file or a submodule folder cannot hold what the steps look for; any other unread file is not known clean. */
@@ -47,12 +49,6 @@ async function gitOutput(context: ToolContext, args: readonly string[]): Promise
     timeoutMs: 15_000,
     outputLimit: MAX_TOOL_OUTPUT,
   });
-  // The runner keeps only the tail of a long output, so a full buffer means the first names are gone.
-  if (result.output.length >= MAX_TOOL_OUTPUT)
-    throw new ToolUsageError(
-      "Too many staged files to list at once; nothing was checked.",
-      "harnix tool precommit <path...> for one part of them at a time",
-    );
   if (result.exitCode !== 0)
     throw new ToolUsageError(
       "No path given and the staged files could not be read.",
@@ -64,10 +60,13 @@ async function gitOutput(context: ToolContext, args: readonly string[]): Promise
 /** The files to read: the given paths, or the staged files, which Git names from the repository root (`-z`: unquoted). */
 async function targets(context: ToolContext): Promise<Targets> {
   const given = context.parsed.positionals;
-  if (given.length > 0) return { base: context.cwd, paths: given, explicit: true };
+  if (given.length > 0) return { base: context.cwd, paths: given, explicit: true, partial: false };
   const up = (await gitOutput(context, ["rev-parse", "--show-cdup"])).trim();
   const staged = await gitOutput(context, ["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]);
-  return { base: resolve(context.cwd, up), paths: staged.split("\0").filter((path) => path !== ""), explicit: false };
+  // The runner keeps only the tail of a long output: names are missing, and the first one left may be half a name.
+  const partial = staged.length >= MAX_TOOL_OUTPUT;
+  const names = staged.split("\0").slice(partial ? 1 : 0);
+  return { base: resolve(context.cwd, up), paths: names.filter((path) => path !== ""), explicit: false, partial };
 }
 
 function read(from: Targets, path: string): TextFile | Skipped["reason"] {
@@ -90,7 +89,8 @@ function read(from: Targets, path: string): TextFile | Skipped["reason"] {
 
 function scan(from: Targets): { steps: Record<string, Finding[]>; skipped: Skipped[]; files: number } {
   const steps: Record<string, Finding[]> = { "conflict-markers": [], secrets: [], "lockfile-sources": [] };
-  const skipped: Skipped[] = from.paths.slice(MAX_FILES).map((file) => ({ file, reason: "over-file-limit" }));
+  const skipped: Skipped[] = from.partial ? [{ file: "(staged files not listed)", reason: "not-listed" }] : [];
+  for (const file of from.paths.slice(MAX_FILES)) skipped.push({ file, reason: "over-file-limit" });
   let files = 0;
   for (const path of from.paths.slice(0, MAX_FILES)) {
     const file = read(from, path);

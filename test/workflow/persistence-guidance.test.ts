@@ -153,6 +153,14 @@ describe("agent persistence guidance", () => {
     }
   });
 
+  it("says beside --reset-breaker and --replace-check that each needs the user's permission", () => {
+    const line = (flag: string) =>
+      workflowTemplate.split("\n").find((text) => text.startsWith(`harnix workflow ${flag} `));
+
+    expect(line("--reset-breaker")).toContain("# only when the user");
+    expect(line("--replace-check")).toContain("# only when the user");
+  });
+
   it("tells the reader to read the workflow page and the schema once per session and where --brief is listed", () => {
     expect(ROUTE_RULE).toMatch(/read `\.harnix\/workflow\.md` once per session/u);
     expect(ECONOMY_RULE).toContain("constraints.brief");

@@ -37,7 +37,7 @@ export async function runEntrypoint(argv = process.argv): Promise<number> {
         process.stdin.isTTY === true
           ? ""
           : await readBoundedInput(process.stdin, undefined, contextHookStdinIdleTimeoutMs);
-      await runInternalContextCommand({ hookInput, platform });
+      await runInternalContextCommand({ hookInput, platform, elapsedMs: () => process.uptime() * 1_000 });
     } catch {
       // The fixed command shape is emitted only by global hooks. A broken
       // stream or inaccessible cwd must not block a prompt in every workspace.

@@ -9,6 +9,7 @@ export interface RunInternalContextCommandOptions {
   readonly platform: InternalContextPlatform;
   readonly hookInput?: string | undefined;
   readonly fallbackCwd?: string | undefined;
+  readonly elapsedMs?: (() => number) | undefined;
 }
 
 /**
@@ -30,6 +31,7 @@ export async function runInternalContextCommand(options: RunInternalContextComma
   const output = await renderInternalContextForHook({
     fallbackCwd,
     platform: options.platform,
+    elapsedMs: options.elapsedMs,
     ...(event === undefined ? {} : { event }),
   });
   if (output) process.stdout.write(`${output}\n`);

@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.1.1] - 2026-12-25
+
+### Fixed
+
+- Luật chung nêu rõ thế nào là dữ liệu lưu, hợp đồng công khai và người dùng duyệt, để agent dừng ở ready trước khi đổi dữ liệu; harnix status gộp cờ sai và workflow --criteria thiếu giá trị có hint là lệnh chạy được; harnix tool precommit vẫn quét phần đọc được khi danh sách file stage quá dài thay vì không quét gì
+- Hook context chạy quá chậm (máy tải nặng) không còn ghi nhầm là đã gửi, nên lượt sau gửi lại thông tin task thay vì bỏ trống tới hết phiên
+
 ## [3.1.0] - 2026-12-25
 
 ### Fixed

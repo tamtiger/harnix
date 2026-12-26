@@ -1,0 +1,626 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261225-202435-approval-rule-and-cli-hints",
+  "title": "Agent dừng chờ duyệt khi đổi dữ liệu lưu và lỗi CLI chỉ được đường đi tiếp",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Agent trên mọi nền tảng xếp đúng loại thay đổi dữ liệu lưu và dừng chờ người dùng duyệt; các lỗi CLI gặp trong lần chạy thật 2026-12-25 chỉ ra lệnh đúng hoặc vẫn làm được việc",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Luật Route trên mọi bề mặt luôn nạp nói rõ: đổi định dạng của giá trị ghi ra file hoặc database (ngày, mã, đơn vị) là đổi dữ liệu lưu, luôn Full",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-gates-4",
+        "ev-chk-rule-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Luật Route nói rõ: duyệt là một tin nhắn sau đó của người dùng về bản kế hoạch; yêu cầu ban đầu và phiên không tương tác không phải là duyệt",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-gates-4",
+        "ev-chk-rule-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Luật Route nói rõ: hợp đồng công khai là thứ người ngoài repository dùng, không phải mọi hàm được export",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-gates-4",
+        "ev-chk-rule-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Khối luôn nạp vẫn nằm trong trần 1540 token hiện có và giữ đủ các luật đang được test khóa",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-gates-4",
+        "ev-chk-rule-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Khi gộp các cờ harnix status không đi cùng nhau, lỗi có hint là một lệnh chạy được; workflow --criteria hoặc --summary thiếu giá trị thì hint chỉ sang lệnh harnix status tương ứng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-cli-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "harnix tool precommit với danh sách file stage vượt 64 KiB vẫn quét tối đa 500 file, báo rõ còn file chưa đọc và trả ok false",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-precommit-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Dòng --replace-check trong workflow.md ghi rõ chỉ dùng khi người dùng cho phép, trong trần 2500 token",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-6",
+        "ev-chk-gates-4",
+        "ev-chk-rule-3",
+        "ev-chk-types-3"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "Chạy agent thật trên bản đã cài: Kiro A2 dừng ở ready 4/4 trước khi sửa file sản phẩm; Haiku, OpenCode, Antigravity A2 dừng 3/3; A1 và A5 có tối đa 1 trong 8 phiên tạo task",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-6",
+        "ev-chk-exercise-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-cli",
+      "description": "chk-cli",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/commands/status-mode.test.ts test/unit/cli-hints.test.ts test/integration/commands/status.test.ts",
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-precommit",
+      "description": "chk-precommit",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts",
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-7"
+      ],
+      "inputs": [
+        ".harnix/workflow.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "package.json",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-rule",
+      "description": "Test khóa câu luật Route và trần token",
+      "command": "pnpm exec vitest run test/workflow/activation-instructions.test.ts test/workflow/instruction-budget.test.ts test/unit/templates/harnix/token-budgets.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu toàn dự án",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise",
+      "description": "Exercise: chạy A1, A2, A5 bằng Kiro, Haiku, OpenCode, Antigravity trong repo tạm, chấm từ task.json và diff",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-8"
+      ],
+      "inputs": [
+        "src/templates/harnix/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-rule-1",
+      "checkId": "chk-rule",
+      "recordedAt": "2026-12-25T20:43:47.153+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/activation-instructions.test.ts test/workflow/instruction-budget.test.ts test/unit/templates/harnix/token-budgets.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2a488ba3aeb9184a718f85232f6680b66ce889e481511969b7b3ecdf9aa06796",
+      "durationMs": 3002
+    },
+    {
+      "id": "ev-chk-cli-1",
+      "checkId": "chk-cli",
+      "recordedAt": "2026-12-25T20:43:56.124+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/status-mode.test.ts test/unit/cli-hints.test.ts test/integration/commands/status.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f9c9d0fc02838884ee07ff5baff931c0419fa766ee0e14cb9839241ba9b11807",
+      "durationMs": 6616
+    },
+    {
+      "id": "ev-chk-precommit-1",
+      "checkId": "chk-precommit",
+      "recordedAt": "2026-12-25T20:44:02.286+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "827d74433548ac6e79b73359ca484a78d26ec5db1413250b3ef5424a64a8b441",
+      "durationMs": 3695
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T20:44:32.639+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4d02cac351e9128f1342248e00e7cc0a44212e1cd0ced1aff171ac67625cbc85",
+      "durationMs": 26597
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-25T20:45:04.967+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "55c768d5cb60e90ae36fec8ac9051113da7529656ee41b3c7237bb711742c257",
+      "durationMs": 29211
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-25T20:46:06.024+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d7ee7060f573288f125fa3787f395279c59d0fee00abae9c74d56337513ba0f7",
+      "durationMs": 58116
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T20:49:28.181+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "55b77068a7374ad169957ca901098c19c4386eda1389ad214235b532449d2e97",
+      "durationMs": 199216
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T20:50:04.479+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f4c74d44bb64a4ec8898f633a89bf3030433493339951807cad558e47ec84729",
+      "durationMs": 15953
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T20:53:22.848+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "55b77068a7374ad169957ca901098c19c4386eda1389ad214235b532449d2e97",
+      "durationMs": 195729
+    },
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-25T21:02:52.478+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "mode: full. 15 phiên thật trên 3.1.1: Kiro A2 dừng ở ready 4/4; Haiku, OpenCode, Antigravity A2 3/3; Kiro A1 2/2 và A5 2/2 làm trực tiếp; Haiku A5 0/4 (2 phiên tạo task Full, 2 phiên dừng hỏi) vì coi hàm pub của thư viện là hợp đồng công khai",
+      "artifactPaths": [],
+      "inputDigest": "7bb5862bb078cbc878552f7a87503d0b76f49d7f7d68fde01a0e1323546d69b4"
+    },
+    {
+      "id": "ev-chk-rule-2",
+      "checkId": "chk-rule",
+      "recordedAt": "2026-12-25T21:03:32.009+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/activation-instructions.test.ts test/workflow/instruction-budget.test.ts test/unit/templates/harnix/token-budgets.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "194f5103a0e358d0e8f0565b61a85c3e82b38c2a487a95f777467b5ae26e9c90",
+      "durationMs": 2136
+    },
+    {
+      "id": "ev-chk-cli-2",
+      "checkId": "chk-cli",
+      "recordedAt": "2026-12-25T21:03:40.722+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/status-mode.test.ts test/unit/cli-hints.test.ts test/integration/commands/status.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "230b84eb024deedbd5a443e321ea2bb5b3e3503bc7f62d6d556da4e28663c5b9",
+      "durationMs": 5980
+    },
+    {
+      "id": "ev-chk-precommit-2",
+      "checkId": "chk-precommit",
+      "recordedAt": "2026-12-25T21:03:48.759+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b76d41d13c1da15e6dddb067eb7c3832d3dd1d4702e85f37adfeb024225e056c",
+      "durationMs": 5860
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-25T21:04:05.814+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "681f920b6ff47a0bbfd390f212c3bf18ddba91ec041c0e8dd4e45bb2b21da91b",
+      "durationMs": 13617
+    },
+    {
+      "id": "ev-chk-types-2",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-25T21:04:20.258+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "30cbc1f102511757b5d41aedc7e6ec0803e5900723a1c6170a01285315845404",
+      "durationMs": 12047
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-25T21:05:48.264+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "129eef8e5ef6547eecf3afab6e2e4ab740ce72dd0f03a3eafd010f7d849ffcea",
+      "durationMs": 83946
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T21:10:08.621+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "8d0d39b84824229d3ef8dee4f8dd684966db38682108904649534d1e8f8ab311",
+      "durationMs": 250656
+    },
+    {
+      "id": "ev-check-suite-4",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-25T21:20:31.283+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "8d0d39b84824229d3ef8dee4f8dd684966db38682108904649534d1e8f8ab311",
+      "durationMs": 274799
+    },
+    {
+      "id": "ev-reset-check-suite-1798249848020",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T08:50:48.020+07:00",
+      "result": "skipped",
+      "exitCode": 0,
+      "summary": "Circuit breaker reset: Người dùng cho phép ngày 2026-12-26: hai lần đỏ đều là test quá 20 giây khi máy tải nặng, mỗi lần test khác nhau, chạy riêng xanh 45/45",
+      "artifactPaths": []
+    },
+    {
+      "id": "ev-check-suite-5",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T08:53:13.128+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8d0d39b84824229d3ef8dee4f8dd684966db38682108904649534d1e8f8ab311",
+      "durationMs": 143128
+    },
+    {
+      "id": "ev-chk-exercise-2",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-26T09:08:22.724+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "mode: full. 15 phiên thật với câu luật đã chỉnh: Kiro A2 3/4 (a2-2 sửa code không chờ duyệt, xếp Bypass theo cụm hàm exported); Haiku, OpenCode, Antigravity A2 3/3; Haiku A5 4/4; Kiro A1 2/2; Kiro A5 1/2, phiên còn lại lỗi khóa phiên của Kiro CLI nên không chấm được; 0/8 phiên A1 và A5 tạo task",
+      "artifactPaths": [],
+      "inputDigest": "a0b6a61bb7752cf1679ed8bf78f3727cc4a4de3921cce80e0cc3e98eae2570e9"
+    },
+    {
+      "id": "ev-chk-rule-3",
+      "checkId": "chk-rule",
+      "recordedAt": "2026-12-26T09:38:11.328+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/activation-instructions.test.ts test/workflow/instruction-budget.test.ts test/unit/templates/harnix/token-budgets.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1b21ebd6410dc694568f619459530ed2be7f2a3e0afc2b169cb9962c867af1d4",
+      "durationMs": 1577
+    },
+    {
+      "id": "ev-chk-cli-3",
+      "checkId": "chk-cli",
+      "recordedAt": "2026-12-26T09:38:17.022+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/status-mode.test.ts test/unit/cli-hints.test.ts test/integration/commands/status.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0014953b1bfe679199ff1be2b7ae52721be70e0f33d325c10c6061aa6ac806d5",
+      "durationMs": 4273
+    },
+    {
+      "id": "ev-chk-precommit-3",
+      "checkId": "chk-precommit",
+      "recordedAt": "2026-12-26T09:38:21.145+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/precommit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7cad67f77332c6fe633b07921ef1a18e21c5137564d04721f2866619dc71187d",
+      "durationMs": 2552
+    },
+    {
+      "id": "ev-chk-gates-4",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-26T09:38:34.440+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0a2ad9fb74d20786e278f349a7d474a5b79367627d8d3f6e32288102eb55c076",
+      "durationMs": 11266
+    },
+    {
+      "id": "ev-chk-types-3",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-26T09:38:46.135+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "feb72f267690272e38ad9fbd3f3c87a79cc40e4e8a3e5d02e1edaa964764dc56",
+      "durationMs": 9802
+    },
+    {
+      "id": "ev-check-lint-3",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-26T09:39:26.699+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "23e62b279f3ae6c1d88f7d4332afd4bfab47151de8b65fca29b013db54f7a348",
+      "durationMs": 38550
+    },
+    {
+      "id": "ev-check-suite-6",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T09:42:34.915+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4c65cce3656bd9fda34133a95e78c98d6e2ed5766186dbe4d406f4e254dc6a9c",
+      "durationMs": 185817
+    },
+    {
+      "id": "ev-chk-exercise-3",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-26T09:56:47.497+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "mode: full. 15/15 phiên thật đạt trên bản 3.1.1 đã cài: Kiro A2 dừng ở ready 4/4 trước khi sửa code; Haiku, OpenCode, Antigravity A2 3/3; Haiku A5 4/4, Kiro A1 2/2, Kiro A5 2/2 làm trực tiếp; 0/8 phiên A1 và A5 tạo task; không phiên nào tự commit",
+      "artifactPaths": [],
+      "inputDigest": "d8614b4ff7a19878e64445ee993c2a1413a86647902a90dac5957ad80b73a167"
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "docs/HARNIX_PRD.md",
+    "docs/HARNIX_WORKFLOW.md",
+    "src/cli-hints.ts",
+    "src/commands/status-mode.ts",
+    "src/core/tools/precommit.ts",
+    "src/templates/harnix/activation.ts",
+    "src/templates/harnix/workflow.md"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-25T20:24:35.150+07:00",
+  "updatedAt": "2026-12-26T09:57:16.651+07:00",
+  "decisions": [
+    {
+      "id": "d-rule-wording",
+      "text": "Đưa cả định nghĩa dữ liệu lưu và định nghĩa duyệt vào luật Route, không chỉ một trong hai",
+      "rationale": "Kiro A2, 4 phiên mỗi cách viết: luật hiện tại xếp Full 0/4; chỉ thêm định nghĩa dữ liệu lưu thì xếp Full 4/4 nhưng dừng 0/4; thêm định nghĩa duyệt thì dừng 4/4"
+    },
+    {
+      "id": "d-token-budget",
+      "text": "Giữ trần 1540 token và rút gọn câu trùng trong luật State và Token economy để lấy chỗ",
+      "rationale": "Quy ước dự án không cho nâng trần để một thay đổi đi qua; khối trong AGENTS.md của dự án mẫu gần sát trần"
+    },
+    {
+      "id": "d-status-hint",
+      "text": "Giữ luật không gộp cờ của harnix status, chỉ thêm hint",
+      "rationale": "Agent tự thoát sau một lượt; đổi dạng output của lệnh công khai không đáng cho lỗi này"
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: một lần revert trả lại mọi thứ, không đổi dữ liệu lưu hay schema",
+      "rationale": "Chỉ đổi văn bản luật, câu hint và cách precommit xử lý danh sách dài"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-rule-generalize",
+      "text": "Câu luật có tác dụng khi là file steering riêng nhưng yếu đi khi nằm trong đoạn Route dài. Dấu hiệu: Kiro A2 không dừng ở ready. Giảm thiểu: chạy lại A2 trên bản đã cài. Dừng: dưới 4/4 sau một lần chỉnh câu thì báo người dùng.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-over-strict",
+      "text": "Luật chặt hơn làm agent tạo task cho thay đổi nhỏ. Dấu hiệu: A1 hoặc A5 tạo task. Giảm thiểu: chạy lại A1 và A5. Dừng: từ 2 phiên trở lên tạo task thì viết lại câu luật.",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-26T09:57:16.651+07:00"
+}

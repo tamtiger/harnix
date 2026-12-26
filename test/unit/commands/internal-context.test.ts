@@ -72,11 +72,12 @@ async function prepare(): Promise<string> {
   return root;
 }
 
-const call = (root: string, sessionId?: string): Promise<string> =>
+const call = (root: string, sessionId?: string, elapsedMs?: number): Promise<string> =>
   renderInternalContextForHook({
     platform: "codex",
     fallbackCwd: root,
     event: { cwd: root, ...(sessionId === undefined ? {} : { session_id: sessionId }) },
+    ...(elapsedMs === undefined ? {} : { elapsedMs: () => elapsedMs }),
   });
 
 describe("internal context per-session dedup", () => {
@@ -95,6 +96,13 @@ describe("internal context per-session dedup", () => {
     const tmp = join(root, ".harnix", "tmp");
     const names = await readdir(tmp).catch(() => [] as string[]);
     expect(names).not.toContain("context-cache");
+  });
+
+  it("sends the context again after a run so slow that the host may have dropped its output", async () => {
+    const root = await prepare();
+    expect(await call(root, "A", 3_001)).toContain("sample context content");
+    expect(await call(root, "A", 500)).toContain("sample context content");
+    expect(await call(root, "A", 3_001)).toBe("");
   });
 
   it("injects again for a session when the payload changes", async () => {

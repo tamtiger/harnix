@@ -62,7 +62,7 @@ harnix workflow --run-checks --brief         # verify: every required check not 
 harnix workflow --run-check <check-id> --brief   # runs the declared command (or repeat it after --); a failure keeps its output at logPath
 harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--finish] --brief
 harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # only when the user explicitly says reset
-harnix workflow --replace-check <old> <new> --reason "<why>" [--command --input --criteria --cwd] --brief
+harnix workflow --replace-check <old> <new> --reason "<why>" [--command --input --criteria --cwd] --brief   # only when the user allows it
 harnix workflow --set-check <id> --description "<t>" --scope focused --command "<cmd>" [--cwd <p>] --criteria <ids> --input "src/**" --reason "<why>" --brief
 harnix workflow --add-criterion <id> --text "<t>" --check <check-id> --reason "<why>" --brief
 harnix workflow --set-criterion <id> --text "<t>" [--reason "<why>"] --brief

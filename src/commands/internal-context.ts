@@ -22,6 +22,8 @@ export interface RenderInternalContextForHookOptions {
   readonly fallbackCwd: string;
   /** Optional platform event input. Malformed data is intentionally ignored. */
   readonly event?: unknown;
+  /** Milliseconds since the hook process started; without it the run counts as fast. */
+  readonly elapsedMs?: (() => number) | undefined;
 }
 
 export interface RenderInternalContextOptions {
@@ -35,6 +37,13 @@ interface NormalizedHookEvent {
   readonly workspacePaths: string[];
   readonly sessionId?: string;
 }
+
+/**
+ * Hosts drop the output of a hook that runs past its 5 second limit. The limit also covers the shell that starts
+ * this process, so a run slower than this is not recorded as sent and the next prompt sends the context again.
+ * It stays above the 2 second wait for a host that never closes stdin.
+ */
+const DELIVERY_CERTAIN_MS = 3_000;
 
 const REDACTED_PROJECT_STATE_WARNING =
   "Harnix context unavailable: initialized project state cannot be read safely. Run harnix doctor for details.";
@@ -123,7 +132,8 @@ export async function renderInternalContextForHook(options: RenderInternalContex
     const payload = await renderInternalContext(project.root, options.platform, { forceBounded: true });
     if (event.sessionId !== undefined && payload.length > 0) {
       const tmpDirectory = await resolveSafeProjectPath(await resolveSafeHarnixPath(project.root), "tmp");
-      if (await shouldElideContext(tmpDirectory, event.sessionId, elisionFingerprint(payload)))
+      const record = (options.elapsedMs?.() ?? 0) <= DELIVERY_CERTAIN_MS;
+      if (await shouldElideContext(tmpDirectory, event.sessionId, elisionFingerprint(payload), { record }))
         return emptyPayload(options.platform);
     }
     return payload;

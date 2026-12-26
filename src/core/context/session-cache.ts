@@ -14,11 +14,13 @@ const SLOT_NAME = /^[0-9a-f]{32}\.json$/u;
  * Decides whether this session already received `payloadHash` and records it. One file per session
  * (named by a hash of the host-supplied id, never the id itself) so interleaved sessions on one
  * repository cannot overwrite each other. Every failure is a cache miss: the hook must never fail on it.
+ * `record: false` leaves the slot alone, for a payload the host may never read.
  */
 export async function shouldElideContext(
   tmpDirectory: string,
   sessionId: string,
   payloadHash: string,
+  options: { readonly record?: boolean } = {},
 ): Promise<boolean> {
   const directory = join(tmpDirectory, CACHE_DIRECTORY);
   const slot = join(directory, `${sha256(sessionId).slice(0, 32)}.json`);
@@ -31,6 +33,7 @@ export async function shouldElideContext(
   } catch {
     // Missing or corrupt slot: cache miss.
   }
+  if (options.record === false) return false;
   try {
     await mkdir(directory, { recursive: true });
     await atomicWriteFile(slot, JSON.stringify({ payloadHash }));

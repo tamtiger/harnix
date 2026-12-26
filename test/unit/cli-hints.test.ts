@@ -61,6 +61,19 @@ describe("cli hints", () => {
     expect(run("status", "--inspect")).toContain("harnix status --explain");
   });
 
+  it("points workflow --criteria or --summary without a value at the status command that lists them", () => {
+    const run = (command: string, option: string) =>
+      commandHints(
+        createProgram(),
+        ["node", "harnix", command, option.split(" ")[0]!],
+        `error: option '${option}' argument missing`,
+      );
+
+    expect(run("workflow", "--criteria <ids>")).toContain("harnix status --criteria");
+    expect(run("workflow", "--summary <text>")).toContain("harnix status --summary");
+    expect(run("workflow", "--goal <text>")).not.toContain("harnix status");
+  });
+
   it("leaves a message without a known hint unchanged", () => {
     expect(commandHints(createProgram(), ["node", "harnix", "status"], "Other.")).toBe("Other.");
   });
