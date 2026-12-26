@@ -24,6 +24,12 @@ harnix workflow --reset-breaker <check-id> --reason "<why, 10-1000 characters>" 
 - `--criterion <ids> --met --transition verifying/finishing --finish` marks criteria, advances and finishes in one call;
   start it with `--run-checks` to run the pending checks first (an implementing task moves to verifying itself, the first
   failing check stops the batch and the result lists `skipped`; it never replaces ready, the start of work or review).
-- `--batch` is atomic and order does not matter: references between items resolve after all are applied.
+- `--batch` is atomic and order does not matter: references between items resolve after all are applied. An unknown item
+  field is refused by name; a check takes `cwd` like `--set-check`.
+- `--input` takes one glob, so repeat the flag; only `--with-check` joins globs with `+`. A `command` runs without a shell:
+  one check per command, or `bash -c "<a> && <b>"`. Declaring a check prints a `notice:` for both, and for a glob that
+  matches no file yet; the check is saved either way.
+- Never delete a task directory: `harnix archive --task <id> --apply` stores one finished or cancelled task, whatever its
+  age (list first without `--apply`; `--restore <id>` brings it back). A member of an epic goes with its epic.
 - `harnix status --criteria` lists id, status, text and coveredBy of each criterion; `harnix status --checks` lists id, scope, required, criterionIds, command and freshness of each check (`harnix workflow --remove-check <id>` drops a check that never recorded evidence; `--evidence ... --criterion <ids> --met` records a pass and marks the criteria in one command), plus `baseline { accepted, reason? }` when a check declares one (`accepted` is what the finish gate decides, `reason` says what is still missing); the other public commands are in
   the `workflow-routing` reference.

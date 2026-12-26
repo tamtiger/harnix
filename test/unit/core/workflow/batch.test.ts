@@ -41,6 +41,35 @@ describe("workflow --batch envelope", () => {
     expect(valid.risks).toHaveLength(1);
   });
 
+  it("stores the cwd of a check, new or existing, as --set-check does", async () => {
+    const root = await temporaryRepository();
+    const planning = await setupPlanningProject(root);
+    const known = planning.validationPlan[0]!.id;
+    const added = {
+      id: "ch2",
+      command: "pnpm test",
+      cwd: "src",
+      description: "d",
+      scope: "focused",
+      criteria: ["a"],
+      inputs: ["src/**"],
+    };
+
+    const task = await batchWorkflow(root, { checks: [added, { id: known, cwd: "src" }] }, NOW);
+
+    expect(task.validationPlan.find((check) => check.id === "ch2")).toMatchObject({ cwd: "src" });
+    expect(task.validationPlan.find((check) => check.id === known)).toMatchObject({ cwd: "src" });
+  });
+
+  it("leaves the task as it was when an item has an unknown field", async () => {
+    const root = await temporaryRepository();
+    await setupPlanningProject(root);
+    const read = () => resolveActiveTask(`${root}/.harnix`);
+    const before = await read();
+    await expect(batchWorkflow(root, { checks: [{ id: "ch2", folder: "src" }] }, NOW)).rejects.toThrow(/folder/u);
+    expect(await read()).toEqual(before);
+  });
+
   it("applies multiple criteria, checks, decisions, risks and paths in a single atomic operation", async () => {
     const root = await temporaryRepository();
     await setupPlanningProject(root);

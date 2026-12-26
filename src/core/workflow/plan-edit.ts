@@ -4,6 +4,7 @@ import { laterTimestamp, semanticJsonEqual } from "src/core/tasks/workflow-helpe
 import { compareCodeUnits } from "src/utils/order.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { assertSinglePaths } from "./path-list.js";
+import { noteDeclaredChecks } from "./check-declaration-notice.js";
 import { assertValidCheckInputs, validateCheckInputs } from "./check-input-validator.js";
 import { notePlanMissingCriteria } from "./plan-criterion-notice.js";
 import { assertBreakerNotBypassed } from "./check-config-edit.js";
@@ -173,7 +174,12 @@ export async function setCheckWorkflow(
     existing === undefined
       ? [...task.validationPlan, merged]
       : task.validationPlan.map((check) => (check.id === edit.id ? merged : check));
-  return saveObligationEdit(root, task, { ...task, validationPlan }, options, now);
+  const saved = await saveObligationEdit(root, task, { ...task, validationPlan }, options, now);
+  if (edit.inputs !== undefined || edit.command !== undefined)
+    await noteDeclaredChecks(root, [
+      { ...merged, inputs: edit.inputs === undefined ? [] : merged.inputs, command: edit.command },
+    ]);
+  return saved;
 }
 
 export async function addCriterionWorkflow(

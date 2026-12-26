@@ -27,6 +27,26 @@ describe("validateWorkflowBatchEnvelope", () => {
   });
 
   it.each([
+    [
+      { checks: [{ id: "k1", criterionIds: ["c1"] }] },
+      "Unknown field in batch checks item k1: criterionIds",
+      "criteria",
+    ],
+    [{ criteria: [{ id: "c1", title: "t" }] }, "Unknown field in batch criteria item c1: title", "text"],
+    [{ decisions: [{ id: "d1", text: "t", rationale: "r", why: "x" }] }, "decisions item d1: why", "rationale"],
+    [{ risks: [{ id: "r1", text: "t", mitigation: "m" }] }, "risks item r1: mitigation", "severity"],
+    [{ paths: { relevantPaths: ["src"] } }, "Unknown field in batch paths: relevantPaths", "specs"],
+  ])("names a field of an item it would otherwise drop, and the fields it takes: %j", (envelope, message, valid) => {
+    expect(() => validateWorkflowBatchEnvelope(envelope)).toThrow(message);
+    expect(() => validateWorkflowBatchEnvelope(envelope)).toThrow(new RegExp(`Gợi ý:[^]*${valid}`, "u"));
+  });
+
+  it("takes cwd on a check, and refuses an item that is not an object", () => {
+    expect(() => validateWorkflowBatchEnvelope({ checks: [{ id: "k1", cwd: "packages/a" }] })).not.toThrow();
+    expect(() => validateWorkflowBatchEnvelope({ checks: ["k1"] })).toThrow("Batch checks items must be objects");
+  });
+
+  it.each([
     ["criteria", "Batch criteria must be an array."],
     ["checks", "Batch checks must be an array."],
     ["decisions", "Batch decisions must be an array."],

@@ -1,3 +1,4 @@
+import { noteDeclaredChecks } from "./check-declaration-notice.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { readProjectTimezone } from "src/core/config/config.js";
 import { buildVerifyPlan } from "src/core/stack/verify-plan.js";
@@ -253,6 +254,12 @@ export async function initTaskWorkflow(root: string, options: InitTaskOptions): 
   const clusterNotice = taskClusterNotice(cluster);
   if (clusterNotice !== undefined) process.stderr.write(clusterNotice);
   process.stderr.write(checksNotice(candidate.validationPlan, autoId));
+  // Only what the caller declared: a default input of a new project may well match nothing yet.
+  const typed = options.input === undefined && options.command === undefined ? undefined : autoId;
+  await noteDeclaredChecks(root, [
+    ...(options.checks ?? []),
+    ...candidate.validationPlan.filter((check) => check.id === typed),
+  ]);
   for (const hint of initSkillHints(candidate)) process.stderr.write(`notice: ${hint}\n`);
   return saved;
 }

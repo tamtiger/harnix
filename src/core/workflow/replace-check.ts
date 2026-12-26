@@ -1,6 +1,7 @@
 import type { TaskRecordV3, ValidationCheckV3 } from "src/core/tasks/task.js";
 import { unknownIdError } from "src/utils/suggest.js";
 import { compareCodeUnits } from "src/utils/order.js";
+import { noteDeclaredChecks } from "./check-declaration-notice.js";
 import { equivalentCommand } from "./command-match.js";
 import {
   activeV3,
@@ -143,5 +144,7 @@ export async function replaceCheckWorkflow(
     compareCodeUnits(left.id, right.id),
   );
 
-  return saveObligationEdit(root, task, { ...task, validationPlan }, options, now);
+  const saved = await saveObligationEdit(root, task, { ...task, validationPlan }, options, now);
+  await noteDeclaredChecks(root, [newCheck]);
+  return saved;
 }

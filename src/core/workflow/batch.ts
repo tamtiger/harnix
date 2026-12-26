@@ -9,6 +9,7 @@ import {
   applyBatchRisks,
   assertBatchReferences,
 } from "./batch-apply.js";
+import { noteDeclaredChecks } from "./check-declaration-notice.js";
 import { validateWorkflowBatchEnvelope, type WorkflowBatchEnvelope } from "./batch-validate.js";
 import { saveObligationEdit } from "./plan-edit.js";
 import { saveWorkflow } from "./save.js";
@@ -48,7 +49,14 @@ export async function batchWorkflow(root: string, input: unknown, injectedNow?: 
   assertBatchReferences(clone, envelope);
 
   // Obligations follow exactly the --set-check rules: editable while planning, one guarded replan save afterwards.
-  if (changesObligations(envelope)) return saveObligationEdit(root, task, clone, { reason: envelope.reason }, now);
+  if (changesObligations(envelope)) {
+    const saved = await saveObligationEdit(root, task, clone, { reason: envelope.reason }, now);
+    await noteDeclaredChecks(
+      root,
+      (envelope.checks ?? []).map(({ id, command, inputs }) => ({ id, command, inputs: [...(inputs ?? [])] })),
+    );
+    return saved;
+  }
   clone.updatedAt = laterTimestamp(clone.updatedAt, now);
   return (await saveWorkflow(root, { task: clone })) as TaskRecordV3;
 }

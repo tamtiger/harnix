@@ -61,6 +61,7 @@ function mergeCheck(base: ValidationCheckV3, item: BatchCheckItem): ValidationCh
     ...base,
     ...(item.description !== undefined ? { description: item.description } : {}),
     ...(item.command !== undefined ? { command: item.command } : {}),
+    ...(item.cwd !== undefined ? { cwd: item.cwd } : {}),
     ...(item.scope !== undefined ? { scope: item.scope } : {}),
     ...(item.required !== undefined ? { required: item.required } : {}),
     ...(item.criteria !== undefined ? { criterionIds: sortedUnique(item.criteria) } : {}),

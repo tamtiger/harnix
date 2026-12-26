@@ -12,6 +12,7 @@ export interface BatchCheckItem {
   id: string;
   description?: string;
   command?: string;
+  cwd?: string;
   scope?: "focused" | "full";
   required?: boolean;
   criteria?: readonly string[];
@@ -46,6 +47,45 @@ export interface WorkflowBatchEnvelope {
 
 const SEVERITIES = new Set(["low", "medium", "high"]);
 const ALLOWED_FIELDS = new Set(["criteria", "checks", "decisions", "risks", "paths", "reason"]);
+
+/** The fields each kind of item takes; `satisfies` keeps the lists equal to the interfaces above. */
+const ITEM_FIELDS = {
+  criteria: { id: 1, text: 1, checks: 1, status: 1, waiverReason: 1 } satisfies Record<keyof BatchCriterionItem, 1>,
+  checks: {
+    id: 1,
+    description: 1,
+    command: 1,
+    cwd: 1,
+    scope: 1,
+    required: 1,
+    criteria: 1,
+    inputs: 1,
+  } satisfies Record<keyof BatchCheckItem, 1>,
+  decisions: { id: 1, text: 1, rationale: 1 } satisfies Record<keyof BatchDecisionItem, 1>,
+  risks: { id: 1, text: 1, severity: 1 } satisfies Record<keyof BatchRiskItem, 1>,
+};
+const PATH_FIELDS = { paths: 1, specs: 1 } satisfies Record<keyof BatchPathsItem, 1>;
+
+/** A field this version does not know was dropped in silence: the item was saved without what the caller meant. */
+function assertKnownFields(value: object, fields: object, place: string): void {
+  const unknown = Object.keys(value).filter((key) => !Object.hasOwn(fields, key));
+  if (unknown.length > 0)
+    throw new Error(
+      `Unknown field in batch ${place}: ${unknown.join(", ")}\nGợi ý: field hợp lệ: ${Object.keys(fields).join(", ")}.`,
+    );
+}
+
+function assertItemFields(envelope: WorkflowBatchEnvelope): void {
+  for (const [kind, fields] of Object.entries(ITEM_FIELDS)) {
+    for (const item of (envelope[kind as keyof typeof ITEM_FIELDS] ?? []) as unknown[]) {
+      if (typeof item !== "object" || item === null) throw new Error(`Batch ${kind} items must be objects.`);
+      const { id } = item as { id?: unknown };
+      assertKnownFields(item, fields, `${kind} item${typeof id === "string" ? ` ${id}` : ""}`);
+    }
+  }
+  if (typeof envelope.paths === "object" && envelope.paths !== null)
+    assertKnownFields(envelope.paths, PATH_FIELDS, "paths");
+}
 
 function hasString(item: unknown, field: string): boolean {
   return typeof item === "object" && item !== null && typeof (item as Record<string, unknown>)[field] === "string";
@@ -93,6 +133,7 @@ export function validateWorkflowBatchEnvelope(input: unknown): WorkflowBatchEnve
   assertArray(envelope.risks, "Batch risks must be an array.");
   assertItems(envelope.risks, ["id", "text"], "Batch risk items require id and text strings.");
   assertSeverities(envelope.risks);
+  assertItemFields(envelope);
   assertTextIntegrity(envelope);
   return envelope;
 }

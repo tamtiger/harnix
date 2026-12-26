@@ -2,10 +2,10 @@
 
 ## Execution Slices
 
-- [ ] [chk-batch] Slice 1 (ac-1, ac-2): RED rồi GREEN: `batch-validate.ts` khai báo trường hợp lệ cho từng loại phần tử và thêm `cwd`; `batch-apply.ts` chuyển `cwd` qua cùng kiểm tra với `--set-check`
-- [ ] [chk-input] Slice 2 (ac-3, ac-4, ac-5): RED rồi GREEN: một hàm nhắc dùng chung cho `--set-check`, `--with-check`, `--batch`; chỉ in ra stderr, không đổi exit code hay TaskRecord
-- [ ] [chk-archive] Slice 3 (ac-6, ac-7): RED rồi GREEN: `harnix archive --task <id>` dùng lại đường cất và khôi phục hiện có, mặc định chỉ xem trước
-- [ ] [check-suite] Slice 4 (ac-1 đến ac-7): Cập nhật `--schema`, cookbook, `docs/HARNIX_WORKFLOW.md`, PRD, CHANGELOG bằng `pnpm version:sync 3.2.0-dev.2`, `pnpm selfhost:sync`; chạy suite, lint, typecheck
+- [x] [chk-batch] Slice 1 (ac-1, ac-2): RED rồi GREEN: `batch-validate.ts` khai báo trường hợp lệ cho từng loại phần tử và thêm `cwd`; `batch-apply.ts` chuyển `cwd` qua cùng kiểm tra với `--set-check`
+- [x] [chk-input] Slice 2 (ac-3, ac-4, ac-5): RED rồi GREEN: một hàm nhắc dùng chung cho `--set-check`, `--with-check`, `--batch`; chỉ in ra stderr, không đổi exit code hay TaskRecord
+- [x] [chk-archive] Slice 3 (ac-6, ac-7): RED rồi GREEN: `harnix archive --task <id>` dùng lại đường cất và khôi phục hiện có, mặc định chỉ xem trước
+- [x] [check-suite] Slice 4 (ac-1 đến ac-7): Cập nhật `--schema`, cookbook, `docs/HARNIX_WORKFLOW.md`, PRD, CHANGELOG bằng `pnpm version:sync 3.2.0-dev.2`, `pnpm selfhost:sync`; chạy suite, lint, typecheck
 
 ## NOT Building
 

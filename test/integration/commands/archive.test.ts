@@ -119,6 +119,42 @@ describe("archive command", () => {
     }
   });
 
+  it("archives one finished task by ID whatever its age, listing it first, and restores it", async () => {
+    const { harnixRoot } = await project();
+
+    expect((await run("--task", RECENT)).output).toMatchObject({ mode: "dry-run", tasks: [RECENT], epics: [] });
+    expect((await locateTask(harnixRoot, RECENT))?.kind).toBe("bucket");
+
+    const applied = await run("--task", RECENT, "--apply");
+    expect(applied.output).toMatchObject({ mode: "apply", tasks: [RECENT], epics: [], failed: [] });
+    expect((await locateTask(harnixRoot, RECENT))?.kind).toBe("archive");
+    expect((await locateTask(harnixRoot, OLD))?.kind).toBe("bucket");
+
+    expect((await run("--restore", RECENT)).output).toMatchObject({ restored: { kind: "task", ids: [RECENT] } });
+    expect((await locateTask(harnixRoot, RECENT))?.kind).toBe("bucket");
+  });
+
+  it("refuses --task for a task that is open, active, in an epic or unknown, with a way on", async () => {
+    const { harnixRoot } = await project();
+    await setActiveTask(harnixRoot, RECENT);
+    const refusal = async (...args: string[]) => {
+      const { code, output } = await run(...args);
+      expect(code).toBe(2);
+      return (output.error as { message: string; hint?: string }) ?? { message: "" };
+    };
+
+    const open = await refusal("--task", "20260701-100000-forgotten", "--apply");
+    expect(open.message).toContain("is not finished");
+    expect(open.hint).toContain("harnix workflow --cancel --task 20260701-100000-forgotten");
+    const member = await refusal("--task", "20260801-100000-member");
+    expect(member.message).toContain(`belongs to epic ${EPIC}`);
+    expect(member.hint).toContain("harnix archive");
+    expect((await refusal("--task", RECENT)).hint).toContain("harnix pause");
+    expect((await refusal("--task", "20260101-000000-missing")).message).toContain("was not found");
+    expect((await refusal("--task", OLD, "--days", "3")).message).toContain("--days");
+    expect((await locateTask(harnixRoot, "20260801-100000-member"))?.kind).toBe("bucket");
+  });
+
   it("keeps the active task, rejects workflow writes to an archived task and still lets other commands read it", async () => {
     const { harnixRoot } = await project();
     await setActiveTask(harnixRoot, OLD);

@@ -19,7 +19,7 @@ import { loadTask, type TaskRecord } from "./task.js";
 const DAY_MS = 86_400_000;
 const READ_CONCURRENCY = 16;
 const FAILURES: Record<string, string> = { EEXIST: "destination exists", ACTIVE: "became active" };
-const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
+export const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 
 export type SkipReason =
   | "active"
@@ -66,7 +66,7 @@ interface Entry {
 const isTerminal = (task: TaskRecord): boolean => task.status === "completed" || task.status === "cancelled";
 const endedAt = (task: TaskRecord): string =>
   (task.status === "completed" ? task.completedAt : task.cancelledAt) ?? task.updatedAt;
-const epicOf = (task: TaskRecord): string | undefined => (task.schemaVersion === 1 ? undefined : task.epicId);
+export const epicOf = (task: TaskRecord): string | undefined => (task.schemaVersion === 1 ? undefined : task.epicId);
 const followUpOf = (task: TaskRecord): string | undefined => (task.schemaVersion === 3 ? task.followUpOf : undefined);
 
 interface LoadedEntries {
@@ -78,7 +78,7 @@ interface LoadedEntries {
   unreadableMembers: Map<string, string>;
 }
 
-async function readableTask(harnixRoot: string, id: string, archived: boolean): Promise<TaskRecord | undefined> {
+export async function readableTask(harnixRoot: string, id: string, archived: boolean): Promise<TaskRecord | undefined> {
   try {
     const directory = archived
       ? await resolveSafeProjectPath(harnixRoot, taskStorePath(id, "archive"))

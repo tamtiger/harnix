@@ -4,8 +4,8 @@
   "id": "20261226-182032-workflow-reports-bad-input",
   "title": "Workflow báo ngay input sai thay vì bỏ qua im lặng",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Workflow báo ngay input sai thay vì bỏ qua im lặng",
   "nonGoals": [],
   "epicId": "20261226-182030-tools-agents-find-and-trust",
@@ -13,44 +13,79 @@
     {
       "id": "ac-1",
       "text": "`harnix workflow --batch` lưu `cwd` của check đúng như `--set-check --cwd`",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-batch-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "`harnix workflow --batch` từ chối trường không hỗ trợ trong từng phần tử, nêu phần tử, tên trường và các trường hợp lệ; task không đổi",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-batch-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "Khai báo check có glob khớp 0 file vẫn được lưu và in một dòng `notice:` nêu glob đó",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-input-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Khi glob khớp 0 file có dấu `+` nối nhiều mẫu, `notice:` nêu cách viết lại chạy được; đường dẫn thật chứa `+` không bị nhắc",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-input-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Khai báo check có toán tử shell (`&&`, `||`, `|`, `;`) in `notice:` rằng check chạy không qua shell và nêu dạng thay thế; toán tử nằm trong dấu nháy không bị nhắc",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-input-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "`harnix archive --task <id>` liệt kê, và với `--apply` cất, đúng một task `completed` hoặc `cancelled` không thuộc epic, không cần chờ số ngày; `--restore` đưa về được",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-archive-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "`harnix archive --task` từ chối task chưa kết thúc và task thuộc epic, kèm lý do và lệnh dùng được",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-archive-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -176,7 +211,118 @@
       "command": "pnpm run typecheck"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-batch-1",
+      "checkId": "chk-batch",
+      "recordedAt": "2026-12-26T22:25:16.552+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/batch.test.ts test/unit/core/workflow/batch-apply.test.ts test/unit/core/workflow/batch-validate.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d31df685f437128ae1556659c78bdf2ae8f293a5b337ed84184e72b927f43199",
+      "durationMs": 4728
+    },
+    {
+      "id": "ev-chk-input-1",
+      "checkId": "chk-input",
+      "recordedAt": "2026-12-26T22:26:04.752+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow test/unit/commands/workflow-handlers.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9595e1c7c0f3368c359402bac3917a6e50110207ad02c2a85b442719f105442c",
+      "durationMs": 46637
+    },
+    {
+      "id": "ev-chk-archive-1",
+      "checkId": "chk-archive",
+      "recordedAt": "2026-12-26T22:26:35.906+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/unit/core/tasks test/integration/commands — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "47757ac53ef9883ebb6c84a72e67413f223243e8107a6e30e67896c23756b288",
+      "durationMs": 29699
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:28:58.635+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "1b307676f7cdd46cbb47efa55f887bfa2bf2eef1312f7b4e619740933acb2326",
+      "durationMs": 140928
+    },
+    {
+      "id": "ev-chk-batch-2",
+      "checkId": "chk-batch",
+      "recordedAt": "2026-12-26T22:29:43.403+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/batch.test.ts test/unit/core/workflow/batch-apply.test.ts test/unit/core/workflow/batch-validate.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b4d70092be79067e32b73d27b0d33fd18eb7577e2af573e955e355d9c771530b",
+      "durationMs": 5978
+    },
+    {
+      "id": "ev-chk-archive-2",
+      "checkId": "chk-archive",
+      "recordedAt": "2026-12-26T22:30:24.631+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/unit/core/tasks test/integration/commands — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "952d27a72c99247a18c7d0e18ab004ba2d7952ca7a76b0de6c7f006370f43927",
+      "durationMs": 39745
+    },
+    {
+      "id": "ev-chk-input-2",
+      "checkId": "chk-input",
+      "recordedAt": "2026-12-26T22:31:25.505+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow test/unit/commands/workflow-handlers.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "35fd6a0ba313449246172089a9bd23fb8025c39dec0ca2d39d891016ddb62f70",
+      "durationMs": 59283
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:34:09.536+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a693e52e80a6323bb8711af62b654711f13d4b7eb6c9e1f5e94215f95cfa12b8",
+      "durationMs": 162216
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-26T22:34:54.433+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "383f87248cc6b356f2d1fa8d55d1a9cc6412c4ac0e9efb4e95836c35780f2c9b",
+      "durationMs": 43344
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-26T22:35:10.443+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e78ef7d5814af6b0150df03864b029bba6bdd7f3834f82312466dcb029058d93",
+      "durationMs": 14609
+    }
+  ],
   "relevantPaths": [
     "docs/HARNIX_WORKFLOW.md",
     "src/commands/archive.ts",
@@ -188,7 +334,7 @@
   ],
   "relevantSpecs": [],
   "createdAt": "2026-12-26T18:20:32.364+07:00",
-  "updatedAt": "2026-12-26T18:21:52.489+07:00",
+  "updatedAt": "2026-12-26T22:35:40.304+07:00",
   "decisions": [
     {
       "id": "d-notice-not-reject",
@@ -207,5 +353,6 @@
       "text": "Script cũ truyền trường thừa vào batch sẽ bị từ chối. Dấu hiệu: lỗi trường không hỗ trợ. Giảm thiểu: lỗi nêu tên trường hợp lệ. Dừng: nếu một mẫu trong cookbook bị từ chối",
       "severity": "low"
     }
-  ]
+  ],
+  "completedAt": "2026-12-26T22:35:40.304+07:00"
 }
