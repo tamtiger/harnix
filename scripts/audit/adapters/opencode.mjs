@@ -37,7 +37,7 @@ function toolPath(input) {
 
 /** The events one tool part leaves behind; an unknown tool contributes nothing. */
 function toolEvents(h, tool, input, callId, options) {
-  if (tool === "bash") return [h.command(input.command, callId, options)];
+  if (tool === "bash" || tool === "shell") return [h.command(input.command, callId, options)];
   if (tool === "read") return [h.read(toolPath(input), options)];
   if (tool === "edit" || tool === "write") return [h.edit(toolPath(input))];
   if (tool === "grep" || tool === "glob") return [h.search(callId, options)];
@@ -45,19 +45,23 @@ function toolEvents(h, tool, input, callId, options) {
     const name = String(input.name ?? input.skill ?? "");
     return HARNIX_SKILL.test(name) ? [h.command(`harnix skill ${name}`, callId, options)] : [];
   }
-  if (tool === "task") return [h.subagent(REPO_MAP.test(String(input.prompt ?? "")), callId, options)];
+  if (tool === "task" || tool === "subagent")
+    return [h.subagent(REPO_MAP.test(String(input.prompt ?? "")), callId, options)];
   return [];
 }
 
 /** One stored part: the tool call it represents plus its settled result; only a boolean of a prompt survives. */
 function partEvents(h, part, fallbackId, child) {
   if (part?.type !== "tool") return [];
-  const callId = typeof part.callID === "string" ? part.callID : fallbackId;
+  // The newer layout calls these `id` and `name`; everything read here is otherwise in the same place.
+  const callId = [part.callID, part.id].find((id) => typeof id === "string") ?? fallbackId;
   const state = part.state ?? {};
   const options = child ? { child: true } : undefined;
-  const events = toolEvents(h, String(part.tool ?? ""), state.input ?? {}, callId, options);
+  const events = toolEvents(h, String(part.tool ?? part.name ?? ""), state.input ?? {}, callId, options);
   if (state.status === "completed" || state.status === "error")
-    events.push(h.result(callId, flattenOutput(state.error ?? state.output), state.status === "error"));
+    events.push(
+      h.result(callId, flattenOutput(state.error ?? state.output ?? state.content), state.status === "error"),
+    );
   return events;
 }
 
@@ -69,12 +73,35 @@ function closeQuietly(db) {
   }
 }
 
-/** The newest sessions, optionally only those written since `--since` (milliseconds); the DB file holds them all. */
+const PARTS = "SELECT data FROM part WHERE session_id = ? ORDER BY time_created ASC, id ASC LIMIT ?";
+const PARTS_V2 =
+  "SELECT p.data AS data FROM session_part p JOIN session_message m ON m.id = p.message_id WHERE p.session_id = ? ORDER BY m.seq ASC, p.ordinal ASC LIMIT ?";
+
+/**
+ * The newest sessions, optionally only those written since `--since` (milliseconds); the DB file holds them all. OpenCode
+ * is moving to `*_v2` tables: a session in both layouts is read once, from the newer one.
+ */
 function selectSessions(db, since) {
-  const select = "SELECT id, directory, parent_id FROM session";
-  if (since === undefined || since <= 0)
-    return db.prepare(`${select} ORDER BY time_updated DESC LIMIT ?`).all(MAX_SESSIONS);
-  return db.prepare(`${select} WHERE time_updated >= ? ORDER BY time_updated DESC LIMIT ?`).all(since, MAX_SESSIONS);
+  const names = new Set(
+    db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+      .all()
+      .map((row) => row.name),
+  );
+  const columns = "id, directory, parent_id, time_updated";
+  const newer = names.has("session_v2") && names.has("session_part");
+  const sources = [];
+  if (newer) sources.push(`SELECT ${columns}, 1 AS v2 FROM session_v2`);
+  if (names.has("session"))
+    sources.push(
+      `SELECT ${columns}, 0 AS v2 FROM session${newer ? " WHERE id NOT IN (SELECT id FROM session_v2)" : ""}`,
+    );
+  if (sources.length === 0) return [];
+  return db
+    .prepare(
+      `SELECT * FROM (${sources.join(" UNION ALL ")}) WHERE time_updated >= ? ORDER BY time_updated DESC LIMIT ?`,
+    )
+    .all(since ?? 0, MAX_SESSIONS);
 }
 
 /** `h` holds the shared helpers of `scripts/audit/common.mjs`; they are passed in because an adapter imports nothing from its parent directory. */
@@ -111,9 +138,7 @@ export const createOpenCode = (h) => ({
         if (directory.length === 0 || !h.inHarnixRepo(directory)) continue;
         const child = session.parent_id !== null && session.parent_id !== undefined;
         workdirs.push(directory);
-        const parts = db
-          .prepare("SELECT data FROM part WHERE session_id = ? ORDER BY time_created ASC, id ASC LIMIT ?")
-          .all(session.id, MAX_PARTS_PER_SESSION);
+        const parts = db.prepare(session.v2 ? PARTS_V2 : PARTS).all(session.id, MAX_PARTS_PER_SESSION);
         let counter = 0;
         for (const row of parts) {
           stats.lines += 1;

@@ -1,0 +1,16 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261226-182030-tools-agents-find-and-trust",
+  "title": "Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật",
+  "goal": "Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật",
+  "createdAt": "2026-12-26T18:20:30.364+07:00",
+  "updatedAt": "2026-12-26T22:07:31.813+07:00",
+  "order": [
+    "20261226-182031-tool-reads-real-world",
+    "20261226-182032-workflow-reports-bad-input",
+    "20261226-182033-prove-test-catches-fault",
+    "20261226-220723-browser-page-check",
+    "20261226-182034-tool-discovery-guides"
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261226-182034-tool-discovery-guides",
+  "title": "Agent tự tìm ra tool phù hợp ở mọi nền tảng",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Agent tự tìm ra tool phù hợp ở mọi nền tảng",
+  "nonGoals": [],
+  "epicId": "20261226-182030-tools-agents-find-and-trust",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Trong repo có Harnix, hook context in một dòng nêu `harnix tool` cùng vài tình huống dùng, kể cả khi không có task",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Khối luật luôn nạp nhắc `harnix tool` cho nền tảng không có hook và vẫn trong trần 1540 token",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "`harnix skill --suggest` trả tool phù hợp cùng lệnh `--help` của nó; với bộ 16 câu tình huống (8 tiếng Việt, 8 tiếng Anh), tool đúng đứng đầu trong ít nhất 13 câu",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Với bộ 8 câu không cần tool, `harnix skill --suggest` không trả tool nào trong ít nhất 7 câu",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Trên Claude Code, lệnh test hoặc build nối vào `tail`, `head` hoặc `grep` nhận một dòng nhắc `run-summary`, tối đa một lần mỗi phiên; lệnh khác không bị nhắc",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Nhắc uỷ thác khi gọi subagent chỉ hiện một lần mỗi phiên thay vì lặp ở mọi lần gọi",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "`harnix tool <tên> --help` của mọi tool có một ví dụ, và mỗi ví dụ chạy được trên fixture",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-8",
+      "text": "Gọi tên tool không có thật trả hint nêu tool gần nghĩa nhất khi có, ví dụ `screenshot` dẫn tới `browser`",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-9",
+      "text": "Agent thật nhận yêu cầu không nhắc tên tool: số phiên tự gọi đúng tool tăng so với bản trước khi sửa, cùng kịch bản và cùng số phiên; ở kịch bản không cần tool, tối đa 1 trong 6 phiên gọi thừa",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-10",
+      "text": "Khối luật luôn nạp yêu cầu nạp `harnix-research` trước khi tìm trên web, kể cả khi research chỉ là một phần của task; khối vẫn trong trần 1540 token",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-11",
+      "text": "`harnix skill --suggest` đưa `harnix-research` lên đầu trong ít nhất 7 trên 8 câu tiếng Việt về tìm hiểu, so sánh, khảo sát hoặc tìm trên mạng, gồm cả câu không có chữ research; 4 câu không cần research thì không trả skill này",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-12",
+      "text": "Skill `harnix-research` có reference cho khảo sát rộng: chia 3 đến 5 câu hỏi không chồng nhau, mỗi subagent tối đa 12 lượt tìm và trả kết quả dở kèm chỗ còn thiếu khi hết lượt, trích nguyên văn cho số quan trọng, một lượt bổ sung, làm tuần tự khi không có subagent; báo cáo có tóm tắt đầu, link tại chỗ và mục chưa giải quyết; được ghi file khi người dùng yêu cầu file",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-13",
+      "text": "Agent thật nhận 3 yêu cầu research tiếng Việt: số phiên nạp `harnix-research` tăng so với bản trước khi sửa, và câu trả lời cuối của mọi phiên có nạp skill đều có link nguồn",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-guide",
+      "description": "Gợi ý tool tới được agent, trong trần token",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-12",
+        "ac-2",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/workflow test/unit/core/context test/unit/core/tools/help.test.ts"
+    },
+    {
+      "id": "chk-suggest",
+      "description": "Gợi ý tool theo tình huống",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-11",
+        "ac-3",
+        "ac-4",
+        "ac-8"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/commands test/unit/core/tools/registry.test.ts test/workflow/skill-routing.test.ts"
+    },
+    {
+      "id": "chk-hook",
+      "description": "Hook nhắc đúng lúc và không lặp",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/commands test/platform"
+    },
+    {
+      "id": "chk-exercise",
+      "description": "Exercise: chạy agent thật trước và sau khi sửa",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-13",
+        "ac-9"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và định dạng",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu TypeScript",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**",
+        "tsconfig.json"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "src/commands/internal-context.ts",
+    "src/commands/pretool-hint.ts",
+    "src/commands/skills-suggest.ts",
+    "src/core/context/effective-context.ts",
+    "src/core/tools/help.ts",
+    "src/core/tools/registry.ts",
+    "src/skills/harnix-plan/SKILL.md",
+    "src/skills/harnix-research/SKILL.md",
+    "src/skills/harnix-verify/references/tools.md",
+    "src/templates/harnix/activation.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-26T18:20:34.364+07:00",
+  "updatedAt": "2026-12-26T22:07:25.212+07:00",
+  "decisions": [
+    {
+      "id": "d-channels",
+      "text": "Đưa gợi ý vào hook, khối luôn nạp và `--suggest`, không chỉ sửa reference",
+      "rationale": "Reference `tools` được mở 0 lần nên sửa riêng nó không tới được agent"
+    },
+    {
+      "id": "d-hook-state",
+      "text": "Chống lặp theo phiên cần một slot nhỏ trong `.harnix/tmp/`",
+      "rationale": "Hook PreToolUse hiện không giữ trạng thái; nếu test hợp đồng cấm ghi thì bỏ ac-6 và báo người dùng thay vì nới test"
+    },
+    {
+      "id": "d-research-here",
+      "text": "Sửa việc skill research không được dùng ngay trong task này",
+      "rationale": "Cùng nguyên nhân (agent không được chỉ tới đúng lúc) và cùng các file activation.ts, skills-suggest.ts"
+    },
+    {
+      "id": "d-broad-survey",
+      "text": "Khảo sát rộng là một reference riêng, không đổi phần chính của skill",
+      "rationale": "Phần chính vẫn đúng cho câu hỏi hẹp; tách ra thì chỉ tốn token khi cần"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-tip-noise",
+      "text": "Gợi ý làm agent gọi tool thừa. Dấu hiệu: kịch bản không cần tool có hơn 1 trong 6 phiên gọi. Giảm thiểu: đo trước và sau. Dừng: bỏ gợi ý gây thừa rồi đo lại một lần",
+      "severity": "medium"
+    },
+    {
+      "id": "r-token",
+      "text": "Khối luôn nạp đã sát trần 1540. Dấu hiệu: `instruction-budget` đỏ. Giảm thiểu: rút chữ trùng. Dừng: nếu phải bỏ một luật đang được test ghim thì hỏi người dùng",
+      "severity": "medium"
+    }
+  ]
+}

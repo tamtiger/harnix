@@ -9,7 +9,7 @@ export interface PortHolder {
 
 const endsWithPort = (address: string, port: number): boolean => address.endsWith(`:${port}`);
 
-/** PIDs listening on the port from `netstat -ano` (Windows). */
+/** PIDs listening on the port from `netstat -ano` (Windows); `-p TCP` would leave out every IPv6 listener. */
 export function parseNetstat(output: string, port: number): number[] {
   const pids = new Set<number>();
   for (const line of output.split(/\r?\n/u)) {
@@ -45,7 +45,7 @@ export function parseLsof(output: string): { pid: number; name: string }[] {
 }
 
 async function windowsHolders(context: ToolContext, port: number): Promise<PortHolder[] | undefined> {
-  const netstat = await context.runProcess("netstat.exe", ["-ano", "-p", "TCP"], {
+  const netstat = await context.runProcess("netstat.exe", ["-ano"], {
     cwd: context.cwd,
     timeoutMs: 20_000,
   });

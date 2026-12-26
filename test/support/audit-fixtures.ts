@@ -106,6 +106,36 @@ export function writeOpenCodeDatabase(path: string, sessions: OpenCodeSessionFix
   }
 }
 
+/** The newer OpenCode layout: other table names, and parts kept in `session_part` ordered by message and ordinal. */
+export function writeOpenCodeV2Database(path: string, sessions: OpenCodeSessionFixture[]): void {
+  if (OPENCODE_SQLITE === undefined) throw new Error("node:sqlite is not available");
+  mkdirSync(dirname(path), { recursive: true });
+  const db = new OPENCODE_SQLITE(path);
+  try {
+    db.exec(
+      "CREATE TABLE session_v2 (id TEXT PRIMARY KEY, directory TEXT NOT NULL, parent_id TEXT, time_updated INTEGER NOT NULL)",
+    );
+    db.exec("CREATE TABLE session_message (id TEXT PRIMARY KEY, session_id TEXT NOT NULL, seq INTEGER NOT NULL)");
+    db.exec(
+      "CREATE TABLE session_part (message_id TEXT NOT NULL, session_id TEXT NOT NULL, ordinal INTEGER NOT NULL, data TEXT NOT NULL)",
+    );
+    const insertSession = db.prepare("INSERT INTO session_v2 VALUES (?, ?, ?, ?)");
+    const insertMessage = db.prepare("INSERT INTO session_message VALUES (?, ?, ?)");
+    const insertPart = db.prepare("INSERT INTO session_part VALUES (?, ?, ?, ?)");
+    sessions.forEach((session, index) => {
+      insertSession.run(session.id, session.directory, session.parentId ?? null, session.updatedAt ?? 1000 + index);
+      session.parts.forEach((part, seq) => {
+        // One message per part, inserted so that only `seq` gives the true order.
+        const message = `${session.id}-m${session.parts.length - seq}`;
+        insertMessage.run(message, session.id, seq);
+        insertPart.run(message, session.id, 0, JSON.stringify(part));
+      });
+    });
+  } finally {
+    db.close();
+  }
+}
+
 /** A disposable home with the given transcripts; returns its path (the caller removes it). */
 export function makeHome(files: Record<string, string>): string {
   const home = mkdtempSync(join(tmpdir(), "harnix-audit-test-"));

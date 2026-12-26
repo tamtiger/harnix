@@ -53,6 +53,23 @@ describe("harnix tool port-who", () => {
     expect(calls.every((exe) => ["netstat.exe", "tasklist.exe"].includes(exe))).toBe(true);
   });
 
+  it("asks netstat for both address families, so a holder on ::1 only is named", async () => {
+    const ws = workspace();
+    const seen: string[][] = [];
+    const runProcess: ToolProcessRunner = (exe, args) => {
+      if (exe === "netstat.exe") seen.push([...args]);
+      const output =
+        exe === "netstat.exe"
+          ? "  TCP    [::1]:5173   [::]:0   LISTENING   77\r\n  UDP    [::1]:5173   *:*   78"
+          : '"node.exe","77","Console","1","5 K"';
+      return Promise.resolve({ exitCode: 0, output, timedOut: false, durationMs: 1 });
+    };
+    const { output } = await ws.run(["port-who", "5173"], { runProcess, platform: "win32" });
+    expect(output).toMatchObject({ listening: true, processes: [{ pid: 77, name: "node.exe" }] });
+    // `-p TCP` lists IPv4 only on Windows.
+    expect(seen).toEqual([["-ano"]]);
+  });
+
   it("reads Linux holders from ss with their command line", async () => {
     const ws = workspace();
     const runProcess = reply({ ss: { exitCode: 0, output: SS }, ps: { exitCode: 0, output: "node server.js\n" } });

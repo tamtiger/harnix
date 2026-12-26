@@ -1,0 +1,375 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261226-182031-tool-reads-real-world",
+  "title": "Tool đọc đúng OpenCode mới, thấy server localhost và lấy được trường JSON",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Tool đọc đúng OpenCode mới, thấy server localhost và lấy được trường JSON",
+  "nonGoals": [],
+  "epicId": "20261226-182030-tools-agents-find-and-trust",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Với kho OpenCode bố cục mới, `harnix tool session-report --platform opencode` đếm đúng số session, lượt, lệnh và lỗi tool trong cửa sổ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-1",
+        "ev-chk-lint-1",
+        "ev-chk-opencode-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Session OpenCode có ở cả bố cục cũ và mới chỉ được đếm một lần; kho chỉ có bố cục cũ vẫn cho số như bản 3.1.1",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-lint-1",
+        "ev-chk-opencode-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Kho OpenCode có bố cục lạ trả lý do không đọc được thay vì báo 0 session",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-lint-1",
+        "ev-chk-opencode-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "`node scripts/audit-agent-usage.mjs --agent opencode` đọc được session bố cục mới",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-lint-1",
+        "ev-chk-opencode-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "`harnix tool with-server` nhận ra server chỉ nghe `::1` và chạy lệnh con; server nghe `127.0.0.1` vẫn chạy như cũ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-1",
+        "ev-chk-lint-1",
+        "ev-chk-server-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "`harnix tool port-who` và `with-server` cho cùng câu trả lời về một port chỉ bận trên `::1`",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-lint-1",
+        "ev-chk-server-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "`harnix tool peek <file> --select <đường dẫn>` in đúng giá trị tại đường dẫn, gồm chỉ số mảng và `[]` cho mọi phần tử; đường dẫn không có thì thoát khác 0 và nêu các khóa có thật ở mức gần nhất",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-1",
+        "ev-chk-lint-1",
+        "ev-chk-peek-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "`harnix tool peek -` đọc JSON từ stdin, nên `harnix status --checks | harnix tool peek - --select <đường dẫn>` chạy được",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-exercise-1",
+        "ev-chk-lint-1",
+        "ev-chk-peek-1",
+        "ev-chk-types-1"
+      ]
+    },
+    {
+      "id": "ac-9",
+      "text": "Giá trị giống secret vẫn bị che trong output của `--select`; JSON lớn hơn phần mẫu 1 MB được từ chối kèm lý do thay vì trả kết quả thiếu",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-lint-1",
+        "ev-chk-peek-1",
+        "ev-chk-types-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-opencode",
+      "description": "Đọc OpenCode bố cục cũ, mới, lẫn lộn và lạ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/tools/session test/unit/core/tools/session-report.test.ts test/workflow/audit"
+    },
+    {
+      "id": "chk-server",
+      "description": "Dò port trên cả IPv4 và IPv6 của máy này",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/utils/tool-port.test.ts test/unit/core/tools/with-server.test.ts test/unit/core/tools/port-who.test.ts"
+    },
+    {
+      "id": "chk-peek",
+      "description": "Lấy trường JSON từ file và stdin",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/tools/peek.test.ts test/unit/core/tools/registry.test.ts test/unit/core/tools/help.test.ts"
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và định dạng",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu TypeScript",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**",
+        "tsconfig.json"
+      ],
+      "command": "pnpm run typecheck"
+    },
+    {
+      "id": "chk-exercise",
+      "description": "Exercise: chạy ba tool từ bản build trên kho OpenCode thật, server chỉ nghe ::1 và output của harnix",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-5",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-26T22:17:06.235+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "mode: full; chạy bản build: session-report đọc kho OpenCode thật ra 35 phiên và 2227 lệnh, khớp phép đếm SQL độc lập; with-server chạy được với server chỉ nghe ::1 và port-who nêu đúng tiến trình; status --checks nối vào peek - --select trả đúng giá trị, đường dẫn sai thoát 1 và nêu khóa có thật",
+      "artifactPaths": [],
+      "inputDigest": "39c03a37c3951cbf4d3efbea6d55138fbc9ab34f19a9ef5e6a001542d05f51d2"
+    },
+    {
+      "id": "ev-chk-opencode-1",
+      "checkId": "chk-opencode",
+      "recordedAt": "2026-12-26T22:17:12.668+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/session test/unit/core/tools/session-report.test.ts test/workflow/audit — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a37e9a188ccd9499fd41f3a50cbda2e5261c77a700bced2796a0a1b5c6b72d0a",
+      "durationMs": 2189
+    },
+    {
+      "id": "ev-chk-server-1",
+      "checkId": "chk-server",
+      "recordedAt": "2026-12-26T22:17:16.917+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/utils/tool-port.test.ts test/unit/core/tools/with-server.test.ts test/unit/core/tools/port-who.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9c53e1a4bc2352641c63278ae3e5ad4bb2928958225b26e26615485116050bf8",
+      "durationMs": 3062
+    },
+    {
+      "id": "ev-chk-peek-1",
+      "checkId": "chk-peek",
+      "recordedAt": "2026-12-26T22:17:19.972+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/peek.test.ts test/unit/core/tools/registry.test.ts test/unit/core/tools/help.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8a00c2c48ca1a423cb4980691f10ce6c6152f286cf7e8fb7cee3ac3768748add",
+      "durationMs": 1854
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:19:47.210+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8ed7a6437dc4ac81793af7ea479721257b5bc29e187fe8e81fd576ddb8b7ed4d",
+      "durationMs": 145563
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-26T22:20:24.734+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "41d047985f35e229eaffdb47c3c53137b1a99a56711eda999616771bf762310a",
+      "durationMs": 35760
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-26T22:20:34.269+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "adc4584b666cc7f41834c7bc0a87e1c7d1a29630e989b6a3cd2f5bd7aa412b55",
+      "durationMs": 8231
+    }
+  ],
+  "relevantPaths": [
+    "scripts/audit/adapters/opencode.mjs",
+    "src/core/tools/peek.ts",
+    "src/core/tools/port-who.ts",
+    "src/core/tools/session/opencode.ts",
+    "src/core/tools/with-server.ts",
+    "src/skills/harnix-verify/references/tools.md",
+    "src/utils/tool-port.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-26T18:20:31.364+07:00",
+  "updatedAt": "2026-12-26T22:21:07.950+07:00",
+  "decisions": [
+    {
+      "id": "d-opencode-union",
+      "text": "Hợp hai bố cục OpenCode theo id và ưu tiên bản mới",
+      "rationale": "Trên máy thật có 130 session cũ, 127 mới, 75 id trùng: chỉ đọc một bảng thì thiếu, cộng cả hai thì đếm hai lần"
+    },
+    {
+      "id": "d-peek-flag",
+      "text": "Thêm cờ cho `peek` thay vì tool mới",
+      "rationale": "Cùng việc xem JSON; thêm một tool làm danh mục dài thêm mà agent vốn đã khó tìm"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-opencode-schema",
+      "text": "OpenCode đổi bố cục lần nữa. Dấu hiệu: tool báo lý do không đọc được. Giảm thiểu: ac-3. Dừng: khi cần đọc bảng ngoài ba bảng đã nêu",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-26T22:21:07.950+07:00"
+}

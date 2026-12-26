@@ -7,7 +7,7 @@ Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists eve
 | Implement | `with-server` | a check needs a running server (an API call, a browser test): it starts the server, waits for the port, runs your command and always stops the server | the exit code of your command, not of the server |
 | Implement | `port-who` | a port is busy: stop the stale owner it names instead of picking another port | process id and name; it never ends a process |
 | Implement | `env-check` | a `.env` may have drifted from `.env.example` | missing, extra and empty keys, never their values |
-| Implement | `peek` | a JSON, NDJSON, CSV or log file is too large to read whole | shape, keys or columns and samples from its first megabyte |
+| Implement | `peek` | a JSON, NDJSON, CSV or log file is too large to read whole, or you need one field of a JSON (`--select checks[].id`; `-` reads a pipe) | shape, keys or columns and samples from its first megabyte; `value` with `--select` |
 | Implement | `office-text` | the input is a `.docx` or `.xlsx` | the text as Markdown; macros and links are never read |
 | Exercise | `browser` | a page needs a login to exercise | login, text, screenshot or eval result; http and https only |
 | Exercise | `e2e-all` | every e2e script of a folder must run in a real browser | pass and fail per script |

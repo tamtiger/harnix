@@ -1,0 +1,223 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261226-220723-browser-page-check",
+  "title": "Tool kiểm trang web ở nhiều cỡ màn hình",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Tool kiểm trang web ở nhiều cỡ màn hình",
+  "nonGoals": [],
+  "epicId": "20261226-182030-tools-agents-find-and-trust",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "`harnix tool browser check <URL> --out <thư mục>` mở trang ở ba cỡ (1440x900, 1366x768, 390x844), lưu một ảnh mỗi cỡ và trả một JSON kết quả theo từng cỡ",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "Trang có lỗi JavaScript, response từ 400 trở lên, ảnh hỏng đang hiển thị hoặc tràn ngang thì `check` thoát 1 và nêu cỡ màn hình cùng phần tử hoặc địa chỉ gây lỗi",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "Trang không có lỗi nào ở trên thì thoát 0; ảnh ẩn, ảnh chưa cuộn tới có tải trễ và vùng cuộn ngang có chủ ý không bị báo",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "`--viewport <rộng>x<cao>` lặp lại được để thay ba cỡ mặc định; giá trị sai bị từ chối kèm ví dụ dùng được",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "`--until <bộ chọn CSS>` chờ phần tử hiện ra thay cho thời gian cố định; quá giờ thì thoát 1 và vẫn lưu ảnh lúc quá giờ",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "Bốn lệnh `login`, `text`, `shot`, `eval` cho kết quả như bản trước; thư mục ảnh ngoài thư mục làm việc bị từ chối",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "Guide UI và reference `web` nêu `browser check` cùng các quy tắc đo được: chữ chính vẫn thấy khi hiệu ứng chưa chạy, trang công cụ mở thẳng vào nội dung, transition nêu rõ thuộc tính",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-8",
+      "text": "`browser check` từ bản build chạy thật trên một trang lỗi và một trang sạch cho kết quả đúng ở cả ba cỡ",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-page",
+      "description": "Lệnh browser check và các lệnh browser cũ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/tools"
+    },
+    {
+      "id": "chk-guide",
+      "description": "Guide và reference nêu đúng lệnh, trong trần token",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/workflow"
+    },
+    {
+      "id": "chk-exercise",
+      "description": "Exercise: chạy browser check từ bản build trên trang lỗi và trang sạch",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-8"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và định dạng",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu TypeScript",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**",
+        "tsconfig.json"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "docs/HARNESS_RESEARCH.md",
+    "docs/UPSTREAM_MAPPING.md",
+    "src/core/tools/browser.ts",
+    "src/guides/topics/ui-ux.md",
+    "src/skills/harnix-exercise/references/web.md",
+    "src/tools-scripts/browser.mjs"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-26T22:07:23.491+07:00",
+  "updatedAt": "2026-12-26T22:07:24.636+07:00",
+  "decisions": [
+    {
+      "id": "d-extend-browser",
+      "text": "Thêm lệnh con `check` vào `browser` thay vì tool mới",
+      "rationale": "Dùng lại phần mở trình duyệt, phiên đăng nhập và che dữ liệu; danh mục tool không dài thêm"
+    },
+    {
+      "id": "d-no-contrast",
+      "text": "Chưa đo độ tương phản trên ảnh chụp",
+      "rationale": "Cách của demolab cần thư viện `sharp` và ngưỡng chưa được kiểm ở dự án thường; axe-core đã lo nền một màu"
+    },
+    {
+      "id": "d-rewrite",
+      "text": "Viết lại ý tưởng, không chép mã hay văn bản của demolab",
+      "rationale": "Nguồn dùng Apache-2.0; ghi nguồn trong tài liệu upstream"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-false-overflow",
+      "text": "Báo nhầm tràn ngang ở bảng hoặc băng chuyền cuộn ngang. Dấu hiệu: fixture trang sạch bị báo. Giảm thiểu: chỉ xét tràn của cả trang. Dừng: nếu vẫn báo nhầm thì hạ thành cảnh báo",
+      "severity": "medium"
+    }
+  ]
+}

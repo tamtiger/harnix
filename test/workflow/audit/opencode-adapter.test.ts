@@ -4,7 +4,12 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { audit } from "test/support/audit-modules.js";
-import { makeHome, OPENCODE_SQLITE, writeOpenCodeDatabase } from "test/support/audit-fixtures.js";
+import {
+  makeHome,
+  OPENCODE_SQLITE,
+  writeOpenCodeDatabase,
+  writeOpenCodeV2Database,
+} from "test/support/audit-fixtures.js";
 
 const directories: string[] = [];
 afterEach(() => {
@@ -142,6 +147,71 @@ describe.skipIf(OPENCODE_SQLITE === undefined)("opencode adapter", () => {
     expect(JSON.stringify(parsed)).not.toContain("collect with repo-map");
     expect(JSON.stringify(parsed)).not.toContain("just read everything");
     expect(JSON.stringify(parsed)).not.toContain("harnix workflow --finish");
+  });
+
+  const shell = (command: string) => ({
+    type: "tool",
+    id: command,
+    name: "shell",
+    state: { status: "completed", input: { command }, content: [{ type: "text", text: "ok" }] },
+  });
+
+  it("reads the newer tables with their own tool names, in message order", () => {
+    const { home, repo } = project();
+    const path = join(home, ".local", "share", "opencode", "opencode.db");
+    const tool = (name: string, input: object, state: object = { status: "completed" }) => ({
+      type: "tool",
+      id: `${name}-id`,
+      name,
+      state: { ...state, input },
+    });
+    writeOpenCodeV2Database(path, [
+      {
+        id: "main",
+        directory: repo,
+        parts: [
+          shell("harnix repo-map --refs Foo"),
+          tool("read", { path: join(repo, "src/a.ts") }),
+          tool("subagent", { prompt: "collect with repo-map please" }),
+          tool("edit", { path: join(repo, "src/b.ts") }, { status: "error", error: { type: "x", message: "boom" } }),
+          shell("harnix workflow --preflight"),
+        ],
+      },
+    ]);
+
+    const parsed = audit.AGENTS.opencode!.parseFile!(path);
+
+    expect(parsed.events.filter((event) => event.kind === "command").map((event) => event.command)).toEqual([
+      "harnix repo-map --refs Foo",
+      "harnix workflow --preflight",
+    ]);
+    const posix = (value: string) => value.replaceAll("\\", "/");
+    expect(parsed.events.find((event) => event.kind === "read")).toMatchObject({ path: posix(join(repo, "src/a.ts")) });
+    expect(parsed.events.find((event) => event.kind === "edit")).toMatchObject({ path: posix(join(repo, "src/b.ts")) });
+    expect(parsed.events.find((event) => event.kind === "subagent")).toMatchObject({ promptHasRepoMap: true });
+    expect(parsed.events.find((event) => event.kind === "result" && event.callId === "edit-id")).toMatchObject({
+      failed: true,
+    });
+    expect(JSON.stringify(parsed)).not.toContain("collect with repo-map");
+  });
+
+  it("reads a session kept in both layouts once", () => {
+    const { home, repo } = project();
+    const path = join(home, ".local", "share", "opencode", "opencode.db");
+    const old = (id: string, command: string) => ({
+      id,
+      directory: repo,
+      parts: [{ type: "tool", tool: "bash", callID: id, state: { status: "completed", input: { command } } }],
+    });
+    writeOpenCodeDatabase(path, [old("both", "harnix status"), old("old-only", "harnix doctor")]);
+    writeOpenCodeV2Database(path, [{ id: "both", directory: repo, updatedAt: 2000, parts: [shell("harnix mem")] }]);
+
+    const parsed = audit.AGENTS.opencode!.parseFile!(path);
+
+    expect(parsed.events.filter((event) => event.kind === "command").map((event) => event.command)).toEqual([
+      "harnix doctor",
+      "harnix mem",
+    ]);
   });
 
   it("keeps only sessions written since the given instant", () => {

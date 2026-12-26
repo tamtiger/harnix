@@ -1,9 +1,10 @@
 import { closeSync, openSync, readSync, statSync } from "node:fs";
 import { extname } from "node:path";
 
+import { selectValue } from "src/core/tools/json-select.js";
 import { redactText } from "src/core/tools/redact.js";
 import { resolveInsideCwd } from "src/core/tools/safety.js";
-import { ToolUsageError, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
+import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 
 /** Bytes read from the start of a file; a larger file is described from this sample and says so. */
 export const PEEK_SAMPLE_BYTES = 1024 * 1024;
@@ -233,33 +234,75 @@ function peekNdjson(text: string, truncated: boolean, rows: number): Record<stri
   };
 }
 
+/** The start of the named file, or of stdin for `-`. */
+async function readSource(context: ToolContext, name: string): Promise<{ text: string; size: number }> {
+  if (name === "-") {
+    const input = await context.readStdin();
+    if (input.trim() === "")
+      throw new ToolUsageError("stdin is empty.", "harnix status --checks | harnix tool peek - --select checks[].id");
+    const bytes = Buffer.from(input, "utf8");
+    return { text: bytes.toString("utf8", 0, PEEK_SAMPLE_BYTES).replace(/^\uFEFF/u, ""), size: bytes.length };
+  }
+  const path = resolveInsideCwd(context.cwd, name);
+  try {
+    return readHead(path, PEEK_SAMPLE_BYTES);
+  } catch {
+    throw new ToolUsageError("Cannot read that file.", "Pass a file below the working directory.");
+  }
+}
+
+/** The whole JSON document (NDJSON: an array of its lines); a partial one is refused, its answer would be wrong. */
+function parseWhole(text: string, kind: FileKind, truncated: boolean): unknown {
+  if (truncated)
+    throw new ToolUsageError(
+      "The JSON is larger than 1 MB, so --select would see only part of it.",
+      "Run peek without --select to see its shape, or read it with a script.",
+    );
+  const document =
+    kind === "ndjson"
+      ? text
+          .split(/\r?\n/u)
+          .filter((line) => line.trim() !== "")
+          .map(parseJsonLoose)
+      : parseJsonLoose(text);
+  if (document === undefined) throw new ToolUsageError("The input is not valid JSON.", "--select works on JSON only.");
+  return document;
+}
+
 export const PEEK_TOOL: ToolDefinition = {
   name: "peek",
   kind: "builtin",
   summary:
-    "Describes a large JSON, NDJSON, CSV, TSV or log file from its first megabyte: shape, keys or columns, samples.",
+    "Describes a large JSON, NDJSON, CSV, TSV or log file from its first megabyte (shape, keys or columns, samples), or prints one value of a JSON by path.",
+  details: {
+    example: "harnix tool peek package.json --select scripts.test",
+    format:
+      'For the output of a command: harnix status --checks | harnix tool peek - --select checks[].id. --select takes keys and indexes: checks[0].id, checks[-1], checks[].id (every element) and ["key.with.dot"]. The answer is in value; when the path is missing, at and keys name what is really there.',
+    exitCodes: "0 done, 1 the path is not in the JSON, 2 usage error or unreadable input.",
+  },
   requires: [],
   args: [
-    { name: "<file>", type: "positional", required: true, description: "File inside the working directory." },
+    {
+      name: "<file>",
+      type: "positional",
+      required: true,
+      description: "File inside the working directory, or - for stdin.",
+    },
     { name: "--rows", type: "string", description: "Samples to show (default 5, at most 50)." },
+    { name: "--select", type: "string", description: "Print only the JSON value at this path, e.g. checks[0].id." },
   ],
-  run: (context): Promise<ToolOutput> => {
-    const [name] = context.parsed.positionals;
+  run: async (context): Promise<ToolOutput> => {
+    const [name = ""] = context.parsed.positionals;
     const rowsOption = context.parsed.options["--rows"];
     const rows = rowsOption === undefined ? 5 : Number(rowsOption);
     if (!Number.isInteger(rows) || rows < 1 || rows > 50)
       throw new ToolUsageError("--rows must be an integer from 1 to 50.", "--rows 5");
-    const path = resolveInsideCwd(context.cwd, name ?? "");
-    let head: { text: string; size: number };
-    try {
-      head = readHead(path, PEEK_SAMPLE_BYTES);
-    } catch {
-      throw new ToolUsageError("Cannot read that file.", "Pass a file below the working directory.");
-    }
-    if (head.text.includes("\u0000"))
-      return Promise.resolve({ ok: false, supported: false, reason: "The file looks binary." });
+    const head = await readSource(context, name);
+    if (head.text.includes("\u0000")) return { ok: false, supported: false, reason: "The file looks binary." };
     const truncated = head.size > PEEK_SAMPLE_BYTES;
-    const kind = detectKind(name ?? "", head.text);
+    const kind = detectKind(name, head.text);
+    const select = context.parsed.options["--select"];
+    if (typeof select === "string") return selectValue(parseWhole(head.text, kind, truncated), select);
     const body =
       kind === "json"
         ? peekJson(head.text, truncated, rows)
@@ -268,13 +311,13 @@ export const PEEK_TOOL: ToolDefinition = {
           : kind === "log"
             ? peekLog(head.text, truncated, rows)
             : peekDelimited(head.text, kind === "tsv" ? "\t" : ",", truncated, rows);
-    return Promise.resolve({
+    return {
       ok: true,
       kind,
       sizeBytes: head.size,
       sampledBytes: Math.min(head.size, PEEK_SAMPLE_BYTES),
       truncated,
       ...body,
-    });
+    };
   },
 };

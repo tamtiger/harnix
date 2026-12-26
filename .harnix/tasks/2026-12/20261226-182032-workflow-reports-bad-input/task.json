@@ -1,0 +1,211 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261226-182032-workflow-reports-bad-input",
+  "title": "Workflow báo ngay input sai thay vì bỏ qua im lặng",
+  "mode": "full",
+  "status": "planning",
+  "checkpoint": "planning",
+  "goal": "Workflow báo ngay input sai thay vì bỏ qua im lặng",
+  "nonGoals": [],
+  "epicId": "20261226-182030-tools-agents-find-and-trust",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "`harnix workflow --batch` lưu `cwd` của check đúng như `--set-check --cwd`",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-2",
+      "text": "`harnix workflow --batch` từ chối trường không hỗ trợ trong từng phần tử, nêu phần tử, tên trường và các trường hợp lệ; task không đổi",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-3",
+      "text": "Khai báo check có glob khớp 0 file vẫn được lưu và in một dòng `notice:` nêu glob đó",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-4",
+      "text": "Khi glob khớp 0 file có dấu `+` nối nhiều mẫu, `notice:` nêu cách viết lại chạy được; đường dẫn thật chứa `+` không bị nhắc",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-5",
+      "text": "Khai báo check có toán tử shell (`&&`, `||`, `|`, `;`) in `notice:` rằng check chạy không qua shell và nêu dạng thay thế; toán tử nằm trong dấu nháy không bị nhắc",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-6",
+      "text": "`harnix archive --task <id>` liệt kê, và với `--apply` cất, đúng một task `completed` hoặc `cancelled` không thuộc epic, không cần chờ số ngày; `--restore` đưa về được",
+      "status": "pending",
+      "evidenceIds": []
+    },
+    {
+      "id": "ac-7",
+      "text": "`harnix archive --task` từ chối task chưa kết thúc và task thuộc epic, kèm lý do và lệnh dùng được",
+      "status": "pending",
+      "evidenceIds": []
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-batch",
+      "description": "Batch giữ cwd và từ chối trường lạ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow/batch.test.ts test/unit/core/workflow/batch-apply.test.ts test/unit/core/workflow/batch-validate.test.ts"
+    },
+    {
+      "id": "chk-input",
+      "description": "Nhắc glob không khớp và toán tử shell khi khai báo check",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/workflow test/unit/commands/workflow-handlers.test.ts"
+    },
+    {
+      "id": "chk-archive",
+      "description": "Cất một task theo id",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/commands test/unit/core/tasks test/integration/commands"
+    },
+    {
+      "id": "chk-lint",
+      "description": "Lint và định dạng",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "chk-types",
+      "description": "Kiểm kiểu TypeScript",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**",
+        "tsconfig.json"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [],
+  "relevantPaths": [
+    "docs/HARNIX_WORKFLOW.md",
+    "src/commands/archive.ts",
+    "src/core/workflow/batch-apply.ts",
+    "src/core/workflow/batch-validate.ts",
+    "src/core/workflow/check-config-edit.ts",
+    "src/core/workflow/schema.ts",
+    "src/templates/harnix/workflow.md"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-26T18:20:32.364+07:00",
+  "updatedAt": "2026-12-26T18:21:52.489+07:00",
+  "decisions": [
+    {
+      "id": "d-notice-not-reject",
+      "text": "Glob khớp 0 file chỉ được nhắc, không bị từ chối",
+      "rationale": "File test thường chưa tồn tại khi lập kế hoạch"
+    },
+    {
+      "id": "d-archive-one",
+      "text": "Cất task theo id thay vì xóa",
+      "rationale": "Giữ quy tắc dữ liệu task thuộc người dùng và vẫn khôi phục được"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-strict-batch",
+      "text": "Script cũ truyền trường thừa vào batch sẽ bị từ chối. Dấu hiệu: lỗi trường không hỗ trợ. Giảm thiểu: lỗi nêu tên trường hợp lệ. Dừng: nếu một mẫu trong cookbook bị từ chối",
+      "severity": "low"
+    }
+  ]
+}
