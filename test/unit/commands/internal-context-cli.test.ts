@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -226,5 +227,47 @@ describe("runInternalContextCommand for PreToolUse", () => {
     expect(writes).toHaveLength(1);
     expect(writes[0]).toContain("repo-map");
     expect(writes[0]).not.toContain("hookSpecificOutput");
+  });
+});
+
+describe("PreToolUse reminders shown once per session", () => {
+  const event = (cwd: string, tool: object, session: string | undefined = "session-1"): string =>
+    JSON.stringify({ cwd, hook_event_name: "PreToolUse", ...(session && { session_id: session }), ...tool });
+  const pipe = { tool_name: "Bash", tool_input: { command: "npm test | tail -5" } };
+  const agent = { tool_name: "Task", tool_input: { prompt: "go" } };
+
+  it("shows each kind once in a session, again in another one, and always repeats a symbol hint", async () => {
+    const root = await temporaryRepository();
+    await initializeProject({ developer: "tam", root, yes: true });
+    const stdout = captureStdout();
+    const send = async (hookInput: string): Promise<number> => {
+      const before = stdout.writes().length;
+      await runInternalContextCommand({ platform: "claude", hookInput, fallbackCwd: root });
+      return stdout.writes().length - before;
+    };
+
+    expect(await send(event(root, pipe))).toBe(1);
+    expect(await send(event(root, pipe))).toBe(0);
+    expect(await send(event(root, agent))).toBe(1);
+    expect(await send(event(root, agent))).toBe(0);
+    expect(await send(event(root, pipe, "session-2"))).toBe(1);
+    expect(await send(preToolUse(root, "holds_stock"))).toBe(1);
+    expect(await send(preToolUse(root, "holds_stock"))).toBe(1);
+    expect(existsSync(join(root, ".harnix", "tmp", "context-cache"))).toBe(false);
+  });
+
+  it("repeats the reminder without a session id and when the slot cannot be written", async () => {
+    const root = await temporaryRepository();
+    await initializeProject({ developer: "tam", root, yes: true });
+    const stdout = captureStdout();
+    const send = (hookInput: string) => runInternalContextCommand({ platform: "claude", hookInput, fallbackCwd: root });
+
+    await send(event(root, agent, ""));
+    await send(event(root, agent, ""));
+    await mkdir(join(root, ".harnix", "tmp"), { recursive: true });
+    await writeFile(join(root, ".harnix", "tmp", "hint-cache"), "a file, not a folder");
+    await send(event(root, agent));
+    await send(event(root, agent));
+    expect(stdout.writes()).toHaveLength(4);
   });
 });

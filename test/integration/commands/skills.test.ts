@@ -62,7 +62,7 @@ describe("harnix skill", () => {
       "cookbook-commands",
     ]);
     expect(skills.get("harnix-review")).toEqual(["multi-lens", "finding-triage", "disclosure", "anti-slop"]);
-    expect(skills.get("harnix-research")).toEqual(["scouting-isolation", "source-verification"]);
+    expect(skills.get("harnix-research")).toEqual(["broad-survey", "scouting-isolation", "source-verification"]);
     expect(skills.get("harnix-debug")).toEqual(["feedback-loop", "rival-hypotheses", "root-cause-gate"]);
   });
 

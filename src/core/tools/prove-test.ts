@@ -85,6 +85,9 @@ interface FaultResult {
 
 type Runner = () => Promise<ToolProcessResult | undefined>;
 
+/** The exit code of a process that a signal ended (see `runCheckProcess`), such as one that ran out of memory. */
+const KILLED = 124;
+
 async function runMutations(copy: WorkingCopy, mutations: readonly Mutation[], run: Runner): Promise<FaultResult[]> {
   const results: FaultResult[] = [];
   for (const mutation of mutations) {
@@ -96,11 +99,12 @@ async function runMutations(copy: WorkingCopy, mutations: readonly Mutation[], r
       continue;
     }
     // A run that never ended is neither red nor green, so it proves nothing about the test.
-    const caught = result.timedOut ? null : result.exitCode !== 0;
+    const unfinished = result.timedOut ? "timeout" : result.exitCode === KILLED ? "killed" : undefined;
+    const caught = unfinished === undefined ? result.exitCode !== 0 : null;
     results.push({
       name: mutation.name,
       caught,
-      ...(result.timedOut ? { reason: "timeout" } : {}),
+      ...(unfinished === undefined ? {} : { reason: unfinished }),
       ...(caught === false ? { hint: NOT_CAUGHT_HINT } : {}),
       exitCode: result.exitCode,
       durationMs: result.durationMs,

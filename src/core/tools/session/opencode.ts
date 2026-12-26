@@ -20,7 +20,7 @@ interface Database {
 }
 type OpenDatabase = (path: string, options: { readOnly: boolean }) => Database;
 
-/** `node:sqlite` exists from Node 22.5; the specifier is a variable so older Node and its typings are never needed. */
+/** `node:sqlite` exists from Node 22.5 and needs no flag from 22.13; the specifier is a variable so older Node and its typings are never needed. */
 async function openDatabase(): Promise<OpenDatabase | undefined> {
   const specifier = "node:sqlite";
   try {
@@ -137,7 +137,7 @@ export async function readOpencode({ home, env, since }: ReaderInput): Promise<P
   const file = join(env.XDG_DATA_HOME ?? join(home, ".local", "share"), "opencode", "opencode.db");
   if (!existsSync(file)) return unsupported("No OpenCode database was found.");
   const open = await openDatabase();
-  if (open === undefined) return unsupported("Reading the OpenCode database needs Node 22.5 or newer (node:sqlite).");
+  if (open === undefined) return unsupported("Reading the OpenCode database needs Node 22.13 or newer (node:sqlite).");
   const unknownLayout = "The OpenCode database has a layout this version cannot read.";
   let db: Database | undefined;
   try {

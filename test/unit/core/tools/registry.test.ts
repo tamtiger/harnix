@@ -56,6 +56,13 @@ describe("tool registry", () => {
     await expect(run(["zzzzzz"])).rejects.toThrow(/Gợi ý: harnix tool lists/u);
   });
 
+  it("leads a name that describes the job to the packaged tool that does it", async () => {
+    const ws = { run: (argv: string[]) => runTool({ registry: TOOLS, argv, context: baseContext }) };
+    await expect(ws.run(["screenshot"])).rejects.toThrow(/Did you mean browser\? harnix tool browser --help/u);
+    await expect(ws.run(["excel"])).rejects.toThrow(/Did you mean office-text\?/u);
+    await expect(ws.run(["quantum"])).rejects.toThrow(/Gợi ý: harnix tool lists the available tools/u);
+  });
+
   it("prints the arguments of one tool for --help without running it", async () => {
     const { output } = await run(["echo-args", "--help"]);
     expect(output).toMatchObject({ ok: true, name: "echo-args", args: echo.args });

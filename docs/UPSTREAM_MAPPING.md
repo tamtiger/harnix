@@ -406,4 +406,5 @@ Commit `19edd061dae1c4d792928177b7b8a16f0de8e7b6`, Apache-2.0. Chỉ lấy ý t�
 | Harnix | Nguồn | Giới hạn |
 | --- | --- | --- |
 | `harnix tool browser check` | `qa_capture.mjs`: chụp nhiều cỡ và tự báo lỗi trong một lượt | Không đo tương phản, không so ảnh với bản gốc, không chấm thẩm mỹ |
+| Reference `broad-survey` của `harnix-research` | Skill `deep-research` | Không có pha tự động; người dùng yêu cầu mới ghi file |
 | Guide `ui-ux`: chữ chính thấy được trước hiệu ứng, trang công cụ mở thẳng vào nội dung, `transition` nêu thuộc tính | Skill dựng trang demo | Chỉ giữ quy tắc kiểm được, bỏ quy tắc theo gu |

@@ -1,4 +1,6 @@
 import { reportSkillCatalog, type SkillCatalogOptions } from "./skills.js";
+import { TOOLS } from "src/core/tools/registry.js";
+import { matchTools } from "src/core/tools/situations.js";
 import { matchSkills } from "src/core/workflow/technique-triggers.js";
 import { compareCodeUnits } from "src/utils/order.js";
 
@@ -10,11 +12,20 @@ export interface SkillSuggestion {
   kind: "workflow" | "technique" | "project";
 }
 
+export interface ToolMatch {
+  name: string;
+  summary: string;
+  /** The command that shows the arguments and one example. */
+  help: string;
+}
+
 export interface SkillSuggestResultV1 {
   generator: "harnix";
   schemaVersion: 1;
   query: string;
   suggestions: SkillSuggestion[];
+  /** Packaged tools that do what the query describes, best first; absent when none does. */
+  tools?: ToolMatch[];
 }
 
 /** Words that say nothing about which skill fits; matching them as text made every unrelated prompt score. */
@@ -26,6 +37,8 @@ const STOPWORDS = new Set(
 
 const MIN_PREFIX_LENGTH = 4;
 const TRIGGER_SCORE = 20;
+/** Asking to look something up says what to do; the topic of the question (architecture, a migration) comes second. */
+const RESEARCH_BONUS = 10;
 
 /** Light stem: a plural `s`, then `-ing` or `-ed` with a doubled final letter undone (`debugging` becomes `debug`). */
 function stem(word: string): string {
@@ -58,6 +71,15 @@ function match(words: ReadonlySet<string>, token: string): 0 | 1 | 2 {
   return 0;
 }
 
+const MAX_TOOLS = 3;
+
+function suggestTools(query: string): ToolMatch[] {
+  return matchTools(query)
+    .slice(0, MAX_TOOLS)
+    .flatMap((name) => TOOLS.filter((tool) => tool.name === name))
+    .map(({ name, summary }) => ({ name, summary, help: `harnix tool ${name} --help` }));
+}
+
 export function suggestSkills(query: string, options?: SkillCatalogOptions): SkillSuggestResultV1 {
   const catalog = reportSkillCatalog({ ...options, all: true });
   const rawWords = [...tokenize(query)];
@@ -71,6 +93,7 @@ export function suggestSkills(query: string, options?: SkillCatalogOptions): Ski
   for (const item of catalog.skills) {
     // The keyword table knows wording the English description lacks, Vietnamese above all, so it outweighs shared words.
     let score = matched.has(item.name) ? TRIGGER_SCORE : 0;
+    if (score > 0 && item.name === "harnix-research") score += RESEARCH_BONUS;
     const nameWords = tokenize(item.name);
     const descWords = tokenize(item.description);
     const matchedRefs: string[] = [];
@@ -102,10 +125,12 @@ export function suggestSkills(query: string, options?: SkillCatalogOptions): Ski
 
   suggestions.sort((a, b) => b.score - a.score || compareCodeUnits(a.name, b.name));
 
+  const tools = suggestTools(query);
   return {
     generator: "harnix",
     schemaVersion: 1,
     query,
     suggestions,
+    ...(tools.length === 0 ? {} : { tools }),
   };
 }

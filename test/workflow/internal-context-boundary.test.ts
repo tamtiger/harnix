@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createConfig, writeConfig } from "src/core/config/config.js";
 import { boundedContext, renderInternalContext, renderInternalContextForHook } from "src/commands/internal-context.js";
 import { UNTRUSTED_CONTEXT_PREFIX, UNTRUSTED_CONTEXT_SUFFIX } from "src/core/context/context.js";
-import { REPO_MAP_TIP } from "src/core/context/effective-context.js";
+import { REPO_MAP_TIP, RESEARCH_TIP, TOOL_TIP } from "src/core/context/effective-context.js";
 import { saveTask, setActiveTask, type TaskRecord } from "src/core/tasks/task.js";
 import { buildTaskV1 } from "test/support/builders.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -155,6 +155,20 @@ describe("internal context untrusted boundary", () => {
     expect(payload.length).toBeLessThanOrEqual(cap);
   });
 
+  it("names the packaged tools by situation, and leaves the line out when the project keeps the context small", async () => {
+    const root = await temporaryRepository();
+    const config = createConfig({ developer: "tam" });
+    await writeConfig(join(root, ".harnix", "config.yaml"), config);
+    for (const word of ["harnix tool run-summary", "office-text", "peek", "browser check", "port-who", "--help"]) {
+      expect(await renderInternalContext(root, "kiro")).toContain(word);
+    }
+    expect(TOOL_TIP.length).toBeLessThan(330);
+
+    config.context.maxCharacters = 1_000;
+    await writeConfig(join(root, ".harnix", "config.yaml"), config);
+    expect(await renderInternalContext(root, "kiro")).toBe(REPO_MAP_TIP);
+  });
+
   it("prints the static repo-map tip outside the untrusted frame when a task is active", async () => {
     const root = await temporaryRepository();
     await writeConfig(join(root, ".harnix", "config.yaml"), createConfig({ developer: "tam" }));
@@ -175,7 +189,7 @@ describe("internal context untrusted boundary", () => {
 
     const payload = await renderInternalContext(root, "kiro");
 
-    expect(payload.startsWith(`${REPO_MAP_TIP}\n${UNTRUSTED_CONTEXT_PREFIX}`)).toBe(true);
+    expect(payload.startsWith(`${REPO_MAP_TIP}\n${TOOL_TIP}\n${RESEARCH_TIP}\n${UNTRUSTED_CONTEXT_PREFIX}`)).toBe(true);
     expect(payload.indexOf(REPO_MAP_TIP)).toBeLessThan(payload.indexOf(UNTRUSTED_CONTEXT_PREFIX));
   });
 
@@ -183,11 +197,11 @@ describe("internal context untrusted boundary", () => {
     const root = await temporaryRepository();
     await writeConfig(join(root, ".harnix", "config.yaml"), createConfig({ developer: "tam" }));
 
-    expect(await renderInternalContext(root, "kiro")).toBe(REPO_MAP_TIP);
+    expect(await renderInternalContext(root, "kiro")).toBe(`${REPO_MAP_TIP}\n${TOOL_TIP}\n${RESEARCH_TIP}`);
     const codex = JSON.parse(await renderInternalContext(root, "codex")) as {
       hookSpecificOutput: { additionalContext: string };
     };
-    expect(codex.hookSpecificOutput.additionalContext).toBe(REPO_MAP_TIP);
+    expect(codex.hookSpecificOutput.additionalContext).toBe(`${REPO_MAP_TIP}\n${TOOL_TIP}\n${RESEARCH_TIP}`);
     expect(
       await access(join(root, ".harnix", "cache")).then(
         () => true,

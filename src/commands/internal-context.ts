@@ -3,7 +3,13 @@ import { isAbsolute, win32 } from "node:path";
 
 import { readConfig } from "src/core/config/config.js";
 import { UNTRUSTED_CONTEXT_PREFIX, UNTRUSTED_CONTEXT_SUFFIX } from "src/core/context/context.js";
-import { KNOWLEDGE_TIP, REPO_MAP_TIP, buildEffectiveContext } from "src/core/context/effective-context.js";
+import {
+  KNOWLEDGE_TIP,
+  REPO_MAP_TIP,
+  RESEARCH_TIP,
+  TOOL_TIP,
+  buildEffectiveContext,
+} from "src/core/context/effective-context.js";
 import { projectSkillPointer, specPointers } from "src/core/context/spec-pointers.js";
 import { hasKnowledgeEntries } from "src/core/knowledge/presence.js";
 import { shouldElideContext } from "src/core/context/session-cache.js";
@@ -45,6 +51,8 @@ interface NormalizedHookEvent {
  */
 const DELIVERY_CERTAIN_MS = 3_000;
 
+const MIN_CAP_FOR_ALL_TIPS = 2_000;
+
 const REDACTED_PROJECT_STATE_WARNING =
   "Harnix context unavailable: initialized project state cannot be read safely. Run harnix doctor for details.";
 
@@ -66,7 +74,13 @@ export async function renderInternalContext(
   const active = await resolveActiveTask(harnixRoot);
   // Static Harnix text, so it sits outside the untrusted repository frame. The knowledge line appears only while the
   // store holds an entry, and says nothing about which one.
-  const tips = (await hasKnowledgeEntries(root)) ? [REPO_MAP_TIP, KNOWLEDGE_TIP] : [REPO_MAP_TIP];
+  const cap = Math.min(
+    config.context.maxCharacters,
+    getPlatform(platform).contextRenderCap ?? Number.POSITIVE_INFINITY,
+  );
+  // The tool and research lines leave first when the project keeps the context so small that the tips would crowd out the task.
+  const tips = [REPO_MAP_TIP, ...(cap >= MIN_CAP_FOR_ALL_TIPS ? [TOOL_TIP, RESEARCH_TIP] : [])];
+  if (await hasKnowledgeEntries(root)) tips.push(KNOWLEDGE_TIP);
   // With no task the spec is only pointed at; with one, guides and approved rules are already in the context below.
   const pointer = active ? await projectSkillPointer(root) : await specPointers(root);
   const tip = [...tips, pointer].filter((line) => line.length > 0).join("\n");
@@ -152,15 +166,44 @@ export async function isInitializedProjectForHook(options: {
   readonly fallbackCwd: string;
   readonly event?: unknown;
 }): Promise<boolean> {
+  return (await hookProjectRoot(options)) !== undefined;
+}
+
+/**
+ * True when this session already received the reminder `kind`; the first call records it. Without a session id, or when
+ * the slot cannot be read or written, the reminder is shown again: a repeat costs a line, silence would hide it.
+ */
+export async function isRepeatedHint(options: {
+  readonly fallbackCwd: string;
+  readonly event?: unknown;
+  readonly kind: string;
+}): Promise<boolean> {
+  const { sessionId } = normalizeHookEvent(options.event);
+  const root = await hookProjectRoot(options);
+  if (sessionId === undefined || root === undefined) return false;
+  try {
+    const tmpDirectory = await resolveSafeProjectPath(await resolveSafeHarnixPath(root), "tmp");
+    return await shouldElideContext(tmpDirectory, `${sessionId}:${options.kind}`, options.kind, {
+      directory: "hint-cache",
+    });
+  } catch {
+    return false;
+  }
+}
+
+async function hookProjectRoot(options: {
+  readonly fallbackCwd: string;
+  readonly event?: unknown;
+}): Promise<string | undefined> {
   const event = normalizeHookEvent(options.event);
   try {
     const project = await findInitializedProject({
       cwd: event.cwd ?? safeAbsoluteDirectory(options.fallbackCwd),
       workspacePaths: event.workspacePaths,
     });
-    return project.kind === "ready";
+    return project.kind === "ready" ? project.root : undefined;
   } catch {
-    return false;
+    return undefined;
   }
 }
 

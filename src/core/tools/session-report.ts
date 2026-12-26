@@ -36,6 +36,7 @@ export const SESSION_REPORT_TOOL: ToolDefinition = {
   kind: "builtin",
   summary:
     "Counts agent sessions, turns, shell commands, tool errors, skill loads and tokens from local transcripts, per platform; a platform it cannot read says why.",
+  details: { example: "harnix tool session-report --platform claude --since 2026-12-01" },
   requires: [],
   args: [
     { name: "--platform", type: "string", description: `One of ${PLATFORM_NAMES.join(", ")} (default: all).` },

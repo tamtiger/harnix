@@ -123,6 +123,14 @@ export async function buildEffectiveContext(input: EffectiveContextInput): Promi
 export const REPO_MAP_TIP =
   "Harnix tip: before Grep for a symbol or a 2nd Read/sed -n of one file, run `harnix repo-map --refs <sym>` or `--outline <path> --symbol <name> --body`.";
 
+/** The packaged tools by situation: an agent that never opens the catalog still learns they exist. */
+export const TOOL_TIP =
+  "Harnix tip: ready tools, nothing to install: `harnix tool run-summary -- <cmd>` (long test or build output), `office-text` (.docx, .xlsx), `peek` (big JSON, CSV or log), `browser check <url>` (page at 3 screen sizes), `with-server`, `port-who`; `harnix tool <name> --help` first.";
+
+/** Without it an agent compares libraries from memory or stops at search snippets, and never loads the skill. */
+export const RESEARCH_TIP =
+  "Harnix tip: asked to look something up, compare options or check a version or support date? First run `harnix skill harnix-research --raw`; answer with source links, not from memory.";
+
 /** Printed after the repo-map tip when `.harnix/cache/knowledge` holds an entry; static, so it carries no repository text. */
 export const KNOWLEDGE_TIP =
   "Harnix tip: saved module knowledge exists; `harnix tool knowledge list` shows which entries are fresh. Use a fresh one as a map and reopen its evidence before a decision.";

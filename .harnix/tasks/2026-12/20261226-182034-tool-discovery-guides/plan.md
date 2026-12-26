@@ -2,14 +2,14 @@
 
 ## Execution Slices
 
-- [ ] [chk-exercise] Slice 1 (ac-9, ac-13): Đo nền trên bản trước khi sửa: 3 yêu cầu research, 3 kịch bản cần tool (log test dài, file xlsx, trang cần chụp) và 2 kịch bản không cần, trên Claude Haiku, Kiro, OpenCode; lưu `research/`
-- [ ] [chk-guide] Slice 2 (ac-1, ac-2, ac-7): RED rồi GREEN: dòng gợi ý tĩnh cạnh `REPO_MAP_TIP` trong `src/core/context/effective-context.ts`; câu ngắn trong `activation.ts`, rút chữ tương đương; ví dụ cho mọi tool
-- [ ] [chk-suggest] Slice 3 (ac-3, ac-4, ac-8): RED rồi GREEN: mỗi tool khai báo cụm tình huống Việt và Anh trong registry; `skills-suggest.ts` xếp hạng cùng skill; hint cho tên tool lạ dùng cùng dữ liệu
-- [ ] [chk-guide] Slice 4 (ac-10, ac-12): RED rồi GREEN: câu nhắc trong `activation.ts` và `harnix-plan`; thêm reference `broad-survey` cho `harnix-research` (phỏng theo skill deep-research của demolab, viết lại, ghi nguồn), kèm mẫu giao việc cho subagent có bước tìm bằng chứng ngược; trong trần token
-- [ ] [chk-suggest] Slice 5 (ac-11): RED rồi GREEN: cụm từ tiếng Việt cho `harnix-research` trong gợi ý, không thêm từ vào mô tả skill
-- [ ] [chk-hook] Slice 6 (ac-5, ac-6): RED rồi GREEN: gợi ý `run-summary` và chống lặp theo phiên. Trước khi viết, đo tỷ lệ nhắc sai của mẫu lệnh trên số đếm đã có
-- [ ] [chk-exercise] Slice 7 (ac-9, ac-13): Build, cài khi người dùng cho phép, đo lại cùng kịch bản; so với nền
-- [ ] [check-suite] Slice 8 (ac-1 đến ac-13): Cập nhật README, AGENTS.md, PRD, `docs/HARNIX_WORKFLOW.md`; `pnpm version:sync 3.2.0 --fold-dev`; chạy suite, lint, typecheck rồi `pnpm release:check`
+- [x] [chk-exercise] Slice 1 (ac-9, ac-13): Đo nền trên bản trước khi sửa: 3 yêu cầu research, 3 kịch bản cần tool (log test dài, file xlsx, trang cần chụp) và 2 kịch bản không cần, trên Claude Haiku, Kiro, OpenCode; lưu `research/`
+- [x] [chk-guide] Slice 2 (ac-1, ac-2, ac-7): RED rồi GREEN: dòng gợi ý tĩnh cạnh `REPO_MAP_TIP` trong `src/core/context/effective-context.ts`; câu ngắn trong `activation.ts`, rút chữ tương đương; ví dụ cho mọi tool
+- [x] [chk-suggest] Slice 3 (ac-3, ac-4, ac-8): RED rồi GREEN: mỗi tool khai báo cụm tình huống Việt và Anh trong registry; `skills-suggest.ts` xếp hạng cùng skill; hint cho tên tool lạ dùng cùng dữ liệu
+- [x] [chk-guide] Slice 4 (ac-10, ac-12): RED rồi GREEN: câu nhắc trong `activation.ts` và `harnix-plan`; thêm reference `broad-survey` cho `harnix-research` (phỏng theo skill deep-research của demolab, viết lại, ghi nguồn), kèm mẫu giao việc cho subagent có bước tìm bằng chứng ngược; trong trần token
+- [x] [chk-suggest] Slice 5 (ac-11): RED rồi GREEN: cụm từ tiếng Việt cho `harnix-research` trong gợi ý, không thêm từ vào mô tả skill
+- [x] [chk-hook] Slice 6 (ac-5, ac-6): RED rồi GREEN: gợi ý `run-summary` và chống lặp theo phiên. Trước khi viết, đo tỷ lệ nhắc sai của mẫu lệnh trên số đếm đã có
+- [x] [chk-exercise] Slice 7 (ac-9, ac-13): Build, cài khi người dùng cho phép, đo lại cùng kịch bản; so với nền
+- [x] [check-suite] Slice 8 (ac-1 đến ac-13): Cập nhật README, AGENTS.md, PRD, `docs/HARNIX_WORKFLOW.md`; `pnpm version:sync 3.2.0 --fold-dev`; chạy suite, lint, typecheck rồi `pnpm release:check`
 
 ## NOT Building
 

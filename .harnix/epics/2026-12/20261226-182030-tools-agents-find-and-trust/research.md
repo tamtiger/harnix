@@ -103,3 +103,19 @@ Quan hệ nhân quả là suy luận; member 4 đo lại trước và sau.
 - Mẫu lệnh đếm "cơ hội" có thể đếm thừa, nhất là `peek`, `guard` và `precommit`.
 - Chưa đo gợi ý mới có làm agent dùng tool nhiều hơn không; member 4 đo trước và sau.
 - Chưa đo thời gian tạo bản sao trên dự án lớn.
+
+## Đo trước và sau với agent thật (2026-12-26, task tool-discovery-guides)
+
+Mỗi vòng 24 phiên thật: 8 yêu cầu tiếng Việt, mỗi yêu cầu một phiên trên Claude Code (Haiku), Kiro (v3) và OpenCode, repo mới cho từng phiên, câu hỏi không nhắc tên tool hay skill. "Trước" là 3.2.0-dev.4. Đếm bằng script đọc nhật ký phiên, không dựa vào lời kể.
+
+| Nhóm | Trước | Sau, vòng 1 | Sau, vòng 2 (thêm dòng nhắc research trong hook) |
+| --- | --- | --- | --- |
+| Cần tool: log test dài, file xlsx, trang trên điện thoại | 0/9 | 6/9 | 6/9 |
+| Cần research, có nạp `harnix-research` | 0/9 | 4/9 | 7/9 |
+| Phiên có nạp skill và câu trả lời có link nguồn | không có | 4/4 | 7/7 |
+| Không cần tool nhưng vẫn gọi | 0/6 | 0/6 | 0/6 |
+
+- **OpenCode không gọi tool lần nào (0/6 qua hai vòng)**, dù khối luật có nêu: nền tảng này không có hook. Nó vẫn nạp `harnix-research` ở cả 6 phiên research.
+- **Kiro bỏ qua `harnix-research` ở 2 trên 3 yêu cầu vòng 2**: một lần trả lời từ kiến thức sẵn có, một lần đọc thẳng trang chính thức.
+- **Giới hạn:** mỗi ô chỉ một phiên mỗi vòng nên là số đếm, chưa phải tỷ lệ ổn định. Khối luật toàn cục trên máy đo vẫn là bản cũ; phần mới tới agent qua `AGENTS.md` của repo thử và hook.
+- **Mẫu nhắc `run-summary`:** khớp 1.205 trên 18.224 lệnh shell của 15 ngày gần đây; mọi lệnh khớp đều có một trình chạy test hoặc build. Vì vậy dòng nhắc chỉ hiện một lần mỗi phiên.

@@ -38,6 +38,22 @@ const CASES = [
   },
   {
     skill: "harnix-research",
+    topic: "broad-survey",
+    phrases: [
+      "3 to 5 sub-questions that do not overlap",
+      "at most 12 searches",
+      "return what you have plus what is missing",
+      "evidence against your answer",
+      "an exact quote for every number",
+      "One extra round only",
+      "Without one, answer them in order yourself",
+      "Summary first",
+      "Not settled",
+      "only when the user asks for one",
+    ],
+  },
+  {
+    skill: "harnix-research",
     topic: "source-verification",
     phrases: [
       "unverified",

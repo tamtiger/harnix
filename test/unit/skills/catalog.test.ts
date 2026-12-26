@@ -32,7 +32,7 @@ const expectedReferences: Record<string, string[]> = {
     "workflow-routing",
   ],
   "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],
-  "harnix-research": ["scouting-isolation", "source-verification"],
+  "harnix-research": ["broad-survey", "scouting-isolation", "source-verification"],
   "harnix-debug": ["feedback-loop", "rival-hypotheses", "root-cause-gate"],
 };
 

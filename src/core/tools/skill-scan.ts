@@ -57,6 +57,7 @@ export const SKILL_SCAN_TOOL: ToolDefinition = {
   kind: "builtin",
   summary:
     "Scans skill, rule and steering Markdown for hidden characters, instruction overrides, download-to-shell and credential reads; names the file and the rule, never the text.",
+  details: { example: "harnix tool skill-scan .claude/skills" },
   requires: [],
   args: [{ name: "<path...>", type: "positional", required: true, description: "Markdown files or folders to scan." }],
   run: (context): Promise<ToolOutput> => {

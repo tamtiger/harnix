@@ -2,7 +2,7 @@
 name: harnix-plan
 description: Use when a Harnix request needs triage, requirements, planning, a trustworthy ready gate, a replan, a legacy-task migration or an epic before implementation.
 metadata:
-  version: "3.2.0-dev.4"
+  version: "3.2.0"
 ---
 
 # Plan a Harnix task
@@ -31,7 +31,7 @@ Inspect instructions, code, tests, config, docs, diff and task history (use `har
 
 Ask at most one blocking question at a time, with why it matters, your recommendation and the trade-off. Before it and before `ready`, give a short context checkpoint (outcome, constraints, decisions, assumptions, open choices); it is not a second approval gate. Record each settled choice with `harnix workflow --add-decision <id> --text <t> --rationale <t>`.
 
-One material unknown that could change a decision: one bounded, task-scoped pass of `harnix skill harnix-research` (saved under the task's `research/`), then record the conclusion as a decision.
+One material unknown that could change a decision, or any web search: one bounded, task-scoped pass of `harnix skill harnix-research` (saved under the task's `research/`), then record the conclusion as a decision.
 
 ## Choose Lite or Full
 

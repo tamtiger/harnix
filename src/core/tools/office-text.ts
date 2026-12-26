@@ -160,6 +160,7 @@ export const OFFICE_TEXT_TOOL: ToolDefinition = {
   name: "office-text",
   kind: "builtin",
   summary: "Reads a .docx or .xlsx file as Markdown with node:zlib only; macros and external links are never read.",
+  details: { example: "harnix tool office-text report.xlsx --rows 50" },
   requires: [],
   args: [
     {

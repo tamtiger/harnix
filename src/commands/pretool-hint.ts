@@ -4,6 +4,7 @@
  * so a wrong guess costs one short line of context and nothing else.
  */
 
+import { SEPARATORS, isLongOutputPipe, tokenize } from "src/commands/pretool-pipe.js";
 import { GUARD_REMINDER, matchesGuardRule } from "src/commands/pretool-guard.js";
 import { DELEGATION_PREAMBLE } from "src/core/workflow/delegation-hint.js";
 
@@ -14,11 +15,21 @@ const SUBAGENT_TOOLS = new Set(["Task", "Agent"]);
 
 /** One identifier of at least three characters; anything with spaces, regex syntax or accents is a text search. */
 const SYMBOL = /^[A-Za-z_][A-Za-z0-9_]{2,79}$/u;
-const SEPARATORS = new Set(["&&", "||", ";", "|"]);
 const RECURSIVE_GREP_FLAG = /^-[A-Za-z]*[rR][A-Za-z]*$/u;
 
 export function isPreToolUseEvent(value: unknown): boolean {
   return isRecord(value) && value.hook_event_name === PRETOOL_EVENT_NAME;
+}
+
+/** A reminder that is worth one line per session: the hook command drops a repeat, this module keeps no state. */
+export type OncePerSession = "delegation" | "run-summary";
+
+/** Which once-per-session reminder this event would get, if any. */
+export function oncePerSessionKind(event: unknown): OncePerSession | undefined {
+  const text = pretoolHintFor(event);
+  if (text === undefined) return undefined;
+  if (text.includes(RUN_SUMMARY_REMINDER)) return "run-summary";
+  return SUBAGENT_TOOLS.has((event as Record<string, string>).tool_name!) ? "delegation" : undefined;
 }
 
 /** The JSON document Claude Code reads from stdout, or `undefined` when the call is not a symbol search. */
@@ -47,6 +58,11 @@ export function pretoolHintFor(event: unknown): string | undefined {
       hookSpecificOutput: { hookEventName: PRETOOL_EVENT_NAME, additionalContext: GUARD_REMINDER },
     });
   }
+  if (shellTool && isLongOutputPipe(input.command)) {
+    return JSON.stringify({
+      hookSpecificOutput: { hookEventName: PRETOOL_EVENT_NAME, additionalContext: RUN_SUMMARY_REMINDER },
+    });
+  }
   const symbol =
     record.tool_name === "Grep"
       ? grepToolSymbol(input.pattern)
@@ -64,6 +80,9 @@ export function pretoolHintFor(event: unknown): string | undefined {
   });
 }
 
+/** Static, without a double quote or a backslash, so the JSON text holds it unchanged. */
+export const RUN_SUMMARY_REMINDER =
+  "Harnix: `harnix tool run-summary -- <test or build command>` runs it once and returns the exit code, the failing tests and the error lines; a pipe into tail, head or grep hides the exit code and often needs a second run.";
 const SKILL_PIPE_REMINDER =
   "Harnix: read a skill whole with `harnix skill <name> --raw` and no head, tail or sed; it ends with `-- end of skill --`, and a cut copy hides rules. Use `--reference <topic>` for one section.";
 /** Commands that cut a skill load when piped into (lowercase); `SKILL_CUTTERS` in scripts/audit/metrics/skills.mjs lists the same. */
@@ -173,36 +192,6 @@ function gitGrepSymbol(rest: readonly string[]): string | undefined {
 function symbolOf(pattern: string): string | undefined {
   const bare = pattern.replace(/^\\b/u, "").replace(/\\b$/u, "");
   return SYMBOL.test(bare) ? bare : undefined;
-}
-
-/** Splits on whitespace and unquoted `&& || ; |`; a quoted separator stays inside its token. An open quote gives up. */
-function tokenize(command: string): string[] | undefined {
-  const tokens: string[] = [];
-  let current = "";
-  let quote: string | undefined;
-  const flush = (): void => {
-    if (current.length > 0) tokens.push(current);
-    current = "";
-  };
-  for (let index = 0; index < command.length; index += 1) {
-    const char = command[index]!;
-    if (quote !== undefined) {
-      if (char === quote) quote = undefined;
-      else current += char;
-    } else if (char === "'" || char === '"') quote = char;
-    else if (/\s/u.test(char)) flush();
-    else if (char === ";" || char === "|" || char === "&") {
-      flush();
-      const pair = command.slice(index, index + 2);
-      if (pair === "&&" || pair === "||") {
-        tokens.push(pair);
-        index += 1;
-      } else tokens.push(char === "&" ? ";" : char);
-    } else current += char;
-  }
-  if (quote !== undefined) return undefined;
-  flush();
-  return tokens;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

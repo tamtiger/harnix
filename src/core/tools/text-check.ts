@@ -35,6 +35,7 @@ export const TEXT_CHECK_TOOL: ToolDefinition = {
   kind: "builtin",
   summary:
     "Reports mojibake, U+FFFD, BOM, mixed CRLF and LF, stray control characters and invisible characters (zero-width, bidi, Unicode tags) with file:line.",
+  details: { example: "harnix tool text-check README.md" },
   requires: [],
   args: [{ name: "<path...>", type: "positional", required: true, description: "Text files to inspect." }],
   run: (context): Promise<ToolOutput> => {

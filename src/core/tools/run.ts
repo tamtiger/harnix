@@ -2,6 +2,7 @@ import { parseToolArgs } from "src/core/tools/args.js";
 import { helpEntry } from "src/core/tools/help.js";
 import { catalogEntry } from "src/core/tools/registry.js";
 import { runScriptTool } from "src/core/tools/script-runner.js";
+import { toolForAlias } from "src/core/tools/situations.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 import { closestMatch } from "src/utils/suggest.js";
 
@@ -21,15 +22,14 @@ export interface ToolRunResult {
 function find(registry: readonly ToolDefinition[], name: string): ToolDefinition {
   const tool = registry.find((entry) => entry.name === name);
   if (tool !== undefined) return tool;
-  const near = closestMatch(
-    name,
-    registry.map((entry) => entry.name),
-  );
+  const names = registry.map((entry) => entry.name);
+  const alias = toolForAlias(name);
+  const near = closestMatch(name, names) ?? (alias !== undefined && names.includes(alias) ? alias : undefined);
   throw new ToolUsageError(
     `Unknown tool ${name}.`,
     near === undefined
       ? "harnix tool lists the available tools."
-      : `Did you mean ${near}? harnix tool lists the available tools.`,
+      : `Did you mean ${near}? harnix tool ${near} --help shows it; harnix tool lists the available tools.`,
   );
 }
 

@@ -75,16 +75,31 @@ function assertKnownFields(value: object, fields: object, place: string): void {
     );
 }
 
+/** A single string would otherwise be spread into its letters and saved as a list of them. */
+function assertStringLists(value: object, fields: readonly string[], place: string): void {
+  for (const field of fields) {
+    const list = (value as Record<string, unknown>)[field];
+    if (list !== undefined && !(Array.isArray(list) && list.every((entry) => typeof entry === "string")))
+      throw new Error(`Batch ${place}: ${field} must be an array of strings.`);
+  }
+}
+
+const LIST_FIELDS = { criteria: ["checks"], checks: ["criteria", "inputs"], decisions: [], risks: [] };
+
 function assertItemFields(envelope: WorkflowBatchEnvelope): void {
   for (const [kind, fields] of Object.entries(ITEM_FIELDS)) {
     for (const item of (envelope[kind as keyof typeof ITEM_FIELDS] ?? []) as unknown[]) {
       if (typeof item !== "object" || item === null) throw new Error(`Batch ${kind} items must be objects.`);
       const { id } = item as { id?: unknown };
-      assertKnownFields(item, fields, `${kind} item${typeof id === "string" ? ` ${id}` : ""}`);
+      const place = `${kind} item${typeof id === "string" ? ` ${id}` : ""}`;
+      assertKnownFields(item, fields, place);
+      assertStringLists(item, LIST_FIELDS[kind as keyof typeof LIST_FIELDS], place);
     }
   }
-  if (typeof envelope.paths === "object" && envelope.paths !== null)
+  if (typeof envelope.paths === "object" && envelope.paths !== null) {
     assertKnownFields(envelope.paths, PATH_FIELDS, "paths");
+    assertStringLists(envelope.paths, Object.keys(PATH_FIELDS), "paths");
+  }
 }
 
 function hasString(item: unknown, field: string): boolean {

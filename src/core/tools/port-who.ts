@@ -90,6 +90,7 @@ export const PORT_WHO_TOOL: ToolDefinition = {
   name: "port-who",
   kind: "builtin",
   summary: "Shows which process listens on a TCP port (Windows, Linux, macOS). Read-only: it never ends a process.",
+  details: { example: "harnix tool port-who 3000" },
   requires: [],
   args: [{ name: "<port>", type: "positional", required: true, description: "TCP port (1-65535)." }],
   run: async (context): Promise<ToolOutput> => {

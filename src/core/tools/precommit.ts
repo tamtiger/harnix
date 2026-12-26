@@ -121,6 +121,7 @@ export const PRECOMMIT_TOOL: ToolDefinition = {
   name: "precommit",
   kind: "builtin",
   summary: "Read-only pre-commit checks: merge-conflict markers, secret patterns and non-registry lockfile sources.",
+  details: { example: "harnix tool precommit" },
   requires: [],
   args: [{ name: "<path...>", type: "positional", description: "Files to check; default: the staged files." }],
   run: async (context): Promise<ToolOutput> => {

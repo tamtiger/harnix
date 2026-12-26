@@ -38,7 +38,7 @@ const WORKFLOW_TRIGGERS: readonly Trigger[] = [
   ],
   [
     "harnix-research",
-    /nghien cuu|(?:nen dung|so sanh) (?:\S+ )?(?:thu vien|cong cu|framework)|which (?:library|framework)/u,
+    /nghien cuu|khao sat|\btra (?:cuu|xem)\b|(?:nen dung|so sanh) (?:\S+ )?(?:thu vien|cong cu|framework|giai phap|dich vu)|which (?:library|framework)|(?:tim|tra|kiem tra|xem|doc) (?:\S+ ){0,3}(?:tren (?:mang|web|internet)|online)|\btim hieu\b.{0,60}\b(?:cong nghe|thu vien|giai phap|cach (?:lam|cac)|thi truong|doi thu|hien nay|moi nhat|nen)\b|\bso sanh\b.{0,60}\b(?:nen (?:chon|dung)|cai nao|hien nay|uu nhuoc)\b|\b(?:con|het) (?:duoc )?ho tro (?:toi|den)\b|\bban moi nhat (?:cua|la)\b/u,
   ],
   [
     "harnix-review",

@@ -23,6 +23,7 @@ export const ENV_CHECK_TOOL: ToolDefinition = {
   name: "env-check",
   kind: "builtin",
   summary: "Compares a .env file with its .env.example: missing, extra and empty keys, never their values.",
+  details: { example: "harnix tool env-check --env .env --example .env.example" },
   requires: [],
   args: [
     { name: "--env", type: "string", description: "The env file (default .env)." },

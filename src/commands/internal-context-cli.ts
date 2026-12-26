@@ -1,9 +1,10 @@
 import {
   isInitializedProjectForHook,
+  isRepeatedHint,
   renderInternalContextForHook,
   type InternalContextPlatform,
 } from "./internal-context.js";
-import { isPreToolUseEvent, pretoolHintFor } from "./pretool-hint.js";
+import { isPreToolUseEvent, oncePerSessionKind, pretoolHintFor } from "./pretool-hint.js";
 
 export interface RunInternalContextCommandOptions {
   readonly platform: InternalContextPlatform;
@@ -24,6 +25,8 @@ export async function runInternalContextCommand(options: RunInternalContextComma
     // A tool-call event never receives the prompt context; only Claude Code gets the static repo-map reminder.
     const hint = options.platform === "claude" ? pretoolHintFor(event) : undefined;
     if (hint !== undefined && (await isInitializedProjectForHook({ fallbackCwd, event }))) {
+      const kind = oncePerSessionKind(event);
+      if (kind !== undefined && (await isRepeatedHint({ fallbackCwd, event, kind }))) return;
       process.stdout.write(`${hint}\n`);
     }
     return;

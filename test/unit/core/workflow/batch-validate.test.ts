@@ -55,6 +55,16 @@ describe("validateWorkflowBatchEnvelope", () => {
     expect(() => validateWorkflowBatchEnvelope({ [field]: "nope" })).toThrow(message);
   });
 
+  it.each([
+    [{ checks: [{ id: "k1", inputs: "test" }] }, "Batch checks item k1: inputs must be an array of strings."],
+    [{ checks: [{ id: "k1", criteria: "ac-1" }] }, "Batch checks item k1: criteria must be an array of strings."],
+    [{ criteria: [{ id: "c1", checks: [1] }] }, "Batch criteria item c1: checks must be an array of strings."],
+    [{ paths: { paths: "docs" } }, "Batch paths: paths must be an array of strings."],
+    [{ paths: { specs: "docs" } }, "Batch paths: specs must be an array of strings."],
+  ])("rejects a single string where a list is meant instead of saving its letters: %j", (envelope, message) => {
+    expect(() => validateWorkflowBatchEnvelope(envelope)).toThrow(message);
+  });
+
   it("requires id, text and rationale strings on every decision", () => {
     expect(() => validateWorkflowBatchEnvelope({ decisions: [{ id: "d1", text: "t" }] })).toThrow(
       "Batch decision items require id, text, and rationale strings.",

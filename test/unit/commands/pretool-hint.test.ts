@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { PRETOOL_EVENT_NAME, isPreToolUseEvent, pretoolHintFor } from "src/commands/pretool-hint.js";
+import {
+  PRETOOL_EVENT_NAME,
+  RUN_SUMMARY_REMINDER,
+  isPreToolUseEvent,
+  oncePerSessionKind,
+  pretoolHintFor,
+} from "src/commands/pretool-hint.js";
 import { evaluateGuard } from "src/core/tools/guard.js";
 import { DELEGATION_PREAMBLE } from "src/core/workflow/delegation-hint.js";
 
@@ -329,5 +335,20 @@ describe("pretoolHintFor: points at harnix tool guard for a destructive command"
     }
     expect(evaluateGuard("git status", "shell").decision).toBe("allow");
     expect(pretoolHintFor(bash("git status"))).toBeUndefined();
+  });
+});
+
+describe("oncePerSessionKind", () => {
+  it("names the reminders the hook sends once, and no other", () => {
+    expect(oncePerSessionKind(bash("npm test 2>&1 | tail -20"))).toBe("run-summary");
+    expect(oncePerSessionKind({ hook_event_name: "PreToolUse", tool_name: "Task" })).toBe("delegation");
+    expect(oncePerSessionKind(grep("holds_stock"))).toBeUndefined();
+    expect(oncePerSessionKind(bash("ls"))).toBeUndefined();
+  });
+
+  it("prints a static run-summary line that repeats nothing of the command", () => {
+    const text = parsed(pretoolHintFor(bash("npm test -- secretname | tail"))).hookSpecificOutput.additionalContext;
+    expect(text).toBe(RUN_SUMMARY_REMINDER);
+    expect(text.length).toBeLessThan(260);
   });
 });

@@ -199,6 +199,19 @@ describe("harnix tool prove-test", () => {
     expect(copies(ws)).toEqual([]);
   });
 
+  it("does not count a run killed by a signal as a caught fault", async () => {
+    const ws = workspace();
+    repository(ws);
+    let runs = 0;
+    const killed: ToolProcessRunner = (executable, args, options) =>
+      executable === "node"
+        ? Promise.resolve({ exitCode: (runs += 1) === 1 ? 0 : 124, output: "", timedOut: false, durationMs: 1 })
+        : runToolProcess(executable, args, options);
+    const { output } = await prove(ws, ["--revert", "src/max.js", ...command], killed);
+    expect(results(output)[0]).toMatchObject({ caught: null, reason: "killed" });
+    expect(output.ok).toBe(false);
+  });
+
   it("refuses a call that could not prove anything", async () => {
     const ws = workspace();
     await expect(prove(ws, ["--revert", "a", "--", "node", "x"])).rejects.toThrow(/initialized project/u);

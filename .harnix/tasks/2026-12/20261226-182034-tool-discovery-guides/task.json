@@ -4,8 +4,8 @@
   "id": "20261226-182034-tool-discovery-guides",
   "title": "Agent tự tìm ra tool phù hợp ở mọi nền tảng",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Agent tự tìm ra tool phù hợp ở mọi nền tảng",
   "nonGoals": [],
   "epicId": "20261226-182030-tools-agents-find-and-trust",
@@ -13,80 +13,145 @@
     {
       "id": "ac-1",
       "text": "Trong repo có Harnix, hook context in một dòng nêu `harnix tool` cùng vài tình huống dùng, kể cả khi không có task",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-guide-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Khối luật luôn nạp nhắc `harnix tool` cho nền tảng không có hook và vẫn trong trần 1540 token",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-guide-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "`harnix skill --suggest` trả tool phù hợp cùng lệnh `--help` của nó; với bộ 16 câu tình huống (8 tiếng Việt, 8 tiếng Anh), tool đúng đứng đầu trong ít nhất 13 câu",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Với bộ 8 câu không cần tool, `harnix skill --suggest` không trả tool nào trong ít nhất 7 câu",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Trên Claude Code, lệnh test hoặc build nối vào `tail`, `head` hoặc `grep` nhận một dòng nhắc `run-summary`, tối đa một lần mỗi phiên; lệnh khác không bị nhắc",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-hook-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Nhắc uỷ thác khi gọi subagent chỉ hiện một lần mỗi phiên thay vì lặp ở mọi lần gọi",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-hook-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "`harnix tool <tên> --help` của mọi tool có một ví dụ, và mỗi ví dụ chạy được trên fixture",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-guide-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-8",
       "text": "Gọi tên tool không có thật trả hint nêu tool gần nghĩa nhất khi có, ví dụ `screenshot` dẫn tới `browser`",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-9",
       "text": "Agent thật nhận yêu cầu không nhắc tên tool: số phiên tự gọi đúng tool tăng so với bản trước khi sửa, cùng kịch bản và cùng số phiên; ở kịch bản không cần tool, tối đa 1 trong 6 phiên gọi thừa",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-exercise-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-10",
       "text": "Khối luật luôn nạp yêu cầu nạp `harnix-research` trước khi tìm trên web, kể cả khi research chỉ là một phần của task; khối vẫn trong trần 1540 token",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-guide-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-11",
       "text": "`harnix skill --suggest` đưa `harnix-research` lên đầu trong ít nhất 7 trên 8 câu tiếng Việt về tìm hiểu, so sánh, khảo sát hoặc tìm trên mạng, gồm cả câu không có chữ research; 4 câu không cần research thì không trả skill này",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-suggest-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-12",
       "text": "Skill `harnix-research` có reference cho khảo sát rộng: chia 3 đến 5 câu hỏi không chồng nhau, mỗi subagent tối đa 12 lượt tìm và trả kết quả dở kèm chỗ còn thiếu khi hết lượt, trích nguyên văn cho số quan trọng, một lượt bổ sung, làm tuần tự khi không có subagent; báo cáo có tóm tắt đầu, link tại chỗ và mục chưa giải quyết; được ghi file khi người dùng yêu cầu file",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-guide-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-13",
       "text": "Agent thật nhận 3 yêu cầu research tiếng Việt: số phiên nạp `harnix-research` tăng so với bản trước khi sửa, và câu trả lời cuối của mọi phiên có nạp skill đều có link nguồn",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-exercise-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -249,7 +314,138 @@
       "command": "pnpm run typecheck"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-26T23:18:44.392+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "mode: full; 72 phiên agent thật (Claude Haiku, Kiro v3, OpenCode), 24 phiên mỗi vòng, đếm từ nhật ký: cần tool 0/9 thành 6/9, nạp harnix-research 0/9 thành 7/9 và cả 7 câu trả lời có link nguồn, gọi thừa 0/6; OpenCode không gọi tool lần nào",
+      "artifactPaths": [],
+      "inputDigest": "1945a14677f12ed6d914fbde94dc95e8fc57d1a6ebe8cb44d0b0279eae4ece5b"
+    },
+    {
+      "id": "ev-chk-guide-1",
+      "checkId": "chk-guide",
+      "recordedAt": "2026-12-26T23:19:28.884+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow test/unit/core/context test/unit/core/tools/help.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f1e8223b48b2a65d1c66d0375d8284fd430ecf8ee7519f6d1d07246e973e70cb",
+      "durationMs": 38777
+    },
+    {
+      "id": "ev-chk-suggest-1",
+      "checkId": "chk-suggest",
+      "recordedAt": "2026-12-26T23:19:44.218+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/unit/core/tools/registry.test.ts test/workflow/skill-routing.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "521a975444064a269d684cb5c2ce9a0e6607b662ea3fd59ff70bc46fe8caef16",
+      "durationMs": 14004
+    },
+    {
+      "id": "ev-chk-hook-1",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-26T23:20:04.412+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/platform — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e6984f9cf508e276ca8ea1f8030d7a4ec8caea9c018ed43c415d1e7a8efb8fd0",
+      "durationMs": 19043
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T23:23:49.095+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "54b297ac2d01c1146ef04d766e602a805fe462a626ee3501e5baabaa055e100b",
+      "durationMs": 223269
+    },
+    {
+      "id": "ev-chk-exercise-2",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-26T23:29:47.380+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "mode: full; 24 phiên agent thật trước và 48 phiên sau (Claude Haiku, Kiro v3, OpenCode), đếm từ nhật ký: cần tool 0/9 thành 6/9, nạp harnix-research 0/9 thành 7/9 và cả 7 câu trả lời có link nguồn, gọi thừa 0/6; chạy lại 3 phiên trên bản build cuối; OpenCode không gọi tool lần nào",
+      "artifactPaths": [],
+      "inputDigest": "dac43780add23d5931f3f6302c6f3e660ba54472bb053f641ca814873c5ce797"
+    },
+    {
+      "id": "ev-chk-suggest-2",
+      "checkId": "chk-suggest",
+      "recordedAt": "2026-12-26T23:30:11.149+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/unit/core/tools/registry.test.ts test/workflow/skill-routing.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "874c2548cf14db4a0f6db1c61bf0a73db1e8d19f77d1350c03dd77d486df7693",
+      "durationMs": 17857
+    },
+    {
+      "id": "ev-chk-hook-2",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-26T23:30:33.890+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/platform — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f02300f33d10d769dfab0f55c3a724b13db0d14fdbeed47df3c49759a53f065e",
+      "durationMs": 21383
+    },
+    {
+      "id": "ev-chk-guide-2",
+      "checkId": "chk-guide",
+      "recordedAt": "2026-12-26T23:31:29.455+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow test/unit/core/context test/unit/core/tools/help.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b21614ba6820118d3370c20846f761e6e1a1c453a3210fc522e11cf9e970b5c7",
+      "durationMs": 53914
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T23:35:06.415+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0bb935a5fd8a8a9bcd76b3e4488fb7741d595b26e4d245331b1287d82e3441a1",
+      "durationMs": 214208
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-26T23:35:59.509+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "15c411ebb214caf483a07dcb19f2c77656dd4b5535e5b08f890008f5e38b4c88",
+      "durationMs": 51462
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-26T23:36:15.683+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a9c5b9210a2fbd5275118cf69c2b6f4142cd7392832ecf01a1aee89748049f0d",
+      "durationMs": 14750
+    }
+  ],
   "relevantPaths": [
     "src/commands/internal-context.ts",
     "src/commands/pretool-hint.ts",
@@ -264,7 +460,7 @@
   ],
   "relevantSpecs": [],
   "createdAt": "2026-12-26T18:20:34.364+07:00",
-  "updatedAt": "2026-12-26T22:07:25.212+07:00",
+  "updatedAt": "2026-12-26T23:42:19.648+07:00",
   "decisions": [
     {
       "id": "d-channels",
@@ -298,5 +494,6 @@
       "text": "Khối luôn nạp đã sát trần 1540. Dấu hiệu: `instruction-budget` đỏ. Giảm thiểu: rút chữ trùng. Dừng: nếu phải bỏ một luật đang được test ghim thì hỏi người dùng",
       "severity": "medium"
     }
-  ]
+  ],
+  "completedAt": "2026-12-26T23:42:19.648+07:00"
 }

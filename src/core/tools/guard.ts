@@ -11,6 +11,7 @@ export const GUARD_TOOL: ToolDefinition = {
   name: "guard",
   kind: "builtin",
   summary: "Judges a destructive shell command or SQL statement as allow or deny without ever running it.",
+  details: { example: 'harnix tool guard --command "git reset --hard"' },
   requires: [],
   args: [
     { name: "--command", type: "string", required: true, description: "The command line or SQL text to judge." },

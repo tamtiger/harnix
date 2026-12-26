@@ -111,7 +111,7 @@ export const SKILLS = {
     "ready-review",
     "replan",
   ],
-  "harnix-research": ["scouting-isolation", "source-verification"],
+  "harnix-research": ["broad-survey", "scouting-isolation", "source-verification"],
   "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],
   "harnix-security-lens": ["injection-traversal-guardrails"],
   "harnix-sequential-thinking": ["multi-step-tree-search"],

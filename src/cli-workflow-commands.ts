@@ -185,7 +185,7 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
     .command("skill")
     .argument("[name]", "Canonical Harnix skill name, for example harnix-implement")
     .option("--reference <topic>", "Print one on-demand reference of the skill instead of its instructions")
-    .option("--suggest <query>", "Search and rank skills by semantic relevance or keywords")
+    .option("--suggest <query>", "Find the skills, guides and packaged tools that fit a request")
     .option("--all", "Include technique skills and custom project skills in the catalog listing")
     .option("--raw", "Print the skill markdown directly instead of JSON-wrapped output")
     .description("Print the canonical Harnix skill catalog, one skill's instructions, or one of its references")

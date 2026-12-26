@@ -28,6 +28,7 @@ export const REDACT_TOOL: ToolDefinition = {
   name: "redact",
   kind: "builtin",
   summary: "Masks secrets and machine paths in a file or in stdin and counts what it masked; writes nothing.",
+  details: { example: "harnix tool redact build.log" },
   requires: [],
   args: [{ name: "[file]", type: "positional", description: "File to read; default: stdin." }],
   run: async (context): Promise<ToolOutput> => {

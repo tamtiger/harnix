@@ -67,14 +67,16 @@ function walk(value: unknown, steps: readonly { step: Step; text: string }[], at
   return { value: values };
 }
 
-/** Masks secrets, not paths (a route like `/api/users` is the answer, not a leak), in every string; the name of a field counts, because `password` says more than its value. */
+const isSecretField = (name: string | undefined, value: string): boolean =>
+  name !== undefined && redactCheckOutput(`${name}=${value}`) !== `${name}=${redactCheckOutput(value)}`;
+
+/** Masks secrets, not paths (a route like `/api/users` is the answer, not a leak), in every string and number; the name of a field counts, because `password` says more than its value. */
 function mask(value: unknown, name?: string): unknown {
-  if (typeof value === "string") {
-    const prefix = name === undefined ? "" : `${name}=`;
-    if (prefix !== "" && redactCheckOutput(prefix + value) !== prefix + redactCheckOutput(value)) return "<redacted>";
-    return redactCheckOutput(value);
-  }
-  if (Array.isArray(value)) return value.map((item) => mask(item, name));
+  if (typeof value === "string") return isSecretField(name, value) ? "<redacted>" : redactCheckOutput(value);
+  if (typeof value === "number") return isSecretField(name, String(value)) ? "<redacted>" : value;
+  // A list is named in the plural (`tokens`); its strings are judged by the singular, its numbers are usually counts.
+  if (Array.isArray(value))
+    return value.map((item) => mask(item, typeof item === "string" ? name?.replace(/s$/iu, "") : name));
   if (isObject(value)) return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, mask(inner, key)]));
   return value;
 }

@@ -27,6 +27,7 @@ import cookbookNotesRef from "./harnix-verify/references/cookbook-notes.md";
 import cookbookCommandsRef from "./harnix-verify/references/cookbook-commands.md";
 import planSource from "./harnix-plan/SKILL.md";
 import researchSource from "./harnix-research/SKILL.md";
+import broadSurveyReference from "./harnix-research/references/broad-survey.md";
 import scoutingIsolationReference from "./harnix-research/references/scouting-isolation.md";
 import sourceVerificationReference from "./harnix-research/references/source-verification.md";
 import antiSlopReference from "./harnix-review/references/anti-slop.md";
@@ -103,7 +104,11 @@ const canonicalSources: readonly [string, Record<string, string>][] = [
   ],
   [
     researchSource,
-    { "scouting-isolation": scoutingIsolationReference, "source-verification": sourceVerificationReference },
+    {
+      "broad-survey": broadSurveyReference,
+      "scouting-isolation": scoutingIsolationReference,
+      "source-verification": sourceVerificationReference,
+    },
   ],
   [
     debugSource,

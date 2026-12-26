@@ -4,29 +4,20 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [3.2.0-dev.4] - 2026-12-26
-
-### Added
-
-- harnix tool browser check mở trang ở ba cỡ màn hình, chụp mỗi cỡ một ảnh và báo lỗi JavaScript, response lỗi, ảnh hỏng, tràn ngang
-
-## [3.2.0-dev.3] - 2026-12-26
-
-### Added
-
-- harnix tool prove-test chứng minh test bắt được lỗi: chạy test trên bản sao tạm có bản sửa bị gỡ hoặc một dòng bị đổi, không đụng cây làm việc
-
-## [3.2.0-dev.2] - 2026-12-26
-
-### Added
-
-- harnix archive --task cất đúng một task đã kết thúc; --batch nhận cwd và từ chối trường lạ; khai báo check báo ngay khi glob chưa khớp file hoặc lệnh cần shell
-
-## [3.2.0-dev.1] - 2026-12-26
+## [3.2.0] - 2026-12-26
 
 ### Added
 
 - harnix tool peek --select lấy đúng một giá trị JSON từ file hoặc stdin; session-report đọc được bố cục mới của OpenCode; with-server và port-who thấy server chỉ nghe trên IPv6 (Vite mặc định)
+- harnix archive --task cất đúng một task đã kết thúc; --batch nhận cwd và từ chối trường lạ; khai báo check báo ngay khi glob chưa khớp file hoặc lệnh cần shell
+- harnix tool prove-test chứng minh test bắt được lỗi: chạy test trên bản sao tạm có bản sửa bị gỡ hoặc một dòng bị đổi, không đụng cây làm việc
+- harnix tool browser check mở trang ở ba cỡ màn hình, chụp mỗi cỡ một ảnh và báo lỗi JavaScript, response lỗi, ảnh hỏng, tràn ngang
+- Agent tự tìm ra tool và skill: hook nêu tool đóng gói theo tình huống và nhắc nạp harnix-research khi tra cứu; harnix skill --suggest trả thêm trường tools; gõ sai tên tool được chỉ tới tool làm đúng việc đó; mọi tool có ví dụ trong --help
+- harnix-research có reference broad-survey cho khảo sát rộng, chia câu hỏi cho subagent có trần lượt tìm
+
+### Changed
+
+- Trên Claude Code, cắt log test hoặc build bằng tail, head, grep được nhắc dùng run-summary; dòng này và phần nhắc uỷ thác chỉ hiện một lần mỗi phiên
 
 ## [3.1.1] - 2026-12-25
 

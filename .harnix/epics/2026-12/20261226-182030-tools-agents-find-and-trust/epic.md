@@ -6,7 +6,7 @@ Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật
 
 ## Next task
 
-- `20261226-182034-tool-discovery-guides` — Agent tự tìm ra tool phù hợp ở mọi nền tảng (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (5 tasks)
 
@@ -16,7 +16,7 @@ Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật
 | 2 | `20261226-182032-workflow-reports-bad-input` | Workflow báo ngay input sai thay vì bỏ qua im lặng | `full` | `completed` |
 | 3 | `20261226-182033-prove-test-catches-fault` | Tool chứng minh test bắt được lỗi trên bản sao cô lập | `full` | `completed` |
 | 4 | `20261226-220723-browser-page-check` | Tool kiểm trang web ở nhiều cỡ màn hình | `full` | `completed` |
-| 5 | `20261226-182034-tool-discovery-guides` | Agent tự tìm ra tool phù hợp ở mọi nền tảng | `full` | `planning` |
+| 5 | `20261226-182034-tool-discovery-guides` | Agent tự tìm ra tool phù hợp ở mọi nền tảng | `full` | `completed` |
 
 ## Task Overview & Scope
 
@@ -46,7 +46,7 @@ Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật
 
 ### 5. `20261226-182034-tool-discovery-guides` — Agent tự tìm ra tool phù hợp ở mọi nền tảng
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Agent tự tìm ra tool phù hợp ở mọi nền tảng
 - **Tiêu chí nghiệm thu:** 13 tiêu chí
 
