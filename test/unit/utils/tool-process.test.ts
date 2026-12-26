@@ -80,4 +80,10 @@ describe("startToolProcess", () => {
     expect(await missing.exited).toBe(127);
     expect(() => startToolProcess("", [], { cwd: process.cwd() })).toThrow(/one executable/u);
   });
+
+  it("keeps a whole listing without the error stream", async () => {
+    const script = 'process.stderr.write("warning"); process.stdout.write("x".repeat(100000))';
+    const result = await runToolProcess(process.execPath, ["-e", script], { cwd: process.cwd(), whole: true });
+    expect(result.output).toBe("x".repeat(100_000));
+  });
 });

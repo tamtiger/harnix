@@ -4,8 +4,8 @@
   "id": "20261226-182033-prove-test-catches-fault",
   "title": "Tool chứng minh test bắt được lỗi trên bản sao cô lập",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Tool chứng minh test bắt được lỗi trên bản sao cô lập",
   "nonGoals": [],
   "epicId": "20261226-182030-tools-agents-find-and-trust",
@@ -13,44 +13,79 @@
     {
       "id": "ac-1",
       "text": "`harnix tool prove-test --revert <file> -- <lệnh test>` chạy lệnh trên bản sao mà `<file>` ở nội dung của HEAD, và trả `caught: true` khi test đỏ, `caught: false` khi test vẫn xanh",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "`--swap <file JSON>` áp từng cặp tìm và thay lên bản sao, mỗi đột biến chạy riêng và có kết quả riêng; chuỗi tìm không xuất hiện đúng một lần thì báo lỗi và không chạy",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "Lệnh test được chạy trên bản sao chưa đổi trước; nếu đã đỏ thì tool báo `baseline-red` và không kết luận gì",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "Sau khi chạy xong, lỗi, quá giờ hoặc bị ngắt, `git status` và nội dung mọi file của cây làm việc giống hệt trước khi chạy",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "Bản sao nằm dưới `.harnix/tmp/`, được xóa khi xong; bản sao sót lại do bị ngắt được dọn ở lần chạy sau",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Thư mục phụ thuộc bị git bỏ qua chỉ được nối vào bản sao khi người gọi nêu `--link <thư mục>`; việc xóa bản sao không xóa nội dung thư mục đó",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "Đường dẫn ra ngoài thư mục làm việc, qua symlink hoặc junction, bị từ chối",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-prove-2",
+        "ev-chk-types-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -148,7 +183,74 @@
       "command": "pnpm run typecheck"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-prove-1",
+      "checkId": "chk-prove",
+      "recordedAt": "2026-12-26T22:37:36.652+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools test/safety test/workflow/tool-guide.test.ts test/workflow/tool-exercise.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "88b0a5a3969efcb2da057d1b4885ffa4438d2e5c3b494ea284cb2e02ceecd7b4",
+      "durationMs": 27381
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:41:10.469+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "243b052c4e45ae4e7be2eb1f8f58eaf475a871b3b8dfa290d82da50a5b742b8c",
+      "durationMs": 211428
+    },
+    {
+      "id": "ev-chk-prove-2",
+      "checkId": "chk-prove",
+      "recordedAt": "2026-12-26T22:42:45.547+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools test/safety test/workflow/tool-guide.test.ts test/workflow/tool-exercise.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "040ff8251ee891c2d339550771eb80076b5c698c05e01d7706182fcb2a0b0409",
+      "durationMs": 9374
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:45:53.795+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ce40176bf28eed43bdb34abc59d7853f2279f5329ebefbb7761b97ce655d3fe9",
+      "durationMs": 187058
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-26T22:46:47.295+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b8e90277f978b263ffc126e8d87f5c63c786e62a7e125314357fadd228403eb8",
+      "durationMs": 52215
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-26T22:46:56.896+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b863918e96e915777ee680b1c06d518c41dddaf508c8f75769e0f0750186a636",
+      "durationMs": 8466
+    }
+  ],
   "relevantPaths": [
     "AGENTS.md",
     "src/core/tools/registry.ts",
@@ -161,7 +263,7 @@
   ],
   "relevantSpecs": [],
   "createdAt": "2026-12-26T18:20:33.364+07:00",
-  "updatedAt": "2026-12-26T18:21:53.032+07:00",
+  "updatedAt": "2026-12-26T22:47:18.172+07:00",
   "decisions": [
     {
       "id": "d-isolated-copy",
@@ -190,5 +292,6 @@
       "text": "Xóa bản sao đi theo junction và xóa phụ thuộc thật. Dấu hiệu: test ac-6 đỏ. Giảm thiểu: gỡ liên kết trước khi xóa. Dừng: không phát hành nếu ac-6 chưa xanh trên Windows",
       "severity": "high"
     }
-  ]
+  ],
+  "completedAt": "2026-12-26T22:47:18.172+07:00"
 }

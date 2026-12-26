@@ -8,6 +8,7 @@ import { OFFICE_TEXT_TOOL } from "src/core/tools/office-text.js";
 import { PEEK_TOOL } from "src/core/tools/peek.js";
 import { PORT_WHO_TOOL } from "src/core/tools/port-who.js";
 import { PRECOMMIT_TOOL } from "src/core/tools/precommit.js";
+import { PROVE_TEST_TOOL } from "src/core/tools/prove-test.js";
 import { REDACT_TOOL } from "src/core/tools/redact.js";
 import { RUN_SUMMARY_TOOL } from "src/core/tools/run-summary.js";
 import { SESSION_REPORT_TOOL } from "src/core/tools/session-report.js";
@@ -33,6 +34,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   SESSION_REPORT_TOOL,
   KNOWLEDGE_TOOL,
   FIND_POLLUTER_TOOL,
+  PROVE_TEST_TOOL,
   SKILL_SCAN_TOOL,
 ];
 

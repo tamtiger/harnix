@@ -37,6 +37,8 @@ export interface CheckProcessDependencies {
   timeoutMs?: number;
   /** Variables added over this process's environment for the child; absent means the child inherits it unchanged. */
   env?: Record<string, string>;
+  /** Keep only standard output, up to this many characters, instead of the tail of both streams. */
+  stdoutLimit?: number;
   /** Whether a file exists; defaults to existsSync (used to find a wrapper in the working directory). */
   exists?: (path: string) => boolean;
 }
@@ -277,11 +279,12 @@ export function runCheckProcess(
     const collector = (): ((chunk: Buffer) => void) => {
       const decoder = new StringDecoder("utf8");
       return (chunk) => {
-        output = (output + decoder.write(chunk)).slice(-OUTPUT_LIMIT);
+        output = (output + decoder.write(chunk)).slice(-(dependencies.stdoutLimit ?? OUTPUT_LIMIT));
       };
     };
     child.stdout?.on("data", collector());
-    child.stderr?.on("data", collector());
+    // Still read when it is not kept: a full pipe would hold the program.
+    child.stderr?.on("data", dependencies.stdoutLimit === undefined ? collector() : () => undefined);
     const timer = setTimeout(() => {
       timedOut = true;
       output = `${output}\n[timed out]`.slice(-OUTPUT_LIMIT);

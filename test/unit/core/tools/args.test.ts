@@ -33,4 +33,10 @@ describe("parseToolArgs", () => {
   it("requires a declared required option", () => {
     expect(() => parseToolArgs(["--force"], specs, "t")).toThrow(/needs --must/u);
   });
+
+  it("keeps every value of a repeatable option, in order", () => {
+    const spec = { name: "--link", type: "string", repeatable: true, description: "d" } as const;
+    expect(parseToolArgs(["--link", "b", "--link=a"], [spec], "t").lists).toEqual({ "--link": ["b", "a"] });
+    expect(parseToolArgs([], [spec], "t").lists).toBeUndefined();
+  });
 });

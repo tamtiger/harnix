@@ -3,18 +3,18 @@
 - **ID:** 20261226-182033-prove-test-catches-fault
 - **Mode:** full
 - **Epic:** 20261226-182030-tools-agents-find-and-trust
-- **Status:** planning/planning
+- **Status:** completed/finishing
 - **Created:** 2026-12-26 18:20:33 +07:00
-- **Updated:** 2026-12-26 18:21:53 +07:00
+- **Updated:** 2026-12-26 22:47:18 +07:00
 
-**Verdict:** PENDING — 0/7 acceptance criteria met
+**Verdict:** PASS — all acceptance criteria met or waived
 
 ## Summary
 
 | Item | Progress | Details |
 | --- | --- | --- |
-| Acceptance criteria | 0% | 0/7 met or waived |
-| Required checks | 0% | 0/4 passed |
+| Acceptance criteria | 100% | 7/7 met or waived |
+| Required checks | 100% | 4/4 passed |
 | Residual risks | 2 | r-copy-cost: medium, r-link-delete: high |
 
 ## Goal
@@ -37,22 +37,63 @@ Tool chứng minh test bắt được lỗi trên bản sao cô lập
 - [`prd.md`](./prd.md) — outcome, scope, acceptance criteria narrative.
 - [`plan.md`](./plan.md) — implementation checklist and slices.
 
+## Code impact
+
+| File | Status | Changes |
+| --- | --- | --- |
+| `AGENTS.md` | modified | +1 / -1 |
+| `CHANGELOG.md` | modified | +6 / -0 |
+| `README.md` | modified | +4 / -3 |
+| `docs/HARNIX_PRD.md` | modified | +1 / -1 |
+| `docs/MAINTAINER_REFERENCE.md` | modified | +1 / -1 |
+| `package.json` | modified | +1 / -1 |
+| `scripts/audit/catalog.mjs` | modified | +1 / -0 |
+| `src/core/tools/args.ts` | modified | +3 / -1 |
+| `src/core/tools/prove-test.ts` | added | - |
+| `src/core/tools/prove/copy.ts` | added | - |
+| `src/core/tools/prove/mutations.ts` | added | - |
+| `src/core/tools/registry.ts` | modified | +2 / -0 |
+| `src/core/tools/types.ts` | modified | +4 / -0 |
+| `src/skills/harnix-arch-review/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-bugfix-preserve/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-debug/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-exercise/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-flaky-test/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-implement/SKILL.md` | modified | +2 / -2 |
+| `src/skills/harnix-migration-safety/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-plan/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-research/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-review/SKILL.md` | modified | +2 / -2 |
+| `src/skills/harnix-security-lens/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-sequential-thinking/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-verification-gap/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-verify/SKILL.md` | modified | +1 / -1 |
+| `src/skills/harnix-verify/references/tools.md` | modified | +2 / -1 |
+| `src/utils/check-runner.ts` | modified | +5 / -2 |
+| `src/utils/tool-process.ts` | modified | +6 / -1 |
+| `test/support/tool-run.ts` | modified | +2 / -1 |
+| `test/unit/core/tools/args.test.ts` | modified | +6 / -0 |
+| `test/unit/core/tools/prove-test.test.ts` | added | - |
+| `test/unit/core/tools/prove/copy.test.ts` | added | - |
+| `test/unit/core/tools/prove/mutations.test.ts` | added | - |
+| `test/unit/utils/tool-process.test.ts` | modified | +6 / -0 |
+
 ## Acceptance criteria
 
-- [ ] `ac-1` (pending): `harnix tool prove-test --revert <file> -- <lệnh test>` chạy lệnh trên bản sao mà `<file>` ở nội dung của HEAD, và trả `caught: true` khi test đỏ, `caught: false` khi test vẫn xanh
-- [ ] `ac-2` (pending): `--swap <file JSON>` áp từng cặp tìm và thay lên bản sao, mỗi đột biến chạy riêng và có kết quả riêng; chuỗi tìm không xuất hiện đúng một lần thì báo lỗi và không chạy
-- [ ] `ac-3` (pending): Lệnh test được chạy trên bản sao chưa đổi trước; nếu đã đỏ thì tool báo `baseline-red` và không kết luận gì
-- [ ] `ac-4` (pending): Sau khi chạy xong, lỗi, quá giờ hoặc bị ngắt, `git status` và nội dung mọi file của cây làm việc giống hệt trước khi chạy
-- [ ] `ac-5` (pending): Bản sao nằm dưới `.harnix/tmp/`, được xóa khi xong; bản sao sót lại do bị ngắt được dọn ở lần chạy sau
-- [ ] `ac-6` (pending): Thư mục phụ thuộc bị git bỏ qua chỉ được nối vào bản sao khi người gọi nêu `--link <thư mục>`; việc xóa bản sao không xóa nội dung thư mục đó
-- [ ] `ac-7` (pending): Đường dẫn ra ngoài thư mục làm việc, qua symlink hoặc junction, bị từ chối
+- [x] `ac-1` (met): `harnix tool prove-test --revert <file> -- <lệnh test>` chạy lệnh trên bản sao mà `<file>` ở nội dung của HEAD, và trả `caught: true` khi test đỏ, `caught: false` khi test vẫn xanh
+- [x] `ac-2` (met): `--swap <file JSON>` áp từng cặp tìm và thay lên bản sao, mỗi đột biến chạy riêng và có kết quả riêng; chuỗi tìm không xuất hiện đúng một lần thì báo lỗi và không chạy
+- [x] `ac-3` (met): Lệnh test được chạy trên bản sao chưa đổi trước; nếu đã đỏ thì tool báo `baseline-red` và không kết luận gì
+- [x] `ac-4` (met): Sau khi chạy xong, lỗi, quá giờ hoặc bị ngắt, `git status` và nội dung mọi file của cây làm việc giống hệt trước khi chạy
+- [x] `ac-5` (met): Bản sao nằm dưới `.harnix/tmp/`, được xóa khi xong; bản sao sót lại do bị ngắt được dọn ở lần chạy sau
+- [x] `ac-6` (met): Thư mục phụ thuộc bị git bỏ qua chỉ được nối vào bản sao khi người gọi nêu `--link <thư mục>`; việc xóa bản sao không xóa nội dung thư mục đó
+- [x] `ac-7` (met): Đường dẫn ra ngoài thư mục làm việc, qua symlink hoặc junction, bị từ chối
 
 ## Required checks
 
-- [ ] `check-suite` (full): Toàn bộ test của dự án phải xanh — chưa chạy / not yet run
-- [ ] `chk-prove` (focused): Chứng minh test bắt lỗi trên bản sao, cây làm việc không đổi — chưa chạy / not yet run
-- [ ] `chk-lint` (full): Lint và định dạng — chưa chạy / not yet run
-- [ ] `chk-types` (full): Kiểm kiểu TypeScript — chưa chạy / not yet run
+- [x] `check-suite` (full): Toàn bộ test của dự án phải xanh — pass (2026-12-26 22:45:53 +07:00)
+- [x] `chk-prove` (focused): Chứng minh test bắt lỗi trên bản sao, cây làm việc không đổi — pass (2026-12-26 22:42:45 +07:00)
+- [x] `chk-lint` (full): Lint và định dạng — pass (2026-12-26 22:46:47 +07:00)
+- [x] `chk-types` (full): Kiểm kiểu TypeScript — pass (2026-12-26 22:46:56 +07:00)
 
 ## Decisions
 
@@ -70,4 +111,7 @@ Tool chứng minh test bắt được lỗi trên bản sao cô lập
 
 ## Evidence
 
-_None recorded yet._
+- `chk-prove` — pass (2026-12-26 22:42:45 +07:00): pnpm exec vitest run test/unit/core/tools test/safety test/workflow/tool-guide.test.ts test/workflow/tool-exercise.test.ts — exit 0 _(1 earlier rerun not shown; see task.json for full history)_
+- `check-suite` — pass (2026-12-26 22:45:53 +07:00): pnpm test — exit 0 _(1 earlier rerun not shown; see task.json for full history)_
+- `chk-lint` — pass (2026-12-26 22:46:47 +07:00): pnpm lint — exit 0
+- `chk-types` — pass (2026-12-26 22:46:56 +07:00): pnpm typecheck — exit 0

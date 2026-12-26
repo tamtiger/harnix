@@ -27,6 +27,7 @@ export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSp
   const known = new Map(specs.filter((spec) => spec.type !== "positional").map((spec) => [spec.name, spec]));
   const options: Record<string, string | true> = {};
   const positionals: string[] = [];
+  const lists: Record<string, string[]> = {};
   for (let index = 0; index < head.length; index += 1) {
     const token = head[index]!;
     if (!token.startsWith("--")) {
@@ -49,6 +50,7 @@ export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSp
     const value = equals >= 0 ? token.slice(equals + 1) : head[++index];
     if (value === undefined) throw new ToolUsageError(`Option ${name} needs a value.`, `${name} <value>`);
     options[name] = value;
+    if (spec.repeatable === true) (lists[name] ??= []).push(value);
   }
   const missing = specs.find(
     (spec) => spec.required === true && spec.type !== "positional" && options[spec.name] === undefined,
@@ -60,5 +62,5 @@ export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSp
     throw new ToolUsageError(`Tool ${tool} needs ${positional.name}.`, `harnix tool ${tool} --help`);
   }
   rejectExtra(positionals, rest, specs, tool);
-  return { options, positionals, rest };
+  return { options, positionals, rest, ...(Object.keys(lists).length > 0 ? { lists } : {}) };
 }

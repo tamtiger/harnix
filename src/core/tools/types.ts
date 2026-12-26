@@ -7,12 +7,16 @@ export interface ToolArgSpec {
   name: string;
   type: "string" | "boolean" | "positional";
   required?: boolean;
+  /** The option may be given several times; every value is in `lists`. */
+  repeatable?: true;
   description: string;
 }
 
 export interface ParsedToolArgs {
   options: Record<string, string | true>;
   positionals: string[];
+  /** Every value of each repeatable option, in order. */
+  lists?: Record<string, string[]>;
   /** Everything after a bare `--`. */
   rest: string[];
 }

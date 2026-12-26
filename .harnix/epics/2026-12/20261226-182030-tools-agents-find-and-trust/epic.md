@@ -6,7 +6,7 @@ Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật
 
 ## Next task
 
-- `20261226-182033-prove-test-catches-fault` — Tool chứng minh test bắt được lỗi trên bản sao cô lập (`planning`)
+- `20261226-220723-browser-page-check` — Tool kiểm trang web ở nhiều cỡ màn hình (`planning`)
 
 ## Members (5 tasks)
 
@@ -14,7 +14,7 @@ Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật
 |---|---------|-------|------|--------|
 | 1 | `20261226-182031-tool-reads-real-world` | Tool đọc đúng OpenCode mới, thấy server localhost và lấy được trường JSON | `full` | `completed` |
 | 2 | `20261226-182032-workflow-reports-bad-input` | Workflow báo ngay input sai thay vì bỏ qua im lặng | `full` | `completed` |
-| 3 | `20261226-182033-prove-test-catches-fault` | Tool chứng minh test bắt được lỗi trên bản sao cô lập | `full` | `planning` |
+| 3 | `20261226-182033-prove-test-catches-fault` | Tool chứng minh test bắt được lỗi trên bản sao cô lập | `full` | `completed` |
 | 4 | `20261226-220723-browser-page-check` | Tool kiểm trang web ở nhiều cỡ màn hình | `full` | `planning` |
 | 5 | `20261226-182034-tool-discovery-guides` | Agent tự tìm ra tool phù hợp ở mọi nền tảng | `full` | `planning` |
 
@@ -34,7 +34,7 @@ Agent biết và dùng đúng kho tool, tool đọc đúng dữ liệu thật
 
 ### 3. `20261226-182033-prove-test-catches-fault` — Tool chứng minh test bắt được lỗi trên bản sao cô lập
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** Tool chứng minh test bắt được lỗi trên bản sao cô lập
 - **Tiêu chí nghiệm thu:** 7 tiêu chí
 

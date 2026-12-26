@@ -1,6 +1,6 @@
 # Packaged tools by workflow stage
 
-Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists every tool with its arguments. Each prints one line of JSON with `ok`. Tools work below the working directory and never install anything; only the knowledge tool writes (its own cache) and only `browser` reaches the network (the page you name). A tool is advice for you to run, never a gate that runs itself.
+Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists every tool with its arguments. Each prints one line of JSON with `ok`. Tools work below the working directory and never install anything; only the knowledge tool (its own cache) and `prove-test` (a temporary copy) write and only `browser` reaches the network (the page you name). A tool is advice for you to run, never a gate that runs itself.
 
 | Stage | Tool | Run it when | Read |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists eve
 | Implement | `env-check` | a `.env` may have drifted from `.env.example` | missing, extra and empty keys, never their values |
 | Implement | `peek` | a JSON, NDJSON, CSV or log file is too large to read whole, or you need one field of a JSON (`--select checks[].id`; `-` reads a pipe) | shape, keys or columns and samples from its first megabyte; `value` with `--select` |
 | Implement | `office-text` | the input is a `.docx` or `.xlsx` | the text as Markdown; macros and links are never read |
+| Implement | `prove-test` | a new test passed only after the fix and you never saw it fail, or you want to know a guard is tested: never revert or break the working tree by hand | `caught` for each fault, then `tail`: a compile error is not a caught behavior |
 | Exercise | `browser` | a page needs a login to exercise | login, text, screenshot or eval result; http and https only |
 | Exercise | `e2e-all` | every e2e script of a folder must run in a real browser | pass and fail per script |
 | Verify | `precommit` | before you show a commit proposal | merge-conflict markers, secret patterns, non-registry lockfile sources; a file it could not read is in `skipped` and makes `ok` false (a binary one does not) |

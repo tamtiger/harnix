@@ -21,6 +21,7 @@ export interface ToolWorkspace {
       platform?: NodeJS.Platform;
       home?: string;
       env?: NodeJS.ProcessEnv;
+      cwd?: string;
     },
   ) => Promise<ToolRunResult>;
 }
@@ -45,7 +46,7 @@ export function useToolWorkspace(registry: readonly ToolDefinition[] = TOOLS): (
           registry,
           argv,
           context: {
-            cwd,
+            cwd: overrides.cwd ?? cwd,
             toolsDir: cwd,
             platform: overrides.platform ?? process.platform,
             home: overrides.home ?? cwd,

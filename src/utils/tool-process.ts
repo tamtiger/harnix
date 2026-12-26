@@ -18,6 +18,8 @@ export interface ToolProcessOptions {
   timeoutMs?: number;
   /** Characters of output kept (the tail); clamped to {@link MAX_TOOL_OUTPUT}. */
   outputLimit?: number;
+  /** Keep the whole standard output (up to {@link MAX_WHOLE_OUTPUT}) without the error stream: a listing to parse. */
+  whole?: true;
   /** Variables merged over the current environment for the child; absent means the child inherits it unchanged. */
   env?: Record<string, string>;
 }
@@ -39,6 +41,7 @@ export const DEFAULT_TOOL_TIMEOUT_MS = 5 * 60 * 1000;
 export const MAX_TOOL_TIMEOUT_MS = 30 * 60 * 1000;
 export const DEFAULT_TOOL_OUTPUT = 16_384;
 export const MAX_TOOL_OUTPUT = 65_536;
+export const MAX_WHOLE_OUTPUT = 16 * 1024 * 1024;
 const TIMED_OUT = 124;
 
 function clamp(value: number | undefined, fallback: number, max: number): number {
@@ -57,11 +60,13 @@ export async function runToolProcess(
   if (executable.trim() === "" || /[\r\n\0]/u.test(executable))
     throw new Error("Tool process needs one executable name.");
   const timeoutMs = clamp(options.timeoutMs, DEFAULT_TOOL_TIMEOUT_MS, MAX_TOOL_TIMEOUT_MS);
-  const limit = clamp(options.outputLimit, DEFAULT_TOOL_OUTPUT, MAX_TOOL_OUTPUT);
+  const limit =
+    options.whole === true ? MAX_WHOLE_OUTPUT : clamp(options.outputLimit, DEFAULT_TOOL_OUTPUT, MAX_TOOL_OUTPUT);
   const started = now();
   const result = await runCheckProcess(executable, args, options.cwd, {
     ...dependencies,
     timeoutMs,
+    ...(options.whole === true ? { stdoutLimit: MAX_WHOLE_OUTPUT } : {}),
     ...(options.env === undefined ? {} : { env: options.env }),
   });
   return {

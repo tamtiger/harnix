@@ -2,7 +2,7 @@
 name: harnix-review
 description: Use when Harnix needs a standalone read-only code review of a diff, commit range or paths, or an evaluation of review feedback, without touching any task.
 metadata:
-  version: "3.2.0-dev.2"
+  version: "3.2.0-dev.3"
 ---
 
 # Review code (read-only)
@@ -17,7 +17,7 @@ Honor an explicit commit range or path list. Otherwise review the current workin
 
 Load on demand with `harnix skill <name>`:
 
-- Verification and test blind spots: `harnix skill harnix-verification-gap`.
+- Verification and test blind spots: `harnix skill harnix-verification-gap`. Doubt that a test catches its fault: `harnix tool prove-test --help` (runs in a copy, so the review stays read-only).
 - Security patterns and threat vectors: `harnix skill harnix-security-lens`.
 - Schema and migration safety: `harnix skill harnix-migration-safety`.
 
