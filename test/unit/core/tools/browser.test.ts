@@ -1,6 +1,16 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { BROWSER_TOOL } from "src/core/tools/browser.js";
@@ -152,5 +162,136 @@ describe("browser tool script", () => {
     await expect(runScriptTool(BROWSER_TOOL, ["text", "https://x.test"], context)).rejects.toThrow(
       /npm install --save-dev playwright/u,
     );
+  });
+});
+
+const script = fileURLToPath(new URL("../../../../src/tools-scripts/browser.mjs", import.meta.url));
+const { parseViewports } = (await import(
+  new URL("../../../../src/tools-scripts/page-check.mjs", import.meta.url).href
+)) as { parseViewports(values?: string[]): { name: string; width: number; height: number }[] };
+
+/** Stands in for Playwright: it answers what FAKE says the page does and logs how it was opened. */
+const FAKE_PLAYWRIGHT = `
+import { appendFileSync, writeFileSync } from "node:fs";
+const fake = JSON.parse(process.env.FAKE);
+const log = (line) => appendFileSync("calls.log", line + "\\n");
+const newPage = async () => {
+  const handlers = {};
+  let size;
+  return {
+    setDefaultTimeout() {}, on: (event, run) => { handlers[event] = run; },
+    setViewportSize: async (value) => { size = value; },
+    goto: async (url) => {
+      log("goto " + url + " " + size.width);
+      if (fake.error && size.width < 500) handlers.pageerror(new Error(fake.error));
+      if (fake.status) handlers.response({ status: () => fake.status, url: () => url + "missing.css?token=abc123secret" });
+    },
+    waitForLoadState: async () => { log("idle"); if (fake.busy) throw new Error("never idle"); },
+    locator: (css) => ({ first: () => ({ waitFor: async ({ timeout }) => {
+      log("until " + css + " " + timeout);
+      if (fake.until) throw Object.assign(new Error("late"), { name: fake.until });
+    } }) }),
+    screenshot: async ({ path }) => writeFileSync(path, "png"),
+    evaluate: async () => ({ brokenImages: fake.images ?? [], overflow: (size.width < 500 && fake.overflow) || null }),
+    close: async () => log("closed"),
+  };
+};
+export const chromium = {
+  launch: async () => ({ newContext: async () => ({ pages: () => [], newPage }), close: async () => log("browser closed") }),
+  launchPersistentContext: async () => { log("persistent"); return { pages: () => [], newPage, close: async () => undefined }; },
+};
+`;
+
+interface PageResult {
+  ok: boolean;
+  error?: string;
+  result: { viewports: Record<string, unknown>[] };
+}
+
+async function check(fake: object, args: string[] = ["--out", "shots"], prepare: (cwd: string) => void = () => {}) {
+  const cwd = temp();
+  prepare(cwd);
+  writeFileSync(join(cwd, "playwright.mjs"), FAKE_PLAYWRIGHT);
+  writeFileSync(join(cwd, "calls.log"), "");
+  const run = await runToolProcess(process.execPath, [script, "check", "http://localhost:1/", ...args], {
+    cwd,
+    env: { HARNIX_TOOL_DEP_PLAYWRIGHT: join(cwd, "playwright.mjs"), FAKE: JSON.stringify(fake) },
+  });
+  const calls = readFileSync(join(cwd, "calls.log"), "utf8").trim().split("\n");
+  return { cwd, calls, exitCode: run.exitCode, output: JSON.parse(run.output) as PageResult };
+}
+
+describe("harnix tool browser check", () => {
+  it("opens a clean page at the three default sizes and saves one screenshot of each", async () => {
+    const { cwd, calls, exitCode, output } = await check({ busy: true });
+    expect(exitCode).toBe(0);
+    expect(output.ok).toBe(true);
+    expect(output.result.viewports).toEqual(
+      ["1440x900", "1366x768", "390x844"].map((viewport) => ({ viewport, ok: true, shot: `shots/${viewport}.png` })),
+    );
+    expect(readdirSync(join(cwd, "shots")).sort()).toEqual(["1366x768.png", "1440x900.png", "390x844.png"]);
+    expect(calls.filter((call) => call.startsWith("goto")).map((call) => call.split(" ")[2])).toEqual([
+      "1440",
+      "1366",
+      "390",
+    ]);
+    expect(calls.at(-1)).toBe("browser closed");
+    expect(calls).not.toContain("persistent");
+  });
+
+  it("names the size and the cause of each problem, with secrets masked", async () => {
+    const { exitCode, output } = await check({
+      error: "cart is undefined",
+      status: 404,
+      images: [{ element: "img#logo", src: "http://localhost:1/logo.png" }],
+      overflow: { pageWidth: 620, windowWidth: 390, elements: [{ element: "table.wide", right: 620 }] },
+    });
+    expect(exitCode).toBe(1);
+    expect(output.ok).toBe(false);
+    const [desktop, , phone] = output.result.viewports;
+    expect(desktop).toMatchObject({ ok: false, brokenImages: [{ element: "img#logo" }] });
+    expect(desktop).not.toHaveProperty("overflow");
+    expect(desktop).not.toHaveProperty("errors");
+    expect(phone).toMatchObject({
+      viewport: "390x844",
+      errors: ["cart is undefined"],
+      overflow: { elements: [{ element: "table.wide" }] },
+    });
+    expect(JSON.stringify(phone!.bad)).toMatch(/404 .*missing\.css/u);
+    expect(JSON.stringify(output)).not.toContain("abc123secret");
+  });
+
+  it("takes other sizes, and refuses a wrong one with an example before opening anything", async () => {
+    const { calls, output } = await check({}, ["--out=shots", "--viewport=800x600", "--viewport", "320x640"]);
+    expect(output.result.viewports.map((entry) => entry.viewport)).toEqual(["800x600", "320x640"]);
+    expect(calls.join()).toContain("320");
+    const wrong = await check({}, ["--out", "shots", "--viewport", "mobile"]);
+    expect(wrong).toMatchObject({ exitCode: 1, calls: [""] });
+    expect(wrong.output.error).toContain("--viewport 390x844");
+    for (const bad of ["100x900", "5000x900", "390", "390x844x2"]) expect(() => parseViewports([bad])).toThrow(/size/u);
+    expect(() => parseViewports(Array.from({ length: 9 }, (_, index) => `${300 + index}x600`))).toThrow(/at most 8/u);
+  });
+
+  it("waits for --until, and on a timeout fails but still saves the screenshot", async () => {
+    const found = await check({}, ["--out", "shots", "--until", "#app"]);
+    expect(found.exitCode).toBe(0);
+    expect(found.calls).toContain("until #app 15000");
+    expect(found.calls).not.toContain("idle");
+    const late = await check({ until: "TimeoutError" }, ["--out", "shots", "--until", "#app", "--wait", "200"]);
+    expect(late.exitCode).toBe(1);
+    expect(late.output.result.viewports[0]!.until).toContain("not visible after 200 ms");
+    expect(readdirSync(join(late.cwd, "shots"))).toHaveLength(3);
+    const invalid = await check({ until: "SyntaxError" }, ["--out", "shots", "--until", "#["]);
+    expect(invalid.output).toMatchObject({ ok: false, error: "late" });
+  });
+
+  it("writes only below the working directory, and uses a saved login only when there is one", async () => {
+    const outside = await check({}, ["--out", "../shots"]);
+    expect(outside.output.error).toContain("inside the working directory");
+    expect(outside.calls).toEqual([""]);
+    expect(existsSync(join(outside.cwd, "..", "shots"))).toBe(false);
+    expect((await check({}, [])).output.error).toContain("--out");
+    const saved = await check({}, undefined, (cwd) => mkdirSync(join(cwd, ".browser-profile")));
+    expect(saved.calls).toContain("persistent");
   });
 });

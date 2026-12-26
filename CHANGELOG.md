@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.2.0-dev.4] - 2026-12-26
+
+### Added
+
+- harnix tool browser check mở trang ở ba cỡ màn hình, chụp mỗi cỡ một ảnh và báo lỗi JavaScript, response lỗi, ảnh hỏng, tràn ngang
+
 ## [3.2.0-dev.3] - 2026-12-26
 
 ### Added

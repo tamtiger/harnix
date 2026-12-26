@@ -395,3 +395,7 @@ Tarball cài bằng Node hiện tại, rồi 15 lệnh chạy bằng Node 18.20.
 | vitest 3.2.7 | `GHSA-82fw-gwwq-j7x9` (Moderate) không được vá ở 3.x; cần kẻ tấn công với tới được dev server, còn repo này chỉ chạy `vitest run` | **Đã nâng** lên 5.1.2 ở 3.0.0; ngưỡng coverage đo lại theo provider mới, được người dùng đồng ý |
 | tsup 8.5.1 | README ghi không còn được bảo trì tích cực và khuyên dùng tsdown; bản mới đòi Node `>=22.18` | **Đã thay** bằng tsdown 0.23.11 ở 3.0.0; `dist/` giữ cùng các file vào, chỉ khác tên chunk |
 | Máy phát triển | pnpm 11 đòi Node `>=22.13`, nên bộ công cụ đã không chạy trên Node 18 | Không cần chờ việc nâng sàn Node của gói |
+
+## 13. google-gemini/demolab, 2026-12-26 (3.2.0)
+
+Đọc bốn skill và script chụp trang của `google-gemini/demolab` (Apache-2.0). **Nhận, viết lại:** kiểm một trang ở nhiều cỡ màn hình trong một lệnh (`harnix tool browser check`) và ba quy tắc giao diện đo được trong guide `ui-ux`. **Không nhận:** đo tương phản trên ảnh (cần `sharp`, ngưỡng chưa kiểm ở dự án thường), quy tắc theo gu, khung dựng demo. Chi tiết: `.harnix/epics/2026-12/20261226-182030-tools-agents-find-and-trust/research-demolab.md`; ghi công ở `docs/UPSTREAM_MAPPING.md`.

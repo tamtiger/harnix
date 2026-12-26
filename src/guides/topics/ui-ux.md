@@ -6,7 +6,10 @@
 npx prettier --check "src/**/*.{css,scss,tsx,jsx,vue,svelte,html}"
 npx stylelint "**/*.{css,scss}"
 npx axe-core
+harnix tool browser check <url> --out .harnix/tmp/shots
 ```
+
+Green tests do not show what a page looks like: open the screenshots of the desktop and the phone size before you report a page done.
 
 ## Constraints
 
@@ -15,7 +18,8 @@ npx axe-core
 - Rely on semantic HTML landmarks (`header`, `main`, `nav`, `aside`, `footer`, `section`) rather than generic `div` trees.
 - Maintain WCAG AA color contrast ratio: minimum 4.5:1 for normal text, 3:1 for large text and graphical UI controls.
 - Use CSS design tokens (variables) for colors, typography scales, radius, and spacing; never hardcode magic hex or px numbers.
-- Avoid layout thrashing: animate only composited properties (`transform`, `opacity`) and honor `prefers-reduced-motion`.
+- Avoid layout thrashing: animate only composited properties (`transform`, `opacity`), name them in `transition` (never `transition: all`) and honor `prefers-reduced-motion`.
+- Main text and controls are visible before any script or entrance effect runs; a tool, dashboard or admin page opens on its working content, not on a welcome banner.
 - Support responsive font sizing using fluid scales (`clamp()`) with fallback bounds; avoid locking body text to fixed px.
 - Support dark and light modes through semantic color tokens with explicit `color-scheme` declarations.
 - Form inputs must have persistent associated `<label>` tags, visible validation states, and descriptive `aria-describedby` error messages.

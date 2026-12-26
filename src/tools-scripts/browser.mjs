@@ -3,6 +3,7 @@
 //   browser text <URL> [--sel=css] [--rows=20] [--max=4000] [--wait=5000]
 //   browser shot <URL> --out=file.png [--wait=5000]
 //   browser eval <URL> "<JS expression>" [--wait=5000]
+//   browser check <URL> --out=dir [--viewport=390x844]... [--until=css]   (see page-check.mjs)
 // Common: --show, --profile=<dir inside the working directory>, --no-profile, --browser=chrome|msedge|chromium, --raw.
 // Safety: only http and https URLs; no password is ever typed for you; the profile and the saved session live below the
 // working directory and must not be committed or shared; results are masked unless --raw (local viewing only).
@@ -12,11 +13,13 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { maskSensitive } from "./mask.mjs";
+import { checkPage, parseViewports } from "./page-check.mjs";
 
 const VIEWPORT = { width: 1600, height: 900 };
-const VALUE_FLAGS = new Set(["sel", "rows", "max", "wait", "out", "profile", "browser"]);
+const VALUE_FLAGS = new Set(["sel", "rows", "max", "wait", "out", "profile", "browser", "until"]);
+const LIST_FLAGS = new Set(["viewport"]);
 const BOOL_FLAGS = new Set(["show", "raw", "no-profile"]);
-export const COMMANDS = ["login", "text", "shot", "eval"];
+export const COMMANDS = ["login", "text", "shot", "eval", "check"];
 
 export function parseArgs(argv) {
   const opt = { rows: 20, max: 4000, wait: 5000 };
@@ -30,6 +33,7 @@ export function parseArgs(argv) {
     const [, name, inline] = match;
     if (BOOL_FLAGS.has(name)) opt[name] = true;
     else if (VALUE_FLAGS.has(name)) opt[name] = inline ?? argv[++index] ?? "";
+    else if (LIST_FLAGS.has(name)) (opt[name] ??= []).push(inline ?? argv[++index] ?? "");
     else throw new Error(`Unknown option --${name}`);
   }
   return { command: positional[0], target: positional[1], rest: positional.slice(2), opt };
@@ -157,7 +161,11 @@ export async function launch(opt, headless, target) {
 }
 
 export async function newPage(ctx) {
-  const page = ctx.pages()[0] || (await ctx.newPage());
+  return watchPage(ctx.pages()[0] || (await ctx.newPage()));
+}
+
+/** Collects the uncaught errors and the failed responses of a page from now on. */
+export function watchPage(page) {
   page.setDefaultTimeout(15000);
   page.__errors = [];
   page.__bad = [];
@@ -259,12 +267,32 @@ const evaluate = (opt, target, expression) =>
     emit(opt, await page.evaluate(expression));
   });
 
+async function check(opt, target) {
+  const { out } = opt;
+  if (!out) throw new Error("check needs --out=<directory> inside the working directory");
+  insideCwd(out);
+  parseViewports(opt.viewport);
+  const url = safeUrl(target);
+  // A saved login is used when there is one; otherwise nothing is left behind in the project.
+  const session = opt.profile || existsSync(".browser-profile") ? opt : { ...opt, "no-profile": true };
+  const { ctx, close } = await launch(session, !opt.show, target);
+  try {
+    const resolveOut = (name) => insideCwd(path.join(out, name));
+    const { ok, ...result } = await checkPage({ ctx, preparePage: watchPage, url, opt, resolveOut });
+    process.stdout.write(`${JSON.stringify({ ok, result: opt.raw ? result : maskSensitive(result) })}\n`);
+    if (!ok) process.exitCode = 1;
+  } finally {
+    await close();
+  }
+}
+
 export async function main(argv) {
   const { command, target, rest, opt } = parseArgs(argv);
   if (!COMMANDS.includes(command) || !target) throw new Error(`Usage: browser ${COMMANDS.join("|")} <URL>`);
   if (command === "login") await login(opt, target);
   else if (command === "text") await text(opt, target);
   else if (command === "shot") await shot(opt, target);
+  else if (command === "check") await check(opt, target);
   else await evaluate(opt, target, rest[0]);
 }
 

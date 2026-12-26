@@ -4,8 +4,8 @@
   "id": "20261226-220723-browser-page-check",
   "title": "Tool kiểm trang web ở nhiều cỡ màn hình",
   "mode": "full",
-  "status": "planning",
-  "checkpoint": "planning",
+  "status": "completed",
+  "checkpoint": "finishing",
   "goal": "Tool kiểm trang web ở nhiều cỡ màn hình",
   "nonGoals": [],
   "epicId": "20261226-182030-tools-agents-find-and-trust",
@@ -13,50 +13,90 @@
     {
       "id": "ac-1",
       "text": "`harnix tool browser check <URL> --out <thư mục>` mở trang ở ba cỡ (1440x900, 1366x768, 390x844), lưu một ảnh mỗi cỡ và trả một JSON kết quả theo từng cỡ",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-page-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-2",
       "text": "Trang có lỗi JavaScript, response từ 400 trở lên, ảnh hỏng đang hiển thị hoặc tràn ngang thì `check` thoát 1 và nêu cỡ màn hình cùng phần tử hoặc địa chỉ gây lỗi",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-page-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-3",
       "text": "Trang không có lỗi nào ở trên thì thoát 0; ảnh ẩn, ảnh chưa cuộn tới có tải trễ và vùng cuộn ngang có chủ ý không bị báo",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-page-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-4",
       "text": "`--viewport <rộng>x<cao>` lặp lại được để thay ba cỡ mặc định; giá trị sai bị từ chối kèm ví dụ dùng được",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-page-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-5",
       "text": "`--until <bộ chọn CSS>` chờ phần tử hiện ra thay cho thời gian cố định; quá giờ thì thoát 1 và vẫn lưu ảnh lúc quá giờ",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-page-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-6",
       "text": "Bốn lệnh `login`, `text`, `shot`, `eval` cho kết quả như bản trước; thư mục ảnh ngoài thư mục làm việc bị từ chối",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-lint-1",
+        "ev-chk-page-2",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-7",
       "text": "Guide UI và reference `web` nêu `browser check` cùng các quy tắc đo được: chữ chính vẫn thấy khi hiệu ứng chưa chạy, trang công cụ mở thẳng vào nội dung, transition nêu rõ thuộc tính",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-guide-2",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     },
     {
       "id": "ac-8",
       "text": "`browser check` từ bản build chạy thật trên một trang lỗi và một trang sạch cho kết quả đúng ở cả ba cỡ",
-      "status": "pending",
-      "evidenceIds": []
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-2",
+        "ev-chk-exercise-1",
+        "ev-chk-lint-1",
+        "ev-chk-types-1"
+      ]
     }
   ],
   "validationPlan": [
@@ -184,7 +224,106 @@
       "command": "pnpm run typecheck"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-26T22:48:04.322+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "mode: full; browser check từ bản build với Chrome thật: trang lỗi thoát 1 ở cả ba cỡ (404, ảnh hỏng), cỡ 390x844 thêm lỗi JavaScript và tràn ngang nêu đúng span#deep; trang sạch có ảnh ẩn, ảnh tải trễ, bảng cuộn thoát 0 ở cả ba cỡ; text, shot, eval chạy như cũ",
+      "artifactPaths": [],
+      "inputDigest": "55861413f6656d15ece59ec4cc0a56f57815e4afbe90696ad76c6d139ce73863"
+    },
+    {
+      "id": "ev-chk-page-1",
+      "checkId": "chk-page",
+      "recordedAt": "2026-12-26T22:48:20.956+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7e75d58b6ec7df16bb49b1180f98401768b5f204a9973434b1bec4198f96dd10",
+      "durationMs": 11172
+    },
+    {
+      "id": "ev-chk-guide-1",
+      "checkId": "chk-guide",
+      "recordedAt": "2026-12-26T22:48:59.097+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8e13f73ceb50bccfbca6ab2ef00a12c0beb886c86be84778f14ca102f4c3c7d2",
+      "durationMs": 37008
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:52:18.899+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "cfc8f2e06ebef575bee4806d3200740242510f52de7a4d9c3206774146cdea43",
+      "durationMs": 198403
+    },
+    {
+      "id": "ev-chk-page-2",
+      "checkId": "chk-page",
+      "recordedAt": "2026-12-26T22:53:21.358+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3a228d8afcfe583357f1e995e482af7ce188ba60f4115d553c432335064d800f",
+      "durationMs": 9296
+    },
+    {
+      "id": "ev-chk-guide-2",
+      "checkId": "chk-guide",
+      "recordedAt": "2026-12-26T22:53:54.715+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a1b0df44ad6e0496f15d7a44d108fe63067c2345d98fdf9fafadff8949e5ad12",
+      "durationMs": 31984
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-26T22:57:49.735+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bedea3d14b1d6c883e7602363e8a9c995358e21045a171552cd31750d89db901",
+      "durationMs": 232916
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-26T22:59:29.903+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1d4ba0e8d87d8f66828730ad11107d87f0817da784b01f04db230c5e8a918d42",
+      "durationMs": 97449
+    },
+    {
+      "id": "ev-chk-types-1",
+      "checkId": "chk-types",
+      "recordedAt": "2026-12-26T22:59:53.763+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "eb5ef57d432b55587fab0ad4cd45fe0904f827c78ceb12e94205cc1c0d01cb60",
+      "durationMs": 21913
+    }
+  ],
   "relevantPaths": [
     "docs/HARNESS_RESEARCH.md",
     "docs/UPSTREAM_MAPPING.md",
@@ -195,7 +334,7 @@
   ],
   "relevantSpecs": [],
   "createdAt": "2026-12-26T22:07:23.491+07:00",
-  "updatedAt": "2026-12-26T22:07:24.636+07:00",
+  "updatedAt": "2026-12-26T23:00:37.716+07:00",
   "decisions": [
     {
       "id": "d-extend-browser",
@@ -219,5 +358,6 @@
       "text": "Báo nhầm tràn ngang ở bảng hoặc băng chuyền cuộn ngang. Dấu hiệu: fixture trang sạch bị báo. Giảm thiểu: chỉ xét tràn của cả trang. Dừng: nếu vẫn báo nhầm thì hạ thành cảnh báo",
       "severity": "medium"
     }
-  ]
+  ],
+  "completedAt": "2026-12-26T23:00:37.716+07:00"
 }

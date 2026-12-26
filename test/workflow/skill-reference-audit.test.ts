@@ -51,6 +51,13 @@ describe("skill reference audit", () => {
     expect(findDanglingSkillReferences([skill("harnix-a", body.join("\n"))], createProgram())).toEqual([]);
   });
 
+  it("knows the flags of the packaged tool a command line names, and only those", () => {
+    const text = "Run `harnix tool browser check <url> --out shots`, not `harnix tool peek a.json --out shots`.";
+    expect(findDanglingSkillReferences([skill("harnix-a", text)], createProgram())).toEqual([
+      { kind: "unknown-flag", where: "harnix-a", name: "tool --out" },
+    ]);
+  });
+
   it("flags a bad flag on a fenced command line too", () => {
     const body = ["```", "harnix status --nope", "```"].join("\n");
     expect(findDanglingSkillReferences([skill("harnix-a", body)], createProgram())).toEqual([

@@ -398,3 +398,12 @@ Behavioral reference không đồng nghĩa copied code. Chỉ cập nhật `NOTI
 | `harnix-plan --reference grilling` (Ambiguity scan) | Spec Kit `clarify`, clean-room | Prose; không lệnh, không mục mới trong `prd.md`, trần 5 câu hỏi |
 | `harnix-plan --reference plan-critique` (Slice rules) | Spec Kit `tasks`, `implement`, contract-driven guide, clean-room | Prose; `[P]` chỉ là quy ước đọc, không phải trường dữ liệu |
 | `harnix-research` (verdict `go`/`clarify`/`stop`) | Spec Kit assessment guide, clean-room | Prose; không bước nào ghi file |
+
+### google-gemini/demolab, 2026-12-26 (3.2.0)
+
+Commit `19edd061dae1c4d792928177b7b8a16f0de8e7b6`, Apache-2.0. Chỉ lấy ý tưởng, viết lại, không chép mã hay văn bản.
+
+| Harnix | Nguồn | Giới hạn |
+| --- | --- | --- |
+| `harnix tool browser check` | `qa_capture.mjs`: chụp nhiều cỡ và tự báo lỗi trong một lượt | Không đo tương phản, không so ảnh với bản gốc, không chấm thẩm mỹ |
+| Guide `ui-ux`: chữ chính thấy được trước hiệu ứng, trang công cụ mở thẳng vào nội dung, `transition` nêu thuộc tính | Skill dựng trang demo | Chỉ giữ quy tắc kiểm được, bỏ quy tắc theo gu |

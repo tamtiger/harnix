@@ -1,6 +1,7 @@
 import type { Command } from "commander";
 
 import type { SkillTemplate } from "src/core/spec/project-skills.js";
+import { TOOLS } from "src/core/tools/registry.js";
 
 export type SkillReferenceIssueKind = "unknown-skill" | "unknown-reference" | "unknown-command" | "unknown-flag";
 
@@ -46,6 +47,14 @@ function flagsOf(command: Command | undefined): Set<string> {
   return flags;
 }
 
+/** The flags of a command; each packaged tool declares its own, which the `tool` command itself does not know. */
+function knownFlags(command: Command, rest: string): Set<string> {
+  const flags = flagsOf(command);
+  const toolName = command.name() === "tool" ? rest.trim().split(/\s/u)[0] : undefined;
+  for (const arg of TOOLS.find((tool) => tool.name === toolName)?.args ?? []) flags.add(arg.name);
+  return flags;
+}
+
 /**
  * Finds references in skill text that point at nothing: a `harnix-*` skill that is not shipped, a
  * `--reference` topic the skill does not have, a `harnix <command>` the program does not register and a
@@ -84,7 +93,7 @@ export function findDanglingSkillReferences(
           push("unknown-command", where, parsed[1]!);
           continue;
         }
-        const known = flagsOf(command);
+        const known = knownFlags(command, parsed[2]!);
         const [beforeSeparator = ""] = parsed[2]!.split(/\s--\s/u);
         for (const flag of beforeSeparator.match(FLAG) ?? []) {
           if (!known.has(flag)) push("unknown-flag", where, `${parsed[1]} ${flag}`);
