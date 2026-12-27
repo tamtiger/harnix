@@ -49,7 +49,7 @@ describe("workflow error hints", () => {
 
     expect(result.code).toBe(2);
     expect(errorOf(result.out).hint).toMatch(
-      /--add-criterion <id> --text.*--check <check-id>.*harnix status --checks/su,
+      /--add-criterion ac-9 --text.*--check <check-id>.*harnix status --checks.*--with-check "id=/su,
     );
   });
 

@@ -1,7 +1,7 @@
 {
   "generator": "harnix",
   "schemaVersion": 1,
-  "reviewedAt": "2026-10-16",
+  "reviewedAt": "2026-12-28",
   "features": [
     {
       "id": "adaptive-tdd",
@@ -578,6 +578,44 @@
           "docs/HARNESS_RESEARCH.md",
           "docs/HARNIX_PRD.md",
           "docs/HARNIX_WORKFLOW.md",
+          "docs/UPSTREAM_MAPPING.md"
+        ]
+      }
+    },
+    {
+      "id": "screenshot-pin-review",
+      "capability": "Comments pinned to spots of a screenshot and copied back into the chat",
+      "decision": "adapt",
+      "lifecycle": "implemented",
+      "sources": [
+        {
+          "repository": "backnotprop/plannotator",
+          "url": "https://github.com/backnotprop/plannotator",
+          "ref": "f0741c326e3affd1494841e727bcff0bf1c8752c",
+          "sourceDate": "2026-12-27",
+          "license": "Apache-2.0 OR MIT",
+          "evidenceUrls": [
+            "https://github.com/backnotprop/plannotator/blob/f0741c326e3affd1494841e727bcff0bf1c8752c/LICENSE-APACHE",
+            "https://github.com/backnotprop/plannotator/blob/f0741c326e3affd1494841e727bcff0bf1c8752c/LICENSE-MIT",
+            "https://github.com/backnotprop/plannotator/blob/f0741c326e3affd1494841e727bcff0bf1c8752c/README.md"
+          ]
+        }
+      ],
+      "adaptation": "Pins sit on static screenshots embedded in one local page without a server, a proxy to the running site or any network call; only the idea is used, no code or text is copied.",
+      "implementation": {
+        "code": [
+          "src/core/tools/page/client.ts",
+          "src/core/tools/page/images.ts",
+          "src/core/tools/review-page.ts"
+        ],
+        "tests": [
+          "test/unit/core/tools/page/images.test.ts",
+          "test/unit/core/tools/review-page.test.ts"
+        ],
+        "docs": [
+          "README.md",
+          "docs/HARNESS_RESEARCH.md",
+          "docs/HARNIX_PRD.md",
           "docs/UPSTREAM_MAPPING.md"
         ]
       }

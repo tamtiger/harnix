@@ -408,3 +408,13 @@ Commit `19edd061dae1c4d792928177b7b8a16f0de8e7b6`, Apache-2.0. Chỉ lấy ý t�
 | `harnix tool browser check` | `qa_capture.mjs`: chụp nhiều cỡ và tự báo lỗi trong một lượt | Không đo tương phản, không so ảnh với bản gốc, không chấm thẩm mỹ |
 | Reference `broad-survey` của `harnix-research` | Skill `deep-research` | Không có pha tự động; người dùng yêu cầu mới ghi file |
 | Guide `ui-ux`: chữ chính thấy được trước hiệu ứng, trang công cụ mở thẳng vào nội dung, `transition` nêu thuộc tính | Skill dựng trang demo | Chỉ giữ quy tắc kiểm được, bỏ quy tắc theo gu |
+
+### Khảo sát 2026-12-28 (3.3.6)
+
+Chỉ đọc README và changelog, chỉ lấy ý tưởng, viết lại, không chép mã hay văn bản.
+
+| Harnix | Nguồn | Giới hạn |
+| --- | --- | --- |
+| `harnix tool review-page --image` | `backnotprop/plannotator` (Apache-2.0 hoặc MIT, `f0741c32`): góp ý trên trang đang chạy | Ảnh tĩnh, không proxy, không máy chủ, không điều khiển trang |
+| `hooks` của `harnix doctor` | `open-gsd/gsd-core` 1.26.0 (MIT): hook từng ghi vào chỗ Antigravity không nạp | Chỉ báo sự kiện, không cảnh báo, sai số một giờ |
+| Dòng giới hạn của người dùng trong mẫu prompt subagent | HarnessTax, arXiv 2612.05657, phụ lục E.5 | Prose; không kiểm được agent có điền hay không |

@@ -11,6 +11,8 @@ import { assertBreakerNotBypassed } from "./check-config-edit.js";
 import { checkFlagIssues, setCheckExample } from "./check-flag-issues.js";
 import { obligationsChanged } from "./obligations.js";
 import { flagIssueError } from "./flag-issues.js";
+import { declareCriterionChecks, uncoveredCriterionMessage } from "./criterion-checks.js";
+import type { InitCheckSpec } from "./init-spec.js";
 import { saveWorkflow } from "./save.js";
 import { resolveEditableTask } from "./target-task.js";
 import { currentInstant } from "./support.js";
@@ -184,7 +186,7 @@ export async function setCheckWorkflow(
 
 export async function addCriterionWorkflow(
   root: string,
-  input: { id: string; text: string; checks: readonly string[] },
+  input: { id: string; text: string; checks: readonly string[]; newChecks?: readonly InitCheckSpec[] | undefined },
   options: PlanEditOptions = {},
   injectedNow?: string,
 ): Promise<TaskRecordV3> {
@@ -203,10 +205,10 @@ export async function addCriterionWorkflow(
     }
     throw new Error(`Acceptance criterion ${input.id} already exists.`);
   }
-  if (input.checks.length === 0)
-    throw new Error(
-      'workflow --add-criterion requires --check <check-id> so the criterion is covered.\nGợi ý: harnix workflow --add-criterion <id> --text "<tiêu chí>" --check <check-id>; xem các check có sẵn bằng harnix status --checks.',
-    );
+  if (input.checks.length > 0 && (input.newChecks ?? []).length > 0)
+    throw new Error("workflow --add-criterion takes --check or --with-check, not both; nothing was saved.");
+  const declared = declareCriterionChecks(task, input.id, input.newChecks ?? []);
+  if (input.checks.length === 0 && declared.length === 0) throw new Error(uncoveredCriterionMessage(input.id));
   for (const checkId of input.checks)
     if (!task.validationPlan.some((check) => check.id === checkId))
       throw unknownIdError(
@@ -215,16 +217,21 @@ export async function addCriterionWorkflow(
         checkId,
         task.validationPlan.map((check) => check.id),
       );
-  const validationPlan = task.validationPlan.map((check) =>
+  const covered = task.validationPlan.map((check) =>
     input.checks.includes(check.id)
       ? { ...check, criterionIds: sortedUnique([...check.criterionIds, input.id]) }
       : check,
   );
+  const validationPlan = [...covered, ...declared];
+  if (task.checkpoint !== "planning")
+    for (const check of declared)
+      assertValidCheckInputs(check.id, (await validateCheckInputs(root, check.inputs)).emptyInputs);
   const acceptanceCriteria = [
     ...task.acceptanceCriteria,
     { id: input.id, text, status: "pending" as const, evidenceIds: [] },
   ];
   const saved = await saveObligationEdit(root, task, { ...task, acceptanceCriteria, validationPlan }, options, now);
+  await noteDeclaredChecks(root, declared);
   await notePlanMissingCriteria(root, saved, [input.id]);
   return saved;
 }

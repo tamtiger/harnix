@@ -10,8 +10,8 @@ export interface PageParts {
   script: string;
   /** HTML that is already escaped. */
   body: string;
-  /** Replaces the hash of the style and adds sources, for a page that embeds mock-ups with their own styles. */
-  policy?: { style: string; more: readonly string[] };
+  /** Adds sources, and replaces the hash of the style for a page that embeds mock-ups with their own styles. */
+  policy?: { style?: string; more: readonly string[] };
 }
 
 const hashOf = (text: string): string => `'sha256-${createHash("sha256").update(text).digest("base64")}'`;
@@ -101,6 +101,13 @@ aside ol{padding-left:1.2rem}aside li{margin-bottom:1rem}
 aside li p{margin:.25rem 0 .4rem;white-space:pre-wrap;overflow-wrap:anywhere}
 aside li button{margin-right:.35rem}
 aside code{overflow-wrap:anywhere;font-size:.8125rem}
+.shot{margin:1.5rem 0}
+.shot figcaption{margin-bottom:.5rem;font-size:.875rem;overflow-wrap:anywhere}
+.frame{position:relative;display:inline-block;max-width:100%;vertical-align:top;cursor:crosshair;outline:1px solid var(--line)}
+.frame:focus-visible{outline:2px solid var(--accent)}
+.frame img{display:block;max-width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:1.75rem;height:1.75rem;padding:0 .3rem;border:2px solid var(--on-accent);border-radius:1rem;background:var(--accent);color:var(--on-accent);font-weight:600;line-height:1}
+.pin.aim{pointer-events:none;opacity:.75}
 #composer{margin:1rem 0;display:grid;gap:.5rem}
 #composer div{display:flex;gap:.5rem}
 @media (max-width:60rem){.layout{display:block}main{padding:1rem 1rem 55vh}aside{position:fixed;inset:auto 0 0;height:auto;max-height:50vh;border:0;border-top:1px solid var(--line)}nav ul{columns:1}}

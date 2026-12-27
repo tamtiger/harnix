@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { renderInternalContextForHook } from "src/commands/internal-context.js";
+import { readHooksSeen } from "src/core/context/hook-seen.js";
 import { createConfig, writeConfig } from "src/core/config/config.js";
 import { saveTask, setActiveTask, type TaskRecord } from "src/core/tasks/task.js";
 import { buildTaskV1 } from "test/support/builders.js";
@@ -174,5 +175,32 @@ describe("SessionStart after a compaction", () => {
   it("sends the block when the event carries no session id", async () => {
     const root = await prepare();
     expect(await send(root, { ...compacted, session_id: undefined })).toContain("sample context content");
+  });
+});
+
+describe("hook last seen", () => {
+  const seen = async (root: string, platform: string) =>
+    (await readHooksSeen(root)).find((hook) => hook.platform === platform)?.lastSeen ?? null;
+
+  it("is recorded for the platform that ran, also when the hook prints nothing", async () => {
+    const root = await prepare();
+    expect(
+      await renderInternalContextForHook({
+        platform: "claude",
+        fallbackCwd: root,
+        event: { cwd: root, hook_event_name: "SessionStart", source: "startup" },
+      }),
+    ).toBe("");
+    expect(await seen(root, "claude")).not.toBeNull();
+    expect(await seen(root, "codex")).toBeNull();
+  });
+
+  it("leaves the answer as it is when the record cannot be written", async () => {
+    const root = await prepare();
+    await mkdir(join(root, ".harnix", "tmp"), { recursive: true });
+    await writeFile(join(root, ".harnix", "tmp", "hook-seen"), "not a folder");
+
+    expect(await call(root, "A")).toContain("sample context content");
+    expect(await seen(root, "codex")).toBeNull();
   });
 });

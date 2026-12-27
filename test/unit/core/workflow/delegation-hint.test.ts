@@ -14,8 +14,17 @@ describe("DELEGATION_HINT", () => {
 });
 
 describe("DELEGATION_PREAMBLE", () => {
-  it("is a three-line block", () => {
-    expect(DELEGATION_PREAMBLE.split("\n")).toHaveLength(3);
+  it("is a four-line block", () => {
+    expect(DELEGATION_PREAMBLE.split("\n")).toHaveLength(4);
+  });
+
+  it("has one line for the user's own limits, to be copied word for word", () => {
+    const lines = DELEGATION_PREAMBLE.split("\n").filter((line) => /user/iu.test(line));
+
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/word for word/u);
+    expect(lines[0]).toMatch(/limit/u);
+    expect(lines[0]).toMatch(/prohibition/u);
   });
 
   it("opens the delegation reference so the two cannot drift", async () => {

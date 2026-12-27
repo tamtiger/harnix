@@ -6,7 +6,7 @@ import { inspectReadyConditions, projectRootOf } from "./ready.js";
 import { suiteGateProblem } from "./suite-gate.js";
 import { transitionAdvisories } from "./transition-advisories.js";
 import { planChecklistProblem } from "./plan-checklist.js";
-import { READY_REVIEW_CHECKLIST, reviewRequiredMessage } from "./ready-review.js";
+import { READY_REVIEW_CHECKLIST, reviewRequiredMessage, riskNotice } from "./ready-review.js";
 import { saveWorkflow } from "./save.js";
 import { currentInstant } from "./support.js";
 import { resolveEditableTask } from "./target-task.js";
@@ -100,9 +100,11 @@ export async function transitionWorkflow(
 
   const base: TaskRecord = { ...task };
   if (base.status === "blocked") delete base.blocker;
-  return saveWorkflow(root, {
+  const saved = await saveWorkflow(root, {
     task: { ...base, status, checkpoint, updatedAt: laterTimestamp(task.updatedAt, now) } as TaskRecord,
   });
+  if (entersReady && task.mode === "full") process.stderr.write(`notice: ${riskNotice()}\n`);
+  return saved;
 }
 
 async function handleDryRunTransition(

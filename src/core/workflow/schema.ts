@@ -180,7 +180,7 @@ export function workflowEnvelopeSchema(): WorkflowEnvelopeSchemaV1 {
       "--set-criterion":
         "Rewrite the text of one acceptance criterion: --set-criterion <id> --text <text> [--reason <why>] [--task <task-id>]; free in planning, afterwards it needs --reason and makes the guarded replan save; when a check of the criterion recorded evidence, those passes turn stale and are rerun.",
       "--add-criterion":
-        "Add one acceptance criterion from --text and cover it with the --check IDs; same --reason rule as --set-check.",
+        "Add one acceptance criterion from --text and cover it with the --check IDs, or with a new check declared in the same save: --with-check id=<id>;command=<cmd>;input=<glob+glob> (criteria defaults to the new criterion; repeatable); same --reason rule as --set-check.",
       "--add-decision": "Record one decision (--text, --rationale) on the active v3 task; review data, so no --reason.",
       "--add-risk":
         "Record one residual risk (--text, optional --severity and --mitigation, which is kept inside the risk text) on the active v3 task; review data, so no --reason.",

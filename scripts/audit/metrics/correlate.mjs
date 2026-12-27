@@ -1,4 +1,4 @@
-// Splits the sessions of one agent by whether a reference that a skill says MUST be loaded was loaded, and sums a few
+// Splits the sessions of one agent by whether a reference a skill points to at a gate was loaded, and sums a few
 // outcome counters per group. Counts only: no path, command or text of a session leaves this module.
 export const CORRELATED_REFERENCES = [
   "harnix-plan:ready-review",

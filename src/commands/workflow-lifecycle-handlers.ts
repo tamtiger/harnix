@@ -49,9 +49,9 @@ function resolveCriteria(filePayload: Record<string, unknown>, flags: HandlerCon
 function resolveChecks(filePayload: Record<string, unknown>, flags: HandlerContext["flags"]) {
   if (filePayload.checks !== undefined)
     return stringList(filePayload.checks, "checks", '"id=chk-1;command=pnpm test;criteria=ac-1;input=src/**"').map(
-      parseCheckSpec,
+      (spec) => parseCheckSpec(spec),
     );
-  return flags.withCheck?.map(parseCheckSpec);
+  return flags.withCheck?.map((spec) => parseCheckSpec(spec));
 }
 
 function resolveInput(filePayload: Record<string, unknown>, flags: HandlerContext["flags"]) {

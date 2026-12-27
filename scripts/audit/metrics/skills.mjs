@@ -31,11 +31,6 @@ const TRIGGERS = [
     at: (event) => event.kind === "command" && READY_REVIEWED(event.command),
   },
   {
-    id: "pre-ready-risk",
-    reference: "harnix-plan:pre-ready-risk",
-    at: (event) => event.kind === "command" && READY_REVIEWED(event.command),
-  },
-  {
     id: "brownfield",
     reference: "harnix-implement:brownfield",
     at: (event) => event.kind === "edit" && isProductFile(event.path),

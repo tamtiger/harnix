@@ -75,7 +75,7 @@ describe("pretoolHintFor: reminds on a symbol search", () => {
 });
 
 describe("pretoolHintFor: subagent delegation preamble", () => {
-  it.each(["Task", "Agent"])("prints the three-line preamble for %s", (tool) => {
+  it.each(["Task", "Agent"])("prints the preamble for %s", (tool) => {
     const out = parsed(
       pretoolHintFor({
         hook_event_name: "PreToolUse",

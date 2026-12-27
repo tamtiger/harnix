@@ -162,7 +162,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
     )
     .option(
       "--with-check <spec>",
-      "Required check for --init as id=<id>;command=<cmd>;criteria=<ac-1+ac-2>;input=<glob+glob>[;scope=..][;description=..] (repeatable)",
+      "Required check for --init or --add-criterion as id=<id>;command=<cmd>;criteria=<ac-1+ac-2>;input=<glob+glob>[;scope=..][;description=..] (repeatable; --add-criterion fills criteria)",
       collect,
     )
     .option("--rationale <text>", "Rationale for --add-decision")

@@ -54,6 +54,7 @@ const SITUATIONS: Readonly<Record<string, readonly RegExp[]>> = {
   "review-page": [
     /\b(?:xem|duyet|review|doc|read|look at|show)\b.{0,40}\b(?:plan|diff|ke hoach|thay doi|changes?)\b.{0,40}\b(?:trinh duyet|browser|html|trang (?:web|html)|web ?page)\b/u,
     /\b(?:gop y|comment|annotat\w*|nhan xet)\b.{0,40}\b(?:tung dong|theo dong|vao (?:plan|diff|ke hoach)|on (?:the )?(?:plan|diff)|inline|line by line)\b/u,
+    /\b(?:gop y|comment|annotat\w*|ghim|pin|chi (?:vao|ra)|point)\b.{0,40}\b(?:anh chup|anh man hinh|screenshots?|giao dien)\b/u,
   ],
   "compare-page": [
     /\b(?:so sanh|compare|chon|choose|pick|xem|show)\b.{0,40}\b(?:phuong an|mau|kieu|options?|variants?|mock-?ups?|designs?)\b.{0,30}\b(?:giao dien|thiet ke|ui|layout|man hinh|design|mock-?ups?|canh nhau|side by side)\b/u,

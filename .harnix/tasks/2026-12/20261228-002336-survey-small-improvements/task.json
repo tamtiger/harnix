@@ -1,0 +1,551 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261228-002336-survey-small-improvements",
+  "title": "Năm cải tiến nhỏ từ khảo sát tool tương tự và lý luận harness",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "createdAt": "2026-12-28T00:23:36.946+07:00",
+  "updatedAt": "2026-12-28T01:45:48.645+07:00",
+  "goal": "Thêm góp ý trên ảnh giao diện, cho biết hook chạy lần cuối, đưa lời dặn của người dùng tới subagent, gỡ vòng luẩn quẩn tiêu chí và check, bớt một reference bắt buộc",
+  "nonGoals": [
+    "Hook tự cắt output, vòng lặp tự chạy, hook chặn lệnh, proxy trang web",
+    "Đổi luật giao việc cho subagent, rút gọn hay sắp xếp lại AGENTS.md hoặc khối luật toàn cục khi người dùng chưa quyết định",
+    "Đổi schema TaskRecord"
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "review-page --image nhúng ảnh vào trang; bấm lên ảnh để ghim góp ý, sao chép ra tên ảnh, số ghim, vị trí phần trăm và lời góp ý",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-exercise-2",
+        "ev-chk-image-1",
+        "ev-chk-suite-4"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Ảnh ngoài dự án (kể cả qua symlink), sai định dạng, quá 6 ảnh hoặc quá 3 MiB bị từ chối với exit 2 và không ghi trang; trang không gọi mạng và nói rõ chữ trong ảnh không được che",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-image-1",
+        "ev-chk-suite-4"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix doctor trả trường hooks với lần chạy cuối (hoặc null) của hook trên bốn nền tảng có hook; null không đổi exit code; lỗi ghi không làm hook hỏng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-hook-seen-1",
+        "ev-chk-suite-4"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Mẫu prompt cho subagent, ở hook và ở reference delegation, có cùng một dòng yêu cầu chép nguyên văn giới hạn và điều cấm của người dùng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-3",
+        "ev-chk-subagent-1",
+        "ev-chk-suite-4"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "workflow --add-criterion với --with-check tạo tiêu chí và check trong một lần lưu, sai một phần thì không lưu gì; hai gợi ý lỗi liên quan nêu lệnh chạy được",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-criterion-1",
+        "ev-chk-suite-4"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Checklist in ở cổng ready của task Full chứa ba câu hỏi rủi ro, và lần chuyển ready thành công với --reviewed cũng in ba câu đó thành notice; harnix-plan không còn bắt nạp pre-ready-risk",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-3",
+        "ev-chk-risk-1",
+        "ev-chk-suite-4"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Không vượt trần token, không đổi schema TaskRecord, tài liệu đồng bộ, lint và toàn bộ test xanh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-3",
+        "ev-chk-lint-3",
+        "ev-chk-suite-4",
+        "ev-chk-typecheck-1"
+      ]
+    }
+  ],
+  "relevantPaths": [
+    ".harnix/workflow.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    "package.json",
+    "scripts/**",
+    "src/commands/**",
+    "src/core/context/**",
+    "src/core/doctor/**",
+    "src/core/tasks/task-validate-contracts.ts",
+    "src/core/tools/**",
+    "src/core/workflow/**",
+    "src/skills/harnix-plan/**",
+    "src/templates/**",
+    "test/**"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md",
+    ".harnix/spec/guides/languages/typescript.md"
+  ],
+  "validationPlan": [
+    {
+      "id": "chk-criterion",
+      "description": "Lệnh gộp tiêu chí và check, tính nguyên tử, gợi ý lỗi chạy được",
+      "command": "pnpm exec vitest run test/unit/core/workflow/plan-edit.test.ts test/unit/commands/workflow-handlers.test.ts test/workflow/cli-contract.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/tasks/**",
+        "src/core/workflow/**",
+        "test/unit/commands/workflow-handlers.test.ts",
+        "test/unit/core/workflow/plan-edit.test.ts",
+        "test/workflow/cli-contract.test.ts"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh: trần token, tài liệu, bề mặt CLI",
+      "command": "pnpm test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "docs/**",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-hook-seen",
+      "description": "Ghi mốc hook và trường hooks của doctor, gồm các nhánh lỗi",
+      "command": "pnpm exec vitest run test/unit/commands/internal-context.test.ts test/unit/core/context test/unit/core/doctor test/integration/commands/doctor.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/context/**",
+        "src/core/doctor/**",
+        "test/integration/commands/doctor.test.ts",
+        "test/unit/commands/internal-context.test.ts",
+        "test/unit/core/context/**",
+        "test/unit/core/doctor/**"
+      ]
+    },
+    {
+      "id": "chk-image",
+      "description": "Nhúng ảnh, ghim, sao chép và mọi ca bị từ chối",
+      "command": "pnpm exec vitest run test/unit/core/tools/review-page.test.ts test/unit/core/tools/page test/integration/commands/tool.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "test/integration/commands/tool.test.ts",
+        "test/unit/core/tools/page/**",
+        "test/unit/core/tools/review-page.test.ts"
+      ]
+    },
+    {
+      "id": "chk-lint",
+      "description": "Prettier và ESLint",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-risk",
+      "description": "Checklist cổng ready có ba câu hỏi rủi ro, bỏ MUST pre-ready-risk",
+      "command": "pnpm exec vitest run test/unit/core/workflow/ready-review.test.ts test/workflow/must-load-triggers.test.ts test/workflow/reasoning-references.test.ts test/unit/core/workflow/ready.test.ts test/unit/commands/workflow-handlers.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/workflow/**",
+        "src/core/workflow/ready-review.ts",
+        "src/skills/harnix-plan/**",
+        "test/unit/commands/workflow-handlers.test.ts",
+        "test/unit/core/workflow/ready-review.test.ts",
+        "test/unit/core/workflow/ready.test.ts",
+        "test/workflow/must-load-triggers.test.ts",
+        "test/workflow/reasoning-references.test.ts"
+      ]
+    },
+    {
+      "id": "chk-subagent",
+      "description": "Mẫu prompt subagent giống nhau ở hook và reference, có dòng lời dặn",
+      "command": "pnpm exec vitest run test/unit/core/workflow/delegation-hint.test.ts test/unit/commands/pretool-hint.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "src/commands/pretool-hint.ts",
+        "src/core/workflow/delegation-hint.ts",
+        "src/skills/harnix-plan/references/delegation.md",
+        "test/unit/commands/pretool-hint.test.ts",
+        "test/unit/core/workflow/delegation-hint.test.ts"
+      ]
+    },
+    {
+      "id": "chk-suite",
+      "description": "Toàn bộ test của dự án",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "Kiểm kiểu",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise",
+      "description": "exercise: ghim và sao chép góp ý trên ảnh trong Chrome thật bằng bản đã build",
+      "command": "node scripts/exercise-review-image.mjs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/core/tools/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-28T00:24:35.918+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Sửa glob khai sai: mỗi cờ --input chỉ nhận một mẫu",
+      "artifactPaths": [
+        ".harnix/tasks/20261228-002336-survey-small-improvements/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-28T00:25:55.081+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Sửa plan trước khi duyệt: ba câu hỏi rủi ro phải hiện cả khi dùng --reviewed, và ranh giới AGENTS.md mâu thuẫn luật đồng bộ",
+      "artifactPaths": [
+        ".harnix/tasks/20261228-002336-survey-small-improvements/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-criterion-1",
+      "checkId": "chk-criterion",
+      "recordedAt": "2026-12-28T00:47:36.338+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/plan-edit.test.ts test/unit/commands/workflow-handlers.test.ts test/workflow/cli-contract.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9ef2549e32b9ae24124841cb92abe2c5cb73cb2a2807f2ee59f8ac98aa2fa51b",
+      "durationMs": 18615
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-28T00:47:58.006+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "61709fd49a56b7bcf72c15087a9a5e9a623bc79cd21fcd8c6ffcdff4f0929755",
+      "durationMs": 20003
+    },
+    {
+      "id": "ev-chk-hook-seen-1",
+      "checkId": "chk-hook-seen",
+      "recordedAt": "2026-12-28T00:48:18.121+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/internal-context.test.ts test/unit/core/context test/unit/core/doctor test/integration/commands/doctor.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f4c07b2f8f11f7231e43b86923ba33c45e92f42740a594aebac757b42ae79822",
+      "durationMs": 18665
+    },
+    {
+      "id": "ev-chk-image-1",
+      "checkId": "chk-image",
+      "recordedAt": "2026-12-28T00:48:35.223+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/review-page.test.ts test/unit/core/tools/page test/integration/commands/tool.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2493ae3246b6211d81b4bd33b241f0b6d316fc13aa4b254c15511b3386103759",
+      "durationMs": 15831
+    },
+    {
+      "id": "ev-chk-risk-1",
+      "checkId": "chk-risk",
+      "recordedAt": "2026-12-28T00:48:49.107+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/ready-review.test.ts test/workflow/must-load-triggers.test.ts test/workflow/reasoning-references.test.ts test/unit/core/workflow/ready.test.ts test/unit... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b7ef3e792821bd0fb9cb0a06577419a2f7ab82690441f205019a69d1a0cdf023",
+      "durationMs": 12591
+    },
+    {
+      "id": "ev-chk-subagent-1",
+      "checkId": "chk-subagent",
+      "recordedAt": "2026-12-28T00:48:52.417+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/workflow/delegation-hint.test.ts test/unit/commands/pretool-hint.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8a36d0d6e87fc0f735b7c0d96fb16a6f735b92b8a24b97f9f34bc252b51fc753",
+      "durationMs": 2495
+    },
+    {
+      "id": "ev-chk-exercise-1",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-28T00:49:05.977+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-review-image.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a28e1e4fd1bd1900e7c4b2e2d41c143ba36a9c933af4cb34746606f698c3a01d",
+      "durationMs": 12985
+    },
+    {
+      "id": "ev-chk-lint-1",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-28T00:50:06.677+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "ed7c4b84c17f4caa17098f3e34b14682dbed85caebe9f7ce8e928beaba49fa68",
+      "durationMs": 59489
+    },
+    {
+      "id": "ev-chk-exercise-2",
+      "checkId": "chk-exercise",
+      "recordedAt": "2026-12-28T00:52:20.725+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-review-image.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0020d906afca4b9a54d4dc1a7018d03b8bdce760daef0ea9242ccd8709dcd7ac",
+      "durationMs": 13930
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-28T00:52:39.898+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6dd230aef9e9846e0ebdcc3d7690a74ec24dd42c9718260e152a33d53f5f23cc",
+      "durationMs": 17832
+    },
+    {
+      "id": "ev-chk-lint-2",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-28T00:53:46.000+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0c49c74f581c7a85a69dd42b70046a33d3051f07051fb05f037097a904bbc363",
+      "durationMs": 64655
+    },
+    {
+      "id": "ev-chk-suite-1",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-28T00:56:52.968+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "29a6363df32d5ef9f681371291c230dcbaf4ef52bee02ae561f0e21b2a99e60b",
+      "durationMs": 185519
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-28T01:05:46.474+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f04113a9a97ed43b6ce17ddc93ca5c5150a968c861268dea7c1c4dc433889f33",
+      "durationMs": 17908
+    },
+    {
+      "id": "ev-chk-lint-3",
+      "checkId": "chk-lint",
+      "recordedAt": "2026-12-28T01:06:42.413+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a462e71cd7da636915485ae61d67ecce2a063bce6c648a742ebce22122a6c3a8",
+      "durationMs": 54062
+    },
+    {
+      "id": "ev-chk-suite-2",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-28T01:15:05.683+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "31fe4813046b15cea24530173b03bf26d9df42ef04a3d56d5cdb1db6b0aa9e2b",
+      "durationMs": 498470
+    },
+    {
+      "id": "ev-chk-typecheck-1",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-28T01:25:53.725+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b1a7f63779682af83478f3120eeea4949b76ff47780c946d410d3cd691133a72",
+      "durationMs": 25403
+    },
+    {
+      "id": "ev-reset-chk-suite-1798396160308",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-28T01:29:20.308+07:00",
+      "result": "skipped",
+      "exitCode": 0,
+      "summary": "Circuit breaker reset: Người dùng cho phép chạy lại: lần đỏ trước là hết giờ 20 giây do máy chậm, không tái hiện khi chạy riêng",
+      "artifactPaths": []
+    },
+    {
+      "id": "ev-chk-suite-3",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-28T01:34:50.485+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "31fe4813046b15cea24530173b03bf26d9df42ef04a3d56d5cdb1db6b0aa9e2b",
+      "durationMs": 325704
+    },
+    {
+      "id": "ev-chk-suite-4",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-28T01:45:41.570+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "31fe4813046b15cea24530173b03bf26d9df42ef04a3d56d5cdb1db6b0aa9e2b",
+      "durationMs": 190757
+    }
+  ],
+  "decisions": [
+    {
+      "id": "one-task",
+      "text": "Gộp cả năm việc vào một task Full, mỗi việc một slice gỡ riêng được",
+      "rationale": "Cùng gốc khảo sát, đều nhỏ và độc lập; người dùng bỏ việc nào thì chỉ bỏ slice đó"
+    },
+    {
+      "id": "reject-output-hook",
+      "text": "Không làm hook tự cắt output",
+      "rationale": "Phần vượt 8.000 ký tự chỉ là trần 2,6% context theo số đo 30 ngày"
+    },
+    {
+      "id": "trace-door",
+      "text": "Hai chiều: mỗi slice gỡ bằng một lần revert",
+      "rationale": "Chỉ thêm cờ, thêm trường JSON và một file tạm được git-ignore; không chuyển dữ liệu"
+    },
+    {
+      "id": "drop-risk-must",
+      "text": "Đổi test đang bắt nạp pre-ready-risk và bỏ bộ đếm của nó trong script audit",
+      "rationale": "Hành vi đổi có chủ ý: cổng ready tự hỏi ba câu rủi ro; không gỡ kiểm chứng nào khác"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "image-secrets",
+      "severity": "medium",
+      "text": "Ảnh chụp có thể chứa dữ liệu nhạy cảm mà bộ che chữ không thấy. Dấu hiệu sớm: ảnh chụp trang có dữ liệu thật. Giảm: trang chỉ nằm trong .harnix/tmp, không gọi mạng, có cảnh báo. Điểm dừng: có nhu cầu gửi trang ra ngoài máy."
+    },
+    {
+      "id": "review-page-adoption",
+      "severity": "low",
+      "text": "review-page mới ra ngày 27/12 nên chưa rõ người dùng có quen góp ý trên trang. Dấu hiệu sớm: không lần dùng nào sau 30 ngày. Điểm dừng: 60 ngày không ai dùng thì gỡ cờ --image."
+    },
+    {
+      "id": "doctor-field",
+      "severity": "low",
+      "text": "Trường hooks mới trong JSON của doctor có thể làm hỏng nơi so khớp nguyên văn. Dấu hiệu sớm: test hợp đồng hoặc smoke đỏ. Điểm dừng: có nơi ngoài repo phụ thuộc, khi đó hỏi người dùng."
+    }
+  ],
+  "completedAt": "2026-12-28T01:45:48.645+07:00"
+}

@@ -116,7 +116,7 @@ describe("task validation contracts", () => {
         acceptanceCriteria: [{ id: "ac-valid", text: "valid", status: "pending", evidenceIds: [] }],
         validationPlan: [{ ...check, criterionIds: ["ac-missing"] }],
       }),
-    ).toThrow(/--add-criterion ac-missing --text .* before --set-check/iu);
+    ).toThrow(/--add-criterion ac-missing --text .*--with-check "id=.*--check /iu);
   });
 
   it("requires repository inputs for behavioral TaskRecord v2 checks and digests for passing evidence", () => {

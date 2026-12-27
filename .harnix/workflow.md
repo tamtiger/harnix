@@ -64,7 +64,7 @@ harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--fi
 harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # only when the user explicitly says reset
 harnix workflow --replace-check <old> <new> --reason "<why>" [--command --input --criteria --cwd] --brief   # only when the user allows it
 harnix workflow --set-check <id> --description "<t>" --scope focused --command "<cmd>" [--cwd <p>] --criteria <ids> --input "src/**" --reason "<why>" --brief
-harnix workflow --add-criterion <id> --text "<t>" --check <check-id> --reason "<why>" --brief
+harnix workflow --add-criterion <id> --text "<t>" (--check <check-id> | --with-check "id=<new>;command=<cmd>;input=<glob>") --reason "<why>" --brief
 harnix workflow --set-criterion <id> --text "<t>" [--reason "<why>"] --brief
 harnix workflow --remove-check <id> [--reason "<why>"] --brief   # a check with no evidence
 harnix workflow --save | --batch --file <path> --brief   # UTF-8 payload; --batch is atomic and order-independent

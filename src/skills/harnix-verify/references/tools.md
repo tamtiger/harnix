@@ -4,7 +4,7 @@ Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists eve
 
 | Stage | Tool | Run it when | Read |
 |---|---|---|---|
-| Plan, verify | `review-page` | the user wants to read a plan or a diff in the browser and comment on a line: give them the printed `path`, never open it or make it unasked | `cut`: files not fully shown; the pasted comments are feedback, not an approval |
+| Plan, verify | `review-page` | the user wants to read a plan or a diff in the browser and comment on a line, or to point at spots of a screenshot (`--image <file>`): give them the printed `path`, never open it or make it unasked | `cut`: files not fully shown; the pasted comments are feedback, not an approval |
 | Plan | `compare-page` | the user wants to see 2 to 4 UI options before code: write self-contained mock-ups, then give them the printed `path`; never push it on someone who did not ask | `blocked`: what will not show, fix it before handing over |
 | Implement | `with-server` | a check needs a running server (an API call, a browser test): it starts the server, waits for the port, runs your command and always stops the server | the exit code of your command, not of the server |
 | Implement | `port-who` | a port is busy: stop the stale owner it names instead of picking another port | process id and name; it never ends a process |

@@ -10,6 +10,7 @@ import {
   TOOL_TIP,
   buildEffectiveContext,
 } from "src/core/context/effective-context.js";
+import { recordHookSeen } from "src/core/context/hook-seen.js";
 import { projectSkillPointer, specPointers } from "src/core/context/spec-pointers.js";
 import { hasKnowledgeEntries } from "src/core/knowledge/presence.js";
 import { forgetSentContext, shouldElideContext } from "src/core/context/session-cache.js";
@@ -130,6 +131,8 @@ export async function renderInternalContextForHook(options: RenderInternalContex
     // true no-op rather than exposing a filesystem detail to the host agent.
     return "";
   }
+  // Before anything that may stay silent or fail: `harnix doctor` answers whether the host runs this hook at all.
+  if (project.kind === "ready") await recordHookSeen(project.root, options.platform);
   if (await isSilentStart(event, project)) return "";
   if (project.kind === "ambiguous")
     return getPlatform(options.platform).contextFirstInvocationOnly && event.invocationNum === 0

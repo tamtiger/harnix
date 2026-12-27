@@ -1,3 +1,4 @@
+import { ADD_CRITERION_HINT } from "src/core/workflow/criterion-checks.js";
 import { FLAG_OWNERS, listed, ownerHint, ownerSuggestion } from "src/commands/workflow-flag-owners.js";
 import { conflictHint } from "src/commands/workflow-error-hints.js";
 import { EXACTLY_ONE_ACTION_MESSAGE, WORKFLOW_ACTIONS } from "src/core/workflow/actions.js";
@@ -223,10 +224,7 @@ export function assertCommandShape(action: string, flags: WorkflowFlags, operand
 
 function assertActionRequirements(action: string, flags: WorkflowFlags): void {
   if (action === "criterion" && flags.met !== true) throw new Error("workflow --criterion requires --met.");
-  if (action === "addCriterion" && flags.text === undefined)
-    throw new Error(
-      `workflow --add-criterion requires --text${flags.check === undefined ? " and --check <check-id>" : ""}.\nGợi ý: harnix workflow --add-criterion <id> --text "<tiêu chí>" --check <check-id>; xem các check có sẵn bằng harnix status --checks.`,
-    );
+  if (action === "addCriterion") assertAddCriterion(flags);
   if (action === "replaceCheck" && flags.reason === undefined)
     throw new Error("workflow --replace-check requires --reason.");
   if (action === "setPaths" && flags.file === undefined && !listed(flags.relevantPath) && !listed(flags.relevantSpec))
@@ -236,6 +234,14 @@ function assertActionRequirements(action: string, flags: WorkflowFlags): void {
   assertOnePayloadForm(action, flags);
   if (isEvidenceFlagsMode(action, flags) && (!flags.check || !flags.result || flags.summary === undefined))
     throw new Error("workflow --evidence with flags requires --check, --result and --summary.");
+}
+
+function assertAddCriterion(flags: WorkflowFlags): void {
+  const uncovered = flags.check === undefined && !listed(flags.withCheck);
+  if (flags.text === undefined)
+    throw new Error(
+      `workflow --add-criterion requires --text${uncovered ? " and --check <check-id>" : ""}.\n${ADD_CRITERION_HINT}`,
+    );
 }
 
 /** `--evidence` and `--cancel` take their payload from flags or from `--file`; a mix would drop one side silently. */

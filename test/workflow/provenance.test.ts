@@ -22,6 +22,7 @@ const expectedFeatureIds = [
   "repository-impact-navigation",
   "rules-guides",
   "scoped-context",
+  "screenshot-pin-review",
   "symbolic-code-navigation",
   "task-audit-readiness",
   "task-history-index",

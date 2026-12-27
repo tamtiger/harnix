@@ -7,6 +7,8 @@ import path from "node:path";
 export const DEFAULT_VIEWPORTS = ["1440x900", "1366x768", "390x844"];
 const MAX_VIEWPORTS = 8;
 const LISTED = 10;
+/** The most pictures `harnix tool review-page` takes. */
+const REVIEW_IMAGES = 6;
 const UNTIL_MS = 15000;
 
 export function parseViewports(values = DEFAULT_VIEWPORTS) {
@@ -113,5 +115,12 @@ export async function checkPage({ ctx, preparePage, url, opt, resolveOut }) {
       await page.close();
     }
   }
-  return { ok: results.every((result) => result.ok), url, viewports: results };
+  const shots = results.slice(0, REVIEW_IMAGES).map((result) => `--image "${result.shot}"`);
+  return {
+    ok: results.every((result) => result.ok),
+    url,
+    viewports: results,
+    // Only when the user wants to comment on the look: the page is never pushed on someone who did not ask.
+    ifUserWantsToComment: `harnix tool review-page --no-diff ${shots.join(" ")}`,
+  };
 }

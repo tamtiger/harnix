@@ -113,7 +113,6 @@ describe("navigation, skills, tokens and advisory counters", () => {
   it("tells whether a MUST reference was loaded before the moment that triggers it", () => {
     const loadedFirst = metrics.measureSession([
       cmd("harnix skill harnix-plan --reference ready-review --raw"),
-      cmd("harnix skill harnix-plan --reference pre-ready-risk --raw"),
       cmd("harnix workflow --transition ready/ready --reviewed --brief"),
       cmd("harnix skill harnix-implement --reference brownfield --raw"),
       edit("/r/src/a.ts"),
@@ -127,12 +126,10 @@ describe("navigation, skills, tokens and advisory counters", () => {
 
     expect(loadedFirst.triggers).toEqual({
       "ready-review": { triggered: 1, loadedBefore: 1 },
-      "pre-ready-risk": { triggered: 1, loadedBefore: 1 },
       brownfield: { triggered: 1, loadedBefore: 1 },
     });
     expect(loadedLate.triggers).toEqual({
       "ready-review": { triggered: 1, loadedBefore: 0 },
-      "pre-ready-risk": { triggered: 1, loadedBefore: 0 },
       brownfield: { triggered: 1, loadedBefore: 0 },
       evidence: { triggered: 1, loadedBefore: 0 },
     });

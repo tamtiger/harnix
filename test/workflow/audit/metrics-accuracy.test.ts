@@ -149,7 +149,6 @@ describe("review findings of 2.41.8", () => {
     expect(triggers("harnix workflow --transition ready/ready --reviewed --dry-run")).toEqual({});
     expect(triggers("harnix workflow --transition ready/ready --reviewed --brief")).toEqual({
       "ready-review": { triggered: 1, loadedBefore: 0 },
-      "pre-ready-risk": { triggered: 1, loadedBefore: 0 },
     });
   });
   it("names the failures that used to fall into other, and keeps other under 15% of them", () => {

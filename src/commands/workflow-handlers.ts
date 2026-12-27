@@ -41,6 +41,7 @@ import {
   splitList,
 } from "src/commands/workflow-handler-utils.js";
 import { presentRun } from "src/commands/workflow-batch.js";
+import { parseCheckSpec } from "src/core/workflow/init-spec.js";
 import { assertOptionalReason } from "src/core/workflow/reason-rules.js";
 import { EDIT_HANDLERS } from "src/commands/workflow-edit-handlers.js";
 import { LIFECYCLE_HANDLERS } from "src/commands/workflow-lifecycle-handlers.js";
@@ -192,6 +193,7 @@ export const WORKFLOW_HANDLERS: Record<string, Handler> = {
         id: flags.addCriterion as string,
         text: flags.text as string,
         checks: flags.check === undefined ? [] : splitList(flags.check),
+        newChecks: flags.withCheck?.map((spec) => parseCheckSpec(spec, flags.addCriterion)),
       },
       { reason: flags.reason },
     );

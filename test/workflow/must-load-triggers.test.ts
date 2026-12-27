@@ -8,7 +8,6 @@ import { workflowSkills } from "src/templates/harnix/workflow.js";
  */
 const MUST_LOAD = [
   { skill: "harnix-plan", topic: "ready-review" },
-  { skill: "harnix-plan", topic: "pre-ready-risk" },
   { skill: "harnix-plan", topic: "epic" },
   { skill: "harnix-plan", topic: "delegation" },
   { skill: "harnix-implement", topic: "discoveries" },
@@ -30,6 +29,16 @@ function sentencesPointingTo(content: string, pointer: string): string[] {
 }
 
 describe("must-load reference triggers", () => {
+  it("leaves pre-ready-risk optional: the ready gate itself asks its three questions", () => {
+    const sentences = sentencesPointingTo(
+      contentOf("harnix-plan"),
+      "harnix skill harnix-plan --reference pre-ready-risk",
+    );
+
+    expect(sentences).toHaveLength(1);
+    expect(sentences[0]).not.toMatch(/\bMUST\b/u);
+  });
+
   it.each(MUST_LOAD)("makes the pointer to $skill $topic a MUST with its condition", ({ skill, topic }) => {
     const sentences = sentencesPointingTo(contentOf(skill), `harnix skill ${skill} --reference ${topic}`);
 

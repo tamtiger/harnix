@@ -4,6 +4,7 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { assertCommandShape, assertFlagGroups } from "src/commands/workflow-flags.js";
+import type { TaskRecordV3 } from "src/core/tasks/task.js";
 import { saveWorkflow } from "src/core/workflow/save.js";
 import { WORKFLOW_HANDLERS, type WorkflowContext } from "src/commands/workflow-handlers.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -254,5 +255,90 @@ describe("workflow handler input fixes", () => {
     await expect(
       WORKFLOW_HANDLERS.save!({ root, flags: { file: "big.json" }, operands: [], options: {} }),
     ).rejects.toThrow("larger than 65536 bytes");
+  });
+});
+
+describe("--add-criterion with --with-check", () => {
+  const SPEC = "id=second;command=pnpm test:unit;input=src/**";
+  async function planning() {
+    const root = await temporaryRepository();
+    await initializeUtcProject(root);
+    await writeProjectSource(root);
+    const task = taskV3("planning", "planning");
+    await saveWorkflow(root, { task });
+    const add = (withCheck: string[], more: WorkflowContext["flags"] = {}) =>
+      WORKFLOW_HANDLERS.addCriterion!(
+        context(root, "", { addCriterion: "b", text: "Tiêu chí mới", withCheck, ...more }),
+      );
+    const saved = async () => (await loadPersistedTask(root, task.id)) as TaskRecordV3;
+    return { root, add, saved };
+  }
+
+  it("follows the hint of an unknown criterion to a saved criterion and check", async () => {
+    const { root, add, saved } = await planning();
+    const refused = await WORKFLOW_HANDLERS.setCheck!(
+      context(root, "", { setCheck: "second", description: "n", scope: "focused", criteria: "b", input: ["src/**"] }),
+    ).then(
+      () => "",
+      (error: unknown) => String(error),
+    );
+    expect(refused).toContain('--add-criterion b --text "<text>" --with-check "id=second;command=<cmd>;input=<glob>"');
+
+    await add([SPEC]);
+
+    const task = await saved();
+    expect(task.acceptanceCriteria.map((item) => item.id)).toEqual(["a", "b"]);
+    expect(task.validationPlan.find((check) => check.id === "second")).toEqual({
+      id: "second",
+      description: "second",
+      command: "pnpm test:unit",
+      scope: "focused",
+      required: true,
+      criterionIds: ["b"],
+      inputs: ["src/**"],
+    });
+  });
+
+  it("keeps the criteria a spec names, and refuses a spec that leaves the new one out", async () => {
+    const { add, saved } = await planning();
+    await expect(add([`${SPEC};criteria=a`])).rejects.toThrow(/second.*must cover b/u);
+    await add([`${SPEC};criteria=a+b`]);
+    expect((await saved()).validationPlan.find((check) => check.id === "second")?.criterionIds).toEqual(["a", "b"]);
+  });
+
+  it.each([
+    ["a broken spec", ["id=second;input=src/**"], /missing key command/u],
+    ["an id that is taken", ["id=check;command=x;input=src/**"], /check already exists/u],
+    ["the same id twice", [SPEC, SPEC], /second already exists/u],
+    ["an unknown second criterion", [`${SPEC};criteria=b+zz`], /unknown criterion zz/u],
+  ])("saves neither part for %s", async (_name, specs, reason) => {
+    const { add, saved } = await planning();
+    const before = await saved();
+    await expect(add(specs)).rejects.toThrow(reason);
+    expect(await saved()).toEqual(before);
+  });
+
+  it("does not take --check and --with-check together", async () => {
+    const { add } = await planning();
+    await expect(add([SPEC], { check: "check" })).rejects.toThrow(/--check or --with-check/u);
+  });
+
+  it("names both ways when the criterion has no check", async () => {
+    const { add } = await planning();
+    await expect(add([])).rejects.toThrow(/--check <check-id>[\s\S]*--with-check "id=/u);
+  });
+
+  it("needs --reason once the obligations are frozen", async () => {
+    const root = await temporaryRepository();
+    const task = await implementingTaskV3(root);
+    const add = (flags: WorkflowContext["flags"]) =>
+      WORKFLOW_HANDLERS.addCriterion!(
+        context(root, "", { addCriterion: "b", text: "Tiêu chí mới", withCheck: [SPEC], ...flags }),
+      );
+
+    await expect(add({})).rejects.toThrow(/--reason/u);
+    await add({ reason: "Thêm tiêu chí người dùng vừa nêu" });
+
+    expect(await loadPersistedTask(root, task.id)).toMatchObject({ checkpoint: "replan" });
   });
 });

@@ -7,6 +7,7 @@ import { loadTask, type TaskRecord } from "src/core/tasks/task.js";
 import { readChanges } from "src/core/tools/page/changes.js";
 import { REVIEW_SCRIPT } from "src/core/tools/page/client.js";
 import { GROUPS, groupOf, type CutReason, type FileDiff } from "src/core/tools/page/diff.js";
+import { imagesHtml, readReviewImages, type ReviewImage } from "src/core/tools/page/images.js";
 import { escapeHtml, renderMarkdown } from "src/core/tools/page/markdown.js";
 import { createPageMask, type PageMask } from "src/core/tools/page/mask.js";
 import { requirePageProject, resolvePageOutput, writePage } from "src/core/tools/page/output.js";
@@ -14,7 +15,7 @@ import { COPY_FALLBACK, renderPage, REVIEW_STYLE } from "src/core/tools/page/she
 import { inspectTextFile } from "src/core/tools/text-files.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 
-const USAGE = "harnix tool review-page [--task <id>] [--base <ref>] [--no-diff] [--out <file>]";
+const USAGE = "harnix tool review-page [--task <id>] [--base <ref>] [--no-diff] [--image <file>]... [--out <file>]";
 export const MAX_PAGE_BYTES = 5 * 1024 * 1024;
 /** Kept free for the frame of the page and for the one-line entries of files that no longer fit. */
 const FRAME_BYTES = 256 * 1024;
@@ -140,6 +141,32 @@ function changeSections(files: readonly FileDiff[], budget: number, cut: Cut[]):
   return sections;
 }
 
+/** The pictures come first: whoever passes them wants an opinion on what they show. */
+function imageSections(images: readonly ReviewImage[], used: number): Section[] {
+  if (images.length === 0) return [];
+  const items = images.map(({ id, name }) => ({ id, text: name }));
+  const html = imagesHtml(images);
+  if (Buffer.byteLength(html) + used > MAX_PAGE_BYTES - FRAME_BYTES)
+    throw new ToolUsageError("The pictures and the plan do not fit a page of 5 MiB.", "leave some pictures out");
+  return [{ id: "images", title: `Ảnh giao diện (${images.length})`, html, items }];
+}
+
+function pageSections(
+  images: readonly ReviewImage[],
+  plan: Section | undefined,
+  files: readonly FileDiff[],
+  cut: Cut[],
+): Section[] {
+  const planBytes = plan === undefined ? 0 : Buffer.byteLength(plan.html);
+  const pictures = imageSections(images, planBytes);
+  const used = pictures.reduce((sum, section) => sum + Buffer.byteLength(section.html), planBytes);
+  return [
+    ...pictures,
+    ...(plan === undefined ? [] : [plan]),
+    ...changeSections(files, MAX_PAGE_BYTES - FRAME_BYTES - used, cut),
+  ];
+}
+
 function bodyHtml(title: string, subtitle: string, sections: readonly Section[]): string {
   const contents = sections.map(
     (section) =>
@@ -156,7 +183,7 @@ function bodyHtml(title: string, subtitle: string, sections: readonly Section[])
 ${main.join("\n")}
 </main>
 <aside aria-label="Góp ý"><h2>Góp ý (<span id="count">0</span>)</h2>
-<p class="soft">Bấm “Góp ý” ở một mục hoặc bấm số dòng. Góp ý chỉ lưu trong trình duyệt này.</p>
+<p class="soft">Bấm “Góp ý” ở một mục, bấm số dòng hoặc bấm vào ảnh. Góp ý chỉ lưu trong trình duyệt này.</p>
 <form id="composer" hidden><code id="composer-ref"></code>
 <textarea id="composer-text" rows="4" aria-label="Nội dung góp ý"></textarea>
 <div><button type="submit" class="main">Lưu góp ý</button><button type="button" id="composer-cancel">Hủy</button></div></form>
@@ -166,14 +193,41 @@ ${main.join("\n")}
 ${COPY_FALLBACK}</aside></div>`;
 }
 
+interface ReviewView {
+  project: string;
+  taskId: string | undefined;
+  title: string | undefined;
+  /** What the diff was compared with; undefined without a diff. */
+  scope: string | undefined;
+  sections: readonly Section[];
+  pictures: boolean;
+}
+
+function renderReview(view: ReviewView): string {
+  const title = view.title ?? (view.scope === undefined ? "Ảnh giao diện" : "Thay đổi trong kho mã");
+  const subtitle = `${view.taskId ?? "Không gắn task"} · ${view.scope ?? "không kèm diff"}`;
+  return renderPage({
+    title,
+    key: createHash("sha256")
+      .update(`${view.project}\0${view.taskId ?? "diff"}`)
+      .digest("hex")
+      .slice(0, 16),
+    style: REVIEW_STYLE,
+    script: REVIEW_SCRIPT,
+    body: bodyHtml(title, subtitle, view.sections),
+    ...(view.pictures ? { policy: { more: ["img-src data:"] } } : {}),
+  });
+}
+
 const text = (value: string | true | undefined): string | undefined => (typeof value === "string" ? value : undefined);
 
 async function review(context: ToolContext): Promise<ToolOutput> {
-  const { options } = context.parsed;
+  const { options, lists } = context.parsed;
   const project = await requirePageProject(context.cwd, "review-page");
   const harnixRoot = join(project, ".harnix");
   const base = text(options["--base"]) ?? "HEAD";
   const taskId = await findTask(harnixRoot, text(options["--task"]));
+  const images = readReviewImages(context.cwd, lists?.["--image"] ?? []);
   const cut: Cut[] = [];
   const mask = createPageMask(context.home);
   const target = await resolvePageOutput(
@@ -182,33 +236,20 @@ async function review(context: ToolContext): Promise<ToolOutput> {
   );
   const plan = taskId === undefined ? undefined : await planSection(harnixRoot, taskId, cut, mask);
   const changes = options["--no-diff"] === true ? undefined : await readChanges(context, base, mask);
-  if (plan === undefined && changes === undefined)
+  if (plan === undefined && changes === undefined && images.length === 0)
     throw new ToolUsageError("There is nothing to review: no task and no Git change to read.", USAGE);
 
   const files = changes?.files ?? [];
-  const used = plan === undefined ? 0 : Buffer.byteLength(plan.section.html);
-  const sections = [
-    ...(plan === undefined ? [] : [plan.section]),
-    ...changeSections(files, MAX_PAGE_BYTES - FRAME_BYTES - used, cut),
-  ];
-  const title = plan?.title ?? "Thay đổi trong kho mã";
-  const compared = changes === undefined ? "không kèm diff" : `${files.length} file đổi so với ${base}`;
-  const html = renderPage({
-    title,
-    key: createHash("sha256")
-      .update(`${project}\0${taskId ?? "diff"}`)
-      .digest("hex")
-      .slice(0, 16),
-    style: REVIEW_STYLE,
-    script: REVIEW_SCRIPT,
-    body: bodyHtml(title, `${taskId ?? "Không gắn task"} · ${compared}`, sections),
-  });
+  const sections = pageSections(images, plan?.section, files, cut);
+  const scope = changes === undefined ? undefined : `${files.length} file đổi so với ${base}`;
+  const html = renderReview({ project, taskId, title: plan?.title, scope, sections, pictures: images.length > 0 });
   await writePage(target, html);
   return {
     ok: true,
     path: relative(context.cwd, target).replaceAll("\\", "/"),
     ...(taskId === undefined ? {} : { task: taskId }),
     sections: sections.length,
+    ...(images.length === 0 ? {} : { images: images.length }),
     files: files.length,
     bytes: Buffer.byteLength(html),
     cutFiles: cut.length,
@@ -223,18 +264,19 @@ export const REVIEW_PAGE_TOOL: ToolDefinition = {
   name: "review-page",
   kind: "builtin",
   summary:
-    "Writes one local HTML page with the task's plan and the Git diff, where the user comments on a heading or a line and copies the comments back into the chat.",
+    "Writes one local HTML page with the task's plan and the Git diff, where the user comments on a heading or a line, or pins a comment on a screenshot, and copies the comments back into the chat.",
   requires: [],
   details: {
-    example: "harnix tool review-page --base main",
+    example: "harnix tool review-page --no-diff --image .harnix/tmp/shots/390x844.png",
     format:
-      "Without --task it shows the active task, or only the diff when there is none. The diff holds uncommitted work and new files against --base (default HEAD; for a branch, from the commit both sides share). The page is written only below .harnix/tmp/, opens no browser and loads nothing from the network. Read cut: files whose content is not (fully) shown.",
+      "Without --task it shows the active task, or only the diff when there is none. The diff holds uncommitted work and new files against --base (default HEAD; for a branch, from the commit both sides share). The page is written only below .harnix/tmp/, opens no browser and loads nothing from the network. Read cut: files whose content is not (fully) shown. --image adds a screenshot below the working directory (PNG, JPEG or WebP; at most 6, 3 MiB together); text inside a picture is not masked.",
     exitCodes: "0 the page was written; 2 usage error, nothing was written.",
   },
   args: [
     { name: "--task", type: "string", description: "Task to show (default: the active task)." },
     { name: "--base", type: "string", description: "Commit, branch or tag the diff starts from (default HEAD)." },
     { name: "--no-diff", type: "boolean", description: "Only the plan and requirements of the task." },
+    { name: "--image", type: "string", repeatable: true, description: "Screenshot to pin comments on; repeatable." },
     { name: "--out", type: "string", description: "HTML file below .harnix/tmp/ (default .harnix/tmp/review/)." },
   ],
   run: review,

@@ -23,6 +23,8 @@ const NEEDS_TOOL: [tool: string, request: string][] = [
   ["find-polluter", "Test A passes alone but fails when the whole suite runs, find which test is polluting its state."],
   ["review-page", "Cho tôi xem plan và diff trên trình duyệt để góp ý từng dòng."],
   ["review-page", "Show me the plan and the changes in the browser so I can comment."],
+  ["review-page", "Tôi muốn góp ý thẳng lên ảnh chụp màn hình của trang này."],
+  ["review-page", "Let me point at the spots that look wrong on the screenshots."],
   ["compare-page", "Dựng cho tôi so sánh 3 phương án giao diện cạnh nhau để chọn."],
   ["compare-page", "Show me two mockups side by side so I can pick one."],
   ["rules", "Kiểm xem có file nào vi phạm luật import giữa các lớp không."],

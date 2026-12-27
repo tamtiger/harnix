@@ -5,6 +5,7 @@
 ```
 Use `harnix repo-map --query`, `--refs <symbol>`, or `--outline <path> --symbol <name> --body` before reading whole files.
 Stay read-only unless this brief asks for an edit.
+User limits, word for word: <copy every limit and prohibition the user gave that applies here, or `none`>.
 Return verified facts as `file:line`, then inferences, then unknowns.
 ```
 
@@ -14,7 +15,7 @@ When the platform has a subagent tool, bulk collection MUST go to a subagent on 
 
 ## What goes to the subagent
 
-Reading many files, searching, tracing calls, summarizing files or config, long check runs with a short summary, the collection pass of a review (candidate findings with `file:line`), a small isolated edit with a clear acceptance check. Tell it to try `harnix repo-map` (`--query`, `--refs`, `--outline <path> --symbol <name> --body`) before reading whole files.
+Reading many files, searching, tracing calls, summarizing files or config, long check runs with a short summary, the collection pass of a review (candidate findings with `file:line`), a small isolated edit with a clear acceptance check.
 
 ## What stays with you
 
@@ -22,7 +23,7 @@ Architecture and trade-offs, ambiguous business rules, security-sensitive code, 
 
 ## Brief
 
-Give: the objective, the paths in scope, constraints, the output format, and "read-only unless an edit is asked for". Do not add your own conclusion. Ask it to separate verified facts (with `file:line`), inferences, and unknowns. One focused delegation beats several overlapping ones.
+Give: the objective, the paths in scope, the user's limits (a subagent never saw the chat) and the output format. Do not add your own conclusion. Ask it to separate verified facts (with `file:line`), inferences, and unknowns. One focused delegation beats several overlapping ones.
 
 ## Scout report
 

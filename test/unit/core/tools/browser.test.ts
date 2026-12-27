@@ -205,7 +205,7 @@ export const chromium = {
 interface PageResult {
   ok: boolean;
   error?: string;
-  result: { viewports: Record<string, unknown>[] };
+  result: { viewports: Record<string, unknown>[]; ifUserWantsToComment: string };
 }
 
 async function check(fake: object, args: string[] = ["--out", "shots"], prepare: (cwd: string) => void = () => {}) {
@@ -228,6 +228,9 @@ describe("harnix tool browser check", () => {
     expect(output.ok).toBe(true);
     expect(output.result.viewports).toEqual(
       ["1440x900", "1366x768", "390x844"].map((viewport) => ({ viewport, ok: true, shot: `shots/${viewport}.png` })),
+    );
+    expect(output.result.ifUserWantsToComment).toBe(
+      'harnix tool review-page --no-diff --image "shots/1440x900.png" --image "shots/1366x768.png" --image "shots/390x844.png"',
     );
     expect(readdirSync(join(cwd, "shots")).sort()).toEqual(["1366x768.png", "1440x900.png", "390x844.png"]);
     expect(calls.filter((call) => call.startsWith("goto")).map((call) => call.split(" ")[2])).toEqual([

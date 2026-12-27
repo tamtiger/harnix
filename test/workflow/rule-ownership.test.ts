@@ -40,7 +40,7 @@ const ticks = (text: string): string[] => [...text.matchAll(/`([^`]+)`/gu)].map(
 const read = (path: string): Promise<string> => readFile(join(process.cwd(), path), "utf8");
 const REFERENCE = "docs/MAINTAINER_REFERENCE.md";
 /** Every session of this repository loads AGENTS.md, so it holds rules only and stays below this size. */
-const MAX_BYTES = 46_800;
+const MAX_BYTES = 40_000;
 const VERSION_MARK = /\b(?:from|since|until)\s+v?\d+\.\d+|(?<!\p{L})(?:từ|kể từ|tại bản phát hành)\s+v?\d+\.\d+/giu;
 
 const versionMarks = (text: string): string[] => [...text.matchAll(VERSION_MARK)].map((match) => match[0]);

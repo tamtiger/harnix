@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.6] - 2026-12-28
+
+### Added
+
+- Ghim góp ý lên ảnh chụp giao diện bằng `harnix tool review-page --image`; `harnix doctor` báo lần cuối hook của từng nền tảng chạy; `workflow --add-criterion --with-check` thêm tiêu chí và check mới trong một lệnh, gợi ý lỗi không còn chỉ vòng; mẫu prompt cho subagent có dòng chép nguyên văn giới hạn của người dùng; cổng ready tự hỏi ba câu rủi ro thay cho reference bắt buộc.
+
 ## [3.3.5] - 2026-12-27
 
 ### Fixed

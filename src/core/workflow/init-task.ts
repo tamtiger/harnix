@@ -14,7 +14,7 @@ import { defaultCheckInputs } from "./init-default-inputs.js";
 import { buildLintCheck, LINT_CHECK_ID } from "./init-lint-check.js";
 import { SUITE_CHECK_ID, withoutDuplicateSuite } from "./init-suite-check.js";
 import { resolveLineage } from "./init-lineage.js";
-import type { InitCheckSpec } from "./init-spec.js";
+import { declaredCheck, type InitCheckSpec } from "./init-spec.js";
 import { saveWorkflow } from "./save.js";
 import { initSkillHints } from "./skill-hints.js";
 import { loadSimilarTasks, similarTaskNotice } from "./similar-tasks.js";
@@ -118,20 +118,6 @@ function defaultCheck(
     ...(cwd === undefined ? {} : { cwd }),
     criterionIds: criteria.map(({ id }) => id).sort(compareCodeUnits),
     inputs: [...new Set(inputs)].sort(compareCodeUnits),
-  };
-}
-
-function declaredCheck(spec: InitCheckSpec, defaultCwd: string | undefined): ValidationCheckV3 {
-  const cwd = spec.cwd ?? defaultCwd;
-  return {
-    id: spec.id,
-    description: spec.description ?? spec.id,
-    scope: spec.scope,
-    required: true,
-    command: spec.command,
-    ...(cwd === undefined ? {} : { cwd }),
-    criterionIds: [...new Set(spec.criterionIds)].sort(compareCodeUnits),
-    inputs: [...new Set(spec.inputs)].sort(compareCodeUnits),
   };
 }
 

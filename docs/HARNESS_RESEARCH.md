@@ -399,3 +399,12 @@ Tarball cài bằng Node hiện tại, rồi 15 lệnh chạy bằng Node 18.20.
 ## 13. google-gemini/demolab, 2026-12-26 (3.2.0)
 
 Đọc bốn skill và script chụp trang của `google-gemini/demolab` (Apache-2.0). **Nhận, viết lại:** kiểm một trang ở nhiều cỡ màn hình trong một lệnh (`harnix tool browser check`) và ba quy tắc giao diện đo được trong guide `ui-ux`. **Không nhận:** đo tương phản trên ảnh (cần `sharp`, ngưỡng chưa kiểm ở dự án thường), quy tắc theo gu, khung dựng demo. Skill `deep-research` của repo này là gốc của reference `broad-survey` trong `harnix-research`: chia câu hỏi không chồng nhau, trần 12 lượt tìm mỗi subagent, một lượt bổ sung, tìm bằng chứng ngược. Chi tiết: `.harnix/epics/2026-12/20261226-182030-tools-agents-find-and-trust/research-demolab.md`; ghi công ở `docs/UPSTREAM_MAPPING.md`.
+
+## 14. Tool tương tự và lý luận harness, 2026-12-28 (3.3.6)
+
+Đọc tài liệu của 11 tool cũ, năm tool mới và các paper từ tháng 9 đến tháng 12; không mở mã nguồn của tool nào. Bảng đầy đủ nằm ở `research/ecosystem-and-theory.md` của task `20261228-002336-survey-small-improvements`.
+
+- **Nhận, viết lại:** ghim góp ý lên ảnh giao diện (ý từ Plannotator, bỏ phần proxy trang đang chạy); báo hook chạy lần cuối (bài học từ lỗi hook Antigravity của GSD); chép nguyên văn giới hạn của người dùng vào prompt cho subagent ([HarnessTax](https://arxiv.org/abs/2612.05657): 0/187 subagent được nhắc luật vi phạm, 26/680 khi không được nhắc).
+- **Bớt đi:** `pre-ready-risk` không còn bắt buộc (được nạp 7/31 lần); ba câu hỏi của nó nằm trong cổng ready.
+- **Không nhận:** hook tự cắt output (trần khoảng 2,6% context), vòng lặp tự chạy (nền tảng đã có), hook chặn lệnh hoặc chặn dừng, bộ nhớ mở rộng, preset, đồng bộ GitHub, swarm.
+- **Chưa kết luận:** [HarnessTax](https://arxiv.org/abs/2612.05657) thấy subagent tốn gấp 3 mà không tăng thành công, nhưng không thử subagent rẻ chỉ đọc; luật giao việc gom giữ nguyên. So hai cấu hình cần khoảng 39 đến 113 lần chạy mỗi bên ([2609.33812](https://arxiv.org/abs/2609.33812)).

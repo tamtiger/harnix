@@ -1,32 +1,25 @@
 import { createHash } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
 import { extname, relative } from "node:path";
 
 import { COMPARE_SCRIPT } from "src/core/tools/page/client.js";
+import { pictureSource, readPicture, type PictureType } from "src/core/tools/page/images.js";
 import { escapeHtml } from "src/core/tools/page/markdown.js";
 import { findBlocked, inertMockup, type BlockedItem } from "src/core/tools/page/mockup.js";
 import { requirePageProject, resolvePageOutput, writePage } from "src/core/tools/page/output.js";
 import { COMPARE_STYLE, COPY_FALLBACK, renderPage } from "src/core/tools/page/shell.js";
-import { resolveInsideCwd } from "src/core/tools/safety.js";
 import { inspectTextFile, MAX_TEXT_BYTES } from "src/core/tools/text-files.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 
 const USAGE = 'harnix tool compare-page --option "A=a.html" --option "B=b.png"';
-const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const MAX_NAME = 60;
 const MAX_BLOCKED = 50;
 
-const starts = (bytes: Buffer, signature: readonly number[], at = 0): boolean =>
-  signature.every((value, index) => bytes[at + index] === value);
-
-/** Checked by content, so a renamed file is refused instead of shown as a broken picture. */
-const IMAGES: Readonly<Record<string, { type: string; matches: (bytes: Buffer) => boolean }>> = {
-  ".png": { type: "image/png", matches: (bytes) => starts(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]) },
-  ".jpg": { type: "image/jpeg", matches: (bytes) => starts(bytes, [0xff, 0xd8, 0xff]) },
-  ".webp": {
-    type: "image/webp",
-    matches: (bytes) => starts(bytes, [0x52, 0x49, 0x46, 0x46]) && starts(bytes, [0x57, 0x45, 0x42, 0x50], 8),
-  },
+/** An extension must match the content, so a renamed file is refused instead of shown as a broken picture. */
+const IMAGE_TYPES: Readonly<Record<string, PictureType>> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
 };
 
 interface Option {
@@ -47,32 +40,15 @@ function parseOption(value: string): { name: string; file: string } {
   return { name, file };
 }
 
-function readImage(context: ToolContext, file: string, kind: (typeof IMAGES)[string]): string {
-  const path = resolveInsideCwd(context.cwd, file);
-  let bytes: Buffer;
-  try {
-    const stats = statSync(path);
-    if (!stats.isFile()) throw new Error("not a file");
-    if (stats.size > MAX_IMAGE_BYTES) throw refuse(`${file} is larger than 3 MiB.`, "save a smaller picture");
-    bytes = readFileSync(path);
-  } catch (error: unknown) {
-    if (error instanceof ToolUsageError) throw error;
-    throw refuse(`File not found: ${file}.`, "pass a path below the working directory");
-  }
-  if (!kind.matches(bytes))
-    throw refuse(`${file} is not the picture its name says.`, "save it again as .png, .jpg or .webp");
-  return `data:${kind.type};base64,${bytes.toString("base64")}`;
-}
-
 function readOption(context: ToolContext, value: string): Option {
   const { name, file } = parseOption(value);
-  const extension = extname(file)
-    .toLowerCase()
-    .replace(/^\.jpeg$/u, ".jpg");
-  const image = IMAGES[extension];
-  if (image !== undefined) {
-    const source = readImage(context, file, image);
-    return { name, blocked: [], html: `<img src="${source}" alt="${escapeHtml(name)}">` };
+  const extension = extname(file).toLowerCase();
+  const expected = IMAGE_TYPES[extension];
+  if (expected !== undefined) {
+    const { bytes, type } = readPicture(context.cwd, file, "pass a path below the working directory");
+    if (type !== expected)
+      throw refuse(`${file} is not the picture its name says.`, "save it again as .png, .jpg or .webp");
+    return { name, blocked: [], html: `<img src="${pictureSource(type, bytes)}" alt="${escapeHtml(name)}">` };
   }
   if (extension !== ".html" && extension !== ".htm")
     throw refuse(`${file} cannot be shown.`, "an option is a .html file or a .png, .jpg or .webp picture");

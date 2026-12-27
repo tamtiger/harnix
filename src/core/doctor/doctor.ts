@@ -1,3 +1,4 @@
+import { readHooksSeen, type HookSeen } from "src/core/context/hook-seen.js";
 import { sortFindings, finding, redact } from "src/core/doctor/findings.js";
 import { scoreDoctor, type DoctorScore } from "src/core/doctor/score.js";
 import { clearBrokenActivePointer } from "src/core/doctor/active-pointer-fix.js";
@@ -25,6 +26,8 @@ export interface DoctorReport {
   project: DoctorProjectSection;
   globalIntegrations: GlobalIntegrationDiagnosis[];
   summary: { errors: number; warnings: number; fixed: number };
+  /** When each platform's context hook last ran in this project; absent with `--global` and outside a project. */
+  hooks?: HookSeen[];
   /** Present only with `--score`; a deterministic score over weighted binary checks of the findings above. */
   score?: DoctorScore;
 }
@@ -59,6 +62,12 @@ export interface DoctorDeps extends DiagnoseGlobalDeps {
  * user-global configuration; --fix --global reconciles only already-owned global integrations.
  */
 export async function runDoctor(options: DoctorRunOptions, deps: DoctorDeps): Promise<DoctorReport> {
+  const result = await diagnoseAndFix(options, deps);
+  if (options.global === true || result.project.status === "not-initialized") return result;
+  return { ...result, hooks: await readHooksSeen(options.root) };
+}
+
+async function diagnoseAndFix(options: DoctorRunOptions, deps: DoctorDeps): Promise<DoctorReport> {
   const diagnoseGlobals = () => diagnoseGlobal(globalOptions(options), deps);
   let project = await diagnoseProjectSection(options.root, deps.desiredPaths, deps.generatorVersion);
   let globalIntegrations = await diagnoseGlobals();

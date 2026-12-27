@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { initializeProject } from "src/commands/init.js";
+import { recordHookSeen } from "src/core/context/hook-seen.js";
 import { runDoctor, type DoctorDeps } from "src/core/doctor/doctor.js";
 import { doctorExitCode } from "src/core/doctor/exit-code.js";
 import { GlobalManagedTransactionError } from "src/core/global/managed-files.js";
@@ -43,6 +44,27 @@ async function setup() {
 }
 
 describe("doctor run", () => {
+  it("says when each context hook last ran, without a finding or another exit code for one never seen", async () => {
+    const { root, homeResolver, commandLookup } = await setup();
+    const run = (global = false) =>
+      runDoctor({ root, homeResolver, commandLookup, environment: {}, global }, deps({ project: 0, global: 0 }));
+    const before = await run();
+    expect(before.hooks?.map((hook) => hook.lastSeen)).toEqual([null, null, null, null]);
+
+    await recordHookSeen(root, "codex");
+    const after = await run();
+
+    expect(after.hooks?.filter((hook) => hook.lastSeen !== null).map((hook) => hook.platform)).toEqual(["codex"]);
+    expect(after.summary).toEqual(before.summary);
+    expect(doctorExitCode(after)).toBe(doctorExitCode(before));
+    expect(await run(true)).not.toHaveProperty("hooks");
+    const empty = await runDoctor(
+      { root: await temporaryRepository(), homeResolver, commandLookup, environment: {} },
+      deps({ project: 0, global: 0 }),
+    );
+    expect(empty).not.toHaveProperty("hooks");
+  });
+
   it("reports project and global sections without fixing anything by default", async () => {
     const { root, homeResolver, commandLookup } = await setup();
     const calls = { project: 0, global: 0 };

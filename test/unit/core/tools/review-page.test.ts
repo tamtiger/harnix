@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -226,5 +226,67 @@ describe("harnix tool review-page", () => {
     ws.write("a.bin", "2\n");
     expect((await review(ws)).output).toMatchObject({ files: 1 });
     expect(readdirSync(ws.cwd).filter((name) => name.startsWith("ran-"))).toEqual([]);
+  });
+});
+
+describe("review-page --image", () => {
+  const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1]);
+  const files = (ws: ToolWorkspace): string[] => readdirSync(join(ws.cwd, ".harnix")).sort();
+
+  it("shows the pictures first and lets the page load embedded pictures only when it has some", async () => {
+    const ws = workspace();
+    project(ws);
+    task(ws, { "plan.md": "# Kế hoạch\n" });
+    ws.write("shots/phone.png", PNG);
+    const { output } = await review(ws, ["--no-diff", "--image", "shots/phone.png"]);
+    const html = page(ws, output);
+
+    expect(output).toMatchObject({ images: 1, sections: 2 });
+    expect(html.indexOf('id="images"')).toBeLessThan(html.indexOf('id="plan"'));
+    expect(html).toContain('data-image="shots/phone.png"');
+    expect(html).toMatch(/Content-Security-Policy" content="default-src 'none';[^"]*img-src data:"/u);
+    expect(html).toMatch(/style-src 'sha256-/u);
+
+    const plain = await review(ws, ["--no-diff"]);
+    expect(plain.output).not.toHaveProperty("images");
+    expect(page(ws, plain.output)).not.toContain("img-src");
+  });
+
+  it("needs neither a task nor a Git change when there is a picture to look at", async () => {
+    const ws = workspace();
+    project(ws);
+    ws.write("a.png", PNG);
+    expect((await review(ws, ["--no-diff", "--image", "a.png"])).output).toMatchObject({ images: 1, sections: 1 });
+  });
+
+  it("refuses every picture it cannot show safely and writes no page", async () => {
+    const ws = workspace();
+    project(ws);
+    const outside = workspace();
+    outside.write("secret/a.png", PNG);
+    symlinkSync(join(outside.cwd, "secret"), join(ws.cwd, "link"), "junction");
+    ws.write("svg.png", "<svg xmlns='http://www.w3.org/2000/svg'/>");
+    ws.write("big.png", Buffer.concat([PNG, Buffer.alloc(3 * 1024 * 1024)]));
+    ws.write("folder/a.txt", "x");
+    const before = files(ws);
+    for (const [name, reason] of [
+      ["../a.png", /outside the working directory/u],
+      ["link/a.png", /outside the working directory/u],
+      ["svg.png", /not a PNG, JPEG or WebP/u],
+      ["big.png", /larger than 3 MiB/u],
+      ["missing.png", /File not found/u],
+      ["folder", /File not found/u],
+    ] as const)
+      await expect(review(ws, ["--no-diff", "--image", name]), name).rejects.toThrow(reason);
+    expect(files(ws)).toEqual(before);
+  });
+
+  it("refuses pictures that would push the page over its size limit", async () => {
+    const ws = workspace();
+    project(ws);
+    ws.write("a.png", Buffer.concat([PNG, Buffer.alloc(3 * 1024 * 1024 - PNG.length)]));
+    task(ws, { "plan.md": `${"<".repeat(200)}\n\n`.repeat(4_000) });
+    await expect(review(ws, ["--no-diff", "--image", "a.png"])).rejects.toThrow(/5 MiB/u);
+    expect(existsSync(join(ws.cwd, ".harnix/tmp/review"))).toBe(false);
   });
 });

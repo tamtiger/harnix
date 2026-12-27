@@ -1,8 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { READY_REVIEW_CHECKLIST, reviewRequiredMessage } from "src/core/workflow/ready-review.js";
+import { READY_REVIEW_CHECKLIST, RISK_QUESTIONS, reviewRequiredMessage } from "src/core/workflow/ready-review.js";
 import { saveWorkflow } from "src/core/workflow/save.js";
 import { transitionWorkflow } from "src/core/workflow/transition.js";
 import { buildCheck } from "test/support/builders.js";
@@ -26,8 +26,8 @@ async function planned(mode: "lite" | "full") {
 }
 
 describe("ready review checklist", () => {
-  it("lists the thirteen ready-review items", () => {
-    expect(READY_REVIEW_CHECKLIST).toHaveLength(13);
+  it("lists the fifteen ready-review items", () => {
+    expect(READY_REVIEW_CHECKLIST).toHaveLength(15);
     expect(READY_REVIEW_CHECKLIST.every((item) => item.length > 0 && item.length < 200)).toBe(true);
   });
 
@@ -39,12 +39,15 @@ describe("ready review checklist", () => {
     expect(premortem[0]).toMatch(/check/u);
   });
 
-  it("sends a Full or hard-to-undo plan to the pre-ready-risk reference from the premortem item", () => {
-    const premortem = READY_REVIEW_CHECKLIST.find((item) => item.startsWith("Premortem:")) ?? "";
-
-    expect(premortem).toContain("harnix-plan --reference pre-ready-risk");
-    expect(premortem).toMatch(/Full/u);
-    expect(READY_REVIEW_CHECKLIST).toHaveLength(13);
+  it("asks the three risk questions itself instead of sending the agent to a reference", () => {
+    expect(RISK_QUESTIONS).toHaveLength(3);
+    expect(READY_REVIEW_CHECKLIST).toEqual(expect.arrayContaining([...RISK_QUESTIONS]));
+    const [undo, condition, premortem] = RISK_QUESTIONS;
+    expect(undo).toMatch(/undoing/u);
+    expect(condition).toMatch(/must hold/u);
+    expect(premortem).toMatch(/early sign/u);
+    expect(premortem).toMatch(/stop/u);
+    expect(READY_REVIEW_CHECKLIST.join("\n")).not.toContain("pre-ready-risk");
   });
 
   it("builds a message that names --reviewed, the checklist, the issues and the advisories", () => {
@@ -76,6 +79,25 @@ describe("--reviewed on the ready transition", () => {
     await expect(
       transitionWorkflow(root, "ready", "ready", undefined, false, { reviewed: true }),
     ).resolves.toMatchObject({ status: "ready", checkpoint: "ready" });
+  });
+
+  it("prints the three risk questions after a Full task entered ready with --reviewed, and only then", async () => {
+    const written: string[] = [];
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation((text) => written.push(String(text)) > 0);
+    try {
+      const full = await planned("full");
+      await transitionWorkflow(full, "ready", "ready", undefined, false, { reviewed: true });
+      const shown = written.join("");
+      for (const question of RISK_QUESTIONS) expect(shown).toContain(question);
+      expect(written.filter((line) => line.includes(RISK_QUESTIONS[0]!))).toHaveLength(1);
+
+      written.length = 0;
+      await transitionWorkflow(full, "in_progress", "implementing");
+      await transitionWorkflow(await planned("lite"), "ready", "ready", undefined, false, { reviewed: true });
+      expect(written.join("")).not.toContain(RISK_QUESTIONS[0]);
+    } finally {
+      stderr.mockRestore();
+    }
   });
 
   it("still reports the content issues when --reviewed is given", async () => {

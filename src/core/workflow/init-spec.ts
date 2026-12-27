@@ -1,3 +1,5 @@
+import type { ValidationCheckV3 } from "src/core/tasks/task.js";
+import { compareCodeUnits } from "src/utils/order.js";
 import { flagIssueError } from "./flag-issues.js";
 
 export interface InitCheckSpec {
@@ -28,8 +30,9 @@ const list = (value: string): string[] =>
 /**
  * One `--with-check` value: `key=value` pairs separated by semicolons (id, command, criteria, input, scope,
  * description, cwd); `criteria` and `input` are plus-separated lists. A value may contain `=` but not `;`.
+ * `defaultCriterion` stands in for a missing `criteria`, for a check declared together with the criterion it covers.
  */
-export function parseCheckSpec(spec: string): InitCheckSpec {
+export function parseCheckSpec(spec: string, defaultCriterion?: string): InitCheckSpec {
   const text = spec.trim();
   if (text === "") throw new Error(`--with-check requires "${EXAMPLE}".`);
   const values = new Map<string, string>();
@@ -45,6 +48,7 @@ export function parseCheckSpec(spec: string): InitCheckSpec {
     else if (values.has(key)) issues.push(`repeated key ${key}.`);
     else values.set(key, part.slice(at + 1).trim());
   }
+  if (defaultCriterion !== undefined && !values.has("criteria")) values.set("criteria", defaultCriterion);
   for (const key of REQUIRED) if ((values.get(key) ?? "") === "") issues.push(`missing key ${key}.`);
   const scope = values.get("scope") ?? "focused";
   if (scope !== "focused" && scope !== "full") issues.push(`scope must be focused or full (got "${scope}").`);
@@ -62,5 +66,20 @@ export function parseCheckSpec(spec: string): InitCheckSpec {
     scope: scope as "focused" | "full",
     ...(description !== undefined && description !== "" ? { description } : {}),
     ...(cwd !== undefined && cwd !== "" ? { cwd } : {}),
+  };
+}
+
+/** The required check a spec declares; `defaultCwd` is the package of the task. */
+export function declaredCheck(spec: InitCheckSpec, defaultCwd: string | undefined): ValidationCheckV3 {
+  const cwd = spec.cwd ?? defaultCwd;
+  return {
+    id: spec.id,
+    description: spec.description ?? spec.id,
+    scope: spec.scope,
+    required: true,
+    command: spec.command,
+    ...(cwd === undefined ? {} : { cwd }),
+    criterionIds: [...new Set(spec.criterionIds)].sort(compareCodeUnits),
+    inputs: [...new Set(spec.inputs)].sort(compareCodeUnits),
   };
 }

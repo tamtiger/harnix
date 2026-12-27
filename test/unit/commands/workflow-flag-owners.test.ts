@@ -22,7 +22,7 @@ describe("FLAG_OWNERS", () => {
     expect(listed(["a"])).toBe(true);
     expect(owner("--with-check")?.isSet({ withCheck: ["id=a"] })).toBe(true);
     expect(owner("--with-check")?.isSet({})).toBe(false);
-    expect(owner("--with-check")?.actions).toEqual(["init"]);
+    expect(owner("--with-check")?.actions).toEqual(["init", "addCriterion"]);
     expect(owner("--text")?.actions).toContain("setCriterion");
     expect(owner("--task")?.actions).toEqual(
       expect.arrayContaining(["inspect", "setCriterion", "removeDecision", "removeCriterion", "cancel"]),
