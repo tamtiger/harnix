@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.1] - 2026-12-27
+
+### Changed
+
+- `harnix-research`: khi được hỏi nên thêm tính năng gì cho dự án, agent liệt kê đủ tính năng của các sản phẩm tương tự, đối chiếu với dự án rồi mới lọc, và nêu lý do từng thứ bị loại
+
 ## [3.3.0] - 2026-12-27
 
 ### Added

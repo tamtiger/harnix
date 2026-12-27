@@ -2,7 +2,7 @@
 name: harnix-research
 description: Use when Harnix needs standalone read-only research, or one material product, dependency, security, compatibility or architecture unknown could change a plan or a fix.
 metadata:
-  version: "3.3.0"
+  version: "3.3.1"
 ---
 
 # Research one decision
@@ -14,7 +14,7 @@ Resolve one decision-relevant unknown with bounded, cited evidence. Never modify
 - **Standalone (Bypass):** a research question with no project mutation. Do not read or change task state, even when an unrelated task exists, and you do not need `.harnix/workflow.md`. Answer directly.
 - **Task-scoped:** called from `harnix-plan` (plan/replan) or `harnix-debug` with one material unknown stated as a decision question. Read only the calling task context, run `harnix workflow --preflight` for the clock, and return the decision to the caller. **Active Trigger (Subagent Delegation):** When delegating research or dispatching scouting subagents, MUST load `harnix skill harnix-research --reference scouting-isolation` to isolate search state and report structured YAML summaries.
 
-If the request is broad (a landscape, three or more options, several independent parts, or a report is asked for), MUST load `harnix skill harnix-research --reference broad-survey`; inside a task, pick the highest-impact unknown. Do not research to decorate a plan that is already decided. One bounded pass per unknown per user request: reuse a current conclusion unless a new source could change it, and report the remaining uncertainty instead of repeating searches.
+If the request is broad (a landscape, what similar products offer or which features to add, three or more options, several independent parts, or a report is asked for), MUST load `harnix skill harnix-research --reference broad-survey`; inside a task, pick the highest-impact unknown. Do not research to decorate a plan that is already decided. One bounded pass per unknown per user request: reuse a current conclusion unless a new source could change it, and report the remaining uncertainty instead of repeating searches.
 
 Write down before searching: the decision that could change, what the repository already shows, what evidence would separate the options, and the stopping condition.
 

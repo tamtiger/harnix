@@ -23,6 +23,18 @@ an exact quote for every number, limit, price, licence or date; conflicts betwee
 
 A subagent never writes workflow state and never decides; you do.
 
+## Which features to add
+
+When the user asks what similar products have, or what this project should add, list first and judge later:
+
+1. **Products:** the ones the user named, else 3 to 5 that serve the same users as this project. Say why each was chosen.
+2. **Inventory:** every user-visible feature of each product, from its official docs, feature list and release notes, with a link. No judging yet; a collecting subagent returns the whole list, not its favourites.
+3. **Compare:** mark each feature `has`, `partial` or `missing` in this project, with the file, screen, command or endpoint that shows it. Check the code, not only the README.
+4. **Filter only `missing` and `partial`:** against this project's users, scope and stack. Give every rejected feature its reason, so the user can overrule it.
+5. **Answer the question asked:** new features come first. Improvements to what exists go in a separate section and never replace them; if nothing new is worth adding, say so.
+
+Report one table: feature, products that have it (linked), this project, proposal or reason for rejection. Group small related features in one row. The user picks; do not start building.
+
 ## Combine
 
 1. Reopen the source yourself for each claim the conclusion rests on (`harnix skill harnix-research --reference source-verification`). A claim nobody can link is dropped or marked unverified.
