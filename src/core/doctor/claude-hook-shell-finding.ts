@@ -7,7 +7,11 @@ import {
 } from "src/core/global/managed-files.js";
 import type { GlobalTarget } from "src/core/global/targets.js";
 
-const CLAUDE_HOOK_SOURCE_IDS = new Set(["claude-global-context-hook", "claude-global-pretool-hook"]);
+const CLAUDE_HOOK_SOURCE_IDS = new Set([
+  "claude-global-context-hook",
+  "claude-global-pretool-hook",
+  "claude-global-compact-hook",
+]);
 
 export const CLAUDE_HOOK_SHELL_FORM_MESSAGE =
   "The installed Claude Code hook has no `shell` field, so on Windows it depends on Git Bash; `doctor --fix --global` (or `update --global`) adds `shell: powershell`.";

@@ -1,0 +1,316 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-133028-restore-context-after-compaction",
+  "title": "Gửi lại khối task sau khi Claude Code nén context",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Khi Claude Code nén context lúc đang có task dở dang, agent nhận lại ngay khối task của Harnix mà không phải tự hỏi lại.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Khi hook nhận sự kiện SessionStart với source compact trong dự án có task chưa kết thúc, lệnh harnix context in lại khối task dù phiên đó đã nhận đúng khối này trước đó.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Prompt kế tiếp sau khi nén không nhận lại cùng khối đó lần thứ hai.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Với source khác compact, không có task chưa kết thúc, hoặc ở ngoài dự án Harnix, sự kiện SessionStart không in gì và thoát 0.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix setup và update --global thêm đúng một nhóm SessionStart của Harnix vào settings.json của Claude Code, giữ nguyên từng nhóm hook của người dùng; uninstall --global gỡ đúng nhóm đó.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Trong một phiên Claude Code thật, sau /compact model nêu lại đúng id của task đang làm mà không gọi công cụ nào.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-exercise-compact-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Tài liệu hợp đồng hook, PRD và CHANGELOG mô tả nhóm hook mới, và phiên bản được tăng một lần.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-hook",
+      "description": "chk-hook",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/commands test/unit/core/context test/platform/claude-global.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-exercise-compact",
+      "description": "Exercise: nén context trong phiên Claude Code thật, model nêu đúng id của task",
+      "command": "node scripts/exercise-claude-compact.mjs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/**",
+        "src/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm test:gates",
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm tra kiểu",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T16:20:50.188+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "47872d3b63dbc97b9f134c1856bc8fa5490763a987146e4a1770e7815ba2aa52",
+      "durationMs": 34386
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T16:20:52.338+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9bece2e0d897e3397fdf08625ef65e6afa69554aaa33763aa2ed2b0c4b416455",
+      "durationMs": 36446
+    },
+    {
+      "id": "ev-chk-hook-1",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-27T16:20:55.139+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm exec vitest run test/unit/commands test/unit/core/context test/platform/claude-global.test.ts — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "06d28af6da0113077f28f1ec9541dea2ec55edfa6952221121f4862d16f2dbd0",
+      "durationMs": 39473
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T16:21:37.368+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ee4727e30675e209699d74258551b929655624f894f039c27517ee4efd8c2bb5",
+      "durationMs": 76571
+    },
+    {
+      "id": "ev-chk-hook-2",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-27T16:21:52.877+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands test/unit/core/context test/platform/claude-global.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "06d28af6da0113077f28f1ec9541dea2ec55edfa6952221121f4862d16f2dbd0",
+      "durationMs": 12339
+    },
+    {
+      "id": "ev-chk-exercise-compact-1",
+      "checkId": "chk-exercise-compact",
+      "recordedAt": "2026-12-27T16:22:10.809+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-claude-compact.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "948641893c187c4ec3ad802957d99d50c1feed161b33bfe3c6de8728bc243bd7",
+      "durationMs": 17117
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T16:25:07.428+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7dd9058002218448a2ef1d6951050e3551e98960083f7b59bb9b6e2c5c7ba28a",
+      "durationMs": 175227
+    }
+  ],
+  "relevantPaths": [
+    "docs/HARNIX_PRD.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "scripts/exercise-claude-compact.mjs",
+    "src/commands/internal-context.ts",
+    "src/configurators/claude.ts",
+    "src/core/platform",
+    "test/platform/claude-global.test.ts",
+    "test/unit/commands"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-27T13:30:28.355+07:00",
+  "updatedAt": "2026-12-27T16:25:26.388+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Đổi được hai chiều: gỡ nhóm hook bằng update --global của bản trước hoặc uninstall --global.",
+      "rationale": "Không đổi dữ liệu task; chỉ thêm một nhóm hook trong settings.json."
+    },
+    {
+      "id": "dec-claude-only",
+      "text": "Chỉ làm cho Claude Code; Kiro và Codex để sau.",
+      "rationale": "Kiro không kích hoạt PostCompact khi nén ở chế độ không tương tác; Codex cần người dùng duyệt lại hook và người dùng nói chưa cần."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-double",
+      "text": "Hook gửi trùng khối task làm tốn token. Dấu hiệu: prompt sau khi nén nhận lại đúng khối vừa gửi. Giảm thiểu: vẫn ghi vào ô nhớ của phiên khi gửi do nén. Dừng: nếu ô nhớ và sự kiện không khớp nhau sau một lần sửa thì lên lại kế hoạch.",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-user-hooks",
+      "text": "Cập nhật làm hỏng nhóm SessionStart của người dùng. Dấu hiệu: test có sẵn nhóm lạ trong cùng mảng bị đổi. Giảm thiểu: khớp theo command và sự kiện, ghi nguyên tử. Dừng: có bất kỳ byte nào ngoài nhóm của Harnix bị đổi.",
+      "severity": "medium"
+    },
+    {
+      "id": "compact-hook-under-load",
+      "text": "Khi máy quá tải, Claude Code có thể bỏ kết quả hook SessionStart vì quá 5 giây (1 trong 8 lần thử thật, lần đó chạy cùng lúc với test); khi đó khối task được gửi lại ở prompt kế tiếp",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-27T16:25:26.388+07:00"
+}

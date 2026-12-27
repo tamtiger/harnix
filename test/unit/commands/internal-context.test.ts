@@ -48,7 +48,9 @@ describe("internal context hook caching", () => {
   });
 });
 
-async function prepare(): Promise<string> {
+async function prepare(
+  fields: Pick<Partial<TaskRecord>, "status" | "checkpoint" | "completedAt"> = {},
+): Promise<string> {
   const root = await temporaryRepository();
   const config = createConfig({ developer: "tam" });
   config.context.mode = "full";
@@ -66,6 +68,7 @@ async function prepare(): Promise<string> {
     validationPlan: [],
     createdAt: "2026-08-13T00:00:00.000Z",
     updatedAt: "2026-08-13T00:00:00.000Z",
+    ...fields,
   });
   await saveTask(join(root, ".harnix"), task);
   await setActiveTask(join(root, ".harnix"), task.id);
@@ -111,5 +114,65 @@ describe("internal context per-session dedup", () => {
     expect(await call(root, "A")).toBe("");
     await writeFile(join(root, "docs", "a.md"), "changed context content");
     expect(await call(root, "A")).toContain("changed context content");
+  });
+});
+
+describe("SessionStart after a compaction", () => {
+  const send = (root: string, event: Record<string, unknown>, elapsedMs = 0): Promise<string> =>
+    renderInternalContextForHook({
+      platform: "claude",
+      fallbackCwd: root,
+      event: { cwd: root, session_id: "S", ...event },
+      elapsedMs: () => elapsedMs,
+    });
+  const compacted = { hook_event_name: "SessionStart", source: "compact" };
+  const prompt = { hook_event_name: "UserPromptSubmit" };
+
+  it("sends the block again although the session already received it, and not once more on the next prompt", async () => {
+    const root = await prepare();
+    const first = await send(root, prompt);
+    expect(first).toContain("sample context content");
+    expect(await send(root, prompt)).toBe("");
+
+    expect(await send(root, compacted)).toBe(first);
+    expect(await send(root, prompt)).toBe("");
+    expect(await send(root, compacted)).toBe(first);
+  });
+
+  it("lets the next prompt send the block when the compaction hook was too slow to be read", async () => {
+    const root = await prepare();
+    const first = await send(root, prompt);
+
+    expect(await send(root, compacted, 4_000)).toBe(first);
+    expect(await send(root, prompt)).toBe(first);
+  });
+
+  it.each([{ source: "startup" }, { source: "resume" }, { source: "clear" }, { source: 7 }, {}])(
+    "stays silent for %o and leaves the first prompt its block",
+    async (fields) => {
+      const root = await prepare();
+      expect(await send(root, { hook_event_name: "SessionStart", ...fields })).toBe("");
+      expect(await send(root, prompt)).toContain("sample context content");
+    },
+  );
+
+  it("stays silent without an unfinished task and outside a project", async () => {
+    const root = await prepare();
+    await writeFile(join(root, ".harnix", "tasks", ".active"), "");
+    expect(await send(root, compacted)).toBe("");
+
+    const done = await prepare({
+      status: "completed",
+      checkpoint: "finishing",
+      completedAt: "2026-08-13T00:00:00.000Z",
+    });
+    expect(await send(done, compacted)).toBe("");
+
+    expect(await send(await temporaryRepository(), compacted)).toBe("");
+  });
+
+  it("sends the block when the event carries no session id", async () => {
+    const root = await prepare();
+    expect(await send(root, { ...compacted, session_id: undefined })).toContain("sample context content");
   });
 });

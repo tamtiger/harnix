@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  CLAUDE_GLOBAL_COMPACT_SELECTOR,
   CLAUDE_GLOBAL_CONTEXT_COMMAND,
   CLAUDE_GLOBAL_HOOK_SELECTOR,
   CLAUDE_GLOBAL_MEMBER_MATCHERS,
   CLAUDE_GLOBAL_MEMORY_SELECTOR,
   CLAUDE_GLOBAL_PRETOOL_SELECTOR,
+  claudeGlobalCompactHookGroupFor,
   claudeGlobalContextHookGroup,
   claudeGlobalDesiredFiles,
   claudeGlobalMemoryContent,
   claudeGlobalPretoolHookGroup,
+  matchesClaudeGlobalCompactHookGroup,
   matchesClaudeGlobalContextHookGroup,
   matchesClaudeGlobalPretoolHookGroup,
 } from "src/configurators/claude.js";
@@ -33,8 +36,14 @@ describe("claude user-global desired surface", () => {
       `skills/${skill.name}/SKILL.md`,
       ...Object.keys(skill.references).map((topic) => `skills/${skill.name}/references/${topic}.md`),
     ]);
-    expect(first).toHaveLength(skillPaths.length + 3);
-    expect(first.map((file) => file.path)).toEqual([...skillPaths, "CLAUDE.md", "settings.json", "settings.json"]);
+    expect(first).toHaveLength(skillPaths.length + 4);
+    expect(first.map((file) => file.path)).toEqual([
+      ...skillPaths,
+      "CLAUDE.md",
+      "settings.json",
+      "settings.json",
+      "settings.json",
+    ]);
     expect(first.map((file) => file.path).some((path) => path.startsWith("/") || path.includes(".."))).toBe(false);
     expect(first.map((file) => file.path)).not.toContain(".claude.json");
   });
@@ -71,7 +80,7 @@ describe("claude user-global desired surface", () => {
     const hooks = claudeGlobalDesiredFiles().filter((file) => file.path === "settings.json");
     const pretool = hooks.find((file) => file.sourceId === "claude-global-pretool-hook");
 
-    expect(hooks).toHaveLength(2);
+    expect(hooks).toHaveLength(3);
     expect(pretool?.kind).toBe("json-member");
     expect(pretool?.kind === "json-member" ? pretool.selector : undefined).toEqual(CLAUDE_GLOBAL_PRETOOL_SELECTOR);
     expect(CLAUDE_GLOBAL_PRETOOL_SELECTOR).toEqual({
@@ -108,8 +117,34 @@ describe("claude user-global desired surface", () => {
     expect(matchesClaudeGlobalPretoolHookGroup({ hooks: "x" }, CLAUDE_GLOBAL_PRETOOL_SELECTOR)).toBe(false);
   });
 
+  it("should_own_one_session_start_member_that_runs_only_after_a_compaction", () => {
+    const owned = claudeGlobalDesiredFiles("win32").filter((file) => file.sourceId === "claude-global-compact-hook");
+
+    expect(owned).toHaveLength(1);
+    expect(owned[0]?.kind === "json-member" ? owned[0].selector : undefined).toEqual({
+      type: "json-array-member",
+      pointer: "/hooks/SessionStart",
+      memberId: "harnix-context-compact",
+    });
+    expect(claudeGlobalCompactHookGroupFor("linux")).toEqual({
+      matcher: "compact",
+      hooks: [{ command: CLAUDE_GLOBAL_CONTEXT_COMMAND, timeout: 5, type: "command" }],
+    });
+    expect(claudeGlobalCompactHookGroupFor("win32")).toMatchObject({ hooks: [{ shell: "powershell" }] });
+    const group = claudeGlobalCompactHookGroupFor("linux");
+    expect(matchesClaudeGlobalCompactHookGroup(group, CLAUDE_GLOBAL_COMPACT_SELECTOR)).toBe(true);
+    expect(matchesClaudeGlobalCompactHookGroup(group, CLAUDE_GLOBAL_HOOK_SELECTOR)).toBe(false);
+    expect(
+      matchesClaudeGlobalCompactHookGroup(
+        { matcher: "compact", hooks: [{ type: "command", command: "my-own-hook" }] },
+        CLAUDE_GLOBAL_COMPACT_SELECTOR,
+      ),
+    ).toBe(false);
+  });
+
   it("should_register_a_member_matcher_for_each_owned_settings_member", () => {
     expect([...CLAUDE_GLOBAL_MEMBER_MATCHERS.keys()].sort()).toEqual([
+      "claude-global-compact-hook",
       "claude-global-context-hook",
       "claude-global-pretool-hook",
     ]);

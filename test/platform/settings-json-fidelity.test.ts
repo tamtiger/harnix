@@ -47,13 +47,13 @@ describe("settings.json is edited in place", () => {
     const installed = await reconcileGlobalManagedFiles({ ...base(root), desired: settingsOnly() });
     const afterSetup = await readFile(path, "utf8");
 
-    expect(installed.created).toHaveLength(2);
+    expect(installed.created).toHaveLength(3);
     expect(afterSetup).not.toBe(original);
     expect(afterSetup).toContain("harnix context --platform claude");
     expect(afterSetup).toContain("12345678901234567890".slice(0, original.includes("12345678901234567890") ? 20 : 0));
     const removed = await reconcileGlobalManagedFiles({ ...base(root), desired: [], removeObsolete: true });
 
-    expect(removed.deleted).toHaveLength(2);
+    expect(removed.deleted).toHaveLength(3);
     await expect(readFile(path, "utf8")).resolves.toBe(original);
   });
 
@@ -66,7 +66,7 @@ describe("settings.json is edited in place", () => {
 
     const again = await reconcileGlobalManagedFiles({ ...base(root), desired: settingsOnly() });
 
-    expect(again.unchanged).toHaveLength(2);
+    expect(again.unchanged).toHaveLength(3);
     await expect(readFile(path, "utf8")).resolves.toBe(first);
   });
 
@@ -90,6 +90,21 @@ describe("settings.json is edited in place", () => {
     expect(removed.hooks.UserPromptSubmit).toBeUndefined();
   });
 
+  it("adds its SessionStart group beside a user group and removes only its own", async () => {
+    const root = await claudeRoot();
+    const path = join(root.path, "settings.json");
+    const mine = { matcher: "compact", hooks: [{ type: "command", command: "mine" }] };
+    await writeFile(path, JSON.stringify({ hooks: { SessionStart: [mine] } }, null, 2));
+
+    await reconcileGlobalManagedFiles({ ...base(root), desired: settingsOnly() });
+    const installed = JSON.parse(await readFile(path, "utf8")) as { hooks: Record<string, unknown[]> };
+    expect(installed.hooks.SessionStart).toEqual([mine, expect.objectContaining({ matcher: "compact" })]);
+
+    await reconcileGlobalManagedFiles({ ...base(root), desired: [], removeObsolete: true });
+    const removed = JSON.parse(await readFile(path, "utf8")) as { hooks: Record<string, unknown[]> };
+    expect(removed.hooks).toEqual({ SessionStart: [mine] });
+  });
+
   it("keeps a user-edited PreToolUse group instead of overwriting it", async () => {
     const root = await claudeRoot();
     const path = join(root.path, "settings.json");
@@ -102,7 +117,7 @@ describe("settings.json is edited in place", () => {
 
     const again = await reconcileGlobalManagedFiles({ ...base(root), desired: settingsOnly() });
 
-    expect(again.preserved.length + again.unchanged.length + again.updated.length).toBe(2);
+    expect(again.preserved.length + again.unchanged.length + again.updated.length).toBe(3);
     await expect(readFile(path, "utf8")).resolves.toContain("Grep|Bash|PowerShell|Task|Agent|Read");
   });
 
@@ -125,7 +140,7 @@ describe("settings.json is edited in place", () => {
 
     const result = await reconcileGlobalManagedFiles({ ...base(root), desired: settingsOnly() });
 
-    expect(result.warnings.map((warning) => warning.code)).toEqual(["invalid-json", "invalid-json"]);
+    expect(result.warnings.map((warning) => warning.code)).toEqual(["invalid-json", "invalid-json", "invalid-json"]);
     await expect(readFile(path, "utf8")).resolves.toBe('{ "hooks": ');
   });
 });

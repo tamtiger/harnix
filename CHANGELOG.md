@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.2.3] - 2026-12-27
+
+### Added
+
+- Claude Code nhận lại khối task đang làm ngay sau khi context bị nén, qua một nhóm hook SessionStart mới; chạy harnix update --global để cài
+
 ## [3.2.2] - 2026-12-27
 
 ### Fixed

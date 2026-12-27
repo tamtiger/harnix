@@ -23,7 +23,7 @@ export async function shouldElideContext(
   options: { readonly record?: boolean; readonly directory?: string } = {},
 ): Promise<boolean> {
   const directory = join(tmpDirectory, options.directory ?? CACHE_DIRECTORY);
-  const slot = join(directory, `${sha256(sessionId).slice(0, 32)}.json`);
+  const slot = slotPath(directory, sessionId);
   try {
     const previous = JSON.parse(await readFile(slot, "utf8")) as { payloadHash?: unknown };
     if (previous.payloadHash === payloadHash) {
@@ -43,6 +43,18 @@ export async function shouldElideContext(
   }
   return false;
 }
+
+/** Drops the record of what this session received, so the next payload is sent whatever it is. */
+export async function forgetSentContext(tmpDirectory: string, sessionId: string): Promise<void> {
+  try {
+    await rm(slotPath(join(tmpDirectory, CACHE_DIRECTORY), sessionId), { force: true });
+  } catch {
+    // Best-effort.
+  }
+}
+
+const slotPath = (directory: string, sessionId: string): string =>
+  join(directory, `${sha256(sessionId).slice(0, 32)}.json`);
 
 /** A hit refreshes the slot time so pruning by age drops idle sessions first (LRU); a failure changes nothing. */
 async function touch(slot: string): Promise<void> {

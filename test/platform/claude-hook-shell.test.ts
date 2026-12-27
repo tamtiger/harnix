@@ -100,6 +100,7 @@ describe("claude hook shell form", () => {
     expect(older?.findings).toEqual([
       expect.objectContaining({ code: "claude-hook-shell-form", severity: "info", fixable: true }),
       expect.objectContaining({ code: "claude-hook-shell-form", severity: "info", fixable: true }),
+      expect.objectContaining({ code: "claude-hook-shell-form", severity: "info", fixable: true }),
     ]);
     expect(older?.findings.some((entry) => entry.severity !== "info")).toBe(false);
     expect(older?.status).not.toBe("drifted");

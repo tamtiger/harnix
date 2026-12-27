@@ -37,6 +37,16 @@ export const CLAUDE_GLOBAL_PRETOOL_SELECTOR: JsonArrayMemberSelector = {
 };
 
 /**
+ * `SessionStart` runs once more after a compaction, when the context block sent earlier is gone but the session id is
+ * the same; the matcher keeps the group out of every other start.
+ */
+export const CLAUDE_GLOBAL_COMPACT_SELECTOR: JsonArrayMemberSelector = {
+  type: "json-array-member",
+  pointer: "/hooks/SessionStart",
+  memberId: "harnix-context-compact",
+};
+
+/**
  * On Windows a hook without `shell` runs in Git Bash (or in PowerShell when Git Bash is missing), so Harnix names
  * PowerShell there and the hook no longer depends on Git Bash. Every other platform keeps the original handler byte
  * for byte. The `shell` field is documented at https://code.claude.com/docs/en/hooks; the Claude Code version that
@@ -50,6 +60,10 @@ function claudeHookHandler(platform: NodeJS.Platform): JsonValue {
 
 export function claudeGlobalPretoolHookGroupFor(platform: NodeJS.Platform): JsonValue {
   return { hooks: [claudeHookHandler(platform)], matcher: "Grep|Bash|PowerShell|Task|Agent" };
+}
+
+export function claudeGlobalCompactHookGroupFor(platform: NodeJS.Platform): JsonValue {
+  return { hooks: [claudeHookHandler(platform)], matcher: "compact" };
 }
 
 export function claudeGlobalContextHookGroupFor(platform: NodeJS.Platform): JsonValue {
@@ -69,7 +83,7 @@ export const claudeGlobalContextHookGroup: JsonValue = claudeGlobalContextHookGr
 
 /**
  * Root-relative plan for the single `~/.claude` root. Harnix owns only the
- * skill files, one marked block in user memory, and one hook group; the
+ * skill files, one marked block in user memory, and three hook groups; the
  * sign-in session, MCP servers, and project state Claude Code keeps for itself
  * are never part of this plan.
  */
@@ -101,43 +115,40 @@ export function claudeGlobalDesiredFiles(platform: NodeJS.Platform = process.pla
       selector: CLAUDE_GLOBAL_PRETOOL_SELECTOR,
       sourceId: "claude-global-pretool-hook",
     },
+    {
+      kind: "json-member",
+      member: claudeGlobalCompactHookGroupFor(platform),
+      memberMatcher: matchesClaudeGlobalCompactHookGroup,
+      path: "settings.json",
+      preserveIfUnmatched: true,
+      selector: CLAUDE_GLOBAL_COMPACT_SELECTOR,
+      sourceId: "claude-global-compact-hook",
+    },
   ];
 }
 
 /**
- * The hook command is the only stable signature: timeout and type are mutable
- * user content, and the group carries no id of its own. An unrelated command
- * group therefore stays unmatched and untouched.
+ * The hook command is the only stable signature: matcher, timeout and type are mutable user content, and the group
+ * carries no id of its own. An unrelated command group therefore stays unmatched and untouched.
  */
-export const matchesClaudeGlobalContextHookGroup: GlobalJsonMemberMatcher = (candidate, selector) => {
-  if (
-    selector.memberId !== CLAUDE_GLOBAL_HOOK_SELECTOR.memberId ||
-    selector.pointer !== CLAUDE_GLOBAL_HOOK_SELECTOR.pointer ||
-    !isJsonRecord(candidate) ||
-    !Array.isArray(candidate.hooks)
-  ) {
-    return false;
-  }
-  return candidate.hooks.some((handler) => isJsonRecord(handler) && handler.command === CLAUDE_GLOBAL_CONTEXT_COMMAND);
-};
+const ownsGroupUnder =
+  (own: JsonArrayMemberSelector): GlobalJsonMemberMatcher =>
+  (candidate, selector) =>
+    selector.memberId === own.memberId &&
+    selector.pointer === own.pointer &&
+    isJsonRecord(candidate) &&
+    Array.isArray(candidate.hooks) &&
+    candidate.hooks.some((handler) => isJsonRecord(handler) && handler.command === CLAUDE_GLOBAL_CONTEXT_COMMAND);
 
-/** Same signature rule as the prompt group: the command is the stable part, the matcher and timeout are user-editable. */
-export const matchesClaudeGlobalPretoolHookGroup: GlobalJsonMemberMatcher = (candidate, selector) => {
-  if (
-    selector.memberId !== CLAUDE_GLOBAL_PRETOOL_SELECTOR.memberId ||
-    selector.pointer !== CLAUDE_GLOBAL_PRETOOL_SELECTOR.pointer ||
-    !isJsonRecord(candidate) ||
-    !Array.isArray(candidate.hooks)
-  ) {
-    return false;
-  }
-  return candidate.hooks.some((handler) => isJsonRecord(handler) && handler.command === CLAUDE_GLOBAL_CONTEXT_COMMAND);
-};
+export const matchesClaudeGlobalContextHookGroup = ownsGroupUnder(CLAUDE_GLOBAL_HOOK_SELECTOR);
+export const matchesClaudeGlobalPretoolHookGroup = ownsGroupUnder(CLAUDE_GLOBAL_PRETOOL_SELECTOR);
+export const matchesClaudeGlobalCompactHookGroup = ownsGroupUnder(CLAUDE_GLOBAL_COMPACT_SELECTOR);
 
 /** Registered by `sourceId` for setup, update, uninstall and doctor. */
 export const CLAUDE_GLOBAL_MEMBER_MATCHERS: ReadonlyMap<string, GlobalJsonMemberMatcher> = new Map([
   ["claude-global-context-hook", matchesClaudeGlobalContextHookGroup],
   ["claude-global-pretool-hook", matchesClaudeGlobalPretoolHookGroup],
+  ["claude-global-compact-hook", matchesClaudeGlobalCompactHookGroup],
 ]);
 
 function isJsonRecord(value: JsonValue): value is { [key: string]: JsonValue } {

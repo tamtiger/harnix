@@ -12,7 +12,7 @@ import {
 } from "src/core/context/effective-context.js";
 import { projectSkillPointer, specPointers } from "src/core/context/spec-pointers.js";
 import { hasKnowledgeEntries } from "src/core/knowledge/presence.js";
-import { shouldElideContext } from "src/core/context/session-cache.js";
+import { forgetSentContext, shouldElideContext } from "src/core/context/session-cache.js";
 import { getPlatform, type PlatformId } from "src/core/platform/registry.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
 import { sha256 } from "src/utils/hashing.js";
@@ -42,6 +42,8 @@ interface NormalizedHookEvent {
   readonly invocationNum?: number;
   readonly workspacePaths: string[];
   readonly sessionId?: string;
+  /** `SessionStart` starts a session or follows a compaction; the other events carry a prompt. */
+  readonly start?: "compacted" | "other";
 }
 
 /**
@@ -128,6 +130,7 @@ export async function renderInternalContextForHook(options: RenderInternalContex
     // true no-op rather than exposing a filesystem detail to the host agent.
     return "";
   }
+  if (await isSilentStart(event, project)) return "";
   if (project.kind === "ambiguous")
     return getPlatform(options.platform).contextFirstInvocationOnly && event.invocationNum === 0
       ? formatPlatformPayload(
@@ -143,6 +146,7 @@ export async function renderInternalContextForHook(options: RenderInternalContex
     return emptyPayload(options.platform);
   }
   try {
+    if (event.start === "compacted") await forgetSlot(project.root, event.sessionId);
     const payload = await renderInternalContext(project.root, options.platform, { forceBounded: true });
     if (event.sessionId !== undefined && payload.length > 0) {
       const tmpDirectory = await resolveSafeProjectPath(await resolveSafeHarnixPath(project.root), "tmp");
@@ -155,6 +159,31 @@ export async function renderInternalContextForHook(options: RenderInternalContex
     // Safe discovery succeeded but project data is corrupt/inaccessible. Keep
     // the agent responsive while giving only a bounded, path-free warning.
     return formatPlatformPayload(options.platform, REDACTED_PROJECT_STATE_WARNING);
+  }
+}
+
+/**
+ * The compaction dropped the block this slot stands for. It goes before the slow part, so a hook the host cuts off
+ * leaves the block to the next prompt instead of silencing it.
+ */
+async function forgetSlot(root: string, sessionId: string | undefined): Promise<void> {
+  if (sessionId === undefined) return;
+  await forgetSentContext(await resolveSafeProjectPath(await resolveSafeHarnixPath(root), "tmp"), sessionId);
+}
+
+/** A session start is answered only after a compaction with a task in hand; the next prompt covers every other start. */
+async function isSilentStart(
+  event: NormalizedHookEvent,
+  project: Awaited<ReturnType<typeof findInitializedProject>>,
+): Promise<boolean> {
+  if (event.start === undefined) return false;
+  if (event.start === "other" || project.kind !== "ready") return true;
+  try {
+    const task = await resolveActiveTask(await resolveSafeHarnixPath(project.root));
+    return task === undefined || task.status === "completed" || task.status === "cancelled";
+  } catch {
+    // Corrupt state is not silence: the reader gives its bounded warning.
+    return false;
   }
 }
 
@@ -321,6 +350,9 @@ function normalizeHookEvent(value: unknown): NormalizedHookEvent {
     ...(cwd === undefined ? {} : { cwd }),
     ...(invocationNum === undefined ? {} : { invocationNum }),
     ...(sessionId === undefined ? {} : { sessionId }),
+    ...(value.hook_event_name === "SessionStart"
+      ? { start: value.source === "compact" ? ("compacted" as const) : ("other" as const) }
+      : {}),
     workspacePaths,
   };
 }

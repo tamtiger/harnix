@@ -1,7 +1,7 @@
 import { readdir, stat, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MAX_SESSION_SLOTS, shouldElideContext } from "src/core/context/session-cache.js";
+import { MAX_SESSION_SLOTS, forgetSentContext, shouldElideContext } from "src/core/context/session-cache.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const temporaryRepository = useTemporaryRepositories();
@@ -96,5 +96,19 @@ describe("shouldElideContext", () => {
     await writeFile(join(tmp, "context-cache", name!), "{not json");
     expect(await shouldElideContext(tmp, "bad", "h")).toBe(false);
     expect(await shouldElideContext(tmp, "bad", "h")).toBe(true);
+  });
+});
+
+describe("forgetSentContext", () => {
+  it("drops the record of one session only and accepts a session that has none", async () => {
+    const tmp = join(await temporaryRepository(), ".harnix", "tmp");
+    await forgetSentContext(tmp, "sess-a");
+    await shouldElideContext(tmp, "sess-a", "h1");
+    await shouldElideContext(tmp, "sess-b", "h1");
+
+    await forgetSentContext(tmp, "sess-a");
+
+    expect(await shouldElideContext(tmp, "sess-a", "h1")).toBe(false);
+    expect(await shouldElideContext(tmp, "sess-b", "h1")).toBe(true);
   });
 });
