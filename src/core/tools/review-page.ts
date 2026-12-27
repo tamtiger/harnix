@@ -81,7 +81,7 @@ async function planSection(
   const items: Section["items"] = [];
   let redactions = 0;
   const html = documents.map(([name, source]) => {
-    const hidden = mask(source, "code");
+    const hidden = mask(source, "prose");
     redactions += hidden.masked;
     const id = name.replace(/\W/gu, "-");
     const rendered = renderMarkdown(hidden.text, id, name);
@@ -90,7 +90,7 @@ async function planSection(
   });
   return {
     section: { id: "plan", title: "Kế hoạch và yêu cầu", html: html.join("\n"), items },
-    title: mask(task.title, "code").text,
+    title: mask(task.title, "prose").text,
     redactions,
   };
 }
@@ -228,7 +228,7 @@ export const REVIEW_PAGE_TOOL: ToolDefinition = {
   details: {
     example: "harnix tool review-page --base main",
     format:
-      "Without --task it shows the active task, or only the diff when there is none. The diff holds uncommitted work and new files against --base (default HEAD). The page is written only below .harnix/tmp/, opens no browser and loads nothing from the network. Read cut: files whose content is not (fully) shown.",
+      "Without --task it shows the active task, or only the diff when there is none. The diff holds uncommitted work and new files against --base (default HEAD; for a branch, from the commit both sides share). The page is written only below .harnix/tmp/, opens no browser and loads nothing from the network. Read cut: files whose content is not (fully) shown.",
     exitCodes: "0 the page was written; 2 usage error, nothing was written.",
   },
   args: [

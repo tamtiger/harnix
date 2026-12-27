@@ -169,6 +169,50 @@ describe("harnix tool review-page", () => {
     expect(page(ws, output)).toContain('data-path="src/f119.ts"');
   }, 20_000);
 
+  it("shows every file of a repository that has no commit yet", async () => {
+    const ws = workspace();
+    project(ws);
+    ws.write("staged.ts", "1\n");
+    git(ws.cwd, "init", "-q");
+    git(ws.cwd, "add", "staged.ts");
+    ws.write("new.ts", "2\n");
+    const html = page(ws, (await review(ws)).output);
+    expect(html).toContain('data-path="staged.ts"');
+    expect(html).toContain('data-path="new.ts"');
+    await expect(review(ws, ["--base", "main"])).rejects.toThrow(/not a commit/u);
+  });
+
+  it("compares a branch from where it parted, so the later work of others is not shown as deleted", async () => {
+    const ws = workspace();
+    project(ws);
+    const save = (path: string) => {
+      ws.write(path, "1\n");
+      git(ws.cwd, "add", path);
+      git(
+        ws.cwd,
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@example.com",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        path,
+      );
+    };
+    git(ws.cwd, "init", "-q", "-b", "main");
+    save("base.ts");
+    git(ws.cwd, "checkout", "-q", "-b", "feat");
+    save("mine.ts");
+    git(ws.cwd, "checkout", "-q", "main");
+    save("other.ts");
+    git(ws.cwd, "checkout", "-q", "feat");
+    const html = page(ws, (await review(ws, ["--base", "main"])).output);
+    expect(html).toContain('data-path="mine.ts"');
+    expect(html).not.toContain('data-path="other.ts"');
+  });
+
   it("never runs a program the repository names for its diffs", async () => {
     const ws = workspace();
     project(ws);

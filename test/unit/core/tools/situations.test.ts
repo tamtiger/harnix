@@ -25,6 +25,8 @@ const NEEDS_TOOL: [tool: string, request: string][] = [
   ["review-page", "Show me the plan and the changes in the browser so I can comment."],
   ["compare-page", "Dựng cho tôi so sánh 3 phương án giao diện cạnh nhau để chọn."],
   ["compare-page", "Show me two mockups side by side so I can pick one."],
+  ["rules", "Kiểm xem có file nào vi phạm luật import giữa các lớp không."],
+  ["rules", "The core folder must not import anything from commands, enforce that."],
   ["precommit", "Before I commit, check the staged files for errors or leftover debug code."],
 ];
 const NEEDS_NO_TOOL = [

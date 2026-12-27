@@ -59,6 +59,11 @@ describe("summarizeCheckOutput", () => {
 
     expect(summary).toBe("error at <path> and <path>");
   });
+
+  it("keeps a web address and still hides a file address", () => {
+    const text = "see https://example.com/a/b/c.html and http://x.y/z/ but file:///home/dev/repo/a.ts";
+    expect(summarizeCheckOutput(text)).toBe("see https://example.com/a/b/c.html and http://x.y/z/ but file://<path>");
+  });
 });
 
 describe("launcherFailure", () => {

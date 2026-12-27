@@ -84,6 +84,12 @@ describe("page diff", () => {
     expect(files[0]).toMatchObject({ path: "a.md", added: 1, removed: 1 });
   });
 
+  it("does not take text after a lone carriage return for a new file", () => {
+    const text =
+      "diff --git a/a.txt b/a.txt\n--- a/a.txt\n+++ b/a.txt\n@@ -1 +1 @@\n-a\n+x\rdiff --git a/fake b/fake\rnew\n";
+    expect(parseGitDiff(text).map((file) => file.path)).toEqual(["a.txt"]);
+  });
+
   it("cuts a diff over the limit and a long line, and still counts every change", () => {
     const many = untrackedDiff("big.ts", `${"x".repeat(99)}\n`.repeat(2000));
     expect(many).toMatchObject({ cut: "diff-too-large", added: 2000 });

@@ -708,6 +708,39 @@ interface LeftoverMark { schemaVersion: 1; generator: "harnix"; id: string; ref:
 
 The latest `recordedAt` over all developers decides a ref; at the same instant `reopen` wins. A new mark is always dated after the one it replaces. An invalid line is ignored and counted, so what it hid is listed again.
 
+### 4.27 Project rules v1
+
+`.harnix/spec/rules.yaml` is user-owned: Harnix reads it, never creates or changes it, and an agent writes it only when the user agrees. At most 256 KiB, 100 rules, 50 entries per list and 300 characters per entry; YAML aliases are refused.
+
+```ts
+interface ProjectRulesFile { schemaVersion: 1; rules: ProjectRule[] } // no other field
+interface ProjectRule {
+  id: string; // lower-case words joined by hyphens, unique
+  reason: string;
+  files: string[]; // globs inside the repository; only * and ** are wildcards
+  except?: string[];
+  forbidImport?: string[]; // exactly one of the two
+  forbidText?: string[]; // exact text, case-sensitive, never a pattern
+}
+```
+
+`forbidImport` reads JavaScript, TypeScript, JSX, Vue, Svelte, C#, Python and PHP; a file without an extension is read by its `#!` line. A relative import is compared as its repository path and as the file it resolves to; any other import by its name. An entry without a wildcard also covers what is below it (`a` covers `a/b` and `a.b`). A path alias is compared as written. An import whose name is computed, and a C# or PHP type used by its full name, are not seen.
+
+`harnix tool rules [<path>...] [--changed]` prints:
+
+```ts
+interface RulesOutput {
+  ok: boolean; exitCode: 0 | 1; rules: number; checkedFiles: number; // at most 20,000
+  violationCount: number; violations: { rule: string; file: string; line: number; found: string; reason: string }[]; // <= 100
+  unreadCount: number; unread: { file: string; reason: string }[]; // <= 50
+  unsupported: string[]; // extensions of source files without an import reader; "#!" for such a script
+  unmatchedRules: string[]; // rules that cover no file; only when the whole project is checked
+  overLimit: boolean; next?: string;
+}
+```
+
+Exit 0 means everything was checked and is clean; 1 a violation or anything in `unread`, `unsupported`, `unmatchedRules` or `overLimit`; 2 a missing or wrong rules file, or a usage error. The files are those Git tracks plus new ones it does not ignore, without `node_modules` and `.harnix`. A source file with a NUL byte is `unread`; any other binary file is skipped. `harnix verify-plan` adds the optional field `rules: "harnix tool rules"` when the file exists; without the file its output is unchanged.
+
 ## 5. Phase 0 — Documentation và baseline checkpoint
 
 ### Task 0.1: Chuẩn hóa PRD

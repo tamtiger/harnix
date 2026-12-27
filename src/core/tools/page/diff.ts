@@ -1,4 +1,4 @@
-import type { PageMask } from "src/core/tools/page/mask.js";
+import { maskKindOf, type PageMask } from "src/core/tools/page/mask.js";
 
 export const MAX_DIFF_FILES = 200;
 export const MAX_FILE_DIFF_CHARACTERS = 64 * 1024;
@@ -131,7 +131,7 @@ function readHeader(lines: readonly string[]): Header {
 
 /** Splits the output of `git diff` into its files, in Git's order. */
 export function parseGitDiff(output: string, mask: PageMask): FileDiff[] {
-  const starts = [...output.matchAll(/^diff --git /gmu)].map((match) => match.index);
+  const starts = [...output.matchAll(/(?<=^|\n)diff --git /gu)].map((match) => match.index);
   return starts.map((start, index) => parseSection(output.slice(start, starts[index + 1]), mask));
 }
 
@@ -168,8 +168,7 @@ function readHunks(
   const { kept, cut: tooLarge } = keepWithin(body, MAX_FILE_DIFF_CHARACTERS);
   const long = kept.some((line) => line.length > MAX_SHOWN_LINE);
   const short = kept.map((line) => (line.length > MAX_SHOWN_LINE ? `${line.slice(0, MAX_SHOWN_LINE)}…` : line));
-  // Settings hold values without quotes; masking those in source code would hide `token: string` from the reviewer.
-  const hidden = mask(short.join("\n"), groupOf(path) === "config" ? "settings" : "code");
+  const hidden = mask(short.join("\n"), maskKindOf(path));
   const reason: CutReason | undefined = tooLarge ? "diff-too-large" : long ? "long-lines" : undefined;
   return {
     lines: body.length === 0 ? [] : numberLines(hidden.text.split("\n")),

@@ -4,23 +4,18 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [3.3.0-dev.3] - 2026-12-27
-
-### Added
-
-- `harnix tool compare-page` ghép 2 đến 4 bản mẫu giao diện thành một trang để xem cạnh nhau ở khung máy tính và điện thoại, chọn một và sao chép lựa chọn về chat; script của bản mẫu không chạy, không tài nguyên nào được tải
-
-## [3.3.0-dev.2] - 2026-12-27
-
-### Added
-
-- `harnix tool review-page` ghi một trang HTML gồm plan của task và diff để góp ý từng mục, từng dòng trên trình duyệt rồi sao chép góp ý về chat; trang nằm dưới `.harnix/tmp/`, không gọi mạng
-
-## [3.3.0-dev.1] - 2026-12-27
+## [3.3.0] - 2026-12-27
 
 ### Added
 
 - harnix leftovers trả lời câu còn gì nữa không: gom task chưa xong, việc còn nợ, check chưa chứng minh trọn vẹn và trạng thái Git; --done và --reopen đánh dấu từng mục mà không sửa task đã xong
+- `harnix tool review-page` ghi một trang HTML gồm plan của task và diff để góp ý từng mục, từng dòng trên trình duyệt rồi sao chép góp ý về chat; trang nằm dưới `.harnix/tmp/`, không gọi mạng
+- `harnix tool compare-page` ghép 2 đến 4 bản mẫu giao diện thành một trang để xem cạnh nhau ở khung máy tính và điện thoại, chọn một và sao chép lựa chọn về chat; script của bản mẫu không chạy, không tài nguyên nào được tải
+- `harnix tool rules` kiểm luật dự án bạn khai trong `.harnix/spec/rules.yaml`: thư mục nào không được import hoặc chứa gì (JavaScript, TypeScript, C#, Python, PHP); `verify-plan` nêu lệnh và bước ready nhắc khi task chưa có check chạy nó
+
+### Fixed
+
+- `harnix tool redact`, `run-summary` và log của check không còn che nhầm địa chỉ web thành đường dẫn máy
 
 ## [3.2.4] - 2026-12-27
 

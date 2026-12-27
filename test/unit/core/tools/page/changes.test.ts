@@ -23,7 +23,7 @@ function fakeGit(cwd: string, answers: { diff?: string; names?: string; untracke
       const has = (word: string): boolean => args.includes(word);
       const output = has("--show-cdup")
         ? (answers.up ?? "\n")
-        : has("--verify")
+        : has("--verify") || has("merge-base")
           ? `${COMMIT}\n`
           : has("--name-only")
             ? answers.names
@@ -52,7 +52,14 @@ describe("page changes", () => {
     expect(files.map((file) => file.path)).toEqual(["z.sql", "src/a.ts", "README.md"]);
     const diff = calls.find((args) => args.includes("diff"))!;
     expect(diff).toEqual(
-      expect.arrayContaining(["core.fsmonitor=false", "--no-ext-diff", "--no-textconv", COMMIT, "--"]),
+      expect.arrayContaining([
+        "core.fsmonitor=false",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--submodule=short",
+        COMMIT,
+        "--",
+      ]),
     );
   });
 

@@ -6,9 +6,10 @@ import { findAffectedTests } from "src/core/repo-map/tests.js";
 import { refreshRepoMap } from "src/core/repo-map/service.js";
 import { normalizeRepositoryPath, resolveSafeHarnixPath } from "src/utils/paths.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
-import { runGit } from "src/utils/git.js";
+import { findProjectRulesCommand } from "src/core/rules/schema.js";
 import { findExerciseRunbook } from "src/core/spec/exercise-runbook.js";
 import { compareCodeUnits } from "src/utils/order.js";
+import { changedFiles } from "./changed-files.js";
 import { detectEcosystemVerify, type EcosystemVerifyResult } from "./verify-detection.js";
 import { detectWorkspaces, type WorkspacePackage } from "./workspace-detection.js";
 
@@ -47,6 +48,8 @@ export interface VerifyPlan {
   warnings: string[];
   /** `.harnix/spec/exercise.md` when the repository keeps a run-for-real runbook there. */
   runbook?: string | undefined;
+  /** The command that checks `.harnix/spec/rules.yaml` when the user keeps one there. */
+  rules?: string | undefined;
   impact?: ImpactVerification | undefined;
 }
 
@@ -90,6 +93,7 @@ export async function buildVerifyPlan(projectRoot: string, options?: VerifyPlanO
   warnings.push(...unmatchedPathWarning(packages, options?.path));
 
   const runbook = await findExerciseRunbook(root);
+  const rules = await findProjectRulesCommand(root);
   return {
     generator: "harnix",
     schemaVersion: 1,
@@ -98,6 +102,7 @@ export async function buildVerifyPlan(projectRoot: string, options?: VerifyPlanO
     packages: scoped,
     warnings,
     ...(runbook ? { runbook } : {}),
+    ...(rules ? { rules } : {}),
     ...(impact ? { impact } : {}),
   };
 }
@@ -256,32 +261,6 @@ function formatTestCommand(
   if (rootDetected?.ecosystem === "rust") return `cargo test ${testList}`;
   if (baseTestCommand) return `${baseTestCommand} ${testList}`;
   return `test ${testList}`;
-}
-
-/**
- * Paths Git reports as changed, relative to `projectRoot` (Git prints them from its top level, so the part of the
- * path above `projectRoot` is cut and files outside it are dropped); NUL-separated, so a space or quote in a name
- * survives. Undefined when Git cannot say.
- */
-async function changedFiles(projectRoot: string): Promise<string[] | undefined> {
-  try {
-    // runGit turns off repository-configured programs (core.fsmonitor) and bounds time and output.
-    const prefix = (await runGit(projectRoot, ["rev-parse", "--show-prefix"])).trim();
-    const stdout = await runGit(projectRoot, ["status", "--porcelain", "-z"], 10_000);
-    const entries = stdout.split("\0").filter((entry) => entry !== "");
-    const files: string[] = [];
-    for (let index = 0; index < entries.length; index += 1) {
-      const entry = entries[index] as string;
-      const path = entry.slice(3);
-      // An untracked directory that is the whole Harnix root reports as the prefix itself.
-      if (path.startsWith(prefix)) files.push(path.slice(prefix.length) || ".");
-      // A rename or copy is followed by its original path, which is not a changed file of its own.
-      if (/[RC]/u.test(entry.slice(0, 2))) index += 1;
-    }
-    return files;
-  } catch {
-    return undefined;
-  }
 }
 
 async function detectChangedFiles(projectRoot: string): Promise<string[]> {

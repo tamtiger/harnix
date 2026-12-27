@@ -12,6 +12,7 @@ import { evidenceModeAdvisories } from "./evidence-mode-advisory.js";
 import { earlyEditAdvisories, staleDraftAdvisories } from "./git-advisories.js";
 import { inputMatchAdvisories } from "./input-match-advisory.js";
 import type { SecretScanGitRunner } from "./secret-scan-changes.js";
+import { projectRulesAdvisories } from "./project-rules-advisory.js";
 import { staticCheckAdvisories } from "./static-check-advisory.js";
 import { vagueCriteriaAdvisories } from "./vague-criteria-advisory.js";
 import {
@@ -57,7 +58,7 @@ async function staticCheckTransitionAdvisories(root: string, task: TaskRecord): 
 }
 
 /**
- * The advisories a transition target carries: ready/ready (early edits, stale draft, vague criteria, missing static check), in_progress/implementing
+ * The advisories a transition target carries: ready/ready (early edits, stale draft, vague criteria, missing static check, project rules no check runs), in_progress/implementing
  * (early edits, review and brownfield pointers) and verifying/finishing (an oversized diff, a code-only or partial run
  * without a risk, the pre-commit tool). A dry run lists them in `advisories`; a
  * real transition prints them as `notice:` lines on stderr. They never change `valid`, the exit code or the task.
@@ -78,6 +79,7 @@ export async function transitionAdvisories(
       ...vagueCriteriaAdvisories(task),
       ...(await inputMatchAdvisories(root, task)),
       ...(await staticCheckTransitionAdvisories(root, task)),
+      ...(await projectRulesAdvisories(root, task)),
       ...readySkillHints(task),
       ...techniqueSkillHints(task),
     ];

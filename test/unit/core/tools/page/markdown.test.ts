@@ -41,6 +41,14 @@ describe("page markdown", () => {
     expect(html("- a\n1. b")).toBe("<ul><li>a</li></ul>\n<ol><li>b</li></ol>");
   });
 
+  it("keeps one list over blank lines, its first number, and code inside an item", () => {
+    expect(html("1. a\n\n2. b\n\n   more\n\nend")).toBe("<ol><li>a</li><li>b<p>more</p></li></ol>\n<p>end</p>");
+    expect(html("3. c\n4. d")).toBe('<ol start="3"><li>c</li><li>d</li></ol>');
+    expect(html("- a\n  ```bash\n  npm ci\n    - x\n  ```\n- b")).toBe(
+      "<ul><li>a<pre><code>npm ci\n  - x</code></pre></li><li>b</li></ul>",
+    );
+  });
+
   it("renders tables and keeps a pipe that is escaped or in a code span", () => {
     expect(html("| A | B |\n|---|:-:|\n| `x|y` | c\\|d |")).toBe(
       '<div class="scroll"><table class="md"><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td><code>x|y</code></td><td>c|d</td></tr></tbody></table></div>',

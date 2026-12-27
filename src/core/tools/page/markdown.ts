@@ -136,9 +136,11 @@ class Renderer {
 
   private fence(mark: string): string {
     const body: string[] = [];
+    // The code of a block that is indented with its list item starts where the block starts.
+    const indent = new RegExp(`^[ \\t]{0,${/^\s*/u.exec(this.peek()!)![0].length}}`, "u");
     this.index += 1;
     while (this.peek() !== undefined && !this.peek()!.trim().startsWith(mark)) {
-      body.push(this.peek()!);
+      body.push(this.peek()!.replace(indent, ""));
       this.index += 1;
     }
     this.index += 1;
@@ -166,25 +168,48 @@ class Renderer {
     return `<blockquote><p>${this.inline(body.join(" "))}</p></blockquote>`;
   }
 
-  /** A list and what is indented below its items; a deeper indent opens a nested list. */
+  /** A list and what is indented below its items; a deeper indent opens a nested list, a blank line does not end it. */
   private list(): string {
     const first = ITEM.exec(this.peek()!)!;
     const indent = first[1]!.length;
-    const tag = ORDERED.test(this.peek()!) ? "ol" : "ul";
+    const ordered = ORDERED.test(this.peek()!);
+    const start = Number.parseInt(this.peek()!.trim(), 10);
     const items: string[] = [];
     while (this.peek() !== undefined) {
-      const line = this.peek()!;
+      const blanks = this.blankLines();
+      const line = this.peek(blanks);
+      if (line === undefined) break;
       const item = ITEM.exec(line);
-      if (item !== null && item[1]!.length > indent + 1) items.push(`${items.pop() ?? ""}${this.list()}`);
-      else if (item !== null && item[1]!.length >= indent && ORDERED.test(line) === (tag === "ol")) {
+      const depth = /^\s*/u.exec(line)![0].length;
+      const nested = items.length > 0 && depth > indent + 1;
+      const sibling = item !== null && !nested && depth >= indent && ORDERED.test(line) === ordered;
+      if (!nested && !sibling) break;
+      this.index += blanks;
+      if (nested) items.push(`${items.pop()!}${this.nested(item !== null, blanks > 0)}`);
+      else {
         this.index += 1;
-        items.push(this.item(item[2]!));
-      } else if (item === null && line.trim() !== "" && /^\s{2,}/u.test(line) && items.length > 0) {
-        this.index += 1;
-        items.push(`${items.pop()!} ${this.inline(line.trim())}`);
-      } else break;
+        items.push(this.item(item![2]!));
+      }
     }
-    return `<${tag}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
+    const tag = ordered ? "ol" : "ul";
+    const from = ordered && start > 1 ? ` start="${start}"` : "";
+    return `<${tag}${from}>${items.map((text) => `<li>${text}</li>`).join("")}</${tag}>`;
+  }
+
+  private blankLines(): number {
+    let count = 0;
+    while (this.peek(count)?.trim() === "") count += 1;
+    return count;
+  }
+
+  /** What stands below an item: a list, a code block, a new paragraph or the rest of its text. */
+  private nested(isItem: boolean, afterBlank: boolean): string {
+    if (isItem) return this.list();
+    const line = this.peek()!.trim();
+    const mark = FENCE.exec(line)?.[1];
+    if (mark !== undefined) return this.fence(mark);
+    this.index += 1;
+    return afterBlank ? `<p>${this.inline(line)}</p>` : ` ${this.inline(line)}`;
   }
 
   private item(text: string): string {

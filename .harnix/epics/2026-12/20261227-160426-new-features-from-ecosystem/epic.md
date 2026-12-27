@@ -6,7 +6,7 @@ Thêm cho Harnix bốn tính năng chưa có: gom việc còn nợ, trang HTML d
 
 ## Next task
 
-- `20261227-160430-project-rules-tool` — harnix tool rules kiểm luật dự án (`planning`)
+Không còn task nào chưa hoàn tất.
 
 ## Members (4 tasks)
 
@@ -15,7 +15,7 @@ Thêm cho Harnix bốn tính năng chưa có: gom việc còn nợ, trang HTML d
 | 1 | `20261227-160427-leftovers-command` | harnix leftovers gom việc còn nợ | `full` | `completed` |
 | 2 | `20261227-160428-review-page-tool` | harnix tool review-page duyệt plan và diff trên trình duyệt | `full` | `completed` |
 | 3 | `20261227-160429-compare-page-tool` | harnix tool compare-page chọn phương án giao diện | `full` | `completed` |
-| 4 | `20261227-160430-project-rules-tool` | harnix tool rules kiểm luật dự án | `full` | `planning` |
+| 4 | `20261227-160430-project-rules-tool` | harnix tool rules kiểm luật dự án | `full` | `completed` |
 
 ## Task Overview & Scope
 
@@ -39,6 +39,6 @@ Thêm cho Harnix bốn tính năng chưa có: gom việc còn nợ, trang HTML d
 
 ### 4. `20261227-160430-project-rules-tool` — harnix tool rules kiểm luật dự án
 
-- **Trạng thái:** `planning`
+- **Trạng thái:** `completed`
 - **Mục tiêu:** harnix tool rules kiểm luật dự án
 - **Tiêu chí nghiệm thu:** 6 tiêu chí

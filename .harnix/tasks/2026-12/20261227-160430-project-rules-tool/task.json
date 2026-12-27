@@ -1,0 +1,478 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-160430-project-rules-tool",
+  "title": "harnix tool rules kiểm luật dự án",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "harnix tool rules kiểm luật dự án",
+  "nonGoals": [],
+  "epicId": "20261227-160426-new-features-from-ecosystem",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "File .harnix/spec/rules.yaml sai schema bị từ chối với mã thoát 2 và nêu luật cùng trường sai; thiếu file thì lệnh nêu mẫu tối thiểu và không tự tạo file",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-3",
+        "ev-check-typecheck-3",
+        "ev-chk-rules-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Luật forbidImport báo đúng file và dòng của import bị cấm trong JavaScript, TypeScript, C#, Python và PHP, kể cả file có hơn 32 import",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-3",
+        "ev-check-typecheck-3",
+        "ev-chk-rules-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Lệnh thoát 1 khi có vi phạm, khi có file không đọc được, ngôn ngữ chưa hỗ trợ hoặc vượt giới hạn, và chỉ thoát 0 khi đã kiểm hết mà sạch",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-3",
+        "ev-check-typecheck-3",
+        "ev-chk-rules-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Khi file luật tồn tại, harnix verify-plan nêu lệnh kiểm luật và bước ready nhắc nếu task chưa có check chạy lệnh đó; khi không có file, hai kết quả giống hệt trước đây",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-3",
+        "ev-check-typecheck-3",
+        "ev-chk-rules-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Trên bản build, một dự án C# và một dự án TypeScript đi từ sạch sang vi phạm rồi sạch lại đúng như mong đợi, và chạy ba luật trên repo này dưới 10 giây không báo nhầm",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-3",
+        "ev-check-typecheck-3",
+        "ev-chk-exercise-rules-3"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Tài liệu mô tả đúng schema file luật và quyền sở hữu của người dùng, và mọi ngân sách chữ giữ nguyên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-3",
+        "ev-check-suite-3",
+        "ev-check-typecheck-3",
+        "ev-chk-gates-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-rules",
+      "description": "Test đơn vị của schema, bộ đọc import, bộ kiểm, verify-plan và advisory",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/rules/**",
+        "src/core/stack/verify-plan.ts",
+        "src/core/tools/rules.ts",
+        "src/core/workflow/project-rules-advisory.ts",
+        "test/unit/core/rules/**",
+        "test/unit/core/tools/rules.test.ts",
+        "test/unit/core/workflow/project-rules-advisory.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/rules test/unit/core/tools/rules.test.ts test/unit/core/workflow/project-rules-advisory.test.ts"
+    },
+    {
+      "id": "chk-exercise-rules",
+      "description": "Exercise: chạy bản build trên fixture C#, TypeScript và danh sách file của repo này",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "scripts/exercise-rules.mjs",
+        "src/**"
+      ],
+      "command": "node scripts/exercise-rules.mjs"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh của CLI, tài liệu và ngân sách chữ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "Kiểm tĩnh: lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm tĩnh: typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-rules-1",
+      "checkId": "chk-rules",
+      "recordedAt": "2026-12-27T17:43:53.353+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/rules test/unit/core/tools/rules.test.ts test/unit/core/workflow/project-rules-advisory.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4c35afbc6bb9b70fca9b25464d4b52e485e01acaf5989e52babd921e1deb88f3",
+      "durationMs": 2936
+    },
+    {
+      "id": "ev-chk-exercise-rules-1",
+      "checkId": "chk-exercise-rules",
+      "recordedAt": "2026-12-27T17:44:02.213+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-rules.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6e7d3f7e1a190400f1ba4a6fef3df333cf2c0ca6ac85a0a6ea490c74a0864a07",
+      "durationMs": 11706
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T17:44:06.874+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f3927be342444685ba3e72bef7cf724de231a15c99fae8e22100dc8ba7f3a0cf",
+      "durationMs": 15567
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T17:44:09.067+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "456cd8efb7c2f66f11a65dd99623cd57b578e6868d53b9ca322a3e5068e8bc98",
+      "durationMs": 13577
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T17:45:58.611+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "630bf0da70a6f652e51f7e4770426e441d9d77f5c0b66942cd812764a703844c",
+      "durationMs": 107887
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T17:46:41.540+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c5649d397f550aa5f6a4f6a91d1881f08d3dd826a65b0331e442f41b21e78cfd",
+      "durationMs": 149739
+    },
+    {
+      "id": "ev-chk-rules-2",
+      "checkId": "chk-rules",
+      "recordedAt": "2026-12-27T17:48:49.010+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/rules test/unit/core/tools/rules.test.ts test/unit/core/workflow/project-rules-advisory.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7ac7e518507e19c0ae5b0a1d1a214fd9728d42895988616707bab757b8629c2b",
+      "durationMs": 3359
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T17:49:02.507+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "370b0206c6eda7614b0acd34b625857f0f929d0f8c3cb3f32a48f899bf19ec2c",
+      "durationMs": 16043
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T17:49:04.421+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "43caa7bdb78e844bbf31ec1cb7d82b08f1762e97f2c3877c173dfe01e267d3d3",
+      "durationMs": 13258
+    },
+    {
+      "id": "ev-chk-exercise-rules-2",
+      "checkId": "chk-exercise-rules",
+      "recordedAt": "2026-12-27T17:50:46.547+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-rules.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dac9ee4f9f11d884019741e50e029ec9cca292d3424b9877255a1d3328e52bbf",
+      "durationMs": 21385
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T17:51:02.624+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5203303b0fd0c50c4b382efa78d62c43de29b8dc5de44ccf6bc4ab4f518a3f00",
+      "durationMs": 115901
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T17:51:52.735+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2e62e8eed0ebb98767bccbd107db8b3aa8c4c1f80edca68da6bc60863d1a3de4",
+      "durationMs": 165881
+    },
+    {
+      "id": "ev-chk-rules-3",
+      "checkId": "chk-rules",
+      "recordedAt": "2026-12-27T17:52:49.512+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/rules test/unit/core/tools/rules.test.ts test/unit/core/workflow/project-rules-advisory.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7ac7e518507e19c0ae5b0a1d1a214fd9728d42895988616707bab757b8629c2b",
+      "durationMs": 3016
+    },
+    {
+      "id": "ev-check-typecheck-3",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T17:53:02.607+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "77c56de3fb3e5240ef264bafb3494b54bd0615efe0e341bb648d8f0b83980d6c",
+      "durationMs": 15308
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T17:53:05.206+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b641ce4a41e701f4ec81b25b658aa5c4e686145f137693d79a9ffbcf94a7caa1",
+      "durationMs": 13777
+    },
+    {
+      "id": "ev-chk-exercise-rules-3",
+      "checkId": "chk-exercise-rules",
+      "recordedAt": "2026-12-27T17:54:41.624+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-rules.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "32a114c6c4255e0dc015d6279829eed3e9abd7c58f8ff04da35f9792a6d54512",
+      "durationMs": 20969
+    },
+    {
+      "id": "ev-check-lint-3",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T17:54:58.553+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "df615494129bb89574a4bbe2ef4ee617a64358933af5ec9ce35cf7a07f43546e",
+      "durationMs": 111745
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T17:55:49.203+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6963ff4d4763040951c5c961f7cf46314b50dcdf6c8b8ff7fa21d31421d6c478",
+      "durationMs": 161717
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    "package.json",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-rules.mjs",
+    "src/core/rules/**",
+    "src/core/stack/verify-plan.ts",
+    "src/core/tools/registry.ts",
+    "src/core/tools/rules.ts",
+    "src/core/tools/situations.ts",
+    "src/core/workflow/**",
+    "src/skills/**",
+    "test/**"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md"
+  ],
+  "createdAt": "2026-12-27T16:04:30.010+07:00",
+  "updatedAt": "2026-12-27T17:56:04.907+07:00",
+  "decisions": [
+    {
+      "id": "data-only-rules",
+      "text": "File luật chỉ là dữ liệu: không mã thực thi, không regex",
+      "rationale": "Archgate chạy file .rules.ts; với Harnix điều đó nghĩa là chạy mã của repo lạ, còn regex của repo lạ có thể làm treo máy"
+    },
+    {
+      "id": "own-import-reader",
+      "text": "Viết bộ đọc import riêng thay vì dùng bản đồ repo",
+      "rationale": "Bản đồ repo giữ tối đa 32 import mỗi file, không có số dòng và ghép tên gói theo đuôi đường dẫn nên bỏ sót im lặng"
+    },
+    {
+      "id": "packaged-tool",
+      "text": "Làm thành harnix tool rules thay vì lệnh harnix rules như đề xuất ban đầu",
+      "rationale": "Dùng lại khung tham số, trợ giúp và gợi ý của tool đóng gói, không thêm lệnh công khai cấp cao"
+    },
+    {
+      "id": "rules-unmatched-fail",
+      "text": "Luật không khớp file nào làm lần kiểm toàn dự án không đạt (unmatchedRules)",
+      "rationale": "Gõ sai glob sẽ thành luật không kiểm gì mà vẫn báo sạch"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-false-positive",
+      "text": "Báo nhầm làm người dùng tắt luật. Tripwire: ba luật trên repo này báo nhầm một chỗ. Mitigation: except theo glob và bảng dữ liệu theo ngôn ngữ. Stop condition: phải phân tích cú pháp đầy đủ mới đúng thì thu hẹp ngôn ngữ",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-weak-demand",
+      "text": "Nhu cầu yếu nhất trong bốn tính năng: Archgate có 79 sao và ESLint đã phủ một phần JS/TS. Tripwire: không repo nào của người dùng tạo rules.yaml sau một tháng. Mitigation: làm cuối epic. Stop condition: người dùng thấy ba phần đầu đã đủ",
+      "severity": "low"
+    },
+    {
+      "id": "owed-research-inventory",
+      "text": "Còn nợ: xin người dùng cho thêm vào harnix-research câu nhắc liệt kê đủ tính năng của các tool khác trước rồi mới lọc",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-27T17:56:04.907+07:00"
+}

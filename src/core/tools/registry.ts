@@ -12,6 +12,7 @@ import { PRECOMMIT_TOOL } from "src/core/tools/precommit.js";
 import { PROVE_TEST_TOOL } from "src/core/tools/prove-test.js";
 import { REDACT_TOOL } from "src/core/tools/redact.js";
 import { REVIEW_PAGE_TOOL } from "src/core/tools/review-page.js";
+import { RULES_TOOL } from "src/core/tools/rules.js";
 import { RUN_SUMMARY_TOOL } from "src/core/tools/run-summary.js";
 import { SESSION_REPORT_TOOL } from "src/core/tools/session-report.js";
 import { SKILL_SCAN_TOOL } from "src/core/tools/skill-scan.js";
@@ -22,6 +23,7 @@ import type { ToolDefinition } from "src/core/tools/types.js";
 /** The packaged tools: adding one is adding a record here (and, for a script, a `.mjs` in `src/tools-scripts`). */
 export const TOOLS: readonly ToolDefinition[] = [
   PRECOMMIT_TOOL,
+  RULES_TOOL,
   GUARD_TOOL,
   ENV_CHECK_TOOL,
   TEXT_CHECK_TOOL,

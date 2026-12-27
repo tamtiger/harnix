@@ -4,7 +4,8 @@ const FALLBACK_TAIL = 600;
 // eslint-disable-next-line no-control-regex
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/gu;
 const WINDOWS_PATH = /\b[A-Za-z]:[\\/][^\s"'<>|]*/gu;
-const POSIX_PATH = /(?<![\w.:<])\/(?:[\w.@-]+\/)+[\w.@-]*/gu;
+// The second slash of a web address is not the start of a path; the third one of a file address is.
+const POSIX_PATH = /(?<![\w.:<]|\bhttps?:\/)\/(?:[\w.@-]+\/)+[\w.@-]*/gu;
 const FAIL_LINE = /^\s*FAIL\s+(\S+)(.*)$/u;
 
 const LAUNCHER_ERRORS: readonly { pattern: RegExp; reason: string }[] = [

@@ -59,6 +59,10 @@ const SITUATIONS: Readonly<Record<string, readonly RegExp[]>> = {
     /\b(?:so sanh|compare|chon|choose|pick|xem|show)\b.{0,40}\b(?:phuong an|mau|kieu|options?|variants?|mock-?ups?|designs?)\b.{0,30}\b(?:giao dien|thiet ke|ui|layout|man hinh|design|mock-?ups?|canh nhau|side by side)\b/u,
     /\b(?:mock-?ups?|phuong an giao dien|ui (?:options?|variants?))\b.{0,40}\b(?:canh nhau|side by side|so sanh|compare|chon|choose|pick)\b/u,
   ],
+  rules: [
+    /\b(?:luat|quy tac|rules?|kien truc|architecture|phu thuoc|dependency)\b.{0,60}\b(?:import\w*|duoc goi|vi pham|violat\w*|bi cam|forbid\w*|boundar\w*)\b/u,
+    /\b(?:cam|khong (?:duoc|cho)|must not|forbid\w*|prevent)\b.{0,60}\bimport\w*\b/u,
+  ],
   "find-polluter": [
     /\b(?:which|find|tim|test nao)\b.{0,40}\b(?:pollut\w*|lam ban|gay rac|de lai file|leaves? .{0,15}files?|lam hong test khac|breaks? (?:other|another) tests?)\b/u,
   ],
@@ -123,6 +127,7 @@ const ALIASES: Readonly<Record<string, readonly string[]>> = {
   redact: ["mask", "sanitize", "scrub"],
   "compare-page": ["compare", "mockup", "mockups", "variants"],
   "review-page": ["review", "annotate", "diff-page", "plan-page"],
+  rules: ["rule", "boundaries", "archgate", "dependency-rules"],
   "run-summary": ["test", "tests", "build", "run", "summary", "vitest", "jest"],
   "session-report": ["sessions", "transcripts", "usage"],
   "skill-scan": ["scan", "skills"],

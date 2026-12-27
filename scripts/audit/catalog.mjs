@@ -89,6 +89,7 @@ export const TOOLS = [
   "prove-test",
   "review-page",
   "compare-page",
+  "rules",
   "skill-scan",
 ];
 
