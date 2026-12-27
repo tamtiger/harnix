@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.0-dev.3] - 2026-12-27
+
+### Added
+
+- `harnix tool compare-page` ghép 2 đến 4 bản mẫu giao diện thành một trang để xem cạnh nhau ở khung máy tính và điện thoại, chọn một và sao chép lựa chọn về chat; script của bản mẫu không chạy, không tài nguyên nào được tải
+
 ## [3.3.0-dev.2] - 2026-12-27
 
 ### Added

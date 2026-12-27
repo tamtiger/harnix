@@ -106,3 +106,22 @@ aside code{overflow-wrap:anywhere;font-size:.8125rem}
 @media (max-width:60rem){.layout{display:block}main{padding:1rem 1rem 55vh}aside{position:fixed;inset:auto 0 0;height:auto;max-height:50vh;border:0;border-top:1px solid var(--line)}nav ul{columns:1}}
 @media print{aside,.add{display:none}.layout{display:block}}
 `;
+
+export const COMPARE_STYLE = `${BASE_STYLE}
+main{padding:1.5rem 2rem 14rem}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+#options.alone{grid-template-columns:minmax(0,1fr)}
+.option{min-width:0;margin:0;border:0;padding:0}
+.option header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.5rem}
+.option label{font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.stage{overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}
+.option:has(input:checked) .stage{outline:3px solid var(--accent);outline-offset:1px}
+.stage iframe{display:block;border:0;transform-origin:0 0;background:#fff}
+.stage img{display:block;width:100%;height:auto;margin:0 auto}
+footer{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:1rem 2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:end}
+footer label{font-size:.875rem}
+footer p,footer #copy-box{grid-column:1/-1;margin:0}
+@media (max-width:40rem){main{padding:1rem 1rem 16rem}footer{padding:.75rem 1rem;grid-template-columns:minmax(0,1fr)}}
+`;

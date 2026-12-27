@@ -112,3 +112,60 @@ export const REVIEW_SCRIPT = `${COPY_SCRIPT}
   draw();
 })();
 `;
+
+/** Scales each frame to its column, switches the window size, and copies the chosen option with the note. */
+export const COMPARE_SCRIPT = `${COPY_SCRIPT}
+(function () {
+  var SIZES = { desktop: [1440, 900], phone: [390, 844] };
+  var size = "desktop";
+  var heading = document.body.dataset.title;
+  var options = Array.from(document.querySelectorAll(".option"));
+  var grid = document.getElementById("options");
+  var note = document.getElementById("note");
+  var copy = document.getElementById("copy");
+
+  function fit() {
+    options.forEach(function (option) {
+      var stage = option.querySelector(".stage");
+      var frame = option.querySelector("iframe");
+      var picture = option.querySelector("img");
+      if (picture) picture.style.maxWidth = SIZES[size][0] + "px";
+      if (!frame) return;
+      var width = SIZES[size][0];
+      var height = SIZES[size][1];
+      var scale = Math.min(1, stage.clientWidth / width);
+      frame.style.width = width + "px";
+      frame.style.height = height + "px";
+      frame.style.transform = "scale(" + scale + ")";
+      frame.style.marginLeft = Math.floor((stage.clientWidth - width * scale) / 2) + "px";
+      stage.style.height = Math.ceil(height * scale) + "px";
+    });
+  }
+  function press(buttons, active) {
+    buttons.forEach(function (item) { item.setAttribute("aria-pressed", String(item === active)); });
+  }
+  var sizes = Array.from(document.querySelectorAll("[data-size]"));
+  sizes.forEach(function (button) {
+    button.addEventListener("click", function () { size = button.dataset.size; press(sizes, button); fit(); });
+  });
+  var singles = Array.from(document.querySelectorAll(".single"));
+  singles.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var on = button.getAttribute("aria-pressed") !== "true";
+      press(singles, on ? button : null);
+      grid.classList.toggle("alone", on);
+      options.forEach(function (option) { option.hidden = on && !option.contains(button); });
+      fit();
+    });
+  });
+  function chosen() { return document.querySelector("input[name=choice]:checked"); }
+  document.addEventListener("change", function () { copy.disabled = !chosen(); });
+  copy.disabled = !chosen();
+  copy.addEventListener("click", function () {
+    var text = note.value.trim();
+    copyText(heading + "\\nTôi chọn: " + chosen().value + "\\n" + (text ? "Ghi chú: " + text + "\\n" : ""));
+  });
+  window.addEventListener("resize", fit);
+  fit();
+})();
+`;

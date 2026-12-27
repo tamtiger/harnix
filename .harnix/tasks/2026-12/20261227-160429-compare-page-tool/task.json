@@ -1,0 +1,373 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-160429-compare-page-tool",
+  "title": "harnix tool compare-page chọn phương án giao diện",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "harnix tool compare-page chọn phương án giao diện",
+  "nonGoals": [],
+  "epicId": "20261227-160426-new-features-from-ecosystem",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool compare-page tạo một trang HTML hiện 2 đến 4 phương án cạnh nhau từ file HTML hoặc ảnh, đổi được giữa khung máy tính và điện thoại",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-compare-page-2",
+        "ev-chk-exercise-compare-page-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Số phương án ngoài 2 đến 4, tên trùng, file thiếu, ngoài thư mục làm việc, sai loại hoặc quá cỡ bị từ chối kèm gợi ý sửa và không ghi file nào",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-compare-page-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Kết quả nêu trong blocked mọi script và tài nguyên mạng của từng phương án sẽ không hiển thị",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-compare-page-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Người xem chọn một phương án, ghi chú, bấm sao chép và dán ra đúng tên phương án cùng ghi chú; bản mẫu có script không đổi được trang ngoài và không gửi yêu cầu mạng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-compare-page-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Hướng dẫn nêu tool chỉ dùng khi người dùng muốn xem phương án, và mọi ngân sách chữ giữ nguyên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-compare-page",
+      "description": "Test đơn vị của đầu vào, dò tài nguyên bị chặn và trang so sánh",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/tools/compare-page.ts",
+        "src/core/tools/page/**",
+        "test/unit/core/tools/compare-page.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/tools/compare-page.test.ts"
+    },
+    {
+      "id": "chk-exercise-compare-page",
+      "description": "Exercise: mở trang so sánh trong trình duyệt thật, chọn, sao chép, thử bản mẫu độc có đối chứng",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/exercise-compare-page.mjs",
+        "src/core/tools/**"
+      ],
+      "command": "node scripts/exercise-compare-page.mjs"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh của CLI, tài liệu và ngân sách chữ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "Kiểm tĩnh: lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm tĩnh: typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-compare-page-1",
+      "checkId": "chk-compare-page",
+      "recordedAt": "2026-12-27T17:16:17.365+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/compare-page.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a605f3b18b931ceecbab290f71d9757e02228dd051a81690dc3096f986f53109",
+      "durationMs": 2844
+    },
+    {
+      "id": "ev-chk-exercise-compare-page-1",
+      "checkId": "chk-exercise-compare-page",
+      "recordedAt": "2026-12-27T17:16:19.041+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-compare-page.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a9342927b5d4ac33ef25925c9aa17b6009b67ca487154ccd58940f2db877fd14",
+      "durationMs": 4541
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T17:16:30.871+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c17069bfcddc973c3db41de2e868db17d2d5f4c59b060bf6ab15036f92a8c3f7",
+      "durationMs": 15465
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T17:16:32.392+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5e812e2223fe6e0f3bdaea98fd1e3c350d7bb317fc23583b643426fe8032f178",
+      "durationMs": 13116
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T17:18:18.594+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c9aee2b85d4908b65ceaf5f76363c81999f60bd84879edf23de4e2352c0cbde1",
+      "durationMs": 104003
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T17:19:03.220+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "26b1288430d44460685e5971460fa9a4ae535368d00067d055251050c89bde0e",
+      "durationMs": 148708
+    },
+    {
+      "id": "ev-chk-compare-page-2",
+      "checkId": "chk-compare-page",
+      "recordedAt": "2026-12-27T17:19:19.154+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/compare-page.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f2f6ebf91c0fb922edaf0abe02cd66f9e816db3b7c8f4166d0c56e1ef6d90581",
+      "durationMs": 2935
+    },
+    {
+      "id": "ev-chk-exercise-compare-page-2",
+      "checkId": "chk-exercise-compare-page",
+      "recordedAt": "2026-12-27T17:19:20.621+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-compare-page.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "451181e35899f483cc8963988796dfef0189881ebe973d6295194f8abf189d0c",
+      "durationMs": 4466
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T17:19:31.280+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "cb1705912d9c1122adcd14424497712585a96e29d3f8b4e5667a2c43f2ffa668",
+      "durationMs": 14139
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T17:19:32.995+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b2484044952c6d9a0dce8ea7bf969ee074715ce574d0ae50edb15968af83b407",
+      "durationMs": 11792
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T17:21:20.723+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "fcef79142da1134d12d8af9fd6b5dfd5e08fe560e76952cd4aef2ad236c79221",
+      "durationMs": 106245
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T17:22:04.191+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3cdbb391d2608dd9a786027c45725c53e39a7bb8c6108429780cdd00394aeec2",
+      "durationMs": 148871
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    "package.json",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-compare-page.mjs",
+    "src/core/tools/compare-page.ts",
+    "src/core/tools/page/**",
+    "src/core/tools/registry.ts",
+    "src/core/tools/situations.ts",
+    "src/skills/**",
+    "test/**"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md"
+  ],
+  "createdAt": "2026-12-27T16:04:29.010+07:00",
+  "updatedAt": "2026-12-27T17:22:21.727+07:00",
+  "decisions": [
+    {
+      "id": "opt-in",
+      "text": "Chỉ dùng khi người dùng muốn xem phương án",
+      "rationale": "Superpowers có yêu cầu cách tắt tính năng tương tự (issue 892) và 40 lượt đồng tình phàn nàn việc hỏi ép (issue 2530)"
+    },
+    {
+      "id": "no-script",
+      "text": "Bản mẫu không được chạy script",
+      "rationale": "Khung sandbox không cấp quyền là ranh giới đã thử thật; nới ra là mở đường cho nội dung lạ tác động trang"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-blank-mockup",
+      "text": "Bản mẫu dùng CDN hoặc script nên hiện trống. Tripwire: blocked khác rỗng. Mitigation: nêu định dạng tự chứa trong --help. Stop condition: phần lớn bản mẫu thật cần script thì quay lại plan",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-27T17:22:21.727+07:00"
+}

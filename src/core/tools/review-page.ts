@@ -9,11 +9,10 @@ import { REVIEW_SCRIPT } from "src/core/tools/page/client.js";
 import { GROUPS, groupOf, type CutReason, type FileDiff } from "src/core/tools/page/diff.js";
 import { escapeHtml, renderMarkdown } from "src/core/tools/page/markdown.js";
 import { createPageMask, type PageMask } from "src/core/tools/page/mask.js";
-import { resolvePageOutput, writePage } from "src/core/tools/page/output.js";
+import { requirePageProject, resolvePageOutput, writePage } from "src/core/tools/page/output.js";
 import { COPY_FALLBACK, renderPage, REVIEW_STYLE } from "src/core/tools/page/shell.js";
 import { inspectTextFile } from "src/core/tools/text-files.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
-import { requireInitializedProject } from "src/utils/project-discovery.js";
 
 const USAGE = "harnix tool review-page [--task <id>] [--base <ref>] [--no-diff] [--out <file>]";
 export const MAX_PAGE_BYTES = 5 * 1024 * 1024;
@@ -167,22 +166,11 @@ ${main.join("\n")}
 ${COPY_FALLBACK}</aside></div>`;
 }
 
-async function requireProject(context: ToolContext): Promise<string> {
-  try {
-    return await requireInitializedProject(context.cwd);
-  } catch {
-    throw new ToolUsageError(
-      "review-page writes below .harnix/tmp, so it needs an initialized project.",
-      "run it inside a project that has .harnix/config.yaml",
-    );
-  }
-}
-
 const text = (value: string | true | undefined): string | undefined => (typeof value === "string" ? value : undefined);
 
 async function review(context: ToolContext): Promise<ToolOutput> {
   const { options } = context.parsed;
-  const project = await requireProject(context);
+  const project = await requirePageProject(context.cwd, "review-page");
   const harnixRoot = join(project, ".harnix");
   const base = text(options["--base"]) ?? "HEAD";
   const taskId = await findTask(harnixRoot, text(options["--task"]));

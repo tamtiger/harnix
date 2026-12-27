@@ -23,6 +23,8 @@ const NEEDS_TOOL: [tool: string, request: string][] = [
   ["find-polluter", "Test A passes alone but fails when the whole suite runs, find which test is polluting its state."],
   ["review-page", "Cho tôi xem plan và diff trên trình duyệt để góp ý từng dòng."],
   ["review-page", "Show me the plan and the changes in the browser so I can comment."],
+  ["compare-page", "Dựng cho tôi so sánh 3 phương án giao diện cạnh nhau để chọn."],
+  ["compare-page", "Show me two mockups side by side so I can pick one."],
   ["precommit", "Before I commit, check the staged files for errors or leftover debug code."],
 ];
 const NEEDS_NO_TOOL = [

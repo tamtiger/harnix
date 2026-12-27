@@ -55,6 +55,10 @@ const SITUATIONS: Readonly<Record<string, readonly RegExp[]>> = {
     /\b(?:xem|duyet|review|doc|read|look at|show)\b.{0,40}\b(?:plan|diff|ke hoach|thay doi|changes?)\b.{0,40}\b(?:trinh duyet|browser|html|trang (?:web|html)|web ?page)\b/u,
     /\b(?:gop y|comment|annotat\w*|nhan xet)\b.{0,40}\b(?:tung dong|theo dong|vao (?:plan|diff|ke hoach)|on (?:the )?(?:plan|diff)|inline|line by line)\b/u,
   ],
+  "compare-page": [
+    /\b(?:so sanh|compare|chon|choose|pick|xem|show)\b.{0,40}\b(?:phuong an|mau|kieu|options?|variants?|mock-?ups?|designs?)\b.{0,30}\b(?:giao dien|thiet ke|ui|layout|man hinh|design|mock-?ups?|canh nhau|side by side)\b/u,
+    /\b(?:mock-?ups?|phuong an giao dien|ui (?:options?|variants?))\b.{0,40}\b(?:canh nhau|side by side|so sanh|compare|chon|choose|pick)\b/u,
+  ],
   "find-polluter": [
     /\b(?:which|find|tim|test nao)\b.{0,40}\b(?:pollut\w*|lam ban|gay rac|de lai file|leaves? .{0,15}files?|lam hong test khac|breaks? (?:other|another) tests?)\b/u,
   ],
@@ -117,6 +121,7 @@ const ALIASES: Readonly<Record<string, readonly string[]>> = {
   precommit: ["commit", "staged", "secrets"],
   "prove-test": ["mutation", "mutate", "prove"],
   redact: ["mask", "sanitize", "scrub"],
+  "compare-page": ["compare", "mockup", "mockups", "variants"],
   "review-page": ["review", "annotate", "diff-page", "plan-page"],
   "run-summary": ["test", "tests", "build", "run", "summary", "vitest", "jest"],
   "session-report": ["sessions", "transcripts", "usage"],

@@ -39,6 +39,7 @@ Before the first question, scan the request once and mark each area Clear, Parti
 - Ask at most 5 questions in total, ranked by impact: scope, then security and privacy, then user experience, then technical detail.
 - Write each as a full question with one line on why it matters, a recommended answer and 2 to 5 exclusive options (or a short free answer).
 - Skip a question whose answer does not change scope or behavior: pick the reasonable default, list it in `prd.md` as `assumed` and say so in the checkpoint.
+- When words cannot settle how a screen should look and the user wants to see options, `harnix tool compare-page` shows 2 to 4 mock-ups side by side; offer it once, never insist.
 - Record each answer with `--add-decision`, not as a new section.
 
 ## Settling decisions

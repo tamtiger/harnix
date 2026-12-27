@@ -88,6 +88,7 @@ export const TOOLS = [
   "find-polluter",
   "prove-test",
   "review-page",
+  "compare-page",
   "skill-scan",
 ];
 

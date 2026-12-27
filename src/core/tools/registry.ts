@@ -1,4 +1,5 @@
 import { BROWSER_TOOL } from "src/core/tools/browser.js";
+import { COMPARE_PAGE_TOOL } from "src/core/tools/compare-page.js";
 import { E2E_ALL_TOOL } from "src/core/tools/e2e-all.js";
 import { ENV_CHECK_TOOL } from "src/core/tools/env-check.js";
 import { FIND_POLLUTER_TOOL } from "src/core/tools/find-polluter.js";
@@ -37,6 +38,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   FIND_POLLUTER_TOOL,
   PROVE_TEST_TOOL,
   REVIEW_PAGE_TOOL,
+  COMPARE_PAGE_TOOL,
   SKILL_SCAN_TOOL,
 ];
 

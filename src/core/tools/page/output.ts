@@ -4,6 +4,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { ToolUsageError } from "src/core/tools/types.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 import { isContainedPath, resolveSafeProjectPath } from "src/utils/paths.js";
+import { requireInitializedProject } from "src/utils/project-discovery.js";
 import { findRealExistingAncestor } from "src/utils/real-path.js";
 
 const TEMPORARY = ".harnix/tmp";
@@ -13,6 +14,18 @@ const refuse = (tool: string): ToolUsageError =>
     "--out must be an .html file below .harnix/tmp/ of the project; nothing was written.",
     `harnix tool ${tool} --out ${TEMPORARY}/review/<name>.html`,
   );
+
+/** The project whose `.harnix/tmp/` holds the pages. */
+export async function requirePageProject(cwd: string, tool: string): Promise<string> {
+  try {
+    return await requireInitializedProject(cwd);
+  } catch {
+    throw new ToolUsageError(
+      `${tool} writes below ${TEMPORARY}, so it needs an initialized project.`,
+      "run it inside a project that has .harnix/config.yaml",
+    );
+  }
+}
 
 /**
  * Where a page may be written: below `.harnix/tmp/`, which Git ignores, and nowhere else, also when a symlink or a
