@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -42,6 +42,25 @@ describe("project diagnostics", () => {
     expect(result.findings).toContainEqual(
       expect.objectContaining({ code: "managed-untracked", path: "docs/never-created.md", fixable: true }),
     );
+  });
+
+  it("does not promise to fix an AGENTS.md of the user, and says how to add the block", async () => {
+    const root = await initialized();
+    const manifestPath = join(root, ".harnix", ".template-hashes.json");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as { entries: { path: string }[] };
+    manifest.entries = manifest.entries.filter((entry) => entry.path !== "AGENTS.md");
+    await writeFile(manifestPath, JSON.stringify(manifest));
+    await writeFile(join(root, "AGENTS.md"), "# Our own guide\n");
+    const finding = async () =>
+      (await diagnoseProjectSection(root, () => ["AGENTS.md"])).findings.find(
+        (item) => item.code === "managed-untracked",
+      );
+
+    expect(await finding()).toMatchObject({ severity: "warning", path: "AGENTS.md", fixable: false });
+    expect((await finding())?.message).toMatch(/not managed by Harnix; add the Harnix block by hand/u);
+
+    await rm(join(root, "AGENTS.md"));
+    expect(await finding()).toMatchObject({ fixable: true });
   });
 
   it("reports an owned file that is no longer desired as obsolete and fixable when unchanged", async () => {

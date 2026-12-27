@@ -169,3 +169,34 @@ describe("workflow editing a failed check in place", () => {
     ).rejects.toThrow(/harnix workflow --replace-check check <new-id> --reason/u);
   });
 });
+
+describe("workflow replace-check with a check that already exists", () => {
+  it("makes it required, adds the criteria of the old check and keeps what the caller did not name", async () => {
+    const root = await temporaryRepository();
+    await implementingTaskV3(root);
+    await setCheckWorkflow(
+      root,
+      {
+        id: "spare",
+        description: "Spare check",
+        scope: "focused",
+        command: "pnpm spare",
+        inputs: ["src/**"],
+        criteria: ["a"],
+      },
+      { reason: "thêm check dự phòng" },
+    );
+    const task = await replaceCheckWorkflow(
+      root,
+      { oldId: "check", newId: "spare", description: "Named again", inputs: ["src/**/*.ts", "src/**"] },
+      { reason: "dùng check dự phòng" },
+    );
+    expect(task.validationPlan.find((item) => item.id === "spare")).toMatchObject({
+      required: true,
+      description: "Named again",
+      command: "pnpm spare",
+      criterionIds: ["a"],
+      inputs: ["src/**", "src/**/*.ts"],
+    });
+  });
+});

@@ -42,6 +42,10 @@ describe("the test command of a Python project", () => {
     expect(await testCommand({ "requirements.txt": "", "tests/test_a.py": UNITTEST, ...extra })).toBe("pytest");
   });
 
+  it("names no test command when the project has no test folder at all", async () => {
+    expect(await testCommand({ "requirements.txt": "" })).toBeUndefined();
+  });
+
   it("stays pytest when no test names a framework", async () => {
     expect(await testCommand({ "requirements.txt": "", "tests/test_a.py": "def test_a():\n    pass\n" })).toBe(
       "pytest",

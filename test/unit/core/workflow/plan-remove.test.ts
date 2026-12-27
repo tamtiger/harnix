@@ -48,6 +48,7 @@ describe("removeDecisionWorkflow", () => {
     const root = await temporaryRepository();
     await initializeUtcProject(root);
     await saveWorkflow(root, { task: taskV3("planning", "planning") });
+    await addDecisionWorkflow(root, { id: "dec-1", text: "một", rationale: "vì" });
     await expect(removeDecisionWorkflow(root, "zz")).rejects.toThrow(/zz/u);
 
     const frozen = await temporaryRepository();

@@ -10,4 +10,4 @@ Derived by `harnix init` and `harnix update`; do not edit, it is rewritten on ev
 ## Verify commands
 - project: test `pnpm run test`; lint `pnpm run lint`; typecheck `pnpm run typecheck`; format `pnpm run format`
 
-<!-- git-commit: 2dadb0ad -->
+<!-- git-commit: 691bd72b -->

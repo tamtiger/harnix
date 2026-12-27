@@ -81,6 +81,18 @@ export async function reconcileAgentsFile(
 }
 
 /**
+ * Why an update would leave an `AGENTS.md` without a manifest entry as it is, or undefined when it would create the
+ * file or take its block over. The plan does not depend on the block text here, so none is rendered.
+ */
+export async function unownedAgentsHint(projectRoot: string): Promise<string | undefined> {
+  const read = await readStrictText(await resolveSafeProjectPath(projectRoot, AGENTS_PATH));
+  if (read.kind === "unreadable") return `AGENTS.md is not UTF-8; ${NOT_UTF8_REMEDY}.`;
+  const current = read.kind === "text" ? read.text : undefined;
+  const plan = planAgentsFile({ current, previousHash: undefined, body: "", title: "" });
+  return plan.state === "preserved" ? plan.hint : undefined;
+}
+
+/**
  * Ownership of the project AGENTS.md for diagnostics: "unchanged" while the managed block still holds what Harnix last
  * wrote, "modified" when the block was edited by hand, is broken, the file is not UTF-8 or has no block yet (a legacy
  * file that the next update migrates), "deleted" when the file is gone.

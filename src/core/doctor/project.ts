@@ -15,7 +15,7 @@ import { inspectSkillContent } from "src/core/doctor/skill-content-finding.js";
 import { inspectTrackedRuntimeFiles, type GitReader } from "src/core/doctor/project-runtime.js";
 import { inspectStorageLayout } from "src/core/doctor/layout-finding.js";
 import { inspectTaskRecords } from "src/core/doctor/project-tasks.js";
-import { AGENTS_PATH, agentsOwnershipState } from "src/core/managed/agents-file.js";
+import { AGENTS_PATH, agentsOwnershipState, unownedAgentsHint } from "src/core/managed/agents-file.js";
 import { ownershipState, readManifest, type ManagedManifest } from "src/core/managed/project-files.js";
 import { readBuildInfo } from "src/core/versions/build-info.js";
 import { detectVersionSkew, skewMessage } from "src/core/versions/skew.js";
@@ -192,11 +192,12 @@ async function inspectManagedEntries(
       findings.push(finding("unsafe-managed-path", "error", entry.path, redact(error, root), false));
     }
   }
-  for (const path of desired)
-    if (!manifest.entries.some((entry) => entry.scope === "project" && entry.path === path))
-      findings.push(
-        finding("managed-untracked", "warning", path, "Desired project file is not yet owned by Harnix.", true),
-      );
+  for (const path of desired) {
+    if (manifest.entries.some((entry) => entry.scope === "project" && entry.path === path)) continue;
+    const kept = path === AGENTS_PATH ? await unownedAgentsHint(root) : undefined;
+    const message = kept ?? "Desired project file is not yet owned by Harnix.";
+    findings.push(finding("managed-untracked", "warning", path, message, kept === undefined));
+  }
 }
 
 async function inspectSensitiveFiles(root: string, findings: DoctorFinding[]): Promise<void> {

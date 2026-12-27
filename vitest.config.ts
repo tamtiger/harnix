@@ -45,7 +45,7 @@ export default defineConfig({
       // Floor = measured coverage, rounded down. It only ever goes up: raise it when coverage improves, never lower it
       // to make a change pass. Re-measured once for Vitest 5, whose v8 provider counts the same code and tests lower
       // (96.9/96.9/99.08/91.37 before, 95.91/94.47/98.08/88.81 after).
-      thresholds: { lines: 95.9, statements: 94.4, functions: 98, branches: 88.8 },
+      thresholds: { lines: 95.9, statements: 94.4, functions: 98.1, branches: 88.8 },
     },
   },
 });

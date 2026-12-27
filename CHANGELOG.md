@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.2.2] - 2026-12-27
+
+### Fixed
+
+- harnix doctor không còn báo fixable cho AGENTS.md do người dùng tự viết và nêu cách thêm khối Harnix
+- harnix update coi file nó quản lý là đồng bộ khi nội dung đã trùng bản mẫu, kể cả khi hash cũ trong manifest bị lệch, nên doctor không còn báo nhầm là người dùng sửa
+
 ## [3.2.1] - 2026-12-26
 
 ### Fixed

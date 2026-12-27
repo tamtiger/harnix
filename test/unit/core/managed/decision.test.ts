@@ -35,6 +35,12 @@ describe("whole-file ownership decision", () => {
     ).toBe("keep-modified");
   });
 
+  it("takes an owned file that already holds the desired text for in sync, whatever hash was recorded", () => {
+    expect(
+      decideWholeFile({ current: "desired", previousHash: owned, desiredHash: desired, restoreDeleted: false }),
+    ).toBe("unchanged");
+  });
+
   it("reports unchanged when owned content already equals the desired content, otherwise updates", () => {
     expect(decideWholeFile({ current: "owned", previousHash: owned, desiredHash: owned, restoreDeleted: true })).toBe(
       "unchanged",

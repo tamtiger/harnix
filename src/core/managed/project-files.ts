@@ -161,6 +161,7 @@ async function applyFileDecision(
     case "unchanged":
       result.preserved.push(entry.path);
       if (
+        previous!.generatedHash !== generatedHash ||
         previous!.generatorVersion !== entry.generatorVersion ||
         previous!.sourceId !== entry.sourceId ||
         previous!.scope !== entry.scope

@@ -1,6 +1,8 @@
+import { execFileSync } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { runCli } from "src/cli-program.js";
+import { toolCommand } from "src/commands/tool.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
 const originalCwd = process.cwd();
@@ -47,5 +49,14 @@ describe("harnix tool", () => {
     process.chdir(await temporaryRepository());
     const { lines } = await capture(["tool", "nope", "--x", "--", "y"]);
     expect(lines[0]).toMatchObject({ ok: false, error: { message: expect.stringContaining("Unknown tool nope") } });
+  });
+});
+
+describe("harnix tool with the real process, port and pipe", () => {
+  it("reads the staged files through git and looks at a port nobody listens on", async () => {
+    const root = await temporaryRepository();
+    execFileSync("git", ["init", "-q"], { cwd: root });
+    expect((await toolCommand(root, ["precommit"])).output).toMatchObject({ ok: true, files: 0 });
+    expect((await toolCommand(root, ["port-who", "1"])).output).toMatchObject({ ok: true });
   });
 });

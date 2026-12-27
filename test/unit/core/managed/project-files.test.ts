@@ -70,6 +70,17 @@ describe("managed files", () => {
     expect(await readFile(path, "utf8")).toBe("old");
   });
 
+  it("records the current hash of an owned file that already matches the template, so a stale one heals", async () => {
+    const root = await temporaryRepository();
+    await writeFile(join(root, "README.md"), "new template\n");
+    const stale = validateManifest({ generator: "harnix", schemaVersion: 1, entries: [entry] });
+    const healed = await reconcileManagedFiles(root, stale, [{ entry, content: "new template\n" }], {
+      generatorVersion: entry.generatorVersion,
+    });
+    expect(healed.result).toMatchObject({ preserved: ["README.md"], metadataUpdated: ["README.md"], updated: [] });
+    expect(await ownershipState(root, healed.manifest.entries[0]!, healed.manifest.entries[0])).toBe("unchanged");
+  });
+
   it("reconciles managed files while preserving user modifications", async () => {
     const root = await temporaryRepository();
     await writeFile(join(root, "README.md"), "user\n");

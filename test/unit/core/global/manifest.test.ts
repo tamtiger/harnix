@@ -8,6 +8,7 @@ import {
   normalizeGlobalPath,
   serializeManifest,
   validateGlobalManagedManifest,
+  writeGlobalManagedManifest,
 } from "src/core/global/manifest.js";
 import type { GlobalManagedEntry } from "src/core/global/types.js";
 
@@ -60,5 +61,27 @@ describe("global managed manifest", () => {
     expect(() => normalizeGlobalPath("skills//a")).toThrow("canonical relative");
     expect(isNonEmptyText("  ")).toBe(false);
     expect(isNonEmptyText("x")).toBe(true);
+  });
+});
+
+describe("writeGlobalManagedManifest", () => {
+  it("writes the serialized manifest, and nothing when the manifest is invalid", async () => {
+    const written: [string, string][] = [];
+    const writer = (path: string, content: string | Uint8Array) => {
+      written.push([path, String(content)]);
+      return Promise.resolve();
+    };
+    const manifest = {
+      generator: "harnix",
+      schemaVersion: 1,
+      platform: "kiro",
+      entries: [entry("a.md", "x")],
+    } as const;
+    await writeGlobalManagedManifest("manifest.json", { ...manifest, entries: [...manifest.entries] }, writer);
+    expect(written).toEqual([["manifest.json", serializeManifest(validateGlobalManagedManifest(manifest))]]);
+
+    const twice = { ...manifest, entries: [entry("a.md", "x"), entry("a.md", "x")] };
+    await expect(writeGlobalManagedManifest("manifest.json", twice, writer)).rejects.toThrow("unique");
+    expect(written).toHaveLength(1);
   });
 });

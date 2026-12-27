@@ -1,0 +1,200 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-120056-widen-coverage-margin-and-fix-doctor-warnings",
+  "title": "Nới biên độ phủ test và sửa cảnh báo doctor sai",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Lần sửa mã tới không còn đỏ vì độ phủ hàm sát sàn, và doctor chỉ nêu việc có thật, không hứa sửa được điều mà --fix không sửa.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix doctor báo AGENTS.md chưa có khối Harnix với fixable false và nêu cách tự thêm khối",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-2",
+        "ev-check-lint-2",
+        "ev-check-suite-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Độ phủ hàm của toàn bộ test đạt ít nhất 98,3% và sàn functions trong vitest.config.ts tăng lên 98.1",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-2",
+        "ev-check-lint-2",
+        "ev-check-suite-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix doctor không còn báo managed-modified cho guide typescript.md của repo này",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-focus-2",
+        "ev-check-lint-2",
+        "ev-check-suite-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-focus",
+      "description": "check-focus",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/doctor test/unit/commands test/unit/core/global test/unit/core/workflow test/unit/core/stack test/unit/core/journal",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".harnix/spec/guides/**",
+        "src/**",
+        "test/**",
+        "vitest.config.ts"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-focus-1",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-27T12:05:56.247+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/doctor test/unit/commands test/unit/core/global test/unit/core/workflow test/unit/core/stack test/unit/core/journal — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dfc58ce4c798576f7747e94b68d81e20057bea11e4595eaf094700d5a81c6fc5",
+      "durationMs": 64182
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T12:06:55.906+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "93bab9a0e457df3251faa87b5071cb8e0c484e1baa90bf8c6ecec3e727d04200",
+      "durationMs": 57397
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T12:12:02.023+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "003d1f7e133c1aa3026b71b2777ed8c170bce9b640f6303fe2d0b3912fb4938b",
+      "durationMs": 303964
+    },
+    {
+      "id": "ev-check-focus-2",
+      "checkId": "check-focus",
+      "recordedAt": "2026-12-27T12:21:46.942+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/doctor test/unit/commands test/unit/core/global test/unit/core/workflow test/unit/core/stack test/unit/core/journal — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a0f28cc6f2b9a5acb5256d027e4d62d18108543be18665de2637c60d22d178a5",
+      "durationMs": 84937
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T12:23:24.162+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "45dd409f03fa5110ac9bafa7bbee0a36df6118b17185610f58cfba64b7e8b6c9",
+      "durationMs": 95356
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T12:28:56.337+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "14aac84c75d599110cd681a447b45bd3eb646aa0b4e6c48e8d281f37c1ada133",
+      "durationMs": 328994
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T12:36:24.243+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "14aac84c75d599110cd681a447b45bd3eb646aa0b4e6c48e8d281f37c1ada133",
+      "durationMs": 136983
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-27T12:00:56.017+07:00",
+  "updatedAt": "2026-12-27T12:36:45.414+07:00",
+  "decisions": [
+    {
+      "id": "dec-1",
+      "text": "File đã trùng bản mẫu hiện tại được coi là unchanged dù hash trong manifest lệch",
+      "rationale": "Không ghi đè nội dung nào nên không thể mất sửa đổi của người dùng; áp dụng chung cho project và global"
+    }
+  ],
+  "completedAt": "2026-12-27T12:36:45.414+07:00"
+}

@@ -378,6 +378,14 @@ describe("buildVerifyPlan --changed against git", () => {
     expect((await buildVerifyPlan(root, { changed: true })).packages).toEqual([]);
   });
 
+  it("takes the files Git reports as changed for --impact without a path", async () => {
+    const root = await createFixture();
+    await committedMonorepo(root);
+    await writeFixture(root, "packages/my app/index.ts", "export const value = 2;\n");
+
+    expect((await buildVerifyPlan(root, { impact: true })).impact?.files).toEqual(["packages/my app/index.ts"]);
+  });
+
   it("matches a changed file under a directory whose name has a space", async () => {
     const root = await createFixture();
     await committedMonorepo(root);

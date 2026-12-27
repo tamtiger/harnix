@@ -21,8 +21,11 @@ export function decideWholeFile(input: WholeFileInput): WholeFileDecision {
     return input.previousHash === undefined || input.restoreDeleted ? "create" : "keep-deleted";
   }
   if (input.previousHash === undefined) return "collision";
-  if (sha256(input.current) !== input.previousHash) return "keep-modified";
-  return input.desiredHash === input.previousHash ? "unchanged" : "update";
+  const current = sha256(input.current);
+  // Already the text Harnix would write: a stale recorded hash is corrected, and nobody's edit can be lost.
+  if (current === input.desiredHash) return "unchanged";
+  if (current !== input.previousHash) return "keep-modified";
+  return "update";
 }
 
 export type ObsoleteFileDecision = "remove" | "keep-modified" | "missing";

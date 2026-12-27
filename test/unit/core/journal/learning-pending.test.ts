@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { countReviewableLearning } from "src/core/journal/learning-pending.js";
+import { contradictedRuleIds, countReviewableLearning } from "src/core/journal/learning-pending.js";
 import { at } from "test/support/builders.js";
 import { buildLearningEntry, writeJournalFile } from "test/support/learning-fixtures.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -34,5 +34,19 @@ describe("countReviewableLearning", () => {
     const root = await temporaryRepository();
 
     expect(await countReviewableLearning(join(root, "no-journal"), now)).toBe(0);
+  });
+});
+
+describe("contradictedRuleIds", () => {
+  it("names the promoted rules a later note contradicted, sorted and bounded", async () => {
+    const root = await temporaryRepository();
+    const entries = ["obs-c", "obs-a", "obs-b", "obs-calm"].map((id) => {
+      const entry = buildLearningEntry({ id, status: "promoted" });
+      return id === "obs-calm" ? entry : { ...entry, learning: { ...entry.learning!, contradictions: 1 } };
+    });
+    await writeJournalFile(root, "2026-09-29.jsonl", entries);
+
+    expect(await contradictedRuleIds(root)).toEqual(["obs-a", "obs-b", "obs-c"]);
+    expect(await contradictedRuleIds(root, 1)).toEqual(["obs-a"]);
   });
 });
