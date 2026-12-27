@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-
 import { resolveActiveTask, type TaskRecord } from "src/core/tasks/task.js";
 import { transitions } from "src/core/tasks/task-schema.js";
 import { assertLegalTransition, laterTimestamp } from "src/core/tasks/workflow-helpers.js";
@@ -7,11 +5,11 @@ import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { inspectReadyConditions, projectRootOf } from "./ready.js";
 import { suiteGateProblem } from "./suite-gate.js";
 import { transitionAdvisories } from "./transition-advisories.js";
+import { planChecklistProblem } from "./plan-checklist.js";
 import { READY_REVIEW_CHECKLIST, reviewRequiredMessage } from "./ready-review.js";
 import { saveWorkflow } from "./save.js";
 import { currentInstant } from "./support.js";
 import { resolveEditableTask } from "./target-task.js";
-import { taskFilePath } from "src/core/tasks/task-location.js";
 import { invalidStatusError } from "src/core/workflow/transition-hints.js";
 import { noActiveTaskError } from "src/core/workflow/no-active-task.js";
 
@@ -89,14 +87,10 @@ export async function transitionWorkflow(
   }
 
   if (status === "verifying") {
-    const checklistWarning = await inspectPlanChecklistWarning(harnixRoot, task.id);
-    if (checklistWarning !== undefined) {
-      if (checkpoint === "verifying") {
-        throw new Error(
-          `Cannot enter verifying: plan.md checklist is not 100% completed. Tick remaining items using "harnix workflow --tick <item>" or "--tick all".`,
-        );
-      }
-      process.stderr.write(`warning: ${checklistWarning}\n`);
+    const checklist = await planChecklistProblem(harnixRoot, task);
+    if (checklist !== undefined) {
+      if (checkpoint === "verifying") throw new Error(`Cannot enter verifying: ${checklist.message}`);
+      process.stderr.write(`warning: ${checklist.message}\n`);
     }
   }
 
@@ -152,15 +146,10 @@ async function handleDryRunTransition(
   }
 
   if (status === "verifying") {
-    const checklistWarning = await inspectPlanChecklistWarning(harnixRoot, task.id);
-    if (checklistWarning !== undefined) {
-      if (checkpoint === "verifying") {
-        issues.push(
-          `Cannot enter verifying: plan.md checklist is not 100% completed. Tick remaining items using "harnix workflow --tick <item>" or "--tick all".`,
-        );
-      } else {
-        advisories.push(checklistWarning);
-      }
+    const problem = await planChecklistProblem(harnixRoot, task);
+    if (problem !== undefined) {
+      if (checkpoint === "verifying") issues.push(`Cannot enter verifying: ${problem.message}`);
+      else advisories.push(problem.message);
     }
   }
 
@@ -178,17 +167,4 @@ async function handleDryRunTransition(
       ? { reviewChecklist: [...READY_REVIEW_CHECKLIST] }
       : {}),
   };
-}
-
-async function inspectPlanChecklistWarning(harnixRoot: string, taskId: string): Promise<string | undefined> {
-  try {
-    const planPath = await taskFilePath(harnixRoot, taskId, "plan.md");
-    const content = await readFile(planPath, "utf8");
-    if (/^\s*[-*]\s*\[\s\]/mu.test(content)) {
-      return "Checklist trong plan.md chưa hoàn tất 100% [x] trước khi vào verifying.";
-    }
-  } catch {
-    // Lite task without plan.md is normal; ignore
-  }
-  return undefined;
 }

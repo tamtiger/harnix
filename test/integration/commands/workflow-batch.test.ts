@@ -119,6 +119,7 @@ describe("workflow --run-checks in a finish batch", () => {
 
     const result = await run(BATCH, { checkRunner });
 
+    expect(result.code).toBe(1);
     expect(JSON.parse(result.out)).toMatchObject({
       ran: [{ id: "check", result: "fail", logPath: ".harnix/tmp/check-logs/check.log" }],
       remaining: [],
@@ -126,6 +127,22 @@ describe("workflow --run-checks in a finish batch", () => {
     });
     const task = await resolveActiveTask(await resolveSafeHarnixPath(root));
     expect(task).toMatchObject({ status: "verifying", checkpoint: "verifying" });
+  });
+
+  it("exits 1 for one red check too, and prints the same report as before", async () => {
+    const root = await fixture();
+    await implementingTaskV3(root);
+    process.chdir(root);
+    const checkRunner: CheckRunner = async () => ({ exitCode: 3, output: "boom" });
+
+    const single = await run(["--run-check", "check", "--brief"], { checkRunner });
+
+    expect(single.code).toBe(1);
+    expect(JSON.parse(single.out)).toMatchObject({ result: "fail", exitCode: 3, outputTail: "boom" });
+    expect(JSON.parse(single.out)).not.toHaveProperty("error");
+    expect(
+      (await run(["--run-checks", "--brief"], { checkRunner: async () => ({ exitCode: 1, output: "" }) })).code,
+    ).toBe(1);
   });
 
   it("refuses a ready task with the hint to start implementation first, running nothing", async () => {

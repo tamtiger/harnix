@@ -160,7 +160,7 @@ function nextAction(
 ): StatusNextActionCode {
   if (task.status === "blocked") return "resolve-blocker";
   if (contextDrift.state === "stale") return "replan-context";
-  if (task.status === "planning") return "complete-planning";
+  if (task.status === "planning" || task.checkpoint === "replan") return "complete-planning";
   if (task.status === "ready") return "begin-implementation";
   if (task.status === "in_progress") return "continue-implementation";
   if (task.status === "verifying") {

@@ -31,6 +31,18 @@ describe("harnix tool run-summary", () => {
     expect(output.problemLines).toHaveLength(2);
   });
 
+  it("finds a problem line far above the tail, and says so when even the kept output was cut", async () => {
+    const ws = workspace();
+    const code = (lines: number) =>
+      node(
+        `console.error('FAILED a.test.ts'); process.stdout.write('noise line\\n'.repeat(${lines})); process.exitCode = 1`,
+      );
+    const long = (await ws.run(code(100_000), { runProcess: real })).output;
+    expect(long).toMatchObject({ problemLines: ["FAILED a.test.ts"], problemCount: 1 });
+    expect(long).not.toHaveProperty("outputCut");
+    expect((await ws.run(code(500_000), { runProcess: real })).output).toMatchObject({ ok: false, outputCut: true });
+  });
+
   it("does not count the zero totals of a clean run as problems", async () => {
     const ws = workspace();
     const lines = [

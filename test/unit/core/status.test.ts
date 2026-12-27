@@ -72,6 +72,11 @@ describe("status projection", () => {
     },
   );
 
+  it("sends an implementing task that waits for a replan back to planning, as preflight does", () => {
+    const task = { ...fixture("in_progress"), checkpoint: "replan" as const };
+    expect(createActiveStatus(task, currentContext(), ["pending"]).nextAction.code).toBe("complete-planning");
+  });
+
   it("names the one-command finish batch in the verification and finish messages", () => {
     const verifying = createActiveStatus(fixture("verifying"), currentContext(), ["pending"]);
     const finishing = createActiveStatus(fixture("verifying"), currentContext(), ["passed"]);

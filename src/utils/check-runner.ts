@@ -39,6 +39,8 @@ export interface CheckProcessDependencies {
   env?: Record<string, string>;
   /** Keep only standard output, up to this many characters, instead of the tail of both streams. */
   stdoutLimit?: number;
+  /** Characters kept (the tail) of both streams together; the default is {@link OUTPUT_LIMIT}. */
+  outputLimit?: number;
   /** Whether a file exists; defaults to existsSync (used to find a wrapper in the working directory). */
   exists?: (path: string) => boolean;
 }
@@ -279,7 +281,9 @@ export function runCheckProcess(
     const collector = (): ((chunk: Buffer) => void) => {
       const decoder = new StringDecoder("utf8");
       return (chunk) => {
-        output = (output + decoder.write(chunk)).slice(-(dependencies.stdoutLimit ?? OUTPUT_LIMIT));
+        output = (output + decoder.write(chunk)).slice(
+          -(dependencies.stdoutLimit ?? dependencies.outputLimit ?? OUTPUT_LIMIT),
+        );
       };
     };
     child.stdout?.on("data", collector());
@@ -287,7 +291,7 @@ export function runCheckProcess(
     child.stderr?.on("data", dependencies.stdoutLimit === undefined ? collector() : () => undefined);
     const timer = setTimeout(() => {
       timedOut = true;
-      output = `${output}\n[timed out]`.slice(-OUTPUT_LIMIT);
+      output = `${output}\n[timed out]`.slice(-(dependencies.outputLimit ?? OUTPUT_LIMIT));
       if (child.pid === undefined) child.kill();
       else
         (dependencies.killer ?? ((pid, target) => killProcessTree(pid, target, spawn, dependencies.systemRoot)))(

@@ -2,6 +2,8 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { isRed } from "src/commands/workflow-batch.js";
+import { setBaselineWorkflow } from "src/core/workflow/baseline.js";
 import { runChecksWorkflow } from "src/core/workflow/run-checks.js";
 import type { CheckRunner } from "src/core/workflow/run-check.js";
 import { saveWorkflow } from "src/core/workflow/save.js";
@@ -104,6 +106,31 @@ describe("workflow --run-checks", () => {
       ],
       remaining: ["suite"],
     });
+  });
+
+  it("goes on past a red check whose baseline the user authorized, and marks it", async () => {
+    const root = await temporaryRepository();
+    await implementing(root);
+    await setBaselineWorkflow(root, {
+      checkId: "suite",
+      result: "fail",
+      classification: "pre-existing",
+      authorizedBy: "user",
+      scope: "red before this task",
+    });
+    const { runner } = fakeRunner({ "pnpm test": 1 });
+
+    const result = await runChecksWorkflow(root, { runner, now: NOW });
+
+    expect(result).toMatchObject({
+      ran: [
+        { id: "focus", result: "pass" },
+        { id: "suite", result: "fail", accepted: true },
+      ],
+      remaining: [],
+    });
+    expect(isRed(result)).toBe(false);
+    expect(isRed({ ran: [{ id: "suite", result: "fail" }] })).toBe(true);
   });
 
   it("refuses to run anything when a check to run is at the circuit breaker", async () => {

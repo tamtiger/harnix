@@ -11,6 +11,7 @@ describe("workflow index", () => {
       "appendEvidenceFlagsWorkflow",
       "appendEvidenceWorkflow",
       "assertValidCheckInputs",
+      "authorizedRedBaseline",
       "batchWorkflow",
       "briefPreflight",
       "briefTask",

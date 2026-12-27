@@ -1,0 +1,366 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-225404-red-means-red",
+  "title": "Lệnh kiểm tra không báo ổn khi có lỗi hoặc chưa kiểm hết",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Người dùng, agent và CI tin được exit code và chữ ok của Harnix",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Khi có check bắt buộc đỏ, workflow --run-check, --run-checks và lệnh kết thúc gộp trả exit 1 và vẫn in JSON như cũ; check đỏ mà người dùng đã cho phép bằng baseline không làm exit 1",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-4",
+        "ev-check-suite-3",
+        "ev-chk-exit-3",
+        "ev-chk-gates-3"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix tool precommit báo secret viết không có dấu nháy trong .env, YAML và lệnh export, trả exit 1, không in giá trị, và không báo nhầm dòng nào trên các file mã, test và tài liệu của repo này",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-4",
+        "ev-check-suite-3",
+        "ev-chk-tools-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix tool precommit báo gói lấy từ ngoài registry trong package-lock.json và yarn.lock như đang làm với pnpm-lock.yaml",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-4",
+        "ev-check-suite-3",
+        "ev-chk-tools-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "run-summary tìm được dòng lỗi nằm ở đầu log dưới 4 MiB và nêu outputCut khi log dài hơn; text-check báo lỗi khi file không có hoặc là thư mục, và không trả ok khi có file văn bản không đọc được",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-4",
+        "ev-check-suite-3",
+        "ev-chk-gates-3",
+        "ev-chk-tools-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Task Full có plan.md không còn mục checklist nào bị từ chối khi vào verifying và khi finish, kèm cách sửa",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-4",
+        "ev-check-suite-3",
+        "ev-chk-exit-3"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "harnix status chỉ về bước lập kế hoạch khi task đang ở checkpoint replan, giống nextStage của preflight",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-4",
+        "ev-check-suite-3",
+        "ev-chk-exit-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-exit",
+      "description": "chk-exit",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/integration/commands/workflow-batch.test.ts test/integration/scenarios/cli-real-process.test.ts test/unit/core/workflow test/unit/core/status.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-tools",
+      "description": "chk-tools",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools test/unit/utils",
+      "criterionIds": [
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/utils/**",
+        "test/unit/core/tools/**",
+        "test/unit/utils/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tools-1",
+      "checkId": "chk-tools",
+      "recordedAt": "2026-12-27T23:05:14.270+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools test/unit/utils — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "57566f8e1f789dfec2725507440ad5b5769300263b12a67364b6d3d072dcd6dd",
+      "durationMs": 26224
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T23:05:21.991+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "fb6d4a62ef6edcc6e448d0503627037b32a4d50d03d9740f84bb81dc70fcb2ba",
+      "durationMs": 31794
+    },
+    {
+      "id": "ev-chk-exit-1",
+      "checkId": "chk-exit",
+      "recordedAt": "2026-12-27T23:06:07.853+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/workflow-batch.test.ts test/integration/scenarios/cli-real-process.test.ts test/unit/core/workflow test/unit/core/status.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "fe8686676516709d4a614e653693de875b54546dbc56a22070aa6e59e9a017f3",
+      "durationMs": 79516
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T23:07:09.770+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9b30a9bba8d15308fb9cbe5559264fab9b12037fe3423038b911cc950c8de609",
+      "durationMs": 140976
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T23:08:08.309+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9b30a9bba8d15308fb9cbe5559264fab9b12037fe3423038b911cc950c8de609",
+      "durationMs": 78439
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T23:12:04.017+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "35d138ecc60ebd9a7fc333d249432cebded4446b63a8610bdef44822962a5b4e",
+      "durationMs": 233812
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T23:17:45.633+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "10c08a813e5f9cb8c3ec1ed471be9ad6f945e6fe9b8f3bece27c91c58b023056",
+      "durationMs": 11808
+    },
+    {
+      "id": "ev-chk-exit-2",
+      "checkId": "chk-exit",
+      "recordedAt": "2026-12-27T23:18:37.391+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/workflow-batch.test.ts test/integration/scenarios/cli-real-process.test.ts test/unit/core/workflow test/unit/core/status.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a435b1c6abf23cb69237528eada7d519930ca84b012d673ccab1b04feef1e16d",
+      "durationMs": 50479
+    },
+    {
+      "id": "ev-check-lint-3",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T23:19:32.409+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a19a5a4af2572b44ca3add96d81e7afade7326cb426a77995a0e4a7bf8327e7d",
+      "durationMs": 53482
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T23:22:32.983+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ad644fad3e40eca446e9abe992749c44d345e371076741c9ed6c412c2d5be69c",
+      "durationMs": 179049
+    },
+    {
+      "id": "ev-chk-gates-3",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T23:25:01.546+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "fa1a317e6a85796247ce6196938780bf29fdc08334f0082b4682cc8c5f8ec217",
+      "durationMs": 11966
+    },
+    {
+      "id": "ev-chk-exit-3",
+      "checkId": "chk-exit",
+      "recordedAt": "2026-12-27T23:26:22.263+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/workflow-batch.test.ts test/integration/scenarios/cli-real-process.test.ts test/unit/core/workflow test/unit/core/status.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "57c52796beba7c20d5bb0dc4efb1bf8b0c8e13c284d53569e221200ee24b21c0",
+      "durationMs": 79250
+    },
+    {
+      "id": "ev-check-lint-4",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T23:27:10.532+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1d9a21b12b7f8eb5650abcde9c77b51998757f5eb2fa825e790a7c6b8470d9f2",
+      "durationMs": 45474
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T23:29:20.816+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dc2dfb35733f71fd266b31aa7d9110d73bed63064f20df0b3c9d2519b866e15c",
+      "durationMs": 128790
+    }
+  ],
+  "relevantPaths": [
+    "src/commands/workflow-*.ts",
+    "src/core/status.ts",
+    "src/core/tools/**",
+    "src/core/workflow/**",
+    "src/utils/check-runner.ts",
+    "src/utils/tool-process.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-27T22:54:04.600+07:00",
+  "updatedAt": "2026-12-27T23:29:31.705+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: đổi exit code và output, không đổi dữ liệu lưu",
+      "rationale": "Một lần revert là trở lại như cũ; vẫn là Full vì đổi hợp đồng của lệnh"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "r-exit-scripts",
+      "text": "Script dựa vào exit 0 khi check đỏ sẽ dừng sớm. Dấu hiệu: lệnh dừng ngay sau --run-checks. Giảm thiểu: ghi rõ trong CHANGELOG. Dừng lại: một skill hoặc script của Harnix cần exit 0 để chạy tiếp.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-secret-false-positive",
+      "text": "Luật secret mới có thể báo nhầm ở repo khác. Dấu hiệu: báo nhầm trên repo này lớn hơn 0. Giảm thiểu: chỉ khớp cả dòng, giá trị có chữ số, có chú thích miễn trừ. Dừng lại: phải nới luật mới bắt được ba dạng đã nêu.",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-27T23:29:31.705+07:00"
+}

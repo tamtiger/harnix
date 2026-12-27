@@ -18,7 +18,7 @@ harnix workflow --reset-breaker <check-id> --reason "<why, 10-1000 characters>" 
 ```
 
 - `--run-checks` runs every required check that is not passing (focused first, suite last) with its declared command
-  and prints `{ ran, remaining }`; a failing check carries a short `outputTail` and a `logPath` to its whole cleaned
+  and prints `{ ran, remaining }`; a failing check exits 1 and carries a short `outputTail` and a `logPath` to its whole cleaned
   output, a launcher error is "could not start" and records nothing. A check that failed twice in a row runs again once
   its inputs change (a new input digest).
 - `--criterion <ids> --met --transition verifying/finishing --finish` marks criteria, advances and finishes in one call;

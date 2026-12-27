@@ -51,6 +51,7 @@ describe("real-process workflow commands", () => {
     };
 
     expect(created.code).toBe(0);
+    expect(run.code).toBe(1);
     expect(JSON.parse(run.out)).toEqual({
       ran: [
         { id: "check-1", result: "pass", exitCode: 0, durationMs: expect.any(Number) },

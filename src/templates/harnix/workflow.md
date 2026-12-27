@@ -59,7 +59,7 @@ harnix workflow --set-mode full [--task <id>] --brief   # planning Lite task to 
 harnix workflow --scaffold-docs [--prd-file <p>] [--plan-file <p>] [--force] --brief   # Full task in planning: write prd.md/plan.md from the criteria and checks
 harnix workflow --transition ready/ready [--reviewed] [--dry-run] --brief
 harnix workflow --run-checks --criterion <ids> --met --transition verifying/finishing --finish --brief   # end the task once the diff meets each criterion: runs the pending checks, stops at a failure
-harnix workflow --run-check <check-id> --brief   # runs the declared command (or repeat it after --); a failure keeps its output at logPath
+harnix workflow --run-check <check-id> --brief   # runs the declared command (or repeat it after --); a failure exits 1, output at logPath
 harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--finish] --brief
 harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # only when the user explicitly says reset
 harnix workflow --replace-check <old> <new> --reason "<why>" [--command --input --criteria --cwd] --brief   # only when the user allows it

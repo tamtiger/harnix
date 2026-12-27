@@ -11,6 +11,7 @@ import { resolveSafeHarnixPath } from "src/utils/paths.js";
 import { assertTaskReadyForFinishing, completionEvidenceIds } from "./completion.js";
 import { finishCommitAdvice, type FinishCommitAdvice } from "./finish-advice.js";
 import { scanTaskSecrets, type SecretAdvisory } from "./secret-scan.js";
+import { planChecklistProblem } from "./plan-checklist.js";
 import { authorizedRedBaseline } from "./suite-gate.js";
 import { currentInstant, journalFilePath, refreshLinkedEpicMarkdown } from "./support.js";
 import { withWorkflowLock } from "./workflow-lock.js";
@@ -163,6 +164,8 @@ export async function finishWorkflowTask(
   }
   let completed = task;
   if (!recoveringCompletedTask) {
+    const checklist = await planChecklistProblem(harnixRoot, task);
+    if (checklist?.kind === "missing") throw new Error(`Cannot finish: ${checklist.message}`);
     await assertTaskReadyForFinishing(harnixRoot, task, now);
     completed = transitionTask(task, "completed", "finishing", now);
     await (dependencies.saveTask ?? saveTask)(harnixRoot, completed);

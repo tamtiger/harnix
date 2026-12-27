@@ -23,6 +23,41 @@ export function lockfileFindings(lockfile: string): SourceFinding[] {
   return findings;
 }
 
+const REGISTRY_TARBALL = /^https:\/\/registry\.(?:npmjs\.org|yarnpkg\.com)\//u;
+/** The source of one entry: npm (`"resolved"`, old `"version"`), classic yarn (`resolved`) and yarn 2+ (`resolution`). */
+const RESOLVED = /^\s*(?:"(?:resolved|version)":\s*"|resolved\s+"|resolution:\s*"@?[^@"]{1,256}@)([^"]{1,2000})"/u;
+
+function resolvedRule(source: string): string | undefined {
+  if (/^(?:git(?:\+|:|@)|github:|gitlab:|bitbucket:)|\.git(?:#|$)/u.test(source)) return "lockfile-git-source";
+  if (source.startsWith("http://")) return "lockfile-http-url";
+  if (!source.startsWith("https://") || REGISTRY_TARBALL.test(source)) return undefined;
+  return /^https:\/\/[^/\s]{1,256}@/u.test(source) ? "lockfile-credentials" : "lockfile-tarball";
+}
+
+/** `package-lock.json`, `npm-shrinkwrap.json` and `yarn.lock`: every package must come from the public registry. */
+export function resolvedFindings(lockfile: string): SourceFinding[] {
+  const findings: SourceFinding[] = [];
+  lockfile.split(/\r?\n/u).forEach((line, index) => {
+    const rule = resolvedRule(RESOLVED.exec(line)?.[1] ?? "");
+    if (rule !== undefined) findings.push({ line: index + 1, rule });
+  });
+  return findings;
+}
+
+const READERS: Readonly<Record<string, (text: string) => SourceFinding[]>> = {
+  "pnpm-lock.yaml": lockfileFindings,
+  "package-lock.json": resolvedFindings,
+  "npm-shrinkwrap.json": resolvedFindings,
+  "yarn.lock": resolvedFindings,
+  "package.json": manifestFindings,
+};
+
+/** What the reader for this file name finds; a file that is no lockfile or manifest has no sources. */
+export function sourceFindings(name: string, text: string): SourceFinding[] {
+  const base = name.split("/").pop() ?? "";
+  return Object.hasOwn(READERS, base) ? READERS[base]!(text) : [];
+}
+
 /** `package.json` dependency specs that are not a plain registry range, by field and name. */
 export function manifestFindings(manifestText: string): SourceFinding[] {
   let manifest: Record<string, unknown>;

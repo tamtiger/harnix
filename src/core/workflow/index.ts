@@ -31,6 +31,7 @@ export { runCheckWorkflow } from "./run-check.js";
 export type { CheckRunner, RunCheckDependencies, RunCheckResult } from "./run-check.js";
 export { prepareChecksBatch } from "./checks-batch.js";
 export { runChecksWorkflow } from "./run-checks.js";
+export { authorizedRedBaseline } from "./suite-gate.js";
 export type { RanCheck, RunChecksDependencies, RunChecksResult } from "./run-checks.js";
 export { cancelWorkflow, cancelWorkflowTask } from "./cancel.js";
 export { canCompleteTask, evidenceSupportsScope, verificationRetryDisposition } from "./completion.js";

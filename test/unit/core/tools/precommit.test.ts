@@ -67,6 +67,21 @@ describe("harnix tool precommit", () => {
     );
   });
 
+  it("finds an unquoted credential and a git source in package-lock.json, and accepts a placeholder", async () => {
+    const ws = workspace();
+    const value = ["hunter2", "secretvalue"].join("");
+    ws.write(".env", `DB_PASSWORD=${value}\nAPI_KEY=change-me-1234\n`);
+    ws.write("package-lock.json", '{\n"resolved": "git+https://x.test/y.git"\n}\n');
+    const { output, exitCode } = await ws.run(["precommit", ".env", "package-lock.json"]);
+    expect(exitCode).toBe(1);
+    expect(output.steps).toMatchObject([
+      { name: "conflict-markers", ok: true },
+      { name: "secrets", findings: [{ file: ".env", line: 1, rule: "unquoted-credential" }] },
+      { name: "lockfile-sources", findings: [{ file: "package-lock.json", line: 2, rule: "lockfile-git-source" }] },
+    ]);
+    expect(JSON.stringify(output)).not.toContain(value);
+  });
+
   it("skips binary files and refuses a path outside the working directory", async () => {
     const ws = workspace();
     ws.write("b.bin", `\u0000${AWS_KEY}`);

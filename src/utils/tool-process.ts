@@ -20,6 +20,8 @@ export interface ToolProcessOptions {
   outputLimit?: number;
   /** Keep the whole standard output (up to {@link MAX_WHOLE_OUTPUT}) without the error stream: a listing to parse. */
   whole?: true;
+  /** Keep up to {@link MAX_LOG_OUTPUT} of both streams: a test or build log, where the first error is far from the end. */
+  log?: true;
   /** Variables merged over the current environment for the child; absent means the child inherits it unchanged. */
   env?: Record<string, string>;
 }
@@ -42,11 +44,18 @@ export const MAX_TOOL_TIMEOUT_MS = 30 * 60 * 1000;
 export const DEFAULT_TOOL_OUTPUT = 16_384;
 export const MAX_TOOL_OUTPUT = 65_536;
 export const MAX_WHOLE_OUTPUT = 16 * 1024 * 1024;
+export const MAX_LOG_OUTPUT = 4 * 1024 * 1024;
 const TIMED_OUT = 124;
 
 function clamp(value: number | undefined, fallback: number, max: number): number {
   if (value === undefined || !Number.isFinite(value) || value < 1) return fallback;
   return Math.min(Math.floor(value), max);
+}
+
+function keptOutput(options: ToolProcessOptions): number {
+  if (options.whole === true) return MAX_WHOLE_OUTPUT;
+  if (options.log === true) return MAX_LOG_OUTPUT;
+  return clamp(options.outputLimit, DEFAULT_TOOL_OUTPUT, MAX_TOOL_OUTPUT);
 }
 
 /** Runs one command with a time and output limit; executable lookup and Windows shims follow `check-runner`. */
@@ -60,13 +69,13 @@ export async function runToolProcess(
   if (executable.trim() === "" || /[\r\n\0]/u.test(executable))
     throw new Error("Tool process needs one executable name.");
   const timeoutMs = clamp(options.timeoutMs, DEFAULT_TOOL_TIMEOUT_MS, MAX_TOOL_TIMEOUT_MS);
-  const limit =
-    options.whole === true ? MAX_WHOLE_OUTPUT : clamp(options.outputLimit, DEFAULT_TOOL_OUTPUT, MAX_TOOL_OUTPUT);
+  const limit = keptOutput(options);
   const started = now();
   const result = await runCheckProcess(executable, args, options.cwd, {
     ...dependencies,
     timeoutMs,
     ...(options.whole === true ? { stdoutLimit: MAX_WHOLE_OUTPUT } : {}),
+    ...(options.log === true ? { outputLimit: MAX_LOG_OUTPUT } : {}),
     ...(options.env === undefined ? {} : { env: options.env }),
   });
   return {

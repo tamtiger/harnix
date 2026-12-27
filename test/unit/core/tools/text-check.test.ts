@@ -73,6 +73,22 @@ describe("harnix tool text-check", () => {
     expect((await ws.run(["text-check", "crlf.txt", "lf.txt"])).output).toMatchObject({ ok: true, files: 2, count: 0 });
   });
 
+  it("is a usage error for a path that is missing or a folder, and never ok for text it could not read", async () => {
+    const ws = workspace();
+    ws.write("dir/a.txt", "ok\n");
+    ws.write("utf16.txt", Buffer.from([0xff, 0xfe, 0x61, 0x00]));
+    await expect(ws.run(["text-check", "gone.txt"])).rejects.toThrow(/File not found: gone\.txt/u);
+    await expect(ws.run(["text-check", "dir"])).rejects.toThrow(/Not a file: dir/u);
+    const { output, exitCode } = await ws.run(["text-check", "dir/a.txt", "utf16.txt"]);
+    expect(exitCode).toBe(1);
+    expect(output).toMatchObject({
+      ok: false,
+      files: 1,
+      skipped: 1,
+      unread: [{ file: "utf16.txt", reason: "utf-16" }],
+    });
+  });
+
   it("skips binary files, counts them and refuses a path outside the working directory", async () => {
     const ws = workspace();
     ws.write("b.bin", "a\u0000b");

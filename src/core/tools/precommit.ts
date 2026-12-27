@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 
 import { CONFLICT_START, PLACEHOLDER_VALUE, SECRET_RULES } from "src/core/tools/precommit-rules.js";
-import { lockfileFindings, manifestFindings } from "src/core/tools/lockfile-sources.js";
+import { sourceFindings } from "src/core/tools/lockfile-sources.js";
 import { inspectTextFile, type SkipReason, type TextFile } from "src/core/tools/text-files.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 import { isWaivedFile, isWaivedLine } from "src/core/workflow/secret-waiver.js";
@@ -18,11 +18,13 @@ interface Finding {
   rule: string;
 }
 
+const GENERIC_RULES: ReadonlySet<string> = new Set(["credential-assignment", "unquoted-credential"]);
+
 function secretRule(line: string): string | undefined {
   if (line.length > 2000) return undefined;
   return SECRET_RULES.find((rule) => {
     const match = rule.pattern.exec(line);
-    return match !== null && !(rule.name === "credential-assignment" && PLACEHOLDER_VALUE.test(match[0]));
+    return match !== null && !(GENERIC_RULES.has(rule.name) && PLACEHOLDER_VALUE.test(match[0]));
   })?.name;
 }
 
@@ -117,14 +119,8 @@ function scan(from: Targets): Scan {
       if (rule !== undefined && (fileWaived || isWaivedLine(line))) waived += 1;
       else if (rule !== undefined) steps.secrets!.push({ file: file.name, line: index + 1, rule });
     });
-    const base = file.name.split("/").pop() ?? "";
-    const sources =
-      base === "pnpm-lock.yaml"
-        ? lockfileFindings(file.text)
-        : base === "package.json"
-          ? manifestFindings(file.text)
-          : [];
-    for (const found of sources) steps["lockfile-sources"]!.push({ file: file.name, ...found });
+    for (const found of sourceFindings(file.name, file.text))
+      steps["lockfile-sources"]!.push({ file: file.name, ...found });
   }
   return { steps, skipped, files, waived };
 }

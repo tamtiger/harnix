@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.4] - 2026-12-27
+
+### Fixed
+
+- Các lệnh kiểm tra không còn báo ổn khi có lỗi: `workflow --run-check`, `--run-checks` và lệnh kết thúc gộp trả exit 1 khi có check đỏ (JSON không đổi; script đang dựa vào exit 0 sẽ dừng tại đó), check đỏ người dùng đã cho phép bằng baseline không còn chặn lệnh gộp; `precommit` thấy secret không dấu nháy trong `.env` và YAML cùng gói ngoài registry trong `package-lock.json`, `yarn.lock`; `run-summary` tìm được dòng lỗi ở đầu log dài; `text-check` không báo ok khi file không có hoặc không đọc được; task Full bị xóa hết checklist không hoàn tất được; `status` chỉ đúng bước khi task chờ lập lại kế hoạch.
+
 ## [3.3.3] - 2026-12-27
 
 ### Changed

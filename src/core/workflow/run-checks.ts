@@ -8,6 +8,7 @@ import { retryStopAdvice } from "./retry-guard.js";
 import { splitCommand } from "./command-match.js";
 import { orderChecks } from "./check-order.js";
 import { runCheckWorkflow } from "./run-check.js";
+import { authorizedRedBaseline } from "./suite-gate.js";
 import { noActiveTaskError } from "src/core/workflow/no-active-task.js";
 
 export interface RunChecksDependencies {
@@ -20,6 +21,8 @@ export interface RanCheck {
   id: string;
   result: "pass" | "fail";
   exitCode: number;
+  /** A red run the user authorized as a baseline: the finish gate takes it, so the batch goes on. */
+  accepted?: true;
   /** Milliseconds the check ran. */
   durationMs: number;
   /** Only a failing check carries its output, so a pass costs no tokens. */
@@ -35,7 +38,7 @@ export interface RunChecksResult {
 
 /**
  * Runs every required check that is not currently passing, focused before full and, inside a scope, shortest passing
- * duration first (declaration order without durations; see `orderChecks`), each exactly like `--run-check` with its declared command and cwd, and stops at the first failure. Nothing runs
+ * duration first (declaration order without durations; see `orderChecks`), each exactly like `--run-check` with its declared command and cwd, and stops at the first failure the user did not authorize as a baseline. Nothing runs
  * when any of them is at the circuit breaker or has no command to run.
  */
 export async function runChecksWorkflow(
@@ -80,14 +83,17 @@ export async function runChecksWorkflow(
       ran.push({ id: check.id, result: "pass", exitCode: run.exitCode, durationMs: run.durationMs });
       continue;
     }
+    const accepted = authorizedRedBaseline(run.task, check);
     ran.push({
       id: check.id,
       result: "fail",
       exitCode: run.exitCode,
+      ...(accepted ? { accepted } : {}),
       durationMs: run.durationMs,
       outputTail: run.outputTail,
       ...(run.logPath === undefined ? {} : { logPath: run.logPath }),
     });
+    if (accepted) continue;
     return { ran, remaining: todo.slice(index + 1).map((rest) => rest.id) };
   }
   return { ran, remaining: [] };

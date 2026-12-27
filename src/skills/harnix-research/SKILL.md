@@ -2,7 +2,7 @@
 name: harnix-research
 description: Use when Harnix needs standalone read-only research, or one material product, dependency, security, compatibility or architecture unknown could change a plan or a fix.
 metadata:
-  version: "3.3.3"
+  version: "3.3.4"
 ---
 
 # Research one decision

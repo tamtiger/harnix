@@ -9,7 +9,7 @@ import {
   selectActions,
   type WorkflowFlags,
 } from "src/commands/workflow-flags.js";
-import { prepareBatch, stoppedBatch } from "src/commands/workflow-batch.js";
+import { isRed, prepareBatch, stoppedBatch } from "src/commands/workflow-batch.js";
 import { reasonHint, ruleHint } from "src/commands/workflow-error-hints.js";
 import { requireReadableProject } from "src/core/config/readable-project.js";
 import { resolveProjectRoot } from "src/utils/paths.js";
@@ -207,6 +207,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
           result = await withTargetTask(flags.task, () =>
             PROCESS_ACTIONS.has(action) ? run() : retryOnTaskConflict(run),
           );
+          if (PROCESS_ACTIONS.has(action) && isRed(result)) process.exitCode = 1;
           // A failing check ends a finish batch here: the later steps would only be refused.
           const stopped = stoppedBatch(action, actions, result);
           if (stopped !== undefined) {

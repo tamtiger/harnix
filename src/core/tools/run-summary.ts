@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { redactText } from "src/core/tools/redact.js";
 import { ToolUsageError, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
+import { MAX_LOG_OUTPUT } from "src/utils/tool-process.js";
 
 const PROBLEM_LINE = /\b(?:error|errors|fail|failed|failure|exception|fatal|panic|traceback|npm err)\b/iu;
 /** Totals of a clean run ("ℹ fail 0", "0 errors", "failed: 0") name a failure word without reporting one. */
@@ -32,7 +33,7 @@ export const RUN_SUMMARY_TOOL: ToolDefinition = {
   details: {
     example: "harnix tool run-summary --repeat 3 -- pnpm exec vitest run test/unit/a.test.ts",
     format:
-      "The command comes after a bare -- and runs without a shell. The summary, tail and log describe the first failing run; with --repeat N the output adds runs, failures and exitCodes (report N/M red).",
+      "The command comes after a bare -- and runs without a shell. The summary, tail and log describe the first failing run; with --repeat N the output adds runs, failures and exitCodes (report N/M red). outputCut: the output passed 4 MiB, so problem lines before that are missing.",
     exitCodes: "The exit code of the command (the first non-zero one with --repeat); 2 usage error.",
   },
   args: [
@@ -61,13 +62,14 @@ export const RUN_SUMMARY_TOOL: ToolDefinition = {
     const seconds = positive(context.parsed.options["--timeout"], 300, 1800, "--timeout");
     const repeat = positive(context.parsed.options["--repeat"], 1, MAX_REPEAT, "--repeat");
     const exitCodes: number[] = [];
-    let result = await context.runProcess(executable, args, { cwd: context.cwd, timeoutMs: seconds * 1000 });
+    const limits = { cwd: context.cwd, timeoutMs: seconds * 1000, log: true } as const;
+    let result = await context.runProcess(executable, args, limits);
     exitCodes.push(result.exitCode);
     // The summary, tail and log describe the first failing run (the last run when none failed), so a flaky command
     // keeps the output you need to diagnose it; `exitCodes` and `failures` cover every run and show it as N/M.
     let shown = result;
     while (exitCodes.length < repeat) {
-      result = await context.runProcess(executable, args, { cwd: context.cwd, timeoutMs: seconds * 1000 });
+      result = await context.runProcess(executable, args, limits);
       exitCodes.push(result.exitCode);
       if (shown.exitCode === 0) shown = result;
     }
@@ -84,6 +86,7 @@ export const RUN_SUMMARY_TOOL: ToolDefinition = {
       problemCount: problems.length,
       tail: lines.slice(-tailLines).map((line) => line.slice(0, 300)),
     };
+    if (shown.output.length >= MAX_LOG_OUTPUT) output.outputCut = true;
     if (repeat > 1) {
       output.runs = repeat;
       output.failures = exitCodes.filter((code) => code !== 0).length;

@@ -4,7 +4,7 @@ export interface LineRule {
   pattern: RegExp;
 }
 
-/** Vendor-prefix formats are specific enough to need no type exclusion; the generic rule needs a quoted value. */
+/** Vendor-prefix formats are specific enough to need no type exclusion; the generic rules need a quoted value or a whole line. */
 export const SECRET_RULES: readonly LineRule[] = [
   { name: "aws-access-key", pattern: /AKIA[0-9A-Z]{16}/u },
   { name: "github-token", pattern: /gh[pousr]_[A-Za-z0-9_]{36,255}|github_pat_[A-Za-z0-9_]{22,}/u },
@@ -21,6 +21,12 @@ export const SECRET_RULES: readonly LineRule[] = [
   {
     name: "credential-assignment",
     pattern: /(?:api[_-]?key|password|passwd|secret|token)["']?\s*[:=]\s*["'](?!<|\$\{|\{\{)[^"'\s]{8,}["']/iu,
+  },
+  {
+    // The whole line of an .env or YAML file, and a value with a digit: anything looser reports ordinary code.
+    name: "unquoted-credential",
+    pattern:
+      /^\s*(?:export\s+|-\s+)?[\w.-]{0,60}(?:api[_-]?key|access[_-]?key|password|passwd|secret|token)[\w-]{0,20}(?:=|:\s+)(?=[^\s]{0,1999}\d)[^\s,;(){}[\]$<"'`]{8,}\s*(?:#.*)?$/iu,
   },
 ];
 
