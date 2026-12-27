@@ -7,7 +7,12 @@ import { buildCheck, buildTaskV3 } from "test/support/builders.js";
 
 async function inspect(tasks: TaskRecord[], packagePaths: string[] = []): Promise<DoctorFinding[]> {
   const findings: DoctorFinding[] = [];
-  await inspectTaskPreflight("/unused", new Map(tasks.map((task) => [task.id, task])), packagePaths, findings);
+  await inspectTaskPreflight(
+    "/unused",
+    new Map(tasks.map((task) => [`tasks/${task.id}`, task])),
+    packagePaths,
+    findings,
+  );
   return findings;
 }
 

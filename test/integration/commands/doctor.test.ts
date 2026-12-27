@@ -32,7 +32,7 @@ describe("diagnoseProject Doctor v2", () => {
       expect.objectContaining({
         code: "legacy-task-schema",
         severity: "warning",
-        path: `tasks/${legacy.id}/task.json`,
+        path: `tasks/${taskMonth(legacy.id)}/${legacy.id}/task.json`,
         fixable: false,
       }),
     );
@@ -61,7 +61,7 @@ describe("diagnoseProject Doctor v2", () => {
       expect.objectContaining({
         code: "legacy-task-schema",
         severity: "info",
-        path: `tasks/${cancelled.id}/task.json`,
+        path: `tasks/${taskMonth(cancelled.id)}/${cancelled.id}/task.json`,
         fixable: false,
       }),
     );
@@ -69,7 +69,7 @@ describe("diagnoseProject Doctor v2", () => {
       expect.objectContaining({
         code: "task-active-cancelled",
         severity: "error",
-        path: `tasks/${cancelled.id}/task.json`,
+        path: `tasks/${taskMonth(cancelled.id)}/${cancelled.id}/task.json`,
         fixable: false,
       }),
     );
@@ -119,7 +119,11 @@ describe("diagnoseProject Doctor v2", () => {
     const invalid = await diagnoseProject({ root, ...globalOptions(home) });
     expect(invalid.project.status).toBe("invalid");
     expect(invalid.project.findings).toContainEqual(
-      expect.objectContaining({ code: "task-invalid-active", severity: "error", path: `tasks/${active.id}/task.json` }),
+      expect.objectContaining({
+        code: "task-invalid-active",
+        severity: "error",
+        path: `tasks/${active.id}/task.json`,
+      }),
     );
   });
 
@@ -244,11 +248,14 @@ describe("diagnoseProject Doctor v2", () => {
       expect.objectContaining({
         code: "task-evidence-artifact-unsafe",
         severity: "warning",
-        path: `tasks/${historical.id}/task.json`,
+        path: `tasks/${taskMonth(historical.id)}/${historical.id}/task.json`,
       }),
     );
     expect(report.project.findings).not.toContainEqual(
-      expect.objectContaining({ code: "task-invalid-historical", path: `tasks/${historical.id}/task.json` }),
+      expect.objectContaining({
+        code: "task-invalid-historical",
+        path: `tasks/${taskMonth(historical.id)}/${historical.id}/task.json`,
+      }),
     );
   });
   it("reports config v1 as fixable and migrates it only with explicit fix", async () => {

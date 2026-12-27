@@ -100,6 +100,7 @@ export async function runLeftovers(cwd: string, options: LeftoversOptions): Prom
   assertCombination(options);
   const project = await findInitializedProject({ cwd });
   if (project.kind !== "ready") throw await missingProjectError("Leftovers", cwd);
+  await readConfig(await resolveSafeHarnixPath(project.root, "config.yaml"));
   const harnixRoot = await resolveSafeHarnixPath(project.root);
   const now = options.now ?? Date.now();
   if (options.done !== undefined) return mark(project.root, harnixRoot, now, "done", options.done, options.note);

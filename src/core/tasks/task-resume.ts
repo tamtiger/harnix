@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 import { resolveSafeProjectPath } from "src/utils/paths.js";
 import { ActivePointerError, activeRecordError } from "./active-pointer.js";
 import { setActiveTask, TaskValidationError, validateTask, type TaskRecord } from "./task.js";
-import { taskFilePath } from "src/core/tasks/task-location.js";
+import { listTaskIds, taskFilePath } from "src/core/tasks/task-location.js";
+import { unknownIdError } from "src/utils/suggest.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
 const MAX_TASK_RECORD_BYTES = 1_048_576;
@@ -93,15 +94,44 @@ async function loadAndValidateCandidate(
   let candidate: TaskRecord;
   try {
     candidate = validateTask(await dependencies.loadCandidate(harnixRoot, taskId));
-  } catch {
-    throw new Error("Resume task is unavailable or invalid.");
+  } catch (error: unknown) {
+    throw await candidateError(harnixRoot, taskId, error);
   }
-  if (candidate.id !== taskId || terminalStatuses.has(candidate.status)) {
-    throw new Error(
-      candidate.id !== taskId ? "Resume task is unavailable or invalid." : "Resume requires an unfinished task.",
-    );
-  }
+  if (candidate.id !== taskId) throw idMismatchError(taskId);
+  if (terminalStatuses.has(candidate.status)) throw new Error("Resume requires an unfinished task.");
   return candidate;
+}
+
+class TaskIdMismatchError extends TaskValidationError {}
+
+function idMismatchError(taskId: string): Error {
+  return new Error(
+    `Resume refused: the folder of ${taskId} holds a task.json that names another task ID.\nGợi ý: khôi phục thư mục task đó từ Git; harnix doctor nêu đường dẫn và cả hai ID.`,
+  );
+}
+
+/** Says which of the three things went wrong, since each needs a different repair; corrupt JSON never shows its content. */
+async function candidateError(harnixRoot: string, taskId: string, error: unknown): Promise<Error> {
+  if (isMissingPathError(error)) {
+    const known = await newestTaskIds(harnixRoot);
+    if (known.includes(taskId))
+      return new Error(`The folder of ${taskId} has no task.json.\nGợi ý: khôi phục file đó từ Git.`);
+    return unknownIdError(`No task found with ID '${taskId}'.`, "task", taskId, known);
+  }
+  if (error instanceof TaskIdMismatchError) return idMismatchError(taskId);
+  if (!(error instanceof SyntaxError) && !(error instanceof TaskValidationError))
+    return new Error(
+      `The task.json of ${taskId} could not be read.\nGợi ý: kiểm quyền đọc file, rồi chạy harnix doctor.`,
+    );
+  const reason =
+    error instanceof SyntaxError ? "it is not valid JSON" : error.message.split("\n")[0]!.replace(/\.$/u, "");
+  return new Error(
+    `The task.json of ${taskId} is invalid: ${reason}.\nGợi ý: khôi phục file đó từ Git; harnix doctor nêu đường dẫn.`,
+  );
+}
+
+async function newestTaskIds(harnixRoot: string): Promise<string[]> {
+  return (await listTaskIds(harnixRoot).catch(() => [])).reverse();
 }
 
 /** Names the repair for a broken pointer; anything else (a locked file, no permission) goes to the diagnosis. */
@@ -221,6 +251,6 @@ async function loadBoundedTask(harnixRoot: string, taskId: string): Promise<Task
   if (Buffer.byteLength(source, "utf8") > MAX_TASK_RECORD_BYTES)
     throw new TaskValidationError("Task record is oversized.");
   const task = validateTask(JSON.parse(source) as unknown);
-  if (task.id !== taskId) throw new TaskValidationError("Task directory and record IDs differ.");
+  if (task.id !== taskId) throw new TaskIdMismatchError("Task directory and record IDs differ.");
   return task;
 }

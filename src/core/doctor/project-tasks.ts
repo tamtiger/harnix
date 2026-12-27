@@ -1,15 +1,14 @@
 import { isSafeRepositoryPath } from "src/core/tasks/task-validate-common.js";
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 
 import { readArchivedTasks } from "src/core/doctor/archived-tasks.js";
 import { inspectTaskPreflight } from "src/core/doctor/task-preflight.js";
-import { finding, redact, type DoctorFinding } from "src/core/doctor/findings.js";
-import { searchJournal, type JournalEntry } from "src/core/journal/journal.js";
-import { analyzeLearningStatement, type LearningRiskKind } from "src/core/journal/learning-safety.js";
+import { inspectJournalRecords } from "src/core/doctor/project-journal.js";
+import { inspectEpicRecords } from "src/core/doctor/project-epics.js";
+import { errnoCode, finding, redact, type DoctorFinding } from "src/core/doctor/findings.js";
 import { validateTask } from "src/core/tasks/task.js";
-import { compareCodeUnits } from "src/utils/order.js";
-import { listTaskDirectoryNames, taskDisplayPath, taskFilePath } from "src/core/tasks/task-location.js";
-import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { listTaskDirectories } from "src/core/tasks/task-location.js";
+import { resolveSafeHarnixPath, resolveSafeProjectPath } from "src/utils/paths.js";
 import { isMissingPathError } from "src/utils/errno.js";
 
 type ValidTask = ReturnType<typeof validateTask>;
@@ -32,14 +31,23 @@ export async function inspectTaskRecords(
   const tasks = new Map<string, ValidTask>();
   try {
     const harnixRoot = await resolveSafeHarnixPath(root);
-    const ids = await listTaskDirectoryNames(harnixRoot);
     let activeFound = activeId === undefined;
-    for (const entry of ids.map((name) => ({ name }))) {
-      const logicalPath = taskDisplayPath(entry.name, "task.json");
+    for (const entry of await listTaskDirectories(harnixRoot)) {
+      const logicalPath = `${entry.directory}/task.json`;
       try {
         const task = await readTaskRecord(root, entry.name, logicalPath, activeId, findings);
-        tasks.set(task.id, task);
-        await inspectTaskState(root, task, entry.name === activeId, logicalPath, findings);
+        tasks.set(entry.directory, task);
+        if (task.id !== entry.name)
+          findings.push(
+            finding(
+              "task-id-mismatch",
+              "warning",
+              logicalPath,
+              `The record names task ${task.id}, but its folder is ${entry.name}, so no command can open it; make both names equal.`,
+              false,
+            ),
+          );
+        await inspectTaskState(root, task, entry.name === activeId, entry.directory, findings);
         if (entry.name === activeId && task.id === entry.name) activeFound = true;
       } catch (error: unknown) {
         const active = entry.name === activeId;
@@ -86,14 +94,27 @@ export async function inspectTaskRecords(
       findings.push(finding("task-root-unreadable", "error", "tasks", redact(error, root), false));
   }
   await inspectTaskPreflight(root, tasks, packagePaths, findings);
-  const linkable = new Map([...(await readArchivedTasks(root)), ...tasks]);
+  const archived = await readArchivedTasks(root);
+  for (const { directory, reason } of archived.unreadable)
+    findings.push(
+      finding(
+        "archived-task-unreadable",
+        "warning",
+        `${directory}/task.json`,
+        `Other commands skip this archived record: ${reason}. It was preserved without rewrite; restore it from Git if it is still needed.`,
+        false,
+      ),
+    );
+  const stored = new Map([...archived.tasks, ...tasks]);
+  await inspectEpicRecords(root, stored, findings);
+  const linkable = new Map([...stored.values()].map((task) => [task.id, task]));
   await inspectJournalRecords(root, linkable, findings);
 }
 
 /** A file-system failure other than a missing file; parse and validation errors have no errno code. */
 function isReadFailure(error: unknown): boolean {
-  if (typeof error !== "object" || error === null || !("code" in error)) return false;
-  return typeof error.code === "string" && /^E[A-Z]+$/u.test(error.code) && error.code !== "ENOENT";
+  const code = errnoCode(error);
+  return code !== undefined && code !== "ENOENT";
 }
 
 async function readTaskRecord(
@@ -103,7 +124,7 @@ async function readTaskRecord(
   activeId: string | undefined,
   findings: DoctorFinding[],
 ): Promise<ValidTask> {
-  const path = await taskFilePath(await resolveSafeHarnixPath(root), name, "task.json");
+  const path = await resolveSafeProjectPath(await resolveSafeHarnixPath(root), logicalPath);
   const source = JSON.parse(await readFile(path, "utf8")) as unknown;
   try {
     return validateTask(source);
@@ -134,9 +155,10 @@ async function inspectTaskState(
   root: string,
   task: ValidTask,
   isActive: boolean,
-  logicalPath: string,
+  directory: string,
   findings: DoctorFinding[],
 ): Promise<void> {
+  const logicalPath = `${directory}/task.json`;
   const terminal = task.status === "completed" || task.status === "cancelled";
   if (task.schemaVersion === 1) {
     findings.push(
@@ -174,131 +196,17 @@ async function inspectTaskState(
   if (task.mode !== "full") return;
   for (const artifact of ["prd.md", "plan.md"]) {
     try {
-      await stat(await taskFilePath(await resolveSafeHarnixPath(root), task.id, artifact));
+      await stat(await resolveSafeProjectPath(await resolveSafeHarnixPath(root), `${directory}/${artifact}`));
     } catch {
       findings.push(
         finding(
           "task-full-artifact-missing",
           isActive ? "error" : "warning",
-          taskDisplayPath(task.id, artifact),
+          `${directory}/${artifact}`,
           "A Full task is missing a required planning artifact.",
           false,
         ),
       );
     }
   }
-}
-
-async function inspectJournalRecords(
-  root: string,
-  tasks: ReadonlyMap<string, ValidTask>,
-  findings: DoctorFinding[],
-): Promise<void> {
-  let developers;
-  try {
-    developers = await readdir(await resolveSafeHarnixPath(root, "workspace"), {
-      encoding: "utf8",
-      withFileTypes: true,
-    });
-  } catch (error: unknown) {
-    if (!isMissingPathError(error))
-      findings.push(finding("journal-root-unreadable", "warning", "workspace", redact(error, root), false));
-    return;
-  }
-  for (const developer of developers) {
-    if (!developer.isDirectory()) continue;
-    const journalRoot = `workspace/${developer.name}/journal`;
-    let files;
-    try {
-      files = await readdir(await resolveSafeHarnixPath(root, journalRoot), { encoding: "utf8", withFileTypes: true });
-    } catch (error: unknown) {
-      if (!isMissingPathError(error))
-        findings.push(finding("journal-root-unreadable", "warning", journalRoot, redact(error, root), false));
-      continue;
-    }
-    for (const file of files) {
-      if (!file.isFile() || !file.name.endsWith(".jsonl")) continue;
-      await inspectJournalFile(root, `${journalRoot}/${file.name}`, tasks, findings);
-    }
-  }
-}
-
-async function inspectJournalFile(
-  root: string,
-  logicalPath: string,
-  tasks: ReadonlyMap<string, ValidTask>,
-  findings: DoctorFinding[],
-): Promise<void> {
-  try {
-    const journal = await searchJournal(await resolveSafeHarnixPath(root, logicalPath));
-    if (journal.malformed > 0)
-      findings.push(
-        finding(
-          "journal-malformed",
-          "warning",
-          logicalPath,
-          "A historical journal contains malformed records and was preserved without rewrite.",
-          false,
-        ),
-      );
-    inspectJournalLinks(journal.entries, tasks, logicalPath, findings);
-    const learningRisks = new Set<LearningRiskKind>();
-    for (const entry of journal.entries) {
-      if (entry.kind !== "learning" || entry.learning === undefined) continue;
-      for (const risk of analyzeLearningStatement(entry.learning.statement).findings) learningRisks.add(risk);
-    }
-    if (learningRisks.size > 0) {
-      const categories = [...learningRisks].sort(compareCodeUnits);
-      findings.push(
-        finding(
-          "persistent-learning-suspicious",
-          "warning",
-          logicalPath,
-          `Suspicious persistent learning data categories: ${categories.join(", ")}; review as untrusted data.`,
-          false,
-        ),
-      );
-    }
-  } catch (error: unknown) {
-    findings.push(finding("journal-unreadable", "warning", logicalPath, redact(error, root), false));
-  }
-}
-
-type JournalLinkCode = "journal-task-unlinked" | "journal-evidence-unlinked";
-
-const LINK_MESSAGES: Record<JournalLinkCode, string> = {
-  "journal-task-unlinked": "references an unknown task",
-  "journal-evidence-unlinked": "references evidence absent from its task",
-};
-
-function journalLinkProblem(entry: JournalEntry, tasks: ReadonlyMap<string, ValidTask>): JournalLinkCode | undefined {
-  if (!entry.taskId) return undefined;
-  const task = tasks.get(entry.taskId);
-  if (!task) return "journal-task-unlinked";
-  const evidenceIds = new Set(task.evidence.map((evidence) => evidence.id));
-  return entry.evidenceIds.some((id) => !evidenceIds.has(id)) ? "journal-evidence-unlinked" : undefined;
-}
-
-/** One finding per journal file and code, naming how many records are affected, instead of one line per record. */
-function inspectJournalLinks(
-  entries: readonly JournalEntry[],
-  tasks: ReadonlyMap<string, ValidTask>,
-  path: string,
-  findings: DoctorFinding[],
-): void {
-  const counts = new Map<JournalLinkCode, number>();
-  for (const entry of entries) {
-    const problem = journalLinkProblem(entry, tasks);
-    if (problem !== undefined) counts.set(problem, (counts.get(problem) ?? 0) + 1);
-  }
-  for (const [code, count] of counts)
-    findings.push(
-      finding(
-        code,
-        "warning",
-        path,
-        `A historical journal ${LINK_MESSAGES[code]} in ${count} record${count === 1 ? "" : "s"} and was preserved without rewrite.`,
-        false,
-      ),
-    );
 }

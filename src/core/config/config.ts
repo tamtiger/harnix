@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { parse, stringify } from "yaml";
+import { YAMLParseError, parse, stringify } from "yaml";
 
 import { NOT_UTF8_REMEDY, decodeStrictText } from "src/utils/filesystem.js";
 import { normalizeLegacyStackIds } from "src/core/stack/stack.js";
@@ -85,6 +85,13 @@ export async function readProjectTimezone(harnixRoot: string): Promise<string> {
   }
 }
 
+/** Where the YAML breaks and what to do; the message of the parser quotes the file, so only its code is shown. */
+function yamlProblem(error: unknown): string {
+  const line = error instanceof YAMLParseError ? error.linePos?.[0].line : undefined;
+  if (line === undefined) return ".";
+  return ` at line ${line} (${(error as YAMLParseError).code}). Correct that line of .harnix/config.yaml, or restore the file from Git.`;
+}
+
 export async function readConfigDocument(path: string): Promise<ConfigDocument> {
   let value: unknown;
   let text: string | undefined;
@@ -93,7 +100,7 @@ export async function readConfigDocument(path: string): Promise<ConfigDocument> 
     if (text !== undefined) value = parse(text);
   } catch (error: unknown) {
     if (isMissingFile(error)) throw error;
-    throw new ConfigValidationError("Harnix config YAML is invalid.");
+    throw new ConfigValidationError(`Harnix config YAML is invalid${yamlProblem(error)}`);
   }
   // `writeConfig` rewrites the whole file, so a value that lost a byte while it was read must not get that far.
   if (text === undefined) throw new ConfigValidationError(`Harnix config YAML is not UTF-8: ${NOT_UTF8_REMEDY}.`);

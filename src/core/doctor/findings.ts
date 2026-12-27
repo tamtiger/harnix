@@ -36,6 +36,21 @@ export function redact(value: unknown, root: string): string {
     .replace(/(token|secret|password|api[_-]?key)\s*[=:]\s*[^\s,]+/giu, "$1=[REDACTED]");
 }
 
+/** Why a stored record is not usable, in a few words: never its content, and never a machine path. */
+export function recordProblem(error: unknown, root: string): string {
+  if (error instanceof SyntaxError || (error instanceof Error && error.cause instanceof SyntaxError))
+    return "it is not valid JSON";
+  const code = errnoCode(error);
+  if (code !== undefined) return `it cannot be read (${code})`;
+  return redact(error, root).split("\n")[0]!.replace(/\.$/u, "");
+}
+
+/** The code of a file-system failure; parse and validation errors have none. */
+export function errnoCode(error: unknown): string | undefined {
+  if (typeof error !== "object" || error === null || !("code" in error)) return undefined;
+  return typeof error.code === "string" && /^E[A-Z]+$/u.test(error.code) ? error.code : undefined;
+}
+
 export function containsSecret(value: string): boolean {
   return /(?:token|secret|password|api[_-]?key)\s*[=:]\s*['"]?[^\s,'"]{8,}/iu.test(value);
 }

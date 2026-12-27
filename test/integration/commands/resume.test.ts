@@ -121,6 +121,39 @@ describe("resume command", () => {
     await expect(readFile(join(harnixRoot, "tasks", ".active"), "utf8")).resolves.toBe(`${task1.id}\n`);
   });
 
+  it("tells a missing task, a broken record and a wrong ID apart, each with its own hint", async () => {
+    const root = await temporaryRepository();
+    await initializeProject({ developer: "tam", root, yes: true });
+    const harnixRoot = join(root, ".harnix");
+    const known = task("20260826-160010-known-task", "planning");
+    await saveTask(harnixRoot, known);
+    const write = async (id: string, content: string) => {
+      await mkdir(join(harnixRoot, "tasks", taskMonth(id), id), { recursive: true });
+      await writeFile(join(harnixRoot, "tasks", taskMonth(id), id, "task.json"), content);
+    };
+    await write("20260826-160011-cut-task", '{ "title": "PRIVATE');
+    await write("20260826-160012-renamed-task", JSON.stringify(known));
+    process.chdir(root);
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+    const refused = async (id: string) => {
+      stdout.mockClear();
+      await expect(runCli(["node", "harnix", "resume", id])).resolves.toBe(2);
+      return (JSON.parse(output(stdout.mock.calls)) as { error: { message: string; hint?: string } }).error;
+    };
+
+    const missing = await refused("20260826-160010-known-tusk");
+    expect(missing.message).toContain("No task found with ID");
+    expect(missing.hint).toContain(known.id);
+    const cut = await refused("20260826-160011-cut-task");
+    expect(cut.message).toContain("is invalid: it is not valid JSON");
+    expect(cut.hint).toContain("harnix doctor");
+    expect(JSON.stringify(cut)).not.toContain("PRIVATE");
+    const renamed = await refused("20260826-160012-renamed-task");
+    expect(renamed.message).toContain("names another task ID");
+    expect(renamed.hint).toContain("harnix doctor");
+  });
+
   it("rejects malformed, oversized, and terminal task state without changing the pointer", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

@@ -89,6 +89,20 @@ describe("Harnix config v2", () => {
     expect((await readFile(path)).equals(bytes)).toBe(true);
   });
 
+  it("names the broken line and the repair, and never quotes the file", async () => {
+    const root = await createFixture();
+    const path = join(root, "config.yaml");
+    await writeFile(path, "generator: harnix\nlanguages:\n  - ts\n note: private words\n");
+
+    const error = await readConfig(path).catch((reason: unknown) => reason as Error);
+
+    expect(error).toBeInstanceOf(ConfigValidationError);
+    expect((error as Error).message).toMatch(
+      /invalid at line \d+ \([A-Z_]+\)\. Correct that line .* restore the file from Git/u,
+    );
+    expect((error as Error).message).not.toContain("private words");
+  });
+
   it("hides the system error of a config it cannot read, and still reports a missing one as missing", async () => {
     const root = await createFixture();
     await mkdir(join(root, "config.yaml"));

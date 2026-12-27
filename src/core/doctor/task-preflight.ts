@@ -1,12 +1,14 @@
 import { readFile } from "node:fs/promises";
 
 import { finding, type DoctorFinding } from "src/core/doctor/findings.js";
-import { taskDisplayPath, taskFilePath } from "src/core/tasks/task-location.js";
 import type { TaskRecord } from "src/core/tasks/task.js";
 import { findSimilarTasks } from "src/core/workflow/similar-tasks.js";
 import { missingCriteriaInPlan } from "src/core/workflow/ready-content.js";
 import { compareCodeUnits } from "src/utils/order.js";
-import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { resolveSafeHarnixPath, resolveSafeProjectPath } from "src/utils/paths.js";
+
+/** A record with its folder below `.harnix`, which is where the reader has to look even when the ID differs. */
+type StoredTask = readonly [directory: string, task: TaskRecord];
 
 const isOpen = (task: TaskRecord): boolean => task.status !== "completed" && task.status !== "cancelled";
 const isDraft = (task: TaskRecord): boolean => task.status === "planning" || task.status === "ready";
@@ -24,7 +26,7 @@ function packageOfInputs(inputs: readonly string[], packagePaths: readonly strin
   return first !== undefined && owners.every((owner) => owner === first) ? first : undefined;
 }
 
-function cwdFindings(task: TaskRecord, packagePaths: readonly string[], findings: DoctorFinding[]): void {
+function cwdFindings([directory, task]: StoredTask, packagePaths: readonly string[], findings: DoctorFinding[]): void {
   if (packagePaths.length < 2 || task.schemaVersion === 1) return;
   for (const check of task.validationPlan) {
     if (!("inputs" in check) || check.command === undefined || check.cwd !== undefined) continue;
@@ -34,7 +36,7 @@ function cwdFindings(task: TaskRecord, packagePaths: readonly string[], findings
       finding(
         "task-check-cwd-missing",
         "warning",
-        taskDisplayPath(task.id, "task.json"),
+        `${directory}/task.json`,
         `Check ${check.id} only reads inside ${owner} but declares no cwd; set --cwd ${owner} so its command runs in that package.`,
         false,
       ),
@@ -42,11 +44,14 @@ function cwdFindings(task: TaskRecord, packagePaths: readonly string[], findings
   }
 }
 
-async function planFindings(root: string, task: TaskRecord, findings: DoctorFinding[]): Promise<void> {
+async function planFindings(root: string, [directory, task]: StoredTask, findings: DoctorFinding[]): Promise<void> {
   if (task.mode !== "full") return;
   let plan: string;
   try {
-    plan = await readFile(await taskFilePath(await resolveSafeHarnixPath(root), task.id, "plan.md"), "utf8");
+    plan = await readFile(
+      await resolveSafeProjectPath(await resolveSafeHarnixPath(root), `${directory}/plan.md`),
+      "utf8",
+    );
   } catch {
     return; // a missing artifact is task-full-artifact-missing
   }
@@ -57,23 +62,23 @@ async function planFindings(root: string, task: TaskRecord, findings: DoctorFind
     finding(
       "task-plan-criterion-missing",
       "warning",
-      taskDisplayPath(task.id, "plan.md"),
+      `${directory}/plan.md`,
       `plan.md never mentions criterion ${missing.map((id) => `'${id}'`).join(", ")}; add the id to a plan.md checklist item.`,
       false,
     ),
   );
 }
 
-function duplicateFindings(tasks: readonly TaskRecord[], findings: DoctorFinding[]): void {
-  const drafts = tasks.filter(isDraft).sort((left, right) => compareCodeUnits(left.id, right.id));
-  drafts.forEach((task, index) => {
-    const older = drafts.slice(0, index).map(({ id, status, title, goal }) => ({ id, status, title, goal }));
+function duplicateFindings(tasks: readonly StoredTask[], findings: DoctorFinding[]): void {
+  const drafts = tasks.filter(([, task]) => isDraft(task));
+  drafts.forEach(([directory, task], index) => {
+    const older = drafts.slice(0, index).map(([, { id, status, title, goal }]) => ({ id, status, title, goal }));
     for (const match of findSimilarTasks(task, older))
       findings.push(
         finding(
           "task-near-duplicate",
           "warning",
-          taskDisplayPath(task.id, "task.json"),
+          `${directory}/task.json`,
           `Task looks like ${match.id} (${match.status}, similarity ${match.score.toFixed(2)}); reuse it with --set-goal --task ${match.id} or cancel one with --cancel --task <id>.`,
           false,
         ),
@@ -83,7 +88,8 @@ function duplicateFindings(tasks: readonly TaskRecord[], findings: DoctorFinding
 
 /**
  * Warnings about unfinished tasks that would only fail later: a package check without cwd, a Full plan.md that skips a
- * criterion, and two planning/ready tasks that describe the same work. `packagePaths` are the config's package roots.
+ * criterion, and two planning/ready tasks that describe the same work. `tasks` is keyed by folder below `.harnix`; `packagePaths` are the
+ * config's package roots.
  */
 export async function inspectTaskPreflight(
   root: string,
@@ -91,7 +97,9 @@ export async function inspectTaskPreflight(
   packagePaths: readonly string[],
   findings: DoctorFinding[],
 ): Promise<void> {
-  const open = [...tasks.values()].filter(isOpen).sort((left, right) => compareCodeUnits(left.id, right.id));
+  const open = [...tasks]
+    .filter(([, task]) => isOpen(task))
+    .sort(([, left], [, right]) => compareCodeUnits(left.id, right.id));
   for (const task of open) {
     cwdFindings(task, packagePaths, findings);
     await planFindings(root, task, findings);

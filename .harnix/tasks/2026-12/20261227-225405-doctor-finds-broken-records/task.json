@@ -1,0 +1,253 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-225405-doctor-finds-broken-records",
+  "title": "doctor thấy hết dữ liệu hỏng và chỉ đúng chỗ sửa",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Khi dữ liệu trong .harnix hỏng, người dùng biết đúng file nào, hỏng gì và làm gì tiếp",
+  "nonGoals": [],
+  "followUpOf": "20261227-225404-red-means-red",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix doctor báo mức warning cho mỗi epic.json không đọc được, kể cả trong kho, kèm đường dẫn thật và lý do ngắn",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-doctor-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix doctor báo mức warning cho mỗi task có epicId không trỏ tới epic nào",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-doctor-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Khi id trong task.json khác tên thư mục, doctor nêu đúng việc đó, và mọi phát hiện về task đó dùng đường dẫn thư mục có thật",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-doctor-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix doctor báo mức warning cho task trong kho không đọc được, nên doctor không còn trả ok khi leftovers trả partial vì lý do này",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-doctor-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Lỗi config.yaml hỏng nêu số dòng và cách sửa; harnix epic và harnix leftovers từ chối với exit 2 như harnix status",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-commands-1",
+        "ev-chk-gates-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "harnix resume phân biệt task không tồn tại, task.json hỏng và id lệch, mỗi loại có gợi ý riêng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-chk-commands-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-doctor",
+      "description": "chk-doctor",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/doctor test/integration/commands/doctor.test.ts test/integration/scenarios/doctor-exit.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-commands",
+      "description": "chk-commands",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/config test/integration/commands",
+      "criterionIds": [
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-5"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-doctor-1",
+      "checkId": "chk-doctor",
+      "recordedAt": "2026-12-27T23:42:49.900+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/doctor test/integration/commands/doctor.test.ts test/integration/scenarios/doctor-exit.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "676f0f136b3f8b958281e3e018f583b5f9ba2b6efe782868780e18ca17b2bc66",
+      "durationMs": 9006
+    },
+    {
+      "id": "ev-chk-commands-1",
+      "checkId": "chk-commands",
+      "recordedAt": "2026-12-27T23:43:11.268+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/config test/integration/commands — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e8776d8eef3cb6fa6c68f71e2fa64e5f5afddf26452be42dd0fdd326f3061dde",
+      "durationMs": 20461
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T23:43:22.907+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e86e4da026e2881650b6c0c5ada6a32f2b9bccb43a3216aff46cff4378e62bad",
+      "durationMs": 10522
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T23:43:59.953+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f8c71a25f598a21bced36dd438ad72b975d8d45de70ccc13a9741b46161eb644",
+      "durationMs": 35917
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T23:46:20.533+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "417ec52b52f38e63b4e21dbab3803aa6749d0edeb8ea17f6b4cedd6b395020da",
+      "durationMs": 139190
+    }
+  ],
+  "relevantPaths": [
+    "src/commands/epic.ts",
+    "src/commands/leftovers.ts",
+    "src/core/config/config.ts",
+    "src/core/doctor/**",
+    "src/core/tasks/task-resume.ts"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-27T22:54:05.725+07:00",
+  "updatedAt": "2026-12-27T23:47:26.596+07:00",
+  "decisions": [
+    {
+      "id": "trace-door",
+      "text": "Cửa hai chiều: chỉ thêm phát hiện và câu lỗi, không ghi dữ liệu",
+      "rationale": "Một lần revert là trở lại như cũ; vẫn là Full vì doctor có mã mới và exit code đổi khi có cảnh báo"
+    }
+  ],
+  "completedAt": "2026-12-27T23:47:26.596+07:00"
+}

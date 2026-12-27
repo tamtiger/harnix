@@ -2,6 +2,7 @@ import { readdir, stat } from "node:fs/promises";
 import { resolveSafeProjectPath } from "src/utils/paths.js";
 import { TaskValidationError } from "./task-validate-common.js";
 import { isMissingPathError } from "src/utils/errno.js";
+import { compareCodeUnits } from "src/utils/order.js";
 
 /** Read-only store below `tasks/` and `epics/`; its children are month buckets. */
 export const ARCHIVE_DIRECTORY = "_archive";
@@ -36,11 +37,6 @@ export function isMonthBucket(name: string): boolean {
 /** Path persisted in evidence and used by the digest exemption: it names a task whatever its physical layout. */
 export function taskLogicalPath(taskId: string, file: string): string {
   return `.harnix/tasks/${taskId}/${file}`;
-}
-
-/** Path shown in diagnostics (relative to `.harnix`); like the logical path it ignores the physical layout. */
-export function taskDisplayPath(taskId: string, file: string): string {
-  return `tasks/${taskId}/${file}`;
 }
 
 export async function directoryExists(path: string): Promise<boolean> {
@@ -144,19 +140,22 @@ export async function listTaskIds(
   return [...ids].sort();
 }
 
-/** Names of every task folder in the live store, valid IDs or not, so `doctor` can report the broken ones. */
-export async function listTaskDirectoryNames(harnixRoot: string): Promise<string[]> {
-  const names = new Set<string>();
+/**
+ * Every task folder in the live store with its path below `.harnix`, valid ID or not, so `doctor` can report the broken
+ * ones. A name present in both layouts is listed once, in its month bucket, like `locateTask` finds it.
+ */
+export async function listTaskDirectories(harnixRoot: string): Promise<{ name: string; directory: string }[]> {
+  const found = new Map<string, string>();
   for (const child of await childNames(await resolveSafeProjectPath(harnixRoot, "tasks"))) {
     if (!child.directory || child.name === ARCHIVE_DIRECTORY) continue;
     if (!isMonthBucket(child.name)) {
-      names.add(child.name);
+      if (!found.has(child.name)) found.set(child.name, `tasks/${child.name}`);
       continue;
     }
     for (const inner of await childNames(await resolveSafeProjectPath(harnixRoot, `tasks/${child.name}`)))
-      if (inner.directory) names.add(inner.name);
+      if (inner.directory) found.set(inner.name, `tasks/${child.name}/${inner.name}`);
   }
-  return [...names].sort();
+  return [...found].map(([name, directory]) => ({ name, directory })).sort((a, b) => compareCodeUnits(a.name, b.name));
 }
 
 /** Every repository-relative spelling of one task file: logical, month bucket and archive. */

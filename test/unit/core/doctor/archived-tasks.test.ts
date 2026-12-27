@@ -18,7 +18,7 @@ async function archived(root: string, id: string, content: string): Promise<stri
 }
 
 describe("readArchivedTasks", () => {
-  it("returns the valid archived tasks by id, skips invalid ones and never writes", async () => {
+  it("returns the valid archived tasks by folder, names the unusable ones and never writes", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });
     const good = "20260105-090000-good";
@@ -26,9 +26,15 @@ describe("readArchivedTasks", () => {
     const goodPath = await archived(root, good, goodContent);
     await archived(root, "20260105-090001-broken", "{ not json");
 
-    const tasks = await readArchivedTasks(root);
+    await archived(root, "20260105-090002-renamed", goodContent);
 
-    expect([...tasks.keys()]).toEqual([good]);
+    const { tasks, unreadable } = await readArchivedTasks(root);
+
+    expect([...tasks.keys()]).toContain(`tasks/_archive/2026-01/${good}`);
+    expect(unreadable).toEqual([
+      { directory: "tasks/_archive/2026-01/20260105-090001-broken", reason: "it is not valid JSON" },
+      { directory: "tasks/_archive/2026-01/20260105-090002-renamed", reason: "it names another task ID" },
+    ]);
     await expect(readFile(goodPath, "utf8")).resolves.toBe(goodContent);
   });
 
@@ -36,6 +42,6 @@ describe("readArchivedTasks", () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });
 
-    expect((await readArchivedTasks(root)).size).toBe(0);
+    expect(await readArchivedTasks(root)).toEqual({ tasks: new Map(), unreadable: [] });
   });
 });

@@ -6,7 +6,7 @@ import { initializeProject } from "src/commands/init.js";
 import type { DoctorFinding } from "src/core/doctor/findings.js";
 import { inspectTaskRecords } from "src/core/doctor/project-tasks.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
-import { buildCompletedTaskV3, buildCriterion, buildEvidence } from "test/support/builders.js";
+import { buildTaskV3 } from "test/support/builders.js";
 import { taskMonth } from "test/support/task-paths.js";
 
 const temporaryRepository = useTemporaryRepositories("harnix-doctor-tasks-");
@@ -42,7 +42,7 @@ describe("task record diagnostics", () => {
       expect.objectContaining({
         code: "task-invalid-historical",
         severity: "warning",
-        path: "tasks/20260101-000000-broken/task.json",
+        path: "tasks/2026-01/20260101-000000-broken/task.json",
       }),
     );
   });
@@ -66,7 +66,36 @@ describe("task record diagnostics", () => {
     await writeFile(join(archived, "task.json"), "{ not json");
     await mkdir(join(root, ".harnix", "tasks", "2026-10"), { recursive: true });
 
-    expect(await inspect(root)).toEqual([]);
+    expect(await inspect(root)).toEqual([
+      expect.objectContaining({
+        code: "archived-task-unreadable",
+        severity: "warning",
+        path: "tasks/_archive/2026-01/20260101-000000-broken/task.json",
+      }),
+    ]);
+  });
+
+  it("names a record whose ID is not its folder, and points every finding at the real folder", async () => {
+    const root = await initialized();
+    const folder = "20260101-000000-folder";
+    const directory = join(root, ".harnix", "tasks", taskMonth(folder), folder);
+    await mkdir(directory, { recursive: true });
+    const task = buildTaskV3({ id: "20260202-000000-other", mode: "full", status: "planning", checkpoint: "planning" });
+    await writeFile(join(directory, "task.json"), JSON.stringify(task));
+
+    const findings = await inspect(root);
+
+    expect(findings).toContainEqual(
+      expect.objectContaining({
+        code: "task-id-mismatch",
+        severity: "warning",
+        message: expect.stringMatching(
+          /names task 20260202-000000-other, but its folder is 20260101-000000-folder/u,
+        ) as string,
+      }),
+    );
+    expect(findings.filter((item) => item.code === "task-full-artifact-missing")).toHaveLength(2);
+    for (const item of findings) expect(item.path).toMatch(/^tasks\/2026-01\/20260101-000000-folder\//u);
   });
 
   it("reports an active pointer that names no task", async () => {
@@ -76,127 +105,6 @@ describe("task record diagnostics", () => {
 
     expect(await inspect(root)).toContainEqual(
       expect.objectContaining({ code: "active-pointer-missing-task", severity: "error" }),
-    );
-  });
-});
-
-describe("journal links to archived tasks", () => {
-  const archivedId = "20260105-090000-archived";
-  const journalPath = "workspace/tam/journal/2026-01-06.jsonl";
-
-  async function journalling(root: string, taskId: string, evidenceIds: string[]): Promise<void> {
-    await mkdir(join(root, ".harnix", "workspace", "tam", "journal"), { recursive: true });
-    await writeFile(
-      join(root, ".harnix", journalPath),
-      `${JSON.stringify({
-        generator: "harnix",
-        schemaVersion: 1,
-        id: "entry-1",
-        recordedAt: "2026-01-06T09:00:00.000+07:00",
-        developer: "tam",
-        taskId,
-        kind: "completion",
-        summary: "finished",
-        evidenceIds,
-      })}
-`,
-    );
-  }
-
-  async function archive(root: string): Promise<void> {
-    const directory = join(root, ".harnix", "tasks", "_archive", taskMonth(archivedId), archivedId);
-    await mkdir(directory, { recursive: true });
-    await writeFile(
-      join(directory, "task.json"),
-      JSON.stringify(
-        buildCompletedTaskV3({
-          id: archivedId,
-          acceptanceCriteria: [buildCriterion({ status: "met", evidenceIds: ["ev-archived"] })],
-          evidence: [buildEvidence({ id: "ev-archived" })],
-        }),
-      ),
-    );
-  }
-
-  const unlinked = (findings: DoctorFinding[]): string[] =>
-    findings.map((item) => item.code).filter((code) => code.startsWith("journal-") && code.endsWith("-unlinked"));
-
-  it("does not report a journal whose task and evidence are in the archive", async () => {
-    const root = await initialized();
-    await archive(root);
-    await journalling(root, archivedId, ["ev-archived"]);
-
-    expect(unlinked(await inspect(root))).toEqual([]);
-  });
-
-  it("still reports evidence the archived task does not have", async () => {
-    const root = await initialized();
-    await archive(root);
-    await journalling(root, archivedId, ["ev-missing"]);
-
-    expect(unlinked(await inspect(root))).toEqual(["journal-evidence-unlinked"]);
-  });
-
-  async function journalEntries(root: string, entries: { taskId: string; evidenceIds: string[] }[]): Promise<void> {
-    await mkdir(join(root, ".harnix", "workspace", "tam", "journal"), { recursive: true });
-    await writeFile(
-      join(root, ".harnix", journalPath),
-      entries
-        .map((entry, index) =>
-          JSON.stringify({
-            generator: "harnix",
-            schemaVersion: 1,
-            id: `entry-${index}`,
-            recordedAt: "2026-01-06T09:00:00.000+07:00",
-            developer: "tam",
-            kind: "completion",
-            summary: "finished",
-            ...entry,
-          }),
-        )
-        .join("\n") + "\n",
-    );
-  }
-
-  it("reports one finding per journal file and code with the number of records, not one per record", async () => {
-    const root = await initialized();
-    await archive(root);
-    await journalEntries(root, [
-      { taskId: "20260101-000000-gone-a", evidenceIds: [] },
-      { taskId: "20260101-000000-gone-b", evidenceIds: [] },
-      { taskId: "20260101-000000-gone-c", evidenceIds: [] },
-      { taskId: archivedId, evidenceIds: ["ev-missing-1"] },
-      { taskId: archivedId, evidenceIds: ["ev-missing-2"] },
-    ]);
-
-    const findings = (await inspect(root)).filter((item) => item.code.endsWith("-unlinked"));
-
-    expect(findings).toHaveLength(2);
-    expect(findings.find((item) => item.code === "journal-task-unlinked")).toMatchObject({
-      severity: "warning",
-      path: journalPath,
-      message: expect.stringContaining("3 records"),
-    });
-    expect(findings.find((item) => item.code === "journal-evidence-unlinked")?.message).toContain("2 records");
-  });
-
-  it("keeps the singular wording for a single affected record", async () => {
-    const root = await initialized();
-    await journalEntries(root, [{ taskId: "20260101-000000-gone-a", evidenceIds: [] }]);
-
-    const [only] = (await inspect(root)).filter((item) => item.code === "journal-task-unlinked");
-
-    expect(only?.message).toContain("1 record ");
-  });
-
-  it("still reports a task that exists neither live nor archived, and leaves the archive untouched", async () => {
-    const root = await initialized();
-    await archive(root);
-    await journalling(root, "20260101-000000-nowhere", []);
-
-    expect(unlinked(await inspect(root))).toEqual(["journal-task-unlinked"]);
-    expect(await inspect(root)).not.toContainEqual(
-      expect.objectContaining({ path: expect.stringContaining("_archive") }),
     );
   });
 });

@@ -21,6 +21,21 @@ afterEach(() => {
 });
 
 describe("epic command", () => {
+  it("refuses a broken config with the line to correct, like status, and so does leftovers", async () => {
+    const root = await temporaryRepository();
+    await initializeProject({ developer: "tam", root, yes: true });
+    await writeFile(join(root, ".harnix", "config.yaml"), "generator: harnix\nlanguages:\n  - ts\n note: x\n");
+    process.chdir(root);
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+
+    for (const command of ["status", "epic", "leftovers"]) {
+      stdout.mockClear();
+      await expect(runCli(["node", "harnix", command]), command).resolves.toBe(2);
+      expect(stdout.mock.calls.map((call) => String(call[0])).join(""), command).toMatch(/invalid at line \d+/u);
+    }
+  });
+
   it("lists epics with task counts by status", async () => {
     const root = await temporaryRepository();
     await initializeProject({ developer: "tam", root, yes: true });

@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.5] - 2026-12-27
+
+### Fixed
+
+- `harnix doctor` thấy hết dữ liệu hỏng: `epic.json` không đọc được, task trỏ tới epic không có, `id` khác tên thư mục và task hỏng trong kho, mỗi loại một cảnh báo (exit 1) với đường dẫn có thật; lỗi `config.yaml` nêu số dòng, `harnix epic` và `harnix leftovers` từ chối config hỏng như `harnix status`; `harnix resume` nói riêng task không tồn tại, `task.json` hỏng và id lệch.
+
 ## [3.3.4] - 2026-12-27
 
 ### Fixed

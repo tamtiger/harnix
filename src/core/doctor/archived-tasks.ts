@@ -1,35 +1,42 @@
 import { readFile } from "node:fs/promises";
 
+import { recordProblem } from "src/core/doctor/findings.js";
 import { validateTask } from "src/core/tasks/task.js";
-import { listTaskIds, taskFilePath } from "src/core/tasks/task-location.js";
-import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { listTaskIds, taskStorePath } from "src/core/tasks/task-location.js";
+import { resolveSafeHarnixPath, resolveSafeProjectPath } from "src/utils/paths.js";
 
 type ValidTask = ReturnType<typeof validateTask>;
 
+export interface ArchivedTasks {
+  /** Usable records keyed by their folder below `.harnix`. */
+  readonly tasks: Map<string, ValidTask>;
+  /** Records the other commands (`harnix leftovers`, `harnix archive`) skip, with a short reason. */
+  readonly unreadable: { readonly directory: string; readonly reason: string }[];
+}
+
 /**
- * Valid task records of the read-only `_archive` store, keyed by id. Doctor only needs them to tell a journal that
- * points at an archived task from one that points at nothing, so an unreadable or invalid archived record is skipped
- * (the journal is then reported as unlinked) and nothing is ever written.
+ * Task records of the read-only `_archive` store; nothing is ever written. A completed record with an unsafe evidence
+ * path is in both lists: a journal may still point at it, while the strict readers skip it.
  */
-export async function readArchivedTasks(root: string): Promise<Map<string, ValidTask>> {
-  const archived = new Map<string, ValidTask>();
+export async function readArchivedTasks(root: string): Promise<ArchivedTasks> {
+  const found: ArchivedTasks = { tasks: new Map(), unreadable: [] };
   const harnixRoot = await resolveSafeHarnixPath(root);
   let ids: string[];
   try {
     ids = await listTaskIds(harnixRoot, { scope: "archive" });
   } catch {
-    return archived;
+    return found;
   }
   for (const id of ids) {
+    const directory = taskStorePath(id, "archive");
     try {
-      const path = await taskFilePath(harnixRoot, id, "task.json");
-      const task = validateTask(JSON.parse(await readFile(path, "utf8")) as unknown, {
-        allowUnsafeCompletedEvidenceArtifacts: true,
-      });
-      archived.set(task.id, task);
-    } catch {
-      continue;
+      const path = await resolveSafeProjectPath(harnixRoot, `${directory}/task.json`);
+      const source = JSON.parse(await readFile(path, "utf8")) as unknown;
+      found.tasks.set(directory, validateTask(source, { allowUnsafeCompletedEvidenceArtifacts: true }));
+      if (validateTask(source).id !== id) found.unreadable.push({ directory, reason: "it names another task ID" });
+    } catch (error: unknown) {
+      found.unreadable.push({ directory, reason: recordProblem(error, harnixRoot) });
     }
   }
-  return archived;
+  return found;
 }
