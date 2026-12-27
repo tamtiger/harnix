@@ -4,6 +4,7 @@ import { CONFLICT_START, PLACEHOLDER_VALUE, SECRET_RULES } from "src/core/tools/
 import { lockfileFindings, manifestFindings } from "src/core/tools/lockfile-sources.js";
 import { inspectTextFile, type SkipReason, type TextFile } from "src/core/tools/text-files.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
+import { isWaivedFile, isWaivedLine } from "src/core/workflow/secret-waiver.js";
 import { MAX_TOOL_OUTPUT } from "src/utils/tool-process.js";
 
 const MAX_FILES = 500;
@@ -87,11 +88,20 @@ function read(from: Targets, path: string): TextFile | Skipped["reason"] {
   }
 }
 
-function scan(from: Targets): { steps: Record<string, Finding[]>; skipped: Skipped[]; files: number } {
+interface Scan {
+  steps: Record<string, Finding[]>;
+  skipped: Skipped[];
+  files: number;
+  /** Secret-shaped lines a waiver comment covers: not a finding, but never hidden either. */
+  waived: number;
+}
+
+function scan(from: Targets): Scan {
   const steps: Record<string, Finding[]> = { "conflict-markers": [], secrets: [], "lockfile-sources": [] };
   const skipped: Skipped[] = from.partial ? [{ file: "(staged files not listed)", reason: "not-listed" }] : [];
   for (const file of from.paths.slice(MAX_FILES)) skipped.push({ file, reason: "over-file-limit" });
   let files = 0;
+  let waived = 0;
   for (const path of from.paths.slice(0, MAX_FILES)) {
     const file = read(from, path);
     if (typeof file === "string") {
@@ -99,11 +109,13 @@ function scan(from: Targets): { steps: Record<string, Finding[]>; skipped: Skipp
       continue;
     }
     files += 1;
+    const fileWaived = isWaivedFile(file.text);
     file.text.split(/\r?\n/u).forEach((line, index) => {
       if (CONFLICT_START.test(line))
         steps["conflict-markers"]!.push({ file: file.name, line: index + 1, rule: "conflict-marker" });
       const rule = secretRule(line);
-      if (rule !== undefined) steps.secrets!.push({ file: file.name, line: index + 1, rule });
+      if (rule !== undefined && (fileWaived || isWaivedLine(line))) waived += 1;
+      else if (rule !== undefined) steps.secrets!.push({ file: file.name, line: index + 1, rule });
     });
     const base = file.name.split("/").pop() ?? "";
     const sources =
@@ -114,22 +126,27 @@ function scan(from: Targets): { steps: Record<string, Finding[]>; skipped: Skipp
           : [];
     for (const found of sources) steps["lockfile-sources"]!.push({ file: file.name, ...found });
   }
-  return { steps, skipped, files };
+  return { steps, skipped, files, waived };
 }
 
 export const PRECOMMIT_TOOL: ToolDefinition = {
   name: "precommit",
   kind: "builtin",
   summary: "Read-only pre-commit checks: merge-conflict markers, secret patterns and non-registry lockfile sources.",
-  details: { example: "harnix tool precommit" },
+  details: {
+    example: "harnix tool precommit",
+    format:
+      "A deliberate secret-shaped value is accepted with a harnix-ignore-secret comment on its line, or a harnix-secret-waiver: comment for the whole file; waived counts them.",
+  },
   requires: [],
   args: [{ name: "<path...>", type: "positional", description: "Files to check; default: the staged files." }],
   run: async (context): Promise<ToolOutput> => {
-    const { steps, skipped, files } = scan(await targets(context));
+    const { steps, skipped, files, waived } = scan(await targets(context));
     const report = Object.entries(steps).map(([name, findings]) => ({
       name,
       ok: findings.length === 0,
       count: findings.length,
+      ...(name === "secrets" && waived > 0 ? { waived } : {}),
       findings: findings.slice(0, MAX_FINDINGS),
     }));
     // What blocks comes first, so the bounded list never hides it behind harmless entries.

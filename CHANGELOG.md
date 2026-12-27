@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.2.1] - 2026-12-26
+
+### Fixed
+
+- harnix tool precommit nhận chú thích harnix-ignore-secret và harnix-secret-waiver như lời khuyên lúc finish và đếm chúng ở waived; harnix archive --task nêu đúng lý do epic chưa cất được; tool và research thành luật riêng để nền tảng không có hook cũng thấy
+
 ## [3.2.0] - 2026-12-26
 
 ### Added

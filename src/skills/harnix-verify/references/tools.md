@@ -12,7 +12,7 @@ Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists eve
 | Implement | `prove-test` | a new test passed only after the fix and you never saw it fail, or you want to know a guard is tested: never revert or break the working tree by hand | `caught` for each fault, then `tail`: a compile error is not a caught behavior |
 | Exercise | `browser` | you changed a page: `browser check <url> --out <dir>` before you report it done; its other commands serve a page behind a login | errors, failed responses, broken images and sideways scrolling per window size, then the screenshots themselves; http and https only |
 | Exercise | `e2e-all` | every e2e script of a folder must run in a real browser | pass and fail per script |
-| Verify | `precommit` | before you show a commit proposal | merge-conflict markers, secret patterns, non-registry lockfile sources; a file it could not read is in `skipped` and makes `ok` false (a binary one does not) |
+| Verify | `precommit` | before you show a commit proposal | merge-conflict markers, secret patterns, non-registry lockfile sources; a file it could not read is in `skipped` and makes `ok` false (a binary one does not); a deliberate fake value takes a waiver comment (`--help` shows both forms) and is counted in `waived` |
 | Verify | `text-check` | after editing text with accents, or when a file looks garbled | mojibake, U+FFFD, mixed line endings and invisible characters, each with `file:line` |
 | Verify | `redact` | before pasting a log or output into a report | the masked text and the count masked |
 | Verify | `run-summary` | a test or build output is too long to read | exit code, a short tail and a log path |

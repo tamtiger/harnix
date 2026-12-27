@@ -341,4 +341,13 @@ describe("Harnix target authority instructions", () => {
     for (const surface of [renderHarnixRules(), claudeGlobalMemoryContent, codexGlobalAgentsContent])
       expect(surface).toContain("harnix skill harnix-<stage> --raw");
   });
+
+  it("gives the packaged tools and research a rule of their own, since a platform without a hook reads nothing else", () => {
+    const tools = HARNIX_RULES.find((rule) => rule.startsWith("Tools:")) ?? "";
+    for (const name of ["run-summary", "office-text", "browser check", "peek", "port-who"])
+      expect(tools).toContain(`harnix tool ${name}`);
+    const research = HARNIX_RULES.find((rule) => rule.startsWith("Research:")) ?? "";
+    expect(research).toContain("first run `harnix skill harnix-research --raw`");
+    expect(research).toContain("source links");
+  });
 });

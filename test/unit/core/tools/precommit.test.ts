@@ -205,3 +205,27 @@ describe("harnix tool precommit", () => {
     );
   });
 });
+
+describe("precommit and the waivers the finish advisory recommends", () => {
+  // Built at run time, so this file holds no secret-shaped text.
+  const line = (value: string, comment = ""): string => `const ${"pass"}word = "${value}";${comment}\n`;
+
+  it("skips a waived line or file, counts what it skipped and still reports the rest", async () => {
+    const ws = workspace();
+    ws.write("line.ts", line("Tr0ub4dor-one", " // harnix-ignore-secret") + line("Tr0ub4dor-two"));
+    ws.write("file.ts", `// harnix-secret-waiver: fake values of a parser test\n${line("Tr0ub4dor-three")}`);
+    const { output, exitCode } = await ws.run(["precommit", "line.ts", "file.ts"]);
+    const secrets = (output.steps as Record<string, unknown>[]).find((step) => step.name === "secrets");
+    expect(exitCode).toBe(1);
+    expect(secrets).toMatchObject({ ok: false, count: 1, waived: 2, findings: [{ file: "line.ts", line: 2 }] });
+  });
+
+  it("passes when every hit is waived, and a waiver never hides a conflict marker", async () => {
+    const ws = workspace();
+    const waived = `// harnix-secret-waiver: test data\n${line("Tr0ub4dor-four")}`;
+    ws.write("ok.ts", waived);
+    ws.write("conflict.ts", `${waived}<<<<<<< HEAD\n`);
+    expect((await ws.run(["precommit", "ok.ts"])).exitCode).toBe(0);
+    expect((await ws.run(["precommit", "conflict.ts"])).exitCode).toBe(1);
+  });
+});

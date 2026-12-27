@@ -12,6 +12,17 @@ const SELECT_REFUSALS: Partial<Record<SkipReason, (id: string) => string>> = {
     `Task ${id} already has a copy in the archive, so nothing was moved.\nGợi ý: so sánh hai bản trước khi xử lý bằng tay.`,
 };
 
+/** Why the epic of a member stays, when `harnix archive --apply` would refuse the epic as well. */
+const EPIC_REFUSALS: Partial<Record<SkipReason, (epic: string) => string>> = {
+  "legacy-layout": (epic) =>
+    `epic ${epic}, which is stored in the older layout and is not archived.\nGợi ý: harnix update chuyển epic sang bố cục theo tháng, rồi chạy lại.`,
+  "unreadable-member": (epic) =>
+    `epic ${epic}, and another member of it cannot be read, so the epic stays.\nGợi ý: harnix doctor nêu task hỏng.`,
+  "archived-copy-exists": (epic) =>
+    `epic ${epic}, and a member of it already has a copy in the archive, so the epic stays.\nGợi ý: so sánh hai bản trước khi xử lý bằng tay.`,
+  active: (epic) => `epic ${epic}, and a member of it is the active task.\nGợi ý: harnix pause trước.`,
+};
+
 /** The plan for one named task, whatever its age; every other rule of `planArchive` still holds. */
 export async function planArchiveTask(harnixRoot: string, id: string): Promise<ArchivePlan> {
   // Every finished task counts as old enough here; the user named it.
@@ -31,7 +42,12 @@ export async function planArchiveTask(harnixRoot: string, id: string): Promise<A
   const refusal = reason === undefined ? undefined : SELECT_REFUSALS[reason];
   if (refusal !== undefined && (epic === undefined || reason === "active" || reason === "not-terminal"))
     throw new Error(refusal(id));
+  if (epic === undefined)
+    throw new Error(`Task ${id} has no readable end time, so it stays.\nGợi ý: harnix doctor nêu lỗi của task.`);
+  const epicReason = plan.skipped.find((item) => item.kind === "epic" && item.id === epic)?.reason;
+  const held = epicReason === undefined ? undefined : EPIC_REFUSALS[epicReason];
+  if (held !== undefined) throw new Error(`Task ${id} belongs to ${held(epic)}`);
   throw new Error(
-    `Task ${id} belongs to epic ${epic ?? "?"}, which is archived as a whole with its members.\nGợi ý: harnix archive --apply cất cả epic khi mọi thành viên đã kết thúc quá số ngày.`,
+    `Task ${id} belongs to epic ${epic}, which is archived as a whole with its members.\nGợi ý: harnix archive --apply cất cả epic khi mọi thành viên đã kết thúc quá số ngày.`,
   );
 }

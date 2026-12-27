@@ -1,9 +1,12 @@
 import { cp, mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { planArchiveTask } from "src/core/tasks/archive-one.js";
+import { upsertEpic } from "src/core/epics/epic.js";
+import { buildEpic } from "test/support/builders.js";
 import { applyArchive } from "src/core/tasks/archive.js";
+import { setActiveTask } from "src/core/tasks/task.js";
 import { resolveTaskDirectory } from "src/core/tasks/task-location.js";
 import { openTask, saveAll, terminalTask } from "test/support/archive-fixtures.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -47,6 +50,45 @@ describe("archive plan for one task", () => {
     await expect(planArchiveTask(root, OTHER)).rejects.toThrow(`harnix archive --restore ${OTHER}`);
     await cp(await resolveTaskDirectory(root, OTHER), live, { recursive: true });
     await expect(planArchiveTask(root, OTHER)).rejects.toThrow(/already has a copy/u);
+  });
+
+  it("explains why the epic of a member stays instead of naming a command that would refuse it too", async () => {
+    const root = await project();
+    const epicId = "20261020-090000-flat-epic";
+    await mkdir(join(root, "epics"), { recursive: true });
+    await writeFile(join(root, "epics", `${epicId}.json`), JSON.stringify(buildEpic({ id: epicId })));
+    await saveAll(root, [terminalTask(DONE, { endedDaysAgo: 60, epicId })]);
+    await expect(planArchiveTask(root, DONE)).rejects.toThrow(/older layout[^]*harnix update/u);
+  });
+
+  it("names the unreadable member that holds an epic back", async () => {
+    const root = await project();
+    const epicId = "20261020-090000-epic";
+    await upsertEpic(dirname(root), buildEpic({ id: epicId }));
+    await saveAll(root, [
+      terminalTask(DONE, { endedDaysAgo: 60, epicId }),
+      terminalTask(OTHER, { endedDaysAgo: 60, epicId }),
+    ]);
+    const broken = join(await resolveTaskDirectory(root, OTHER), "task.json");
+    await writeFile(broken, `{ "epicId": "${epicId}", `);
+    await expect(planArchiveTask(root, DONE)).rejects.toThrow(/cannot be read[^]*harnix doctor/u);
+  });
+
+  it("says which member holds the epic back: the active one, or one with a second copy in the archive", async () => {
+    const root = await project();
+    const epicId = "20261020-090000-epic";
+    await upsertEpic(dirname(root), buildEpic({ id: epicId }));
+    await saveAll(root, [
+      terminalTask(DONE, { endedDaysAgo: 60, epicId }),
+      terminalTask(OTHER, { endedDaysAgo: 60, epicId }),
+    ]);
+    await setActiveTask(root, OTHER);
+    await expect(planArchiveTask(root, DONE)).rejects.toThrow(/is the active task[^]*harnix pause/u);
+
+    await cp(await resolveTaskDirectory(root, OTHER), join(root, "tasks", "_archive", "2026-10", OTHER), {
+      recursive: true,
+    });
+    await expect(planArchiveTask(root, DONE)).rejects.toThrow(/already has a copy in the archive/u);
   });
 
   it("refuses an id that is not one", async () => {

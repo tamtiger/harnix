@@ -119,3 +119,17 @@ Mỗi vòng 24 phiên thật: 8 yêu cầu tiếng Việt, mỗi yêu cầu mộ
 - **Kiro bỏ qua `harnix-research` ở 2 trên 3 yêu cầu vòng 2**: một lần trả lời từ kiến thức sẵn có, một lần đọc thẳng trang chính thức.
 - **Giới hạn:** mỗi ô chỉ một phiên mỗi vòng nên là số đếm, chưa phải tỷ lệ ổn định. Khối luật toàn cục trên máy đo vẫn là bản cũ; phần mới tới agent qua `AGENTS.md` của repo thử và hook.
 - **Mẫu nhắc `run-summary`:** khớp 1.205 trên 18.224 lệnh shell của 15 ngày gần đây; mọi lệnh khớp đều có một trình chạy test hoặc build. Vì vậy dòng nhắc chỉ hiện một lần mỗi phiên.
+
+## Đo lại với 3 phiên mỗi ô (2026-12-27, 3.2.0 so với 3.2.1)
+
+Cùng 8 yêu cầu, 3 nền tảng, 3 lần mỗi ô: 72 phiên mỗi bản. Bản global trên máy trùng với bản đang đo. 3.2.1 tách tool và research thành hai luật riêng, mỗi tình huống kèm lệnh chạy được.
+
+| Nền tảng | Tự dùng đúng tool: 3.2.0 | 3.2.1 | Tự nạp `harnix-research`: 3.2.0 | 3.2.1 |
+| --- | --- | --- | --- | --- |
+| Claude Code (Haiku) | 7/9 | 9/9 | 8/9 | 9/9 |
+| Kiro v3 | 9/9 | 9/9 | 4/9 | 7/9 |
+| OpenCode | 1/9 | 8/9 | 9/9 | 9/9 |
+| Tổng | 17/27 | 26/27 | 21/27 | 25/27 |
+
+- Gọi tool khi không cần: 0/18 ở cả hai bản.
+- Phiên lỗi hạ tầng vẫn tính vào bảng: 3.2.1 có một phiên Kiro thoát 1 sau 7 giây và hai phiên OpenCode quá 7 phút; 3.2.0 có một phiên Kiro quá 7 phút.

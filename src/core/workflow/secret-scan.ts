@@ -7,6 +7,7 @@ import { buildGlobIgnores, targetedSegments } from "src/core/verification/transi
 import { resolveSafeProjectPath } from "src/utils/paths.js";
 
 import { changedPaths, type SecretScanGitRunner } from "./secret-scan-changes.js";
+import { isWaivedFile, isWaivedLine } from "./secret-waiver.js";
 
 const MAX_FILES = 200;
 const MAX_FILE_BYTES = 128 * 1024;
@@ -62,11 +63,9 @@ const RULES: readonly Rule[] = [
 
 const PLACEHOLDER =
   /^(?:<.*>|\$\{.*\}|\{\{.*\}\}|%.*%|change[-_ ]?me|x{3,}|\*{3,}|your[-_ ].*|example.*|password|secret|token|test.*|dummy.*|mock.*|fake.*|sample.*)$/iu;
-const WAIVER_COMMENT = /(?:harnix-ignore-secret|harnix-secret-ignore|allow-secret|pragma:\s*allow-secret)/iu;
-const FILE_WAIVER = /harnix-secret-waiver:/iu;
 
 function matchesRule(text: string, rule: Rule): boolean {
-  if (FILE_WAIVER.test(text)) return false;
+  if (isWaivedFile(text)) return false;
   for (const match of text.matchAll(rule.pattern)) {
     const value = rule.valueGroup === undefined ? undefined : match[rule.valueGroup];
     if (value !== undefined && PLACEHOLDER.test(value)) continue;
@@ -76,7 +75,7 @@ function matchesRule(text: string, rule: Rule): boolean {
     const lineStart = text.lastIndexOf("\n", index) + 1;
     const lineEnd = text.indexOf("\n", index);
     const line = text.slice(lineStart, lineEnd === -1 ? undefined : lineEnd);
-    if (WAIVER_COMMENT.test(line)) continue;
+    if (isWaivedLine(line)) continue;
 
     return true;
   }
