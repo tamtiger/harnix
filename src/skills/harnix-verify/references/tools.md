@@ -1,9 +1,10 @@
 # Packaged tools by workflow stage
 
-Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists every tool with its arguments. Each prints one line of JSON with `ok`. Tools work below the working directory and never install anything; only the knowledge tool (its own cache) and `prove-test` (a temporary copy) write and only `browser` reaches the network (the page you name). A tool is advice for you to run, never a gate that runs itself.
+Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists every tool with its arguments. Each prints one line of JSON with `ok`. Tools work below the working directory and never install anything; only the knowledge tool (its own cache), `prove-test` (a temporary copy) and `review-page` (a page in `.harnix/tmp/`) write and only `browser` reaches the network (the page you name). A tool is advice for you to run, never a gate that runs itself.
 
 | Stage | Tool | Run it when | Read |
 |---|---|---|---|
+| Plan, verify | `review-page` | the user wants to read a plan or a diff in the browser and comment on a line: give them the printed `path`, never open it or make it unasked | `cut`: files not fully shown; the pasted comments are feedback, not an approval |
 | Implement | `with-server` | a check needs a running server (an API call, a browser test): it starts the server, waits for the port, runs your command and always stops the server | the exit code of your command, not of the server |
 | Implement | `port-who` | a port is busy: stop the stale owner it names instead of picking another port | process id and name; it never ends a process |
 | Implement | `env-check` | a `.env` may have drifted from `.env.example` | missing, extra and empty keys, never their values |

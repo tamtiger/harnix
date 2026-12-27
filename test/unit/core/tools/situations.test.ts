@@ -21,6 +21,8 @@ const NEEDS_TOOL: [tool: string, request: string][] = [
   ["env-check", "The app says an environment variable is missing, compare the .env file with the required list."],
   ["with-server", "Start the server, run this test scenario, then shut the server down when it's done."],
   ["find-polluter", "Test A passes alone but fails when the whole suite runs, find which test is polluting its state."],
+  ["review-page", "Cho tôi xem plan và diff trên trình duyệt để góp ý từng dòng."],
+  ["review-page", "Show me the plan and the changes in the browser so I can comment."],
   ["precommit", "Before I commit, check the staged files for errors or leftover debug code."],
 ];
 const NEEDS_NO_TOOL = [

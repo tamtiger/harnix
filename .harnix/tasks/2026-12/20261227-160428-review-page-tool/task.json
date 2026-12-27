@@ -1,0 +1,340 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-160428-review-page-tool",
+  "title": "harnix tool review-page duyệt plan và diff trên trình duyệt",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "harnix tool review-page duyệt plan và diff trên trình duyệt",
+  "nonGoals": [],
+  "epicId": "20261227-160426-new-features-from-ecosystem",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool review-page tạo một file HTML tự chứa có plan, PRD của task và diff kể cả file mới chưa theo dõi, xếp phần theo thứ tự cố định đã nêu",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-exercise-review-page-1",
+        "ev-chk-review-page-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "File, dòng hoặc phần bị cắt vì giới hạn được nêu trên trang và trong trường cut của kết quả",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-review-page-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Nội dung chứa HTML, </script> hoặc liên kết javascript: hiện nguyên văn, không chạy được, và trang không gửi yêu cầu mạng nào",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-exercise-review-page-1",
+        "ev-chk-review-page-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Người xem ghi góp ý ở một tiêu đề và một dòng mã, bấm sao chép, và dán ra được Markdown nêu đúng vị trí cùng nội dung có dấu; tải lại trang góp ý vẫn còn",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-exercise-review-page-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Tool chỉ ghi dưới .harnix/tmp/, từ chối đường dẫn khác kể cả qua symlink hoặc junction, và secret trong diff bị che",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-review-page-1"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Tài liệu và hướng dẫn nêu đúng tool mới cùng danh sách tool được ghi file, và mọi ngân sách chữ giữ nguyên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-1",
+        "ev-check-suite-1",
+        "ev-check-typecheck-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-review-page",
+      "description": "Test đơn vị của bộ dựng Markdown, diff, giới hạn, che secret và nơi ghi",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/core/tools/page/**",
+        "src/core/tools/review-page.ts",
+        "test/unit/core/tools/page/**",
+        "test/unit/core/tools/review-page.test.ts"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/tools/page test/unit/core/tools/review-page.test.ts"
+    },
+    {
+      "id": "chk-exercise-review-page",
+      "description": "Exercise: mở trang do bản build tạo trong trình duyệt thật, góp ý, sao chép, dán, thử nội dung độc",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/exercise-review-page.mjs",
+        "src/core/tools/**"
+      ],
+      "command": "node scripts/exercise-review-page.mjs"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh của CLI, tài liệu và ngân sách chữ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "Kiểm tĩnh: lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm tĩnh: typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-exercise-review-page-1",
+      "checkId": "chk-exercise-review-page",
+      "recordedAt": "2026-12-27T17:07:21.526+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-review-page.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "09e8f40852afd1f651e575a934fa62bdc848519d82114272d67550a765cb24b9",
+      "durationMs": 5757
+    },
+    {
+      "id": "ev-chk-review-page-1",
+      "checkId": "chk-review-page",
+      "recordedAt": "2026-12-27T17:07:24.578+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/page test/unit/core/tools/review-page.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8581e6fadf8ae7d53e339f99a6cf594e33c84e0e407fb82946ec15b20a2392d5",
+      "durationMs": 8712
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T17:07:27.647+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "29f9e892b77527a8e68f49b32eca166f6fadb5ad74a4d9138a83044842a65fc5",
+      "durationMs": 10789
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T17:07:37.621+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "801cb58fed8a14eebcdb57526d62bffb5803126fe16440f754e2be3adb7cf452",
+      "durationMs": 11458
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T17:09:07.722+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1fc83159621e79091b5793a79fd80b8f17bba19f4d362846d32daf6f48dd9f11",
+      "durationMs": 95516
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T17:10:06.923+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7a3c19c4fd7e905b74b5224378e724a40facf798ba2ab766c999c6e7d943d6f2",
+      "durationMs": 147205
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    "package.json",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-review-page.mjs",
+    "src/core/tools/page/**",
+    "src/core/tools/registry.ts",
+    "src/core/tools/review-page.ts",
+    "src/core/tools/situations.ts",
+    "src/skills/**",
+    "test/**"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md"
+  ],
+  "createdAt": "2026-12-27T16:04:28.010+07:00",
+  "updatedAt": "2026-12-27T17:10:27.065+07:00",
+  "decisions": [
+    {
+      "id": "static-file",
+      "text": "Trang là file tĩnh, góp ý được sao chép tay; không chạy server",
+      "rationale": "Ranh giới của Harnix cấm daemon và server; Plannotator phù hợp hơn cho người cần góp ý tự gửi về agent"
+    },
+    {
+      "id": "fixed-chapters",
+      "text": "Thứ tự phần là bảng dữ liệu theo loại file, không nhờ model",
+      "rationale": "CLI không có model, và thứ tự cố định kiểm thử được"
+    },
+    {
+      "id": "write-boundary",
+      "text": "review-page là tool thứ ba được ghi file, chỉ dưới .harnix/tmp/",
+      "rationale": "Đổi một ranh giới đã ghi trong AGENTS.md nên cần người dùng duyệt cùng plan"
+    },
+    {
+      "id": "page-own-mask",
+      "text": "Trang duyệt dùng bộ che riêng (page/mask.ts) thay cho redactText",
+      "rationale": "Chạy thật cho thấy redactText che cả liên kết https, route đổi trong diff và kiểu như token: string, khiến người duyệt không thấy đúng thứ cần duyệt; bộ che riêng vẫn che secret và thư mục nhà"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-low-use",
+      "text": "Người dùng vẫn đọc .md và không mở trang. Tripwire: sau hai lần duyệt thật người dùng không dùng nút sao chép. Mitigation: làm trước compare-page để biết sớm. Stop condition: người dùng nói không cần thì bỏ compare-page",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-render",
+      "text": "Bộ dựng Markdown nhỏ hiện sai plan thật. Tripwire: chạy trên mọi plan.md sẵn có của repo thấy mất chữ. Mitigation: test so chữ thuần trước và sau khi dựng. Stop condition: phải thêm thư viện thì hỏi người dùng",
+      "severity": "medium"
+    }
+  ],
+  "completedAt": "2026-12-27T17:10:27.065+07:00"
+}

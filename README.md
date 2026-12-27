@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `3.3.0-dev.1`
+**Version:** `3.3.0-dev.2`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -209,7 +209,7 @@ Công cụ nằm trong package, không có thư mục global. Quy ước chung:
 
 - `harnix tool` không tên liệt kê danh mục (`name`, `kind` là `builtin` hoặc `script`, `summary`, `requires`, `args`); `harnix tool <tên> --help` in đối số của tool đó, thêm `details` (`example`, `format`, `exitCodes`) cho `with-server`, `browser`, `e2e-all`, `knowledge`, `find-polluter`, `prove-test`, `run-summary` và `requirements` (mỗi gói trong `requires` kèm `found` và lệnh cài, chỉ đọc); tên lạ trả lỗi kèm tên gần nhất.
 - Mọi kết quả là một dòng JSON `{ ok, tool, ... }`; mã thoát 1 khi tool chạy xong nhưng báo vấn đề.
-- Chạy được ngoài dự án Harnix và làm việc dưới thư mục làm việc. Ngoại lệ: `session-report` đọc transcript cục bộ (chỉ đếm), `knowledge save|remove` ghi hoặc xoá mục trong `.harnix/cache/knowledge/`, `prove-test` tạo rồi xóa một bản sao dưới `.harnix/tmp/`, và `browser` gọi mạng tới URL http/https bạn nêu.
+- Chạy được ngoài dự án Harnix và làm việc dưới thư mục làm việc. Ngoại lệ: `session-report` đọc transcript cục bộ (chỉ đếm), `knowledge save|remove` ghi hoặc xoá mục trong `.harnix/cache/knowledge/`, `prove-test` tạo rồi xóa một bản sao dưới `.harnix/tmp/`, `review-page` ghi một trang HTML dưới `.harnix/tmp/`, và `browser` gọi mạng tới URL http/https bạn nêu.
 - Tiến trình con chỉ qua một mô-đun duy nhất (executable cộng mảng đối số, không shell, có giới hạn thời gian). Thiếu phụ thuộc ngoài thì tool báo lệnh cài để người dùng tự chạy; Harnix không tự cài.
 - Agent biết khi nào chạy tool nào qua `harnix skill harnix-verify --reference tools` (theo giai đoạn, từ 2.48.0).
 
@@ -236,6 +236,7 @@ Công cụ nằm trong package, không có thư mục global. Quy ước chung:
 | `e2e-all --dir <thư mục>`                                                           | Chạy mọi script e2e của một thư mục trong trình duyệt thật (không có đăng nhập lưu sẵn), tóm tắt pass và fail; cùng điều kiện Playwright như `browser`.                                                                                                                                                                                                                 |
 | `find-polluter --check <path> [--timeout <giây>] <file...> -- <exe> [args...]`      | Chạy từng file test một (mỗi file là đối số cuối của lệnh) và nêu file đầu tiên khiến `<path>` xuất hiện. `<path>` và file nằm dưới thư mục làm việc, tối đa 200 file, mặc định 300 giây mỗi file. Không bao giờ xoá hay ghi `<path>`, nên một `<path>` đã có sẵn bị từ chối `already-exists`; chỉ quét từng file riêng lẻ nên không bắt ô nhiễm do hai file tương tác. |
 | `prove-test [--revert <file>] [--swap <json>] [--link <thư mục>] -- <lệnh test>`    | Chứng minh test bắt được lỗi: chạy test trên bản sao tạm có bản sửa bị gỡ hoặc một dòng bị đổi, trả `caught` cho từng lỗi; không đụng cây làm việc, bản sao luôn được xóa.                                                                                                                                                                                              |
+| `review-page [--task <id>] [--base <ref>] [--no-diff] [--out <file>]`               | Ghi một trang HTML gồm plan của task và diff để bạn mở bằng trình duyệt, góp ý vào từng mục hoặc từng dòng, rồi sao chép toàn bộ góp ý về chat. Trang nằm dưới `.harnix/tmp/review/`, không gọi mạng; tool in đường dẫn chứ không tự mở.                                                                                                                                |
 
 **Đọc dữ liệu**
 

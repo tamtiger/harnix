@@ -20,7 +20,7 @@ Run every item before `ready`; if one fails keep the current planning status, us
 - **Artifacts:** a Full task has non-empty `prd.md` and `plan.md`, and the plan has at least one `- [ ]` item (the only checks the ready gate makes on them).
 - **Commit discipline:** before any commit, show the changes and message and wait for approval.
 
-End the summary you present at `await` with "Điều bạn có thể chưa biết": what the user may not know yet (high-impact `assumed` or `unknown` items, side effects, residual risks); write `None` when there is nothing.
+End the summary you present at `await` with "Điều bạn có thể chưa biết": what the user may not know yet (high-impact `assumed` or `unknown` items, side effects, residual risks); write `None` when there is nothing. If the user wants to read the plan in a browser, or it is long, offer `harnix tool review-page` in one line; run it only when they say yes.
 
 A plan may begin with a contract-freeze slice only when it resolves implementation detail, not an undecided product contract.
 

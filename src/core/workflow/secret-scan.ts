@@ -36,6 +36,8 @@ interface Rule {
   pattern: RegExp;
   /** The capture group holding the secret value, when a placeholder value should not count. */
   valueGroup?: number;
+  /** Used instead for source code a person reads, where `password = input` is an assignment, not a credential. */
+  inCode?: RegExp;
 }
 
 // Modelled on the credential check of the learning safety module and on the release scan; kept here because the
@@ -48,7 +50,12 @@ const RULES: readonly Rule[] = [
       /AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{36,255}|github_pat_[A-Za-z0-9_]{22,}|(?:sk|rk)_live_[0-9a-zA-Z]{24,}|xox[baprs]-[0-9a-zA-Z-]{10,}|AIza[0-9A-Za-z_-]{35}|sk-ant-[A-Za-z0-9_-]{40,}/gu,
   },
   { name: "jwt", pattern: /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/gu },
-  { name: "connection-string-password", pattern: /\b(?:Password|Pwd)\s*=\s*([^;"'\s]{4,})/giu, valueGroup: 1 },
+  {
+    name: "connection-string-password",
+    pattern: /\b(?:Password|Pwd)\s*=\s*([^;"'\s]{4,})/giu,
+    valueGroup: 1,
+    inCode: /[;"'](?:Password|Pwd)\s?=\s?([^;"'\s]{4,})/giu,
+  },
   {
     name: "connection-string-password",
     pattern: /\b[a-z][a-z0-9+.-]{0,31}:\/\/[^\s'"/@:]+:([^\s'"/@]+)@/giu,
@@ -85,10 +92,12 @@ function matchesRule(text: string, rule: Rule): boolean {
 /**
  * The text with every value one of the rules recognizes replaced by `<redacted>`: only the value for a password or a
  * credential assignment, the whole match for a token or a key. A placeholder value is masked too; cheap and safe.
+ * `code` keeps an unquoted assignment visible, for a page where a person reviews source code.
  */
-export function redactSecrets(text: string): string {
+export function redactSecrets(text: string, options: { code?: boolean } = {}): string {
   let result = text;
-  for (const rule of RULES) result = redactRule(result, rule);
+  for (const rule of RULES)
+    result = redactRule(result, options.code === true && rule.inCode ? { ...rule, pattern: rule.inCode } : rule);
   return result;
 }
 

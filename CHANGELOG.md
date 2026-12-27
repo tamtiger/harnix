@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.0-dev.2] - 2026-12-27
+
+### Added
+
+- `harnix tool review-page` ghi một trang HTML gồm plan của task và diff để góp ý từng mục, từng dòng trên trình duyệt rồi sao chép góp ý về chat; trang nằm dưới `.harnix/tmp/`, không gọi mạng
+
 ## [3.3.0-dev.1] - 2026-12-27
 
 ### Added
