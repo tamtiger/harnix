@@ -14,6 +14,7 @@ import {
   resolveTaskDirectory,
   taskStorePath,
 } from "./task-location.js";
+import { readFinishedRecord, removeEmptyBuckets } from "./archive-record.js";
 import { loadTask, type TaskRecord } from "./task.js";
 
 const DAY_MS = 86_400_000;
@@ -47,7 +48,7 @@ export interface ArchivePlan {
   /** The still-live members of each epic in `epics`, in ID order. */
   epicMembers: Record<string, string[]>;
   skipped: ArchiveSkip[];
-  /** Live task folders whose record could not be read; they are never moved. */
+  /** Live task folders whose record is neither valid nor plainly finished; they are never moved. */
   invalid: string[];
 }
 
@@ -74,6 +75,8 @@ interface LoadedEntries {
   invalid: string[];
   /** IDs that exist both live and in the archive; the live copy stays authoritative and is never moved. */
   duplicates: Set<string>;
+  /** Standalone finished tasks whose record breaks a schema rule, with the time they ended. */
+  finishedInvalid: Map<string, number>;
   /** The epic a live but unreadable task claims, taken from its raw text, so that epic is not archived without it. */
   unreadableMembers: Map<string, string>;
 }
@@ -99,26 +102,38 @@ async function claimedEpic(harnixRoot: string, id: string): Promise<string | und
   }
 }
 
+/** The epic of an archived task; a broken record is asked for its raw text, so it neither stops a restore nor stays behind. */
+async function archivedEpicOf(harnixRoot: string, id: string): Promise<string | undefined> {
+  const task = await readableTask(harnixRoot, id, true);
+  return task === undefined ? claimedEpic(harnixRoot, id) : epicOf(task);
+}
+
 async function loadEntries(harnixRoot: string): Promise<LoadedEntries> {
   const entries = new Map<string, Entry>();
   const invalid: string[] = [];
   const duplicates = new Set<string>();
   const unreadableMembers = new Map<string, string>();
+  const finishedInvalid = new Map<string, number>();
   for (const [scope, archived] of [["live", false] as const, ["archive", true] as const]) {
     const ids = await listTaskIds(harnixRoot, { scope });
     const loaded = await mapWithLimit(ids, READ_CONCURRENCY, (id) => readableTask(harnixRoot, id, archived));
     for (const [index, id] of ids.entries()) {
       const task = loaded[index];
       if (task === undefined || task.id !== id) {
-        if (archived) continue;
-        invalid.push(id);
+        if (archived) {
+          if (finishedInvalid.delete(id)) invalid.push(id);
+          continue;
+        }
         const epic = await claimedEpic(harnixRoot, id);
         if (epic !== undefined) unreadableMembers.set(id, epic);
+        const ended = epic === undefined ? await readFinishedRecord(harnixRoot, id) : undefined;
+        if (ended === undefined) invalid.push(id);
+        else finishedInvalid.set(id, ended);
       } else if (archived && entries.has(id)) duplicates.add(id);
       else entries.set(id, { task, archived });
     }
   }
-  return { entries, invalid, duplicates, unreadableMembers };
+  return { entries, invalid, duplicates, finishedInvalid, unreadableMembers };
 }
 
 async function activeTaskId(harnixRoot: string): Promise<string | undefined> {
@@ -133,7 +148,7 @@ async function activeTaskId(harnixRoot: string): Promise<string | undefined> {
 /** Decides what `harnix archive` would move; reads only, so a dry run and the real run agree. */
 export async function planArchive(harnixRoot: string, options: { days: number; now: number }): Promise<ArchivePlan> {
   const cutoff = options.now - options.days * DAY_MS;
-  const { entries, invalid, duplicates, unreadableMembers } = await loadEntries(harnixRoot);
+  const { entries, invalid, duplicates, finishedInvalid, unreadableMembers } = await loadEntries(harnixRoot);
   const brokenEpics = new Set(unreadableMembers.values());
   const active = await activeTaskId(harnixRoot);
   const plan: ArchivePlan = { days: options.days, tasks: [], epics: [], epicMembers: {}, skipped: [], invalid };
@@ -176,16 +191,21 @@ export async function planArchive(harnixRoot: string, options: { days: number; n
       skip("task", id, !isTerminal(task) ? "not-terminal" : reason === "too-recent" ? "too-recent" : "epic-unfinished");
   }
 
-  const clustered = new Set([...membersOf.values()].flatMap((members) => members.map(([id]) => id)));
-  for (const [id, { task, archived }] of [...entries].sort(([left], [right]) => (left < right ? -1 : 1))) {
-    if (archived || clustered.has(id)) continue;
-    if (duplicates.has(id)) skip("task", id, "archived-copy-exists");
+  const place = (id: string, state: { copied: boolean; terminal: boolean; old: boolean }): void => {
+    if (state.copied) skip("task", id, "archived-copy-exists");
     else if (id === active) skip("task", id, "active");
-    else if (!isTerminal(task)) skip("task", id, "not-terminal");
-    else if (!isOld(task)) skip("task", id, "too-recent");
+    else if (!state.terminal) skip("task", id, "not-terminal");
+    else if (!state.old) skip("task", id, "too-recent");
     else if (openParents.has(id)) skip("task", id, "follow-up-open");
     else plan.tasks.push(id);
-  }
+  };
+  const clustered = new Set([...membersOf.values()].flatMap((members) => members.map(([id]) => id)));
+  for (const [id, { task, archived }] of [...entries].sort(([left], [right]) => (left < right ? -1 : 1)))
+    if (!archived && !clustered.has(id))
+      place(id, { copied: duplicates.has(id), terminal: isTerminal(task), old: isOld(task) });
+  for (const [id, ended] of finishedInvalid)
+    place(id, { copied: entries.has(id), terminal: true, old: ended < cutoff });
+  plan.tasks.sort();
   return plan;
 }
 
@@ -249,6 +269,7 @@ export async function applyArchive(
       });
       if (moved) result.epics.push(epicId);
     }
+    await removeEmptyBuckets(harnixRoot);
     return result;
   });
 }
@@ -282,12 +303,11 @@ export async function restoreFromArchive(
     if (archivedEpic !== undefined && (await directoryExists(await resolveSafeProjectPath(harnixRoot, archivedEpic)))) {
       const members: string[] = [];
       for (const taskId of await listTaskIds(harnixRoot, { scope: "archive" })) {
-        const location = await locateTask(harnixRoot, taskId);
-        if (location !== undefined && epicOf(await loadTask(`${location.directory}/task.json`)) === id)
-          members.push(taskId);
+        if ((await archivedEpicOf(harnixRoot, taskId)) === id) members.push(taskId);
       }
       for (const taskId of members) await restore("tasks", taskId);
       await restore("epics", id);
+      await removeEmptyBuckets(harnixRoot);
       return { kind: "epic", restored: [id, ...members] };
     }
     const directory =
@@ -295,7 +315,7 @@ export async function restoreFromArchive(
         ? undefined
         : await resolveSafeProjectPath(harnixRoot, taskStorePath(id, "archive"));
     if (directory === undefined || !(await directoryExists(directory))) throw new Error(`${id} is not in the archive.`);
-    const parent = epicOf(await loadTask(`${directory}/task.json`));
+    const parent = await archivedEpicOf(harnixRoot, id);
     if (
       parent !== undefined &&
       monthBucket(parent) !== undefined &&
@@ -303,6 +323,7 @@ export async function restoreFromArchive(
     )
       throw new Error(`Task ${id} belongs to the archived epic ${parent}; restore the epic ${parent} instead.`);
     await restore("tasks", id);
+    await removeEmptyBuckets(harnixRoot);
     return { kind: "task", restored: [id] };
   });
 }

@@ -43,11 +43,16 @@ async function projectWithHistory(): Promise<History> {
     await mkdir(join(root, ".harnix", "tasks", id), { recursive: true });
     await cp(await taskFilePath(repositoryHarnix, id, "task.json"), join(root, ".harnix", "tasks", id, "task.json"));
   }
-  for (const directory of ["epics", "roadmaps"]) {
+  // An archived epic is copied back among the live ones, as its members are, so archiving here changes nothing.
+  for (const [from, to] of [
+    ["epics", "epics"],
+    ["epics/_archive", "epics"],
+    ["roadmaps", "roadmaps"],
+  ] as const) {
     try {
-      await cp(join(repositoryHarnix, directory), join(root, ".harnix", directory), { recursive: true });
+      await cp(join(repositoryHarnix, from), join(root, ".harnix", to), { recursive: true });
     } catch {
-      /* the repository may hold only one of the two directory names */
+      /* the repository may lack any of these directories */
     }
   }
   const tasks: TaskRecord[] = [];
