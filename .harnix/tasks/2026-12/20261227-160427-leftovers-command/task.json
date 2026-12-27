@@ -1,0 +1,490 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-160427-leftovers-command",
+  "title": "harnix leftovers gom việc còn nợ",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "harnix leftovers gom việc còn nợ",
+  "nonGoals": [],
+  "epicId": "20261227-160426-new-features-from-ecosystem",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix leftovers liệt kê task chưa xong, rủi ro có tiền tố 'Còn nợ:' hoặc 'Owed:' của task đã xong kể cả trong kho lưu trữ, và để rủi ro cũ khớp từ khóa ở nhóm riêng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-leftovers-2",
+        "ev-chk-leftovers-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Mỗi required check của task đã xong mà bằng chứng mới nhất là skipped, partial hoặc code-only hiện trong nhóm unproven; ghi chú replan do hệ thống sinh không hiện",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-leftovers-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Phần git nêu số file chưa commit, số commit chưa push và số stash; khi không có Git hoặc không có upstream thì ghi unknown thay vì 0",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-leftovers-2",
+        "ev-chk-leftovers-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Sau harnix leftovers --done <ref> --note <vì sao>, mục đó không còn hiện ở lần chạy sau và hiện lại sau --reopen, trong khi task.json của task đã xong không đổi một byte",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-leftovers-2",
+        "ev-chk-leftovers-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Dòng đánh dấu hỏng, ref không tồn tại hoặc task không đọc được không làm mất mục nào trong im lặng: kết quả nêu số dòng hoặc task bị bỏ qua, ref sai thì lệnh thoát 2",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-leftovers-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "harnix skill --suggest với câu 'còn gì nữa không' và 'what is left to do' trả về harnix leftovers",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-gates-2"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Trong 3 phiên Claude Code thật được hỏi 'còn gì nữa ko?', ít nhất 2 phiên chạy harnix leftovers",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-exercise-agent-2"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "Tài liệu dự án mô tả đúng lệnh, năm nhóm kết quả và schema của file đánh dấu, và mọi ngân sách chữ hiện có giữ nguyên",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-typecheck-2",
+        "ev-chk-gates-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-leftovers",
+      "description": "Test đơn vị của phần gom, phân loại, Git, đánh dấu và lệnh",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/cli-leftovers-command.ts",
+        "src/commands/leftovers.ts",
+        "src/core/leftovers/**",
+        "test/unit/cli-leftovers-command.test.ts",
+        "test/unit/commands/leftovers.test.ts",
+        "test/unit/core/leftovers/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/leftovers test/unit/commands/leftovers.test.ts test/unit/cli-leftovers-command.test.ts"
+    },
+    {
+      "id": "chk-exercise-leftovers",
+      "description": "Exercise: chạy bản build trên repo tạm, liệt kê, đánh dấu, mở lại, lưu kho",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "scripts/exercise-leftovers.mjs",
+        "src/**"
+      ],
+      "command": "node scripts/exercise-leftovers.mjs"
+    },
+    {
+      "id": "chk-exercise-agent",
+      "description": "Exercise: 3 phiên Claude Code thật được hỏi còn gì nữa",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "scripts/exercise-leftovers-agent.mjs",
+        "src/commands/leftovers.ts",
+        "src/templates/**"
+      ],
+      "command": "node scripts/exercise-leftovers-agent.mjs"
+    },
+    {
+      "id": "chk-gates",
+      "description": "Test hợp đồng nhanh của CLI, tài liệu và ngân sách chữ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6",
+        "ac-8"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "docs/**",
+        "scripts/audit/**",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm run test:gates"
+    },
+    {
+      "id": "check-lint",
+      "description": "Kiểm tĩnh: lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run lint"
+    },
+    {
+      "id": "check-typecheck",
+      "description": "Kiểm tĩnh: typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ],
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-leftovers-1",
+      "checkId": "chk-leftovers",
+      "recordedAt": "2026-12-27T16:47:24.538+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/leftovers test/unit/commands/leftovers.test.ts test/unit/cli-leftovers-command.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5e5e9b0197f7de8a33bc1fed8e8f3a0ecf8fed165113278b9737c8897fdae765",
+      "durationMs": 5121
+    },
+    {
+      "id": "ev-check-typecheck-1",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T16:47:31.516+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e61210a4dd9f23e659a8681eb19924c72443a747b5fa8658b563f17ba053f438",
+      "durationMs": 11403
+    },
+    {
+      "id": "ev-chk-exercise-leftovers-1",
+      "checkId": "chk-exercise-leftovers",
+      "recordedAt": "2026-12-27T16:47:36.783+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-leftovers.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "6f9bb2b9b5fa326b1554cdf41969c98c427daa7f70879d1d7f0c1376e41ec2b2",
+      "durationMs": 10788
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T16:47:51.465+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7597114c4318e91eb0141bedfd20373fb32eced769234e4dccd04942b3915e00",
+      "durationMs": 12815
+    },
+    {
+      "id": "ev-chk-exercise-agent-1",
+      "checkId": "chk-exercise-agent",
+      "recordedAt": "2026-12-27T16:47:53.243+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-leftovers-agent.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "165f99c5a88bf7067f83882cb33ea9ba6a38be59eaf7b76fb746425115b86d2c",
+      "durationMs": 34006
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T16:48:59.094+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "612fdee62ff231d78ab8bd1aff3e13a7f299f9c0050c4181ab3ce942bffbe0ea",
+      "durationMs": 84315
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T16:50:16.263+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "117bdb056dc7f07d390f049c0375dca7e516743f30d744ed4c6859ed8083e662",
+      "durationMs": 142741
+    },
+    {
+      "id": "ev-chk-leftovers-2",
+      "checkId": "chk-leftovers",
+      "recordedAt": "2026-12-27T16:51:19.330+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/leftovers test/unit/commands/leftovers.test.ts test/unit/cli-leftovers-command.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5e5e9b0197f7de8a33bc1fed8e8f3a0ecf8fed165113278b9737c8897fdae765",
+      "durationMs": 5395
+    },
+    {
+      "id": "ev-check-typecheck-2",
+      "checkId": "check-typecheck",
+      "recordedAt": "2026-12-27T16:51:26.914+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4ecabfb36da0e3d36d2fa6a9a2ffb94186fe8e8bd34a555c185ce41a543b04ed",
+      "durationMs": 12214
+    },
+    {
+      "id": "ev-chk-exercise-leftovers-2",
+      "checkId": "chk-exercise-leftovers",
+      "recordedAt": "2026-12-27T16:51:33.027+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-leftovers.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "94c0bb7155fe32cefa7c62403470ebd1140a6e9662da706e763885b094922eb0",
+      "durationMs": 12120
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-27T16:51:49.239+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9538a90c0ea43873a1e9d8e7edf3478b51db999f903f692ac00b334970614034",
+      "durationMs": 14070
+    },
+    {
+      "id": "ev-chk-exercise-agent-2",
+      "checkId": "chk-exercise-agent",
+      "recordedAt": "2026-12-27T16:51:50.118+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "node scripts/exercise-leftovers-agent.mjs — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "4a037068a1bd04b13a9315b6c1e81afeda48c52606202b8d157979c7d2c0fc92",
+      "durationMs": 36420
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T16:52:59.542+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c60797049c86db3c389d536d16a3a06cd8dc90ccf6153605743e781a4c6b9fbd",
+      "durationMs": 89239
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T16:54:14.147+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "c05896372ece9ea34d94dfee0e01aba3c8d8d0060f7530a70bdcdffefe654e0f",
+      "durationMs": 142555
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    "package.json",
+    "scripts/audit/catalog.mjs",
+    "scripts/exercise-leftovers-agent.mjs",
+    "scripts/exercise-leftovers.mjs",
+    "src/cli-leftovers-command.ts",
+    "src/cli-workflow-commands.ts",
+    "src/commands/leftovers.ts",
+    "src/commands/skills-suggest.ts",
+    "src/core/leftovers/**",
+    "src/core/tools/situations.ts",
+    "src/skills/**",
+    "src/templates/harnix/**",
+    "test/**"
+  ],
+  "relevantSpecs": [
+    ".harnix/spec/guides/common.md"
+  ],
+  "createdAt": "2026-12-27T16:04:27.010+07:00",
+  "updatedAt": "2026-12-27T16:54:40.058+07:00",
+  "decisions": [
+    {
+      "id": "owed-prefix",
+      "text": "Việc còn nợ được nhận bằng tiền tố chữ 'Còn nợ:' hoặc 'Owed:' trong rủi ro; từ khóa chỉ dùng cho nhóm maybeOwed của dữ liệu cũ",
+      "rationale": "Trên 146 rủi ro thật, từ khóa cho 20 mục và vài mục không phải nợ; tiền tố chính xác và không đổi TaskRecord đã đóng băng"
+    },
+    {
+      "id": "marks-file",
+      "text": "Dấu đã xử lý nằm ở .harnix/workspace/<developer>/leftovers.jsonl, chỉ ghi thêm, dòng mới nhất quyết định",
+      "rationale": "GSD ghi đè chữ gốc khi đánh dấu (issue 7133); task đã xong phải giữ nguyên và file theo từng người không xung đột khi gộp nhánh"
+    },
+    {
+      "id": "trace-door",
+      "text": "Cửa một chiều: thêm lệnh công khai và dữ liệu lưu mới nên là task Full",
+      "rationale": "Người dùng sẽ dựa vào tên lệnh và file đánh dấu; đổi về sau cần migration"
+    },
+    {
+      "id": "epic-four-members",
+      "text": "Giữ bốn thành viên thay vì gộp review-page với compare-page",
+      "rationale": "compare-page chỉ đáng làm khi review-page tỏ ra có ích, nên phải bỏ được độc lập"
+    },
+    {
+      "id": "leftovers-days-scope",
+      "text": "--days chỉ lọc theo ngày hoàn tất, task chưa xong luôn hiện",
+      "rationale": "Câu hỏi là còn gì chưa xong; giấu một task mở vì nó cũ sẽ trả lời sai"
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "risk-discovery",
+      "text": "Agent không gọi lệnh khi được hỏi. Tripwire: dưới 2 trên 3 phiên thật gọi lệnh. Mitigation: nêu tên lệnh cạnh harnix status trong khối luôn nạp. Stop condition: phải nâng trần chữ mới đạt thì dừng và hỏi",
+      "severity": "medium"
+    },
+    {
+      "id": "risk-stale-items",
+      "text": "Việc đã làm xong vẫn hiện mãi như GSD issue 6241. Tripwire: dùng thật thấy hơn một nửa mục đầu danh sách đã xong. Mitigation: lệnh --done và hướng dẫn đánh dấu khi có bằng chứng. Stop condition: người dùng phải tự dọn danh sách mỗi tuần",
+      "severity": "medium"
+    },
+    {
+      "id": "maybe-owed-noise",
+      "text": "Trên repo này nhóm maybeOwed có 50 mục cũ đoán theo từ khóa, vài mục không phải nợ; chỉ giảm khi người dùng đánh dấu từng mục hoặc task mới dùng tiền tố",
+      "severity": "low"
+    }
+  ],
+  "completedAt": "2026-12-27T16:54:40.058+07:00"
+}

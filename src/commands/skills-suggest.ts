@@ -1,6 +1,6 @@
 import { reportSkillCatalog, type SkillCatalogOptions } from "./skills.js";
 import { TOOLS } from "src/core/tools/registry.js";
-import { matchTools } from "src/core/tools/situations.js";
+import { matchCommands, matchTools } from "src/core/tools/situations.js";
 import { matchSkills } from "src/core/workflow/technique-triggers.js";
 import { compareCodeUnits } from "src/utils/order.js";
 
@@ -24,7 +24,7 @@ export interface SkillSuggestResultV1 {
   schemaVersion: 1;
   query: string;
   suggestions: SkillSuggestion[];
-  /** Packaged tools that do what the query describes, best first; absent when none does. */
+  /** Commands and packaged tools that do what the query describes, best first; absent when none does. */
   tools?: ToolMatch[];
 }
 
@@ -74,10 +74,11 @@ function match(words: ReadonlySet<string>, token: string): 0 | 1 | 2 {
 const MAX_TOOLS = 3;
 
 function suggestTools(query: string): ToolMatch[] {
-  return matchTools(query)
-    .slice(0, MAX_TOOLS)
+  const commands = matchCommands(query).map((command) => ({ ...command, help: `harnix ${command.name} --help` }));
+  const tools = matchTools(query)
     .flatMap((name) => TOOLS.filter((tool) => tool.name === name))
     .map(({ name, summary }) => ({ name, summary, help: `harnix tool ${name} --help` }));
+  return [...commands, ...tools].slice(0, MAX_TOOLS);
 }
 
 export function suggestSkills(query: string, options?: SkillCatalogOptions): SkillSuggestResultV1 {

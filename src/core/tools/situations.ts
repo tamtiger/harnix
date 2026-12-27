@@ -76,6 +76,30 @@ export function matchTools(text: string): string[] {
     .map(({ name }) => name);
 }
 
+/** Public commands a request can call for without naming them; `--suggest` lists them before the packaged tools. */
+const COMMANDS: readonly { name: string; summary: string; patterns: readonly RegExp[] }[] = [
+  {
+    name: "leftovers",
+    summary:
+      "Lists what is still open: unfinished tasks, owed work, unproven checks, uncommitted and unpushed changes.",
+    patterns: [
+      /\bcon (?:gi|cai gi|viec gi|viec nao|nhung gi) (?:nua|chua|ton|can|phai|khong|ko)\b/u,
+      /\bviec (?:con )?(?:ton dong|con no|dang do|bo do)\b/u,
+      /\bwhat(?: is|'s|s)? (?:still )?(?:left|remaining|pending|outstanding)\b/u,
+      /\banything (?:else )?(?:left|remaining|outstanding)\b|\banything else to do\b/u,
+      /\b(?:leftovers?|unfinished work|loose ends)\b/u,
+    ],
+  },
+];
+
+/** The public commands the wording calls for. */
+export function matchCommands(text: string): { name: string; summary: string }[] {
+  const folded = foldText(text);
+  return COMMANDS.filter(({ patterns }) => patterns.some((pattern) => pattern.test(folded))).map(
+    ({ name, summary }) => ({ name, summary }),
+  );
+}
+
 /** What a person calls a tool that does not exist, by the packaged tool that does the job. */
 const ALIASES: Readonly<Record<string, readonly string[]>> = {
   browser: ["screenshot", "shot", "playwright", "chrome", "page", "viewport", "responsive"],

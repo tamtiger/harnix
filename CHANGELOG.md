@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.0-dev.1] - 2026-12-27
+
+### Added
+
+- harnix leftovers trả lời câu còn gì nữa không: gom task chưa xong, việc còn nợ, check chưa chứng minh trọn vẹn và trạng thái Git; --done và --reopen đánh dấu từng mục mà không sửa task đã xong
+
 ## [3.2.4] - 2026-12-27
 
 ### Changed

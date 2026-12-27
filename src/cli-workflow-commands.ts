@@ -35,6 +35,7 @@ import { readBoundedInput } from "./utils/bounded-input.js";
 import { requireInitializedProject, requireProject } from "./utils/project-discovery.js";
 import { parseReportLimit, parseTaskLimit, type ProgramOptions, type StatusCliOptions } from "./cli-helpers.js";
 import { registerTasksCommand } from "./cli-tasks-command.js";
+import { registerLeftoversCommand } from "./cli-leftovers-command.js";
 
 export function registerWorkflowCliCommands(program: Command, programOptions: ProgramOptions): void {
   program
@@ -117,6 +118,7 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
     });
 
   registerTasksCommand(program);
+  registerLeftoversCommand(program);
 
   program
     .command("epic")

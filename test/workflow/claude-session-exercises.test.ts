@@ -17,11 +17,15 @@ interface LiteCalls extends CompactExercise {
   median(values: number[]): number;
   requiredChecksPassed(task: Record<string, unknown>): boolean;
 }
+interface LeftoversAgent extends CompactExercise {
+  ranLeftovers(commands: string[]): boolean;
+}
 
 const load = async <T>(name: string) => (await import(new URL(`../../scripts/${name}`, import.meta.url).href)) as T;
 const session = await load<ClaudeSession>("claude-session.mjs");
 const compact = await load<CompactExercise>("exercise-claude-compact.mjs");
 const lite = await load<LiteCalls>("exercise-lite-calls.mjs");
+const agent = await load<LeftoversAgent>("exercise-leftovers-agent.mjs");
 
 describe("claude-session", () => {
   it("derives the transcript folder of a project the way Claude Code names it", () => {
@@ -107,5 +111,22 @@ describe("exercise-lite-calls", () => {
     expect(lite.requiredChecksPassed(task)).toBe(true);
     expect(lite.requiredChecksPassed({ ...task, evidence: [...task.evidence].reverse() })).toBe(false);
     expect(lite.requiredChecksPassed({ ...task, evidence: [] })).toBe(false);
+  });
+});
+
+describe("exercise-leftovers-agent", () => {
+  const run = (ran: boolean) => ({ ok: true, ran, leftovers: 0 });
+
+  it("recognizes a started leftovers command and nothing that only mentions it", () => {
+    expect(agent.ranLeftovers(["cat README.md", "cd app && harnix leftovers --limit 5"])).toBe(true);
+    expect(agent.ranLeftovers(['grep "harnix leftovers" README.md', "harnix status --summary"])).toBe(false);
+  });
+
+  it("passes when two of three finished sessions ran it", () => {
+    expect(agent.failedConditions({ sessions: [run(true), run(false), run(true)] })).toEqual([]);
+    expect(agent.failedConditions({ sessions: [run(true), run(false), run(false)] })).toEqual([
+      "fewer than two sessions ran harnix leftovers",
+    ]);
+    expect(agent.failedConditions({ sessions: [run(true), run(true)] })).toEqual(["a claude session did not finish"]);
   });
 });

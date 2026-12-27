@@ -588,11 +588,11 @@ interface WorkflowPreflightResultV1 {
   nextStage: "await" | "brainstorm" | "check" | "continue" | "debug" | "finish" | "implement" | "stop";
   taskSwitched?: boolean; // present when --expected-task was passed; true when activeTask differs from expected
   clock: { timezone: string; now: string; idPrefix: string }; // now = ISO 8601 with zone offset; idPrefix = YYYYMMDD-HHMMSS in the configured zone
-  learning: { id: string; status: "draft" | "candidate" | "approved"; sources: number; statement: string }[]; // <= 5 redacted notes, statement <= 160 chars
+  learning: { id: string; status: "candidate"; sources: number; statement: string }[]; // <= 5 redacted notes, statement <= 160 chars
 }
 ```
 
-`learning` is the hookless surface for project learning. Entries come from journal `learning` records (newest per candidate id); `archived`, `rejected` and risk-flagged statements are omitted, candidates sort before drafts. `workflow --finish` captures them automatically from the finishing task's `decisions`, `residualRisks` and evidence `findings` (best-effort, max 5 per finish, risky statements never captured); status set is `draft | candidate | approved | promoted | rejected | archived`, and a `draft`/`candidate` older than 28 days reads as `archived` (computed on read). Promotion into a spec remains manual.
+`learning` is the hookless surface for project learning. Entries come from journal `learning` records (newest per candidate id); only `candidate` entries are returned (from 3.2.4; a `draft` was seen in one task), and risk-flagged statements are omitted. `workflow --finish` captures them automatically from the finishing task's `decisions`, `residualRisks` and evidence `findings` (best-effort, max 5 per finish, risky statements never captured); status set is `draft | candidate | approved | promoted | rejected | archived`, and a `draft`/`candidate` older than 28 days reads as `archived` (computed on read). Promotion into a spec remains manual.
 
 `clock` is the authoritative time source for agents (never the shell `date`). Review pages (`review.md`, epic page) render times in the configured zone; comparisons use absolute time so legacy `Z` and offset values sort together.
 
@@ -640,7 +640,7 @@ Consumer expecting v1 receives an explicit schema mismatch, never a misleading f
 
 ### 4.24 Internal platform-hook protocol
 
-`harnix context --platform <kiro|antigravity|codex|claude|opencode|cursor>` is the only packaged fast-path hook command, not public API and does not increase the nineteen-command public contract. Legacy `harnix internal context ...` is not an alias and must fall through to regular CLI rejection. Release performance measurement invokes the exact canonical installed command. The hidden command:
+`harnix context --platform <kiro|antigravity|codex|claude|opencode|cursor>` is the only packaged fast-path hook command, not public API and does not increase the twenty-command public contract. Legacy `harnix internal context ...` is not an alias and must fall through to regular CLI rejection. Release performance measurement invokes the exact canonical installed command. The hidden command:
 
 1. accepts bounded optional hook-event JSON from stdin, validates `cwd` and bounded `workspacePaths[]`, and falls back safely to process cwd; this event discovery does not parse an explicit target from natural-language prompt text and does not grant target authority;
 2. resolves the **nearest** initialized project ancestor/root from cwd or workspace roots using safe realpath containment, including non-Git workspaces, deduplicated symlink-equivalent roots; it must not require the current workspace directory itself to contain `.harnix`. Any injected repository context remains untrusted target evidence, and generated instructions apply §4.21 after the prompt is available before reading Harnix state or acting;
@@ -676,6 +676,38 @@ interface PublicCliErrorV1 {
 ```
 
 Không in secret values, stack trace mặc định hoặc machine-specific absolute path trong generated output; global output uses logical paths such as `~/.kiro/...` and `$CODEX_HOME/...`. Project `update` returns sorted `created`, content `updated`, metadata-only `metadataUpdated`, `preserved`, `deleted` và `obsolete`; một path metadata-only không được claim là content update. `setup` returns the Phase 6 `GlobalSetupResult` with scope `user`, per-platform readiness and created/updated/unchanged/preserved/warnings. Readiness khác `installed` hoặc warning không rỗng được ghi actionable lên stderr và trả exit `1`; clean `installed` trả `0`. `upgrade` always returns `{ installed: string, available: string|null, command: string[], applied: boolean }`; absent injected lookup means offline `available:null`, and only explicit `--apply` invokes the fixed npm executable/argument array. `init` is always non-interactive and emits one `InitProjectResult` with project status, developer, sorted languages/technologies, bounded `detection.matches`, and sorted created/updated/unchanged/preserved/warnings arrays. Existing projects return empty detection matches because init does not rescan; new/dry-run projects report pre-override evidence and warnings identify overridden facets. `status` (with `--explain` subsuming the former `checks`/`audit` projections), `tasks`, `context-report` and repo-map impact return the bounded read-only projections in §§4.5D/4.5F–G/4.5I–K; `resume` uses the pointer-only mutation in §4.17. No-active/missing-cache cases follow their stable result contracts. `--yes` is not part of the public init syntax; a hidden no-op compatibility alias may remain for v0.5 callers.
+
+### 4.26 Public leftovers v1
+
+`harnix leftovers [--days <1..3650>] [--limit <1..100>] [--include-done]` reads live and archived tasks (at most 5,000, newest first) and local Git, and writes nothing:
+
+```ts
+interface Group<T> { total: number; truncated: boolean; items: T[] } // items <= --limit (default 20), newest first
+interface LeftoverItem { ref: string; text: string; date: string; done?: { note: string; recordedAt: string } } // ref = <task-id>/<risk or check id>; text redacted, <= 400 characters
+interface LeftoversV1 {
+  generator: "harnix"; schemaVersion: 1; action: "list";
+  status: "ready" | "partial"; // partial: a task or a mark was not read
+  summary: { openTasks: number; owed: number; maybeOwed: number; unproven: number; otherRisks: number; done: number; scannedTasks: number; unscannedTasks: number; unreadableTasks: number; skippedMarkLines: number; skippedMarkFiles: number };
+  openTasks: Group<{ id: string; title: string; status: TaskStatus; updatedAt: string }>;
+  owed: Group<LeftoverItem>; // risks of completed tasks that start with "Còn nợ:" or "Owed:"
+  maybeOwed: Group<LeftoverItem>; // older risks matched by keyword, tripwires left out
+  unproven: Group<LeftoverItem & { reason: "skipped" | "partial" | "code-only" }>; // latest evidence of a required check
+  git: { uncommittedFiles: number | "unknown"; unpushedCommits: number | "unknown"; stashes: number | "unknown" };
+  unreadable?: string[]; // <= 20 task ids
+  hint: string;
+}
+```
+
+`--days` filters by completion date, so an unfinished task is always listed; a cancelled task leaves nothing. `--done <ref>... --note <3..500 characters>` and `--reopen <ref>...` print `{ action, changed, unchanged }`. An unknown ref, a missing note or a note that holds a secret or a machine path exits 2 before anything is written.
+
+Marks are append-only lines of `.harnix/workspace/<developer>/leftovers.jsonl`, written under the workflow lock; a completed `task.json` never changes:
+
+```ts
+interface LeftoverMark { schemaVersion: 1; generator: "harnix"; id: string; ref: string; action: "done" | "reopen"; note?: string; recordedAt: string } // note is required for done
+```
+
+The latest `recordedAt` over all developers decides a ref; at the same instant `reopen` wins. A new mark is always dated after the one it replaces. An invalid line is ignored and counted, so what it hid is listed again.
+
 ## 5. Phase 0 — Documentation và baseline checkpoint
 
 ### Task 0.1: Chuẩn hóa PRD

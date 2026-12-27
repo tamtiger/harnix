@@ -13,6 +13,7 @@ export const COMMANDS = [
   "epic",
   "init",
   "learning",
+  "leftovers",
   "mem",
   "pause",
   "repo-map",

@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261227-160426-new-features-from-ecosystem",
+  "title": "Bốn tính năng mới học từ các tool tương tự",
+  "goal": "Thêm cho Harnix bốn tính năng chưa có: gom việc còn nợ, trang HTML duyệt plan và diff, trang chọn phương án giao diện, và kiểm luật dự án tự động",
+  "createdAt": "2026-12-27T16:04:26.010+07:00",
+  "updatedAt": "2026-12-27T16:04:26.010+07:00"
+}

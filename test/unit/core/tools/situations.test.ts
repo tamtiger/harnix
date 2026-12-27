@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { suggestSkills } from "src/commands/skills-suggest.js";
 import { TOOLS } from "src/core/tools/registry.js";
-import { SITUATION_TOOLS, matchTools, toolForAlias } from "src/core/tools/situations.js";
+import { SITUATION_TOOLS, matchCommands, matchTools, toolForAlias } from "src/core/tools/situations.js";
 
 // Half of these were written by another model that never saw the patterns; none was dropped because it missed.
 const NEEDS_TOOL: [tool: string, request: string][] = [
@@ -64,6 +64,26 @@ describe("tool situations", () => {
     });
     expect(suggestSkills("rename a variable")).not.toHaveProperty("tools");
   });
+});
+
+describe("command situations", () => {
+  it.each([
+    "còn gì nữa không",
+    "còn gì nữa ko?",
+    "Còn việc gì chưa làm xong?",
+    "what is left to do",
+    "What's still pending?",
+    "is there anything else left?",
+  ])("offers harnix leftovers first for %j", (request) => {
+    expect(suggestSkills(request).tools?.[0]).toMatchObject({ name: "leftovers", help: "harnix leftovers --help" });
+  });
+
+  it.each(["Trang này còn gì lỗi hiển thị thì sửa", "Move the left column to the right", "What does this loop do?"])(
+    "stays out of %j",
+    (request) => {
+      expect(matchCommands(request)).toEqual([]);
+    },
+  );
 });
 
 describe("toolForAlias", () => {
