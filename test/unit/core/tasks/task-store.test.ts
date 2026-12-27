@@ -109,20 +109,20 @@ describe("task store", () => {
     const review = async (root: string, id: string): Promise<string> =>
       readFile(join(root, "tasks", taskMonth(id), id, "review.md"), "utf8");
 
-    it("writes ## Code impact while in progress or verifying and not while planning", async () => {
+    it("writes the changed files while in progress or verifying and not while planning", async () => {
       const root = await temporaryRepository();
       const options = { gitRunner, projectRoot: "/project" };
       const working = buildTaskV3({ checkpoint: "implementing", id: "20260807-120001-impact", status: "in_progress" });
       await saveTask(root, working, options);
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
 
       const verifying = { ...working, checkpoint: "verifying" as const, status: "verifying" as const };
       await saveTask(root, verifying, options);
-      expect(await review(root, working.id)).toContain("## Code impact");
+      expect(await review(root, working.id)).toContain("## File đã đổi");
 
       const planning = buildTaskV3({ id: "20260807-120002-planning" });
       await saveTask(root, planning, options);
-      expect(await review(root, planning.id)).not.toContain("## Code impact");
+      expect(await review(root, planning.id)).not.toContain("## File đã đổi");
     });
 
     it("keeps the earlier section once the task is completed and never fails on a git error", async () => {
@@ -140,10 +140,10 @@ describe("task store", () => {
 
       await saveTask(root, done, { gitRunner: () => Promise.reject(new Error("no git")), projectRoot: "/project" });
 
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
       const failing = buildTaskV3({ checkpoint: "implementing", id: "20260807-120004-nogit", status: "in_progress" });
       await saveTask(root, failing, { gitRunner: () => Promise.reject(new Error("no git")), projectRoot: "/project" });
-      expect(await review(root, failing.id)).not.toContain("## Code impact");
+      expect(await review(root, failing.id)).not.toContain("## File đã đổi");
     });
 
     it("keeps the last section when git cannot answer and when finishing without a project root", async () => {
@@ -152,7 +152,7 @@ describe("task store", () => {
       await saveTask(root, working, { gitRunner, projectRoot: "/project" });
 
       await saveTask(root, working, { gitRunner: () => Promise.reject(new Error("slow")), projectRoot: "/project" });
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
 
       const done = buildTaskV3({
         acceptanceCriteria: [buildCriterion({ evidenceIds: ["ev-check"], status: "met" })],
@@ -163,7 +163,7 @@ describe("task store", () => {
         status: "completed",
       });
       await saveTask(root, done);
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
     });
   });
 });

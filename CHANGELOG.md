@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.3] - 2026-12-27
+
+### Changed
+
+- Trang `review.md` và `epic.md` đọc là hiểu ngay: kết luận đứng đầu và không còn ghi PASS khi còn check bắt buộc đỏ (nêu tên check và lý do người dùng cho phép), mỗi tiêu chí kèm check chứng minh, mỗi check kèm lệnh đã khai, mục tiêu trùng tên task không lặp lại, file đã đổi gom theo thư mục và có số dòng cho cả file mới; `office-text` báo rõ khi file không tồn tại.
+
 ## [3.3.2] - 2026-12-27
 
 ### Fixed

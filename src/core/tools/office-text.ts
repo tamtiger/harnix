@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname } from "node:path";
 
 import { resolveInsideCwd } from "src/core/tools/safety.js";
@@ -190,6 +190,8 @@ export const OFFICE_TEXT_TOOL: ToolDefinition = {
       throw new ToolUsageError("Only .docx and .xlsx files are read.", "harnix tool office-text <file.docx|file.xlsx>");
     }
     const path = resolveInsideCwd(context.cwd, name ?? "");
+    if (!existsSync(path))
+      throw new ToolUsageError(`File not found: ${name ?? ""}`, "Pass a file below the working directory.");
     if (statSync(path).size > MAX_FILE_BYTES)
       throw new ToolUsageError("The file is larger than 30 MiB.", "Open a smaller file.");
     let markdown: string;

@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { saveTask, saveTaskWithArtifacts } from "src/core/tasks/task.js";
+import { renderTaskReview } from "src/core/tasks/task-review.js";
+import { saveTask, saveTaskWithArtifacts, type TaskRecordV3 } from "src/core/tasks/task.js";
 import { formatDisplay, systemTimezone } from "src/utils/clock.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 import { buildCheck, buildCriterion, buildEvidence, buildTaskV3 } from "test/support/builders.js";
@@ -26,11 +27,11 @@ describe("task review lineage", () => {
     const read = async (id: string) => readFile(join(root, "tasks", taskMonth(id), id, "review.md"), "utf8");
 
     const withLinks = await read(linked.id);
-    expect(withLinks).toContain("- **Epic:** 20260916-210000-the-epic");
-    expect(withLinks).toContain("- **Follow-up of:** 20260916-220000-review-md");
+    expect(withLinks).toContain("- **Epic:** `20260916-210000-the-epic`");
+    expect(withLinks).toContain("- **Làm tiếp từ:** `20260916-220000-review-md`");
     const without = await read(plain.id);
     expect(without).not.toContain("**Epic:**");
-    expect(without).not.toContain("**Follow-up of:**");
+    expect(without).not.toContain("**Làm tiếp từ:**");
   });
 });
 
@@ -82,24 +83,23 @@ describe("task review page", () => {
     expect(review).toContain(base.goal);
     expect(review).toContain("Khong doi session/token hien tai.");
     expect(review).toContain("ac-a");
-    expect(review).toContain("met");
+    expect(review).toContain("đạt 1/2 tiêu chí");
     expect(review).toContain("ac-b");
-    expect(review).toContain("pending");
+    expect(review).toContain("chưa kiểm");
     // No config under this bare root, so the review falls back to the system zone.
     expect(review).toContain(formatDisplay(timestamp, systemTimezone()));
     expect(review).toContain(formatDisplay("2026-09-16T23:50:00.000Z", systemTimezone()));
-    expect(review).toContain("Required checks");
+    expect(review).toContain("## Check");
     expect(review).toContain("`check`");
     expect(review).toContain("`release-gate`");
     expect(review).toContain("GREEN");
     expect(review).toMatch(/release-gate[^\n]*chưa chạy|release-gate[^\n]*not yet run/u);
-    expect(review).toContain("- [x] `ac-a` (met): Lan thu thu 6 bi chan.");
-    expect(review).toContain("- [ ] `ac-b` (pending): Reset counter khi thanh cong.");
-    expect(review).toMatch(/- \[x\] `check`[^\n]*pass/u);
+    expect(review).toContain("- [x] `ac-a` (đạt): Lan thu thu 6 bi chan.");
+    expect(review).toContain("- [ ] `ac-b` (chưa kiểm): Reset counter khi thanh cong.");
+    expect(review).toMatch(/- \[x\] `check`[^\n]*đạt/u);
     expect(review).toMatch(/- \[ \] `release-gate`[^\n]*(?:chưa chạy|not yet run)/u);
-    expect(review).toContain("## Relevant paths");
-    expect(review).toContain("- `src/auth/rate-limit.ts`");
-    expect(review).toContain("## Summary");
+    expect(review).toContain("## Phạm vi đã khai");
+    expect(review).toContain("`src/auth/rate-limit.ts`");
     // Verify human-friendly readability without emojis or icons.
     expect(review).not.toMatch(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);
     expect(review).toContain("Dung in-memory counter.");
@@ -141,7 +141,7 @@ describe("task review page", () => {
 
     expect(liteReview).not.toContain("prd.md");
     expect(liteReview).not.toContain("plan.md");
-    expect(liteReview).not.toContain("## Artifacts");
+    expect(liteReview).not.toContain("**Tài liệu:**");
   });
 
   it("should_omit_decisions_and_residual_risk_sections_when_absent_and_regenerate_on_every_save", async () => {
@@ -160,8 +160,8 @@ describe("task review page", () => {
     const reviewPath = join(root, "tasks", taskMonth(minimal.id), minimal.id, "review.md");
     const first = await readFile(reviewPath, "utf8");
 
-    expect(first).not.toContain("Decisions");
-    expect(first).not.toContain("Residual");
+    expect(first).not.toContain("## Quyết định");
+    expect(first).not.toContain("## Rủi ro");
 
     const updated = {
       ...minimal,
@@ -197,9 +197,9 @@ describe("task review page", () => {
     });
     await saveTask(root, pending);
     const pendingReview = await readFile(join(root, "tasks", taskMonth(pending.id), pending.id, "review.md"), "utf8");
-    const headerEnd = pendingReview.indexOf("## Goal");
+    const headerEnd = pendingReview.indexOf("## ");
     const verdictLine = pendingReview.slice(0, headerEnd);
-    expect(verdictLine).toMatch(/Verdict.*PENDING.*1\/2/iu);
+    expect(verdictLine).toMatch(/Kết luận.*Chưa xong.*1\/2/u);
 
     const completed = {
       ...pending,
@@ -218,7 +218,7 @@ describe("task review page", () => {
       join(root, "tasks", taskMonth(completed.id), completed.id, "review.md"),
       "utf8",
     );
-    expect(completedReview.slice(0, completedReview.indexOf("## Goal"))).toMatch(/Verdict.*PASS/iu);
+    expect(completedReview.slice(0, completedReview.indexOf("## "))).toMatch(/Kết luận.*Đã xong.*2\/2/u);
 
     const blocked = {
       ...pending,
@@ -234,7 +234,9 @@ describe("task review page", () => {
     };
     await saveTask(root, blocked);
     const blockedReview = await readFile(join(root, "tasks", taskMonth(blocked.id), blocked.id, "review.md"), "utf8");
-    expect(blockedReview.slice(0, blockedReview.indexOf("## Goal"))).toMatch(/Verdict.*BLOCKED.*external/iu);
+    expect(blockedReview.slice(0, blockedReview.indexOf("## "))).toMatch(
+      /Kết luận.*bị chặn.*external[\s\S]*Bước tiếp theo.*poll vendor/u,
+    );
 
     const cancelled = {
       ...pending,
@@ -250,7 +252,7 @@ describe("task review page", () => {
       join(root, "tasks", taskMonth(cancelled.id), cancelled.id, "review.md"),
       "utf8",
     );
-    expect(cancelledReview.slice(0, cancelledReview.indexOf("## Goal"))).toMatch(/Verdict.*CANCELLED/iu);
+    expect(cancelledReview.slice(0, cancelledReview.indexOf("## "))).toMatch(/Kết luận.*Đã hủy.*no longer needed/u);
   });
 
   it("should_collapse_repeated_evidence_for_the_same_check_to_its_latest_entry_without_dropping_task_json_history", async () => {
@@ -286,12 +288,12 @@ describe("task review page", () => {
     await saveTask(root, task);
     const reviewPath = join(root, "tasks", taskMonth(task.id), task.id, "review.md");
     const review = await readFile(reviewPath, "utf8");
-    const evidenceSection = review.slice(review.indexOf("## Evidence"));
+    const evidenceSection = review.slice(review.indexOf("## Check"));
 
     expect(evidenceSection).toContain("GREEN");
     expect(evidenceSection).not.toContain("RED-1");
     expect(evidenceSection).not.toContain("RED-2");
-    expect(evidenceSection).toMatch(/2 (earlier|previous).*(rerun|attempt)/iu);
+    expect(evidenceSection).toMatch(/đã chạy 2 lần trước đó, 2 lần không đạt/u);
 
     const persisted = JSON.parse(
       await readFile(join(root, "tasks", taskMonth(task.id), task.id, "task.json"), "utf8"),
@@ -301,75 +303,97 @@ describe("task review page", () => {
     expect(persisted.evidence).toHaveLength(3);
   });
 
-  it("renders a Code impact section when codeImpact is provided and omits it when absent", async () => {
-    const taskWithImpact = buildTaskV3({
-      id: "20260924-150200-code-impact",
-      title: "Code impact case",
-      status: "in_progress",
-      checkpoint: "implementing",
-      goal: "g",
-      acceptanceCriteria: [],
-      validationPlan: [],
-      createdAt: timestamp,
-      updatedAt: timestamp,
-    });
-
-    const artifactsWithImpact = {
-      prd: false,
-      plan: false,
-      design: false,
-      codeImpact: [
-        { path: "src/core/epics/epic.ts", status: "modified" as const, additions: 25, deletions: 10 },
-        { path: "src/core/workflow/plan-sync.ts", status: "added" as const, additions: 52, deletions: 0 },
-        { path: "src/old-unused.ts", status: "deleted" as const, additions: 0, deletions: 30 },
-      ],
-    };
-
-    const { renderTaskReview } = await import("src/core/tasks/task-review.js");
-    const reviewWithImpact = renderTaskReview(taskWithImpact, artifactsWithImpact, systemTimezone());
-
-    expect(reviewWithImpact).toContain("## Code impact");
-    expect(reviewWithImpact).toContain("| `src/core/epics/epic.ts` | modified | +25 / -10 |");
-    expect(reviewWithImpact).toContain("| `src/core/workflow/plan-sync.ts` | added | +52 / -0 |");
-    expect(reviewWithImpact).toContain("| `src/old-unused.ts` | deleted | +0 / -30 |");
-
-    const plainArtifacts = { prd: false, plan: false, design: false };
-    const reviewWithoutImpact = renderTaskReview(taskWithImpact, plainArtifacts, systemTimezone());
-    expect(reviewWithoutImpact).not.toContain("## Code impact");
-  });
-
-  it("notes files beyond the list and re-extracts a finished section verbatim", async () => {
-    const { extractCodeImpactSection, renderTaskReview } = await import("src/core/tasks/task-review.js");
-    const task = buildTaskV3({ id: "20260916-220300-truncated" });
-    const base = { design: false, plan: false, prd: false };
-    const first = renderTaskReview(
-      task,
-      {
-        ...base,
-        codeImpact: [{ additions: 1, deletions: 0, path: "a.ts", status: "modified" }],
-        codeImpactTruncated: 4,
-      },
+  const render = (overrides: Partial<TaskRecordV3>): string =>
+    renderTaskReview(
+      buildTaskV3({
+        id: "20260924-150300-page",
+        title: "Tên việc",
+        goal: "Tên việc.",
+        status: "completed",
+        checkpoint: "finishing",
+        completedAt: timestamp,
+        ...overrides,
+      }),
+      { prd: false, plan: false, design: false },
       systemTimezone(),
     );
 
-    expect(first).toContain("_(4 more files not shown)_");
-    const section = extractCodeImpactSection(first);
-    expect(section?.at(1)).toBe("## Code impact");
-    expect(extractCodeImpactSection("# no section\n")).toBeUndefined();
-    const second = renderTaskReview(task, { ...base, preservedCodeImpact: section! }, systemTimezone());
-    expect(second).toContain("| `a.ts` | modified | +1 / -0 |");
-    expect(second).toContain("_(4 more files not shown)_");
-    expect(second.split("## Code impact")).toHaveLength(2);
+  it("never calls a finished task clean while a required check is red, and says who allowed it", () => {
+    const page = render({
+      acceptanceCriteria: [
+        buildCriterion({ id: "a", text: "x", status: "met", evidenceIds: ["e1"] }),
+        buildCriterion({ id: "b", text: "y", status: "waived", waiverReason: "không cần nữa" }),
+      ],
+      validationPlan: [
+        buildCheck({ id: "chk", criterionIds: ["a"] }),
+        buildCheck({
+          id: "suite",
+          scope: "full",
+          criterionIds: ["a"],
+          baseline: { result: "fail", classification: "environment", authorizedBy: "user", scope: "Git trên máy lỗi." },
+        }),
+      ],
+      evidence: [
+        buildEvidence({ id: "e1", checkId: "chk" }),
+        buildEvidence({ id: "e2", checkId: "suite", result: "fail", exitCode: 1, summary: "RED" }),
+        buildEvidence({ id: "e3", checkId: "retired", summary: "OLD" }),
+        buildEvidence({ id: "e4", checkId: "retired", result: "skipped", summary: "Đổi kế hoạch" }),
+      ],
+    });
+    const verdict = page.slice(0, page.indexOf("- **ID:**"));
+    expect(verdict).toContain("Đã xong nhưng còn 1 check bắt buộc chưa đạt, đạt 1/2 tiêu chí (1 được miễn), 1/2 check");
+    expect(verdict).toContain("- `suite`: người dùng cho phép bỏ qua lỗi có sẵn (environment). Git trên máy lỗi.");
+    expect(page).toContain("(được miễn): y. Lý do: không cần nữa");
+    expect(page).toMatch(/Ghi nhận khác:\n\n- đạt, [^\n]*: OLD\n- \d[^\n]*: Đổi kế hoạch/u);
   });
 
-  it("renders a hostile file name as one safe table cell", async () => {
-    const { markdownCode } = await import("src/core/tasks/task-review.js");
+  it("names the narrow check that proves a criterion, and the suite only when nothing else does", () => {
+    const page = render({
+      acceptanceCriteria: [buildCriterion({ id: "a", text: "x" }), buildCriterion({ id: "b", text: "y" })],
+      validationPlan: [
+        buildCheck({ id: "chk", criterionIds: ["a"] }),
+        buildCheck({ id: "suite", scope: "full", criterionIds: ["a", "b"] }),
+      ],
+    });
+    expect(page).toMatch(/`a` [^\n]*\n {2}- Kiểm bằng: `chk`\n/u);
+    expect(page).toMatch(/`b` [^\n]*\n {2}- Kiểm bằng: `suite`\n/u);
+  });
 
-    expect(markdownCode("src/a.ts")).toBe("`src/a.ts`");
-    expect(markdownCode("a|b.ts")).toBe("`a\\|b.ts`");
-    expect(markdownCode("odd`name.ts")).toBe("`` odd`name.ts ``");
-    const injected = markdownCode("x\n## Injected\r\n[link](http://example.test)");
-    expect(injected).not.toMatch(/[\r\n]/u);
-    expect(injected).toBe("`x?## Injected??[link](http://example.test)`");
+  it("shows the declared command of every check, run, not run or typed by hand", () => {
+    const page = render({
+      validationPlan: [
+        buildCheck({ id: "ran", command: "pnpm test", cwd: "packages/app" }),
+        buildCheck({ id: "typed", command: "echo ok" }),
+        buildCheck({ id: "waiting", command: "pnpm lint" }),
+      ],
+      evidence: [
+        buildEvidence({ id: "e1", checkId: "ran", summary: "pnpm test — exit 0" }),
+        buildEvidence({ id: "e2", checkId: "typed", summary: "all tests pass" }),
+      ],
+    });
+    expect(page).toContain("  - Lệnh: `pnpm test` (trong `packages/app`)\n  - Kết quả: exit 0\n");
+    expect(page).toContain("  - Lệnh: `echo ok`\n  - Kết quả: all tests pass\n");
+    expect(page).toMatch(/`waiting`[^\n]*chưa chạy\n {2}- Lệnh: `pnpm lint`\n/u);
+  });
+
+  it("leaves out a goal that only repeats the title, and puts files after criteria, checks and risks", () => {
+    expect(render({})).not.toContain("## Mục tiêu");
+    const page = renderTaskReview(
+      buildTaskV3({ title: "t", goal: "khác", residualRisks: [{ id: "r", text: "nợ", severity: "low" }] }),
+      { prd: true, plan: false, design: false, codeImpact: [{ path: "a.ts", status: "modified" }] },
+      systemTimezone(),
+    );
+    const order = [
+      "**Kết luận:**",
+      "`prd.md`",
+      "## Mục tiêu",
+      "## Tiêu chí",
+      "## Check",
+      "## Rủi ro",
+      "## File đã đổi",
+    ];
+    const at = order.map((text) => page.indexOf(text));
+    expect(at).toEqual([...at].sort((left, right) => left - right));
+    expect(at).not.toContain(-1);
   });
 });

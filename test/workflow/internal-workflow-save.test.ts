@@ -61,7 +61,7 @@ describe("hidden workflow save epic envelope", () => {
 
     const mdContent = await readFile(join(root, ".harnix", "epics", "my-epic", "epic.md"), "utf8");
     expect(mdContent).toContain(planning.id);
-    expect(mdContent).toContain("ready");
+    expect(mdContent).toContain("chờ duyệt");
     // The refresh must reload the persisted epic record for title/goal
     // instead of falling back to the bare epic ID, since this save omits epic.
     expect(mdContent).toContain("Epic title");
@@ -112,7 +112,7 @@ describe("hidden workflow save epic envelope", () => {
     expect(mdContent).toContain("Finish epic title");
     expect(mdContent).toContain("Finish epic goal");
     expect(mdContent).toContain(completedTask.id);
-    expect(mdContent).toContain("completed");
+    expect(mdContent).toContain("| xong |");
   });
 
   it("refreshes epic markdown with the final cancelled status when cancelling a task with epicId", async () => {
@@ -134,7 +134,7 @@ describe("hidden workflow save epic envelope", () => {
     const mdContent = await readFile(join(root, ".harnix", "epics", "cancel-epic", "epic.md"), "utf8");
     expect(mdContent).toContain("Cancel epic title");
     expect(mdContent).toContain("Cancel epic goal");
-    expect(mdContent).toContain("cancelled");
+    expect(mdContent).toContain("đã hủy");
   });
 
   it("leaves finish/cancel behavior unaffected when the task has no epicId (regression)", async () => {
@@ -183,6 +183,6 @@ describe("hidden workflow save epic envelope", () => {
     expect(mdContent).toContain("Batch epic title");
     expect(mdContent).toContain("Member 1");
     expect(mdContent).toContain("Member 2");
-    expect(mdContent).toContain("Members (2 tasks)");
+    expect(mdContent).toContain("Task thành viên (2)");
   });
 });

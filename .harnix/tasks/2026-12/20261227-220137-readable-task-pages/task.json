@@ -1,0 +1,270 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261227-220137-readable-task-pages",
+  "title": "Trang review.md và epic.md dễ đọc, không giấu check đỏ",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Người dùng mở file là biết ngay task xong chưa, còn gì phải quyết và mỗi tiêu chí được kiểm bằng gì",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "review.md của task đã xong mà còn check bắt buộc đỏ thì phần kết luận nêu tên check và lý do được cho phép",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-pages-3",
+        "ev-chk-tools-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "review.md đưa kết luận, tiêu chí, check, rủi ro lên trước danh sách file, không lặp mục tiêu trùng tên task, và gom file đã đổi theo thư mục có số dòng thật cho cả file mới",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-pages-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "epic.md nêu tiến độ, giờ cập nhật theo task mới nhất và nội dung từng tiêu chí, mỗi tên task chỉ xuất hiện một lần ngoài bảng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-pages-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "office-text báo rõ file không tồn tại thay vì in lỗi hệ thống thô",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-tools-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-pages",
+      "description": "chk-pages",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tasks test/unit/core/epics test/integration/scenarios/review-code-impact.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/core/epics/**",
+        "src/core/tasks/**",
+        "test/unit/core/epics/**",
+        "test/unit/core/tasks/**"
+      ]
+    },
+    {
+      "id": "chk-tools",
+      "description": "Công cụ đi kèm và status báo đúng",
+      "command": "pnpm exec vitest run test/unit/core/tools test/unit/core/status.test.ts test/unit/utils",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-4"
+      ],
+      "inputs": [
+        "src/core/status.ts",
+        "src/core/tools/**",
+        "src/utils/**",
+        "test/unit/core/status.test.ts",
+        "test/unit/core/tools/**",
+        "test/unit/utils/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-27T22:12:21.626+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Bổ sung các lỗi nhỏ tìm thấy khi chạy thật cùng đợt review, chưa có tiêu chí phủ",
+      "artifactPaths": [
+        ".harnix/tasks/20261227-220137-readable-task-pages/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-27T22:12:22.625+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Bổ sung các lỗi nhỏ tìm thấy khi chạy thật cùng đợt review, chưa có tiêu chí phủ",
+      "artifactPaths": [
+        ".harnix/tasks/20261227-220137-readable-task-pages/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-pages-1",
+      "checkId": "chk-pages",
+      "recordedAt": "2026-12-27T22:13:03.397+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tasks test/unit/core/epics test/integration/scenarios/review-code-impact.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2e5af0a720b2d014c6a1e69ec914d30ad316097fdca2d7dcef77ee82f057fc74",
+      "durationMs": 7491
+    },
+    {
+      "id": "ev-chk-tools-1",
+      "checkId": "chk-tools",
+      "recordedAt": "2026-12-27T22:13:18.470+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools test/unit/core/status.test.ts test/unit/utils — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "771ac847c01007be7fbcc8668ad18914490175eed2f6ffabf334dc25e8db6736",
+      "durationMs": 14279
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T22:14:11.896+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8579888366852242002609492771fa74733150cbe045694fafe559b4afef3c96",
+      "durationMs": 51927
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T22:16:54.970+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "5437b87cc92bf139ca89f766d5b3c55fac00f7ebeb1c80c3d3415e2fcc637906",
+      "durationMs": 161240
+    },
+    {
+      "id": "ev-chk-pages-2",
+      "checkId": "chk-pages",
+      "recordedAt": "2026-12-27T22:19:04.761+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tasks test/unit/core/epics test/integration/scenarios/review-code-impact.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "0ec4e15f9591b6a78a214569ffacbc3695e4da5e974e5bff5085933cd3dc3125",
+      "durationMs": 8189
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2026-12-27T22:22:48.768+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Phần đổi output JSON của run-summary, text-check và status đã gỡ ra, chờ người dùng duyệt",
+      "artifactPaths": [
+        ".harnix/tasks/20261227-220137-readable-task-pages/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-pages-3",
+      "checkId": "chk-pages",
+      "recordedAt": "2026-12-27T22:23:04.688+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tasks test/unit/core/epics test/integration/scenarios/review-code-impact.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3e68a7ce6f065e79d4b6eb0e94f62222160a05d17f5a55884b0f6df487ff66e8",
+      "durationMs": 6001
+    },
+    {
+      "id": "ev-chk-tools-2",
+      "checkId": "chk-tools",
+      "recordedAt": "2026-12-27T22:23:18.712+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools test/unit/core/status.test.ts test/unit/utils — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1a4df30898c66106eae6b8231933a6a8a1f4b18fe93776ed7900cfb6f67aa578",
+      "durationMs": 13273
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-27T22:24:34.613+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2574ec97409891aca9b901846c95bc8f377f849466ed97ac3e694ffe495f7ca0",
+      "durationMs": 71534
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-27T22:28:12.831+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a26abd5bb055d8a4df9f19a88f5bd6413dd4a084eb1180efd3c1778c8404c2e1",
+      "durationMs": 211013
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-27T22:01:37.266+07:00",
+  "updatedAt": "2026-12-27T22:33:16.628+07:00",
+  "completedAt": "2026-12-27T22:33:16.628+07:00"
+}

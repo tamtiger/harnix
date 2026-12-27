@@ -91,6 +91,11 @@ describe("harnix tool office-text", () => {
     await expect(ws.run(["office-text", "x.pdf", "--rows", "0"])).rejects.toThrow(/--rows/u);
   });
 
+  it("names a file that does not exist instead of a raw system error", async () => {
+    const ws = workspace();
+    await expect(ws.run(["office-text", "gone.xlsx"])).rejects.toThrow(/^File not found: gone\.xlsx/u);
+  });
+
   it("refuses an oversized inflated docx entry", async () => {
     const ws = workspace();
     const { writeFileSync } = await import("node:fs");

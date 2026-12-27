@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `3.3.2`
+**Version:** `3.3.3`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -269,7 +269,7 @@ Một vài quy ước chung đáng nhớ:
 
 ## Xem lại một task
 
-Mở trực tiếp `review.md` trong thư mục của task (`.harnix/tasks/<YYYY-MM>/<id>/review.md`; task cũ ở `.harnix/tasks/<id>/review.md`) — không cần chạy command nào. File này tự động cập nhật mỗi khi task được lưu, luôn phản ánh trạng thái mới nhất: title, status, goal, acceptance criteria, quyết định, rủi ro còn lại, blocker (nếu có) và evidence. Khi task ở `in_progress` hoặc `verifying` và repo dùng Git, trang có thêm mục `## Code impact` (file thay đổi so với `HEAD`, trạng thái và `+/-`, tối đa 50 file); mục này đọc Git ở chế độ chỉ đọc, được giữ nguyên khi task `completed`. Đây là trang chỉ để đọc — đừng chỉnh sửa tay.
+Mở trực tiếp `review.md` trong thư mục của task (`.harnix/tasks/<YYYY-MM>/<id>/review.md`; task cũ ở `.harnix/tasks/<id>/review.md`) — không cần chạy command nào. File này tự động cập nhật mỗi khi task được lưu, dòng đầu là kết luận (xong chưa, còn check nào chưa đạt và ai cho phép), rồi tới tiêu chí kèm check chứng minh, kết quả check, rủi ro còn lại và quyết định. Khi task ở `in_progress` hoặc `verifying` và repo dùng Git, trang có thêm mục `## File đã đổi` (so với `HEAD`: tổng theo thư mục, bấm mở để xem từng file, tối đa 50); mục này đọc Git ở chế độ chỉ đọc, được giữ nguyên khi task `completed`. Đây là trang chỉ để đọc — đừng chỉnh sửa tay.
 
 ## Tích hợp platform
 

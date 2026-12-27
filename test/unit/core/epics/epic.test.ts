@@ -126,39 +126,35 @@ describe("epic page renderer", () => {
       [
         "# Epic: Render epic",
         "",
+        "**Tiến độ:** 1/2 task xong. Tiếp theo: `20260928-100001-open` (đang lên kế hoạch).",
+        "",
         "Epic goal",
         "",
         "- **Cập nhật:** 2026-09-28 20:58:01 +07:00",
         "",
-        "## Non-goals",
+        "## Ngoài phạm vi",
         "",
         "- Không viết lại từ đầu.",
         "- Không thêm telemetry.",
         "",
-        "## Next task",
+        "## Task thành viên (2)",
         "",
-        "- `20260928-100001-open` — Open task (`planning`)",
+        "| # | Task ID | Cỡ | Trạng thái | Tiêu chí đạt |",
+        "|---|---------|----|------------|--------------|",
+        "| 1 | `20260928-100000-done` | lite | xong | 0/1 |",
+        "| 2 | `20260928-100001-open` | lite | đang lên kế hoạch | 0/1 |",
         "",
-        "## Members (2 tasks)",
+        "### 1. Done task",
         "",
-        "| # | Task ID | Title | Mode | Status |",
-        "|---|---------|-------|------|--------|",
-        "| 1 | `20260928-100000-done` | Done task | `lite` | `completed` |",
-        "| 2 | `20260928-100001-open` | Open task | `lite` | `planning` |",
+        "Goal of Done task",
         "",
-        "## Task Overview & Scope",
+        "- [ ] One",
         "",
-        "### 1. `20260928-100000-done` — Done task",
+        "### 2. Open task",
         "",
-        "- **Trạng thái:** `completed`",
-        "- **Mục tiêu:** Goal of Done task",
-        "- **Tiêu chí nghiệm thu:** 1 tiêu chí",
+        "Goal of Open task",
         "",
-        "### 2. `20260928-100001-open` — Open task",
-        "",
-        "- **Trạng thái:** `planning`",
-        "- **Mục tiêu:** Goal of Open task",
-        "- **Tiêu chí nghiệm thu:** 1 tiêu chí",
+        "- [ ] One",
         "",
       ].join("\n"),
     );
@@ -177,10 +173,9 @@ describe("epic page renderer", () => {
     await upsertEpic(root, withoutNonGoals);
     const finished = await readFile(join(root, ".harnix", "epics", "render-epic", "epic.md"), "utf8");
 
-    expect(empty).not.toContain("Non-goals");
-    expect(empty).toContain("Chưa có task thành viên.");
-    expect(empty).toContain("No task members yet.");
-    expect(finished).toContain("Không còn task nào chưa hoàn tất.");
+    expect(empty).not.toContain("Ngoài phạm vi");
+    expect(empty).toContain("**Tiến độ:** chưa có task thành viên.");
+    expect(finished).toContain("**Tiến độ:** 1/1 task xong.\n");
   });
 
   it("lists the next task in the JSON view exactly as the page does", async () => {
@@ -198,7 +193,7 @@ describe("epic page renderer", () => {
     );
   });
 
-  it("renders Supporting Artifacts when research.md and spec.md exist", async () => {
+  it("links the supporting documents when research.md and spec.md exist", async () => {
     const root = await project();
     const folder = join(root, ".harnix", "epics", "render-epic");
     await mkdir(folder, { recursive: true });
@@ -208,7 +203,7 @@ describe("epic page renderer", () => {
     await upsertEpic(root, epic);
 
     const page = await readFile(join(folder, "epic.md"), "utf8");
-    expect(page).toContain("## Supporting Artifacts");
+    expect(page).toContain("## Tài liệu kèm theo");
     expect(page).toContain("- [`research.md`](./research.md) — Khảo sát công nghệ & đối sánh giải pháp.");
     expect(page).toContain("- [`spec.md`](./spec.md) — Đặc tả thiết kế miền & hợp đồng kiến trúc.");
   });
@@ -246,7 +241,7 @@ describe("epic order", () => {
 
     expect(detail.nextTask?.id).toBe(B);
     expect(detail.members.map((item) => item.id)).toEqual([B, A]);
-    expect(page.indexOf(`\`${B}\` | Second task`)).toBeLessThan(page.indexOf(`\`${A}\` | First task`));
+    expect(page.indexOf(`| \`${B}\` |`)).toBeLessThan(page.indexOf(`| \`${A}\` |`));
   });
 });
 

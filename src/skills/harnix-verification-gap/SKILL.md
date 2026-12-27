@@ -2,7 +2,7 @@
 name: harnix-verification-gap
 description: Use when evaluating whether a test suite, verification plan or review scope has hidden gaps, false-success blind spots or unverified requirements.
 metadata:
-  version: "3.3.2"
+  version: "3.3.3"
 ---
 
 # Verification gap analysis

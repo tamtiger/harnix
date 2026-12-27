@@ -29,7 +29,7 @@ async function exists(path: string): Promise<boolean> {
 }
 
 export interface SaveTaskOptions {
-  /** The repository the task belongs to; when set, `review.md` gets a read-only `## Code impact` from Git. */
+  /** The repository the task belongs to; when set, `review.md` gets a read-only list of changed files from Git. */
   projectRoot?: string;
   gitRunner?: CodeImpactGitRunner;
 }
@@ -47,13 +47,15 @@ async function codeImpactFor(
   task: TaskRecord,
   reviewPath: string,
   options: SaveTaskOptions,
-): Promise<Pick<ReviewArtifacts, "codeImpact" | "codeImpactTruncated" | "preservedCodeImpact">> {
+): Promise<Pick<ReviewArtifacts, "codeImpact" | "codeImpactFolders" | "codeImpactTruncated" | "preservedCodeImpact">> {
   // A finished task is no longer measured, but its last section stays: reading the old review.md needs no repository.
   if (task.status === "completed") return previousSection(reviewPath);
   if (options.projectRoot === undefined || (task.status !== "in_progress" && task.status !== "verifying")) return {};
   const impact = await readCodeImpact(options.projectRoot, options.gitRunner);
   if (impact === null) return previousSection(reviewPath); // git could not answer: keep the last known section
-  return impact === undefined ? {} : { codeImpact: impact.items, codeImpactTruncated: impact.truncated };
+  return impact === undefined
+    ? {}
+    : { codeImpact: impact.items, codeImpactFolders: impact.folders, codeImpactTruncated: impact.truncated };
 }
 
 /**

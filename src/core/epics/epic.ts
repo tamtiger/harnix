@@ -1,8 +1,9 @@
 import { access, mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { sameText } from "src/core/tasks/task-review.js";
 import { isIsoTimestamp, isRecord, unknownFieldsMessage } from "src/core/tasks/task.js";
 import { assertEpicWritable, epicFolder, listEpicIds, locateEpicFile } from "./epic-location.js";
-import { collectEpicMembers, nextEpicMember } from "./members.js";
+import { collectEpicMembers, nextEpicMember, type EpicMember } from "./members.js";
 import { orderEpicMembers, validateEpicOrder } from "./order.js";
 import { atomicWriteFile } from "src/utils/atomic-write.js";
 import { formatDisplay } from "src/utils/clock.js";
@@ -181,60 +182,75 @@ export async function loadEpicRecord(root: string, epicId: string): Promise<Epic
   }
 }
 
-/** Derived, always-overwritten page: header, goal, non-goals, next task and the member table. */
+const STATUS_LABELS: Record<string, string> = {
+  planning: "đang lên kế hoạch",
+  ready: "chờ duyệt",
+  in_progress: "đang làm",
+  verifying: "đang kiểm",
+  blocked: "bị chặn",
+  completed: "xong",
+  cancelled: "đã hủy",
+};
+const statusLabel = (status: string): string => STATUS_LABELS[status] ?? status;
+const criteriaOf = (member: EpicMember) => member.criteria ?? [];
+
+/** The epic record itself rarely changes, so the page is as recent as its most recent member. */
+function latestUpdate(epic: EpicRecord, members: readonly EpicMember[]): string {
+  return members.reduce(
+    (latest, { updatedAt }) =>
+      updatedAt !== undefined && Date.parse(updatedAt) > Date.parse(latest) ? updatedAt : latest,
+    epic.updatedAt,
+  );
+}
+
+function renderProgress(members: readonly EpicMember[]): string {
+  const count = (status: string): number => members.filter((member) => member.status === status).length;
+  const cancelled = count("cancelled");
+  const next = nextEpicMember(members);
+  if (members.length === 0) return "**Tiến độ:** chưa có task thành viên.";
+  const done = `**Tiến độ:** ${count("completed")}/${members.length} task xong${cancelled > 0 ? `, ${cancelled} đã hủy` : ""}.`;
+  return next === null ? done : `${done} Tiếp theo: \`${next.id}\` (${statusLabel(next.status)}).`;
+}
+
+function renderMember(member: EpicMember, index: number): string {
+  return [
+    `### ${index + 1}. ${member.title}`,
+    "",
+    ...(sameText(member.goal, member.title) ? [] : [member.goal, ""]),
+    ...criteriaOf(member).map((item) => `- ${item.status === "met" ? "[x]" : "[ ]"} ${item.text}`),
+  ]
+    .join("\n")
+    .trimEnd();
+}
+
+/** Derived, always-overwritten page: progress, goal, non-goals, the member table and what each member delivers. */
 export async function renderEpicMarkdown(root: string, epicId: string, epic?: EpicRecord): Promise<void> {
   const harnixRoot = join(root, ".harnix");
   await assertEpicWritable(harnixRoot, epicId);
   const timezone = await readProjectTimezone(harnixRoot);
   const members = orderEpicMembers(await collectEpicMembers(harnixRoot, epicId), epic?.order);
-  const next = nextEpicMember(members);
 
-  const sections: string[] = [`# Epic: ${epic?.title || epicId}`];
-  if (epic?.goal) sections.push(epic.goal);
-  if (epic !== undefined) sections.push(`- **Cập nhật:** ${formatDisplay(epic.updatedAt, timezone)}`);
+  const sections: string[] = [`# Epic: ${epic?.title || epicId}`, renderProgress(members)];
+  if (epic?.goal && !sameText(epic.goal, epic.title)) sections.push(epic.goal);
+  if (epic !== undefined) sections.push(`- **Cập nhật:** ${formatDisplay(latestUpdate(epic, members), timezone)}`);
   if (epic?.nonGoals !== undefined && epic.nonGoals.length > 0)
-    sections.push(["## Non-goals", "", ...epic.nonGoals.map((item) => `- ${item}`)].join("\n"));
+    sections.push(["## Ngoài phạm vi", "", ...epic.nonGoals.map((item) => `- ${item}`)].join("\n"));
 
-  sections.push(
-    [
-      "## Next task",
-      "",
-      next !== null
-        ? `- \`${next.id}\` — ${next.title} (\`${next.status}\`)`
-        : members.length === 0
-          ? "Chưa có task thành viên."
-          : "Không còn task nào chưa hoàn tất.",
-    ].join("\n"),
-  );
-
-  if (members.length === 0) {
-    sections.push("## Members (0 tasks)\n\nNo task members yet.");
-  } else {
-    const table = members.map(
-      (member, index) =>
-        `| ${index + 1} | \`${member.id}\` | ${member.title} | \`${member.mode}\` | \`${member.status}\` |`,
-    );
+  if (members.length > 0) {
+    const rows = members.map((member, index) => {
+      const met = criteriaOf(member).filter((item) => item.status === "met").length;
+      return `| ${index + 1} | \`${member.id}\` | ${member.mode} | ${statusLabel(member.status)} | ${met}/${member.acceptanceCriteriaCount} |`;
+    });
     sections.push(
       [
-        `## Members (${members.length} task${members.length === 1 ? "" : "s"})`,
+        `## Task thành viên (${members.length})`,
         "",
-        "| # | Task ID | Title | Mode | Status |",
-        "|---|---------|-------|------|--------|",
-        ...table,
+        "| # | Task ID | Cỡ | Trạng thái | Tiêu chí đạt |",
+        "|---|---------|----|------------|--------------|",
+        ...rows,
       ].join("\n"),
+      ...members.map(renderMember),
     );
-    const overview = members.map((member, index) =>
-      [
-        `### ${index + 1}. \`${member.id}\` — ${member.title}`,
-        "",
-        `- **Trạng thái:** \`${member.status}\``,
-        `- **Mục tiêu:** ${member.goal}`,
-        ...(member.acceptanceCriteriaCount > 0
-          ? [`- **Tiêu chí nghiệm thu:** ${member.acceptanceCriteriaCount} tiêu chí`]
-          : []),
-      ].join("\n"),
-    );
-    sections.push(["## Task Overview & Scope", "", overview.join("\n\n")].join("\n"));
   }
 
   const folder = await epicFolder(harnixRoot, epicId);
@@ -243,7 +259,7 @@ export async function renderEpicMarkdown(root: string, epicId: string, epic?: Ep
     artifacts.push("- [`research.md`](./research.md) — Khảo sát công nghệ & đối sánh giải pháp.");
   if (await pathExists(join(folder, "spec.md")))
     artifacts.push("- [`spec.md`](./spec.md) — Đặc tả thiết kế miền & hợp đồng kiến trúc.");
-  if (artifacts.length > 0) sections.push(["## Supporting Artifacts", "", ...artifacts].join("\n"));
+  if (artifacts.length > 0) sections.push(["## Tài liệu kèm theo", "", ...artifacts].join("\n"));
 
   const folderMdContent = `${sections.join("\n\n")}\n`;
   await mkdir(folder, { recursive: true });

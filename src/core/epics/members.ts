@@ -18,6 +18,9 @@ export interface EpicMember {
   goal: string;
   acceptanceCriteriaCount: number;
   requiredChecks: EpicMemberRequiredCheck[];
+  /** Only a member read from its record has these; the epic page shows them. */
+  criteria?: readonly { readonly text: string; readonly status: string }[];
+  updatedAt?: string;
 }
 
 function requiredChecksOf(task: TaskRecord): EpicMemberRequiredCheck[] {
@@ -71,6 +74,8 @@ export async function collectEpicMembersByEpic(
         goal: task.goal,
         acceptanceCriteriaCount: task.acceptanceCriteria.length,
         requiredChecks: requiredChecksOf(task),
+        criteria: task.acceptanceCriteria.map(({ text, status }) => ({ text, status })),
+        updatedAt: task.updatedAt,
       };
       return { epicId: task.epicId, member };
     } catch {

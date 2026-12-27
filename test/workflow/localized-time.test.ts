@@ -147,8 +147,8 @@ describe("configured time zone", () => {
 
     const review = await readFile(join(root, ".harnix", "tasks", taskMonth(taskId), taskId, "review.md"), "utf8");
     const page = await readFile(join(root, ".harnix", "epics", "epic-one", "epic.md"), "utf8");
-    expect(review).toContain("**Created:** 2026-09-28 20:58:01 +07:00");
-    expect(review).toContain("**Updated:** 2026-09-28 20:58:01 +07:00");
+    expect(review).toContain("**Tạo:** 2026-09-28 20:58:01 +07:00");
+    expect(review).toContain("**Cập nhật:** 2026-09-28 20:58:01 +07:00");
     expect(page).toContain("**Cập nhật:** 2026-09-28 20:58:01 +07:00");
   });
 

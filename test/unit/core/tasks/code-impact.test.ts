@@ -1,3 +1,6 @@
+import { writeFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -6,8 +9,12 @@ import {
   parseNumstat,
   parsePorcelainV2,
   readCodeImpact,
+  summarizeFolders,
   type CodeImpactGitRunner,
 } from "src/core/tasks/code-impact.js";
+import { useTemporaryRepositories } from "test/support/temporary-repository.js";
+
+const temporaryRepository = useTemporaryRepositories();
 
 const nul = (...parts: string[]): string => parts.map((part) => `${part}\0`).join("");
 
@@ -60,8 +67,47 @@ describe("readCodeImpact", () => {
         { path: "src/a.ts", status: "added" },
         { additions: 2, deletions: 1, path: "src/b.ts", status: "modified" },
       ],
+      folders: [{ path: "src/", files: 2, additions: 2, deletions: 1 }],
       truncated: 0,
     });
+  });
+
+  it("counts the lines of new text files itself, and of nothing else", async () => {
+    const root = await temporaryRepository();
+    await writeFile(join(root, "a.txt"), "one\ntwo");
+    await writeFile(join(root, "b.bin"), Buffer.from([1, 0, 10]));
+    await writeFile(join(root, "c.txt"), "");
+    const files = nul("? a.txt", "? b.bin", "? c.txt", "? missing.txt");
+
+    expect((await readCodeImpact(root, runner(files, "")))?.items).toEqual([
+      { path: "a.txt", status: "added", additions: 2, deletions: 0 },
+      { path: "b.bin", status: "added" },
+      { path: "c.txt", status: "added", additions: 0, deletions: 0 },
+      { path: "missing.txt", status: "added" },
+    ]);
+  });
+
+  it("stops counting once the new files read so far fill the shared budget", async () => {
+    const root = await temporaryRepository();
+    const names = ["1.txt", "2.txt", "3.txt", "4.txt", "5.txt"];
+    for (const name of names) await writeFile(join(root, name), `${"x".repeat(1024 * 1024 - 1)}\n`);
+    const items = (await readCodeImpact(root, runner(nul(...names.map((name) => `? ${name}`)), "")))?.items;
+    expect(items?.map((item) => item.additions)).toEqual([1, 1, 1, 1, undefined]);
+  });
+
+  it("sums every file by its first two folders, most files first", () => {
+    const item = (path: string, additions?: number) => ({
+      path,
+      status: "modified" as const,
+      ...(additions === undefined ? {} : { additions }),
+    });
+    expect(
+      summarizeFolders([item("README.md", 1), item("src/core/a/x.ts", 2), item("src/core/y.ts"), item("src/z.ts", 4)]),
+    ).toEqual([
+      { path: "src/core/", files: 2, additions: 2, deletions: 0 },
+      { path: "./", files: 1, additions: 1, deletions: 0 },
+      { path: "src/", files: 1, additions: 4, deletions: 0 },
+    ]);
   });
 
   it("cuts the list at the limit and reports how many were not shown", async () => {
@@ -112,6 +158,7 @@ describe("readCodeImpact", () => {
         : Promise.resolve(args.includes("rev-parse") ? "" : nul("? a.ts"));
     expect(await readCodeImpact("/project", noHead)).toEqual({
       items: [{ path: "a.ts", status: "added" }],
+      folders: [{ path: "./", files: 1, additions: 0, deletions: 0 }],
       truncated: 0,
     });
   });
