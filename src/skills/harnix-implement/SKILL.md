@@ -2,7 +2,7 @@
 name: harnix-implement
 description: Use when an authorized Harnix task is ready or in progress, or a small direct change needs test-first implementation, refactoring, release preparation or technical-feedback handling.
 metadata:
-  version: "3.2.3"
+  version: "3.2.4"
 ---
 
 # Implement with evidence
@@ -23,7 +23,7 @@ Route every reproducible failure to `harnix-debug`. A transition can carry advis
 - Behavior a caller observes (API, CLI, page): `harnix skill harnix-exercise` proves it by running it and records the evidence (read the repo runbook first when `verify-plan` reports `runbook`); a defect the user reported gets a regression test through that real path, not only a model-level test.
 - Bulk reading or search: MUST first read `harnix skill harnix-plan --reference delegation`.
 - Server, busy port, large or office file: `harnix skill harnix-verify --reference tools`.
-- Review timing: a standalone task gets `harnix-review` right after implementation, before finish; an epic once, after its last member (`harnix skill harnix-verify --reference workflow-routing`).
+- Review timing: a standalone Full task gets `harnix-review` right after implementation, before finish; an epic once, after its last member (`harnix skill harnix-verify --reference workflow-routing`).
 
 ## Review the plan
 
@@ -40,7 +40,7 @@ Prose-only wording, generated snapshots and trivial wiring may skip RED: record 
 
 ## Track progress
 
-After each slice and its focused evidence tick its `- [ ]` to `- [x]` in `plan.md` using `harnix workflow --tick <chk-id|all>` (an id such as `chk-3` matches the exact `[chk-3]` tag; a bare number counts only unchecked items and shifts) (Full tasks; a Lite task has none and its progress is the persisted checks; running `harnix workflow --run-check` or `--evidence` automatically ticks items tagged with `[<chk-id>]` when the check passes). The Full checklist must be 100% before `harnix workflow --transition verifying/verifying`. Record reusable lessons as you learn them: `harnix workflow --add-risk <id> --text <t>` / `--add-decision`.
+After each slice and its focused evidence tick its `- [ ]` to `- [x]` in `plan.md` using `harnix workflow --tick <chk-id|all>` (an id such as `chk-3` matches the exact `[chk-3]` tag; a bare number counts only unchecked items and shifts) (Full tasks; a Lite task has none and its progress is the persisted checks; a passing `--run-check` or `--evidence` ticks items tagged `[<chk-id>]` itself). The Full checklist must be 100% before verifying. Record reusable lessons as you learn them: `harnix workflow --add-risk <id> --text <t>` / `--add-decision`.
 
 ## Release preparation
 
@@ -59,6 +59,6 @@ Reviewer or user feedback is a hypothesis: read all of it, verify it against the
 
 - Resumable partial work: stay `in_progress` and report the checkpoint.
 - Confirmed defect: `harnix-debug`. Requirement gap: replan via `harnix-plan`.
-- Implementation and focused checks done: `--transition verifying/verifying`, hand to `harnix-verify`.
+- Implementation done: hand to `harnix-verify`, which ends the task in one command.
 
 Before showing proposed commits, review diffs and structure messages: `harnix skill harnix-implement --reference commit-hygiene`. Never branch, commit, push or open a PR on your own; before a commit run `git branch --show-current`, never pipe `git checkout`, show the diff and message and wait for approval.

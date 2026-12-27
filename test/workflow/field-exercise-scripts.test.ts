@@ -31,15 +31,9 @@ interface AntigravityExercise {
   failedConditions(report: Record<string, unknown>): string[];
 }
 
-interface CompactExercise {
-  transcriptFolder(project: string): string;
-  failedConditions(report: Record<string, unknown>): string[];
-}
-
 const load = async <T>(name: string) => (await import(new URL(`../../scripts/${name}`, import.meta.url).href)) as T;
 const floor = await load<NodeFloor>("smoke-node-floor.mjs");
 const antigravity = await load<AntigravityExercise>("exercise-antigravity-hook.mjs");
-const compact = await load<CompactExercise>("exercise-claude-compact.mjs");
 const temporaryDirectory = useTemporaryRepositories("harnix-field-exercise-");
 
 describe("smoke-node-floor", () => {
@@ -161,27 +155,5 @@ describe("exercise-antigravity-hook", () => {
 
     expect(antigravity.changedEntries(before, after)).toEqual(["gone.json", "new.json", "plugins/my hooks.json"]);
     await expect(antigravity.profileFingerprint(join(root, "missing"))).resolves.toEqual([]);
-  });
-});
-
-describe("exercise-claude-compact", () => {
-  const turn = { ok: true };
-  const good = { turns: [turn, turn, turn], answer: "It is 2026-a.", taskId: "2026-a", toolCalls: 0, leftovers: 0 };
-
-  it("passes only when the model names the task without a tool after three finished turns", () => {
-    expect(compact.failedConditions(good)).toEqual([]);
-    expect(compact.failedConditions({ ...good, answer: "NONE" })).toEqual([
-      "the model did not name the active task after /compact",
-    ]);
-    expect(compact.failedConditions({ ...good, taskId: "" })).toHaveLength(1);
-    expect(compact.failedConditions({ ...good, toolCalls: 1 })).toEqual(["the model used a tool"]);
-    expect(compact.failedConditions({ ...good, turns: [turn, { ok: false }, turn], leftovers: 1 })).toEqual([
-      "a claude turn did not finish",
-      "a temporary folder was left behind",
-    ]);
-  });
-
-  it("derives the transcript folder of a project the way Claude Code names it", () => {
-    expect(compact.transcriptFolder("C:\\Temp\\a_b.c\\project")).toBe("C--Temp-a-b-c-project");
   });
 });

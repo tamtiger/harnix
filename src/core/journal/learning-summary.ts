@@ -1,4 +1,4 @@
-import { effectiveLearningStatus, type LearningStatus } from "src/core/journal/learning.js";
+import { effectiveLearningStatus } from "src/core/journal/learning.js";
 import { relevanceScore } from "src/core/journal/learning-relevance.js";
 import { isTaskSpecific } from "src/core/journal/learning-quality.js";
 import { jaccard, observationTokens } from "src/core/journal/learning-similarity.js";
@@ -11,7 +11,7 @@ export const MAX_SUMMARY_STATEMENT_CHARACTERS = 160;
 
 export interface LearningSummaryItem {
   id: string;
-  status: Exclude<LearningStatus, "archived" | "rejected" | "promoted">;
+  status: "candidate";
   sources: number;
   /** Untrusted project text, cut to a fixed length; render it only as a JSON string. */
   statement: string;
@@ -37,10 +37,10 @@ type Collected = LearningSummaryItem & {
 };
 
 /**
- * Bounded, redacted view of what earlier tasks learned. Lapsed, rejected and promoted entries are left out (a promoted
- * one already lives in the spec), and so is any statement that trips a risk check (credential, instruction override,
- * command), so it is safe to hand to an agent. With `activePaths` and `sourcePaths` a lesson whose source tasks touched
- * the same paths ranks first; otherwise candidates come before drafts, newest first.
+ * Bounded, redacted view of what earlier tasks learned. Only candidates are shown: a draft was seen in one task and is
+ * mostly about that task, a promoted note already lives in the spec. Left out too is any statement that trips a risk
+ * check (credential, instruction override, command), so it is safe to hand to an agent. With `activePaths` and `sourcePaths` a lesson whose source tasks touched
+ * the same paths ranks first; otherwise the newest comes first.
  */
 export async function summarizeLearning(
   journalRoot: string,
@@ -50,7 +50,7 @@ export async function summarizeLearning(
   const items: Collected[] = [];
   for (const { entry, candidate } of (await readLearningStates(journalRoot)).values()) {
     const status = effectiveLearningStatus(candidate.status, entry.recordedAt, now);
-    if (status === "archived" || status === "rejected" || status === "promoted") continue;
+    if (status !== "candidate") continue;
     const analysis = analyzeLearningStatement(candidate.statement);
     if (analysis.oversized || analysis.findings.some((kind) => kind !== "url-like")) continue;
     items.push({
@@ -70,7 +70,6 @@ export async function summarizeLearning(
     (left, right) =>
       right.relevance - left.relevance ||
       Number(left.specific) - Number(right.specific) ||
-      rank(left.status) - rank(right.status) ||
       compareCodeUnits(right.recordedAt, left.recordedAt) ||
       compareCodeUnits(left.id, right.id),
   );
@@ -114,10 +113,6 @@ export function renderLearningBlock(items: readonly LearningSummaryItem[]): stri
         `- ${item.status} ${item.id} (${item.sources} task${item.sources === 1 ? "" : "s"}): ${JSON.stringify(item.statement)}`,
     ),
   ].join("\n");
-}
-
-function rank(status: LearningSummaryItem["status"]): number {
-  return status === "draft" ? 1 : 0;
 }
 
 function cut(statement: string): string {

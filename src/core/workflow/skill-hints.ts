@@ -64,12 +64,13 @@ function techniqueLine(skills: readonly string[]): string[] {
 }
 
 /**
- * A standalone task gets a read-only review before finish; an epic member is reviewed once with its epic. Said on
+ * A standalone Full task gets a read-only review before finish; an epic member is reviewed once with its epic, and a
+ * Lite task is reviewed by its own verification. Said on
  * entering implementing, because a batch run can verify and finish in one command.
  */
 export function reviewSkillHints(task: TaskRecord): string[] {
-  if (task.epicId !== undefined) return [];
+  if (task.epicId !== undefined || task.mode !== "full") return [];
   return [
-    "Before finishing a standalone task, review the diff read-only with `harnix skill harnix-review` (a cheap subagent collects candidate findings, you confirm and decide).",
+    "Before finishing a standalone Full task, review the diff read-only with `harnix skill harnix-review` (a cheap subagent collects candidate findings, you confirm and decide).",
   ];
 }

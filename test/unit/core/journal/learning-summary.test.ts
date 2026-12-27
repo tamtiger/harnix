@@ -74,29 +74,27 @@ describe("learning summary", () => {
     expect(items.map((item) => item.id)).toEqual(["obs-url"]);
   });
 
-  it("returns at most five items, candidates before drafts, newest first inside a rank", async () => {
+  it("returns at most five candidates, newest first, and never a draft", async () => {
     const entries = [
-      buildLearningEntry({ id: "obs-draft-new", status: "draft", statement: distinct(5) }, { recordedAt: at(50) }),
-      ...Array.from({ length: 5 }, (_, index) =>
+      buildLearningEntry({ id: "obs-draft-new", status: "draft", statement: distinct(6) }, { recordedAt: at(50) }),
+      ...Array.from({ length: 6 }, (_, index) =>
         buildLearningEntry(
           { id: `obs-cand-${index}`, status: "candidate", statement: distinct(index) },
           { recordedAt: at(index) },
         ),
       ),
-      buildLearningEntry({ id: "obs-draft-old", status: "draft", statement: distinct(6) }, { recordedAt: at(2) }),
     ];
 
     const items = await summarize(entries);
 
     expect(items).toHaveLength(MAX_SUMMARY_ITEMS);
     expect(items.map((item) => item.id)).toEqual([
+      "obs-cand-5",
       "obs-cand-4",
       "obs-cand-3",
       "obs-cand-2",
       "obs-cand-1",
-      "obs-cand-0",
     ]);
-    expect(items.every((item) => item.status === "candidate")).toBe(true);
   });
 
   it("ranks a note that names a task id after general notes of the same relevance", async () => {
@@ -114,16 +112,20 @@ describe("learning summary", () => {
     expect(items.map((item) => item.id)).toEqual(["obs-general", "obs-specific"]);
   });
 
-  it("counts source tasks and orders drafts after candidates when there is room", async () => {
+  it("counts source tasks and leaves a draft out even when there is room", async () => {
+    const draft = buildLearningEntry({
+      id: "obs-draft",
+      status: "draft",
+      sourceTaskIds: ["a"],
+      statement: distinct(0),
+    });
     const items = await summarize([
-      buildLearningEntry({ id: "obs-draft", status: "draft", sourceTaskIds: ["a"], statement: distinct(0) }),
+      draft,
       buildLearningEntry({ id: "obs-cand", status: "candidate", statement: distinct(1) }),
     ]);
 
-    expect(items.map((item) => [item.id, item.status, item.sources])).toEqual([
-      ["obs-cand", "candidate", 2],
-      ["obs-draft", "draft", 1],
-    ]);
+    expect(items.map((item) => [item.id, item.status, item.sources])).toEqual([["obs-cand", "candidate", 2]]);
+    expect(renderLearningBlock(await summarize([draft]))).toBe("");
   });
 
   it("cuts a long statement to 160 characters with an ellipsis and collapses whitespace", async () => {
@@ -156,26 +158,26 @@ describe("learning summary relevance", () => {
       { recordedAt: at(5) },
     ),
     buildLearningEntry(
-      { id: "obs-core", status: "draft", sourceTaskIds: ["task-core"], statement: distinct(3) },
+      { id: "obs-core", status: "candidate", sourceTaskIds: ["task-core"], statement: distinct(3) },
       { recordedAt: at(1) },
     ),
     buildLearningEntry(
-      { id: "obs-none", status: "draft", sourceTaskIds: ["task-x"], statement: distinct(4) },
+      { id: "obs-none", status: "candidate", sourceTaskIds: ["task-x"], statement: distinct(4) },
       { recordedAt: at(9) },
     ),
   ];
 
-  it("puts a lesson whose source paths overlap the task before a newer or stronger unrelated one", async () => {
+  it("puts a lesson whose source paths overlap the task before a newer unrelated one", async () => {
     const items = await summarize(entries, now, options(["src/core/workflow/save.ts"]));
 
-    expect(items.map((item) => item.id)).toEqual(["obs-core", "obs-docs", "obs-none"]);
+    expect(items.map((item) => item.id)).toEqual(["obs-core", "obs-none", "obs-docs"]);
   });
 
   it("keeps the old order when no active paths or source paths are given", async () => {
     const plain = await summarize(entries);
     const noActive = await summarize(entries, now, options([]));
 
-    expect(plain.map((item) => item.id)).toEqual(["obs-docs", "obs-none", "obs-core"]);
+    expect(plain.map((item) => item.id)).toEqual(["obs-none", "obs-docs", "obs-core"]);
     expect(noActive.map((item) => item.id)).toEqual(plain.map((item) => item.id));
   });
 
@@ -185,7 +187,7 @@ describe("learning summary relevance", () => {
       sourcePaths: () => Promise.reject(new Error("unreadable")),
     });
 
-    expect(items.map((item) => item.id)).toEqual(["obs-docs", "obs-none", "obs-core"]);
+    expect(items.map((item) => item.id)).toEqual(["obs-none", "obs-docs", "obs-core"]);
   });
 });
 
@@ -216,6 +218,6 @@ describe("learning block rendering", () => {
   });
 
   it("uses the singular for a single source task", () => {
-    expect(renderLearningBlock([{ ...item("x"), status: "draft", sources: 1 }])).toContain("(1 task)");
+    expect(renderLearningBlock([{ ...item("x"), sources: 1 }])).toContain("(1 task)");
   });
 });

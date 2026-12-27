@@ -143,6 +143,7 @@ describe("unreviewed learning in the effective context", () => {
           status: "candidate",
           sourceTaskIds: ["20260901-000000-other"],
         }),
+        buildLearningEntry({ id: "obs-draft", statement: "Lesson seen only once", status: "draft" }),
       ]);
     };
 
@@ -150,6 +151,7 @@ describe("unreviewed learning in the effective context", () => {
     const implementing = await build("in_progress", [], seed);
 
     expect(planning.text).toContain("Unrelated lesson");
+    expect(planning.text).not.toContain("Lesson seen only once");
     expect(implementing.text).not.toContain("Unrelated lesson");
   });
 });

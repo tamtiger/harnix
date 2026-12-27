@@ -80,9 +80,13 @@ describe("techniqueSkillHints", () => {
 });
 
 describe("reviewSkillHints", () => {
-  it("asks a standalone task for a read-only review and leaves an epic member to the epic review", () => {
-    expect(reviewSkillHints(buildTaskV3({})).join("\n")).toContain("harnix skill harnix-review");
-    expect(reviewSkillHints(buildTaskV3({ epicId: "20260101-000000-epic" }))).toEqual([]);
+  it("asks a standalone Full task for a read-only review and leaves an epic member to the epic review", () => {
+    expect(reviewSkillHints(buildTaskV3({ mode: "full" })).join("\n")).toContain("harnix skill harnix-review");
+    expect(reviewSkillHints(buildTaskV3({ mode: "full", epicId: "20260101-000000-epic" }))).toEqual([]);
+  });
+
+  it("says nothing for a Lite task, whose own verification is the review", () => {
+    expect(reviewSkillHints(buildTaskV3({ mode: "lite" }))).toEqual([]);
   });
 });
 

@@ -40,8 +40,9 @@ describe("transitionAdvisories skill hints", () => {
     expect(
       (await transitionAdvisories(root, surface, "in_progress", "implementing", at(0), none)).join("\n"),
     ).toContain("harnix skill harnix-exercise");
+    const fullSurface = { ...surface, mode: "full" as const };
     expect(
-      (await transitionAdvisories(root, surface, "in_progress", "implementing", at(0), none)).join("\n"),
+      (await transitionAdvisories(root, fullSurface, "in_progress", "implementing", at(0), none)).join("\n"),
     ).toContain("harnix skill harnix-review");
     expect(
       (await transitionAdvisories(root, finishing, "verifying", "finishing", at(0), none)).join("\n"),
@@ -144,10 +145,9 @@ describe("transitionAdvisories", () => {
       runner(status(modified("src/a.ts"))),
     );
 
-    expect(found).toHaveLength(3);
+    expect(found).toHaveLength(2);
     expect(found[0]).toContain("src/a.ts");
     expect(found[1]).toContain("--reference brownfield");
-    expect(found[2]).toContain("harnix-review");
   });
 
   it("gives the evidence-mode and precommit advisories for the verifying/finishing target", async () => {

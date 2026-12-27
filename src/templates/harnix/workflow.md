@@ -36,8 +36,8 @@ Plan-only requests stop at `ready`. Full tasks and Epics stop at `ready`/`await`
 - **Contract immutability:** never change a check with a pass; retire a failed check with `--replace-check`; a criterion with evidence needs `--reason` and its passes turn stale. A check edit at `verifying` resumes `verifying/verifying`, elsewhere it stays at `replan` until `ready/ready`. A check that never passed may change only `--cwd` or its description directly; `--remove-check <id>` drops one without evidence.
 - **Red baseline:** a suite already red outside the task's scope needs the user's authorization once (`--set-baseline ... --authorized-by user`), never your own.
 - **Execute:** persist `in_progress/implementing` before the first product edit; tick the Full checklist per slice (100% before verifying); bump the version once with the project's own version command (standalone: patch; epic member: pre-release `X.Y.0-dev.N`; last member in epic order: the minor release) and regenerate managed output when its canonical input changes.
-- **Verify:** persist `verifying/verifying` before the first check; compliance, then quality and security; a pass is fresh only while its `inputDigest` equals the digest recomputed from the current inputs. `--evidence ... --criterion <ids> --met` records a pass and marks criteria in one call.
-- **Review:** a standalone task gets `harnix-review` right after implementation, before finish; an epic once, after its last member.
+- **Verify:** the one-command finish enters `verifying/verifying`; compliance, then quality and security; a pass is fresh only while its `inputDigest` equals the digest recomputed from the current inputs. `--evidence ... --criterion <ids> --met` records a pass and marks criteria in one call.
+- **Review:** a standalone Full task gets `harnix-review` right after implementation, before finish; an epic once, after its last member.
 - **Finish:** only from `verifying/finishing` with every criterion `met` or `waived` and every required check fresh; `--finish` is product-read-only; `--cancel --reason <why>` is the separate terminal path, on explicit user instruction.
 - **Convergence:** one automatic remediation round; an identical check, digest, exit code and summary is the strongest stop signal; three failed hypotheses mean replan.
 - **Commit discipline:** never commit, branch, push, publish or open a pull request without showing the changes and message and approval; run `git branch --show-current` first and never pipe `git checkout`.
@@ -58,7 +58,7 @@ harnix workflow --init-epic --title "<t>" --slug <s> --member "<title>|<slug>"..
 harnix workflow --set-mode full [--task <id>] --brief   # planning Lite task to Full (never back)
 harnix workflow --scaffold-docs [--prd-file <p>] [--plan-file <p>] [--force] --brief   # Full task in planning: write prd.md/plan.md from the criteria and checks
 harnix workflow --transition ready/ready [--reviewed] [--dry-run] --brief
-harnix workflow --run-checks --brief         # verify: every required check not passing, stops at the first failure; add --criterion <ids> --met --transition verifying/finishing --finish to end the task in one command
+harnix workflow --run-checks --criterion <ids> --met --transition verifying/finishing --finish --brief   # end the task once the diff meets each criterion: runs the pending checks, stops at a failure
 harnix workflow --run-check <check-id> --brief   # runs the declared command (or repeat it after --); a failure keeps its output at logPath
 harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--finish] --brief
 harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # only when the user explicitly says reset

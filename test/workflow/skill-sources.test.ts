@@ -278,7 +278,7 @@ describe("canonical Harnix workflow skill sources", () => {
       "`in_progress/implementing`".toLowerCase().replace("`in_progress/implementing`", "in_progress/implementing"),
     );
     expect(verify).toContain("verifying/finishing");
-    expect(verify).toContain("run `harnix workflow --finish --brief` exactly once".toLowerCase().replace(/`/gu, "`"));
+    expect(verify).toContain("--met --transition verifying/finishing --finish --brief`");
     expect(verify).toContain("cancelled/cancelling");
     expect(debug).toContain("checkpoint `replan`");
     expect(verify).not.toContain("write the task `status` as `completed`");

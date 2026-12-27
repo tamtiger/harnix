@@ -38,6 +38,7 @@ describe("workflow preflight", () => {
     const journal = join(root, ".harnix", "workspace", "tam", "journal");
     await writeJournalFile(journal, "2026-09-29.jsonl", [
       buildLearningEntry({ id: "obs-note", status: "candidate", statement: "Prefer builders over hand-built records" }),
+      buildLearningEntry({ id: "obs-draft", status: "draft", statement: "Scan staged files before a commit" }),
     ]);
     const now = Date.parse(at(60));
 
