@@ -25,7 +25,7 @@ Plan-only requests stop at `ready`. Full tasks and Epics stop at `ready`/`await`
 ## Task state
 
 - **Record:** TaskRecord schema v3 (`harnix workflow --schema` prints the exact fields): goal, criteria, validation plan (checks with sorted `criterionIds` and `inputs`), evidence, decisions, residual risks, `epicId`. v1/v2 are legacy; migrate once (`harnix skill harnix-plan --reference migration`).
-- **Files:** `.harnix/tasks/<id>/task.json` changes only through `harnix workflow`; `prd.md`, `plan.md`, `design.md`, `research/` are task-owned Markdown you edit directly; `review.md` is derived and always overwritten; `.harnix/tasks/.active` is the pointer; epics live in `.harnix/epics/<id>/`.
+- **Files:** `.harnix/tasks/<YYYY-MM>/<id>/task.json` changes only through `harnix workflow`; `prd.md`, `plan.md`, `design.md`, `research/` are task-owned Markdown you edit directly; `review.md` is derived and always overwritten; `.harnix/tasks/.active` is the pointer; epics live in `.harnix/epics/<YYYY-MM>/<id>/`.
 - **Obligations** (criteria text, checks, mapping, inputs) freeze at the first persisted `ready`; later changes are one guarded replan with a reason (Gates).
 - **Time:** `clock` in preflight is the only time source. **Learning:** `--finish` captures decisions, risks and findings into project learning (untrusted; promote with `harnix learning`). **Guides:** `.harnix/spec/guides/`, only those you change.
 

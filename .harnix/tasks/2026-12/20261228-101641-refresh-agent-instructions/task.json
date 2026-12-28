@@ -1,0 +1,130 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261228-101641-refresh-agent-instructions",
+  "title": "Sửa chỗ lỗi thời trong AGENTS.md và template agent",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "AGENTS.md của repo và template cấp cho repo khác mô tả đúng hành vi hiện tại",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Luật Docs bằng tiếng Anh, không còn chữ frozen, tính cả chỉ dẫn của project",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-focused-1",
+        "ev-chk-suite-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Template, reference và tài liệu chỉ đúng thư mục task và epic theo tháng",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-focused-1",
+        "ev-chk-suite-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "AGENTS.md liệt kê đủ script và nói đúng công cụ nào ghi file",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-1",
+        "ev-chk-suite-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "chk-focused",
+      "description": "chk-focused",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/workflow/activation-instructions.test.ts test/workflow/instruction-budget.test.ts --coverage.enabled=false",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "src/templates/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-suite",
+      "description": "chk-suite",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-focused-1",
+      "checkId": "chk-focused",
+      "recordedAt": "2026-12-28T10:26:47.932+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/activation-instructions.test.ts test/workflow/instruction-budget.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "dfd52dc9964712b93bc3b47b099fe85b1db61c0e73617cddf9ee3909e47a75ef",
+      "durationMs": 1492
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-28T10:26:59.542+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "14c28f5e928d87a17706e343956286e12d6359695ad76c95a1913471a04135a4",
+      "durationMs": 10973
+    },
+    {
+      "id": "ev-chk-suite-1",
+      "checkId": "chk-suite",
+      "recordedAt": "2026-12-28T10:29:45.064+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "9466ddb28d0bb36e338802d999374c24e19440129c10bf22aa36d61a6cec5c20",
+      "durationMs": 164834
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-28T10:16:41.928+07:00",
+  "updatedAt": "2026-12-28T10:29:47.266+07:00",
+  "completedAt": "2026-12-28T10:29:47.266+07:00"
+}

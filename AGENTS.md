@@ -28,7 +28,7 @@ When requirements conflict, follow PRD product behavior, then the canonical work
 - Antigravity public identity/flag is `antigravity`/`--antigravity`; its executable is `agy`. The physical `.gemini` namespace does not make Gemini CLI a supported platform.
 - OpenCode and Cursor are platform-registry records plus configurators, and both are hookless. OpenCode owns a marked block in `~/.config/opencode/AGENTS.md` plus skills; Cursor gets only skills under `~/.cursor/skills/`. Their roots are shared with the tool, so both keep `preserveUnownedRoot: false`. Why: `docs/MAINTAINER_REFERENCE.md`, Platform notes.
 - Runtime code stays in the installed package. Never copy runtime scripts into consumer repositories.
-- Packaged tools: the public `harnix tool [name] [arguments...]` runs only tools shipped inside the package. A tool starts a child process only through `src/utils/tool-process.ts` (never a shell, with a time and output limit), and `src/core/tools` imports no `node:child_process`, `node:net` or `fetch`. A missing dependency gets a hint: Harnix never installs it, starts a hidden network call or sends telemetry. Tools read only below the working directory, and only `knowledge`, `prove-test`, `review-page` and `compare-page` write, below `.harnix/cache/` or `.harnix/tmp/`. Exceptions and per-tool rules: `docs/MAINTAINER_REFERENCE.md`, Packaged tools.
+- Packaged tools: the public `harnix tool [name] [arguments...]` runs only tools shipped inside the package. A tool starts a child process only through `src/utils/tool-process.ts` (never a shell, with a time and output limit), and `src/core/tools` imports no `node:child_process`, `node:net` or `fetch`. A missing dependency gets a hint: Harnix never installs it, starts a hidden network call or sends telemetry. Tools read only below the working directory. `knowledge`, `prove-test`, `review-page`, `compare-page` and the `run-summary` log write only below `.harnix/cache/` or `.harnix/tmp/`; the `browser` checks write screenshots and a login profile inside the working directory. Exceptions and per-tool rules: `docs/MAINTAINER_REFERENCE.md`, Packaged tools.
 - No telemetry, daemon, hosted service, marketplace, default MCP, global memory, or silent runtime network.
 - User-global setup is limited to the documented Kiro, Antigravity, Codex, Claude Code, OpenCode, and Cursor files. Never create `~/.harnix`, mutate real user homes in tests, or infer global ownership from a project manifest.
 - No channel/forum/worker network, workflow-template switching, or automatic Git integration. Subagents (user decision, 2026-12-01): where the platform has a subagent tool, bulk collection (reading, searching, long check runs, the collection pass of a review) MUST go to the cheapest-model subagent; the main model synthesizes, grades, decides and alone writes workflow state and commits; a platform without subagents runs the same work in the main model (`harnix skill harnix-plan --reference delegation`).
@@ -108,7 +108,7 @@ Phase 6 supersedes the former project-local platform paths while preserving the 
 
 Important adapter constraints:
 
-- Public Harnix commands always emit JSON by default; do not add or require a `--json` flag or a human-summary flag. A failed command, the hidden `workflow` included, writes its message to stderr and one `{ ok: false, error: { exitCode, message, hint? } }` line to stdout, where `hint` names the corrected command, the valid values or the nearest valid id; only the hook `context` stays silent. Task review happens by opening the task's generated `.harnix/tasks/<id>/review.md`, not by running a command.
+- Public Harnix commands always emit JSON by default; do not add or require a `--json` flag or a human-summary flag. A failed command, the hidden `workflow` included, writes its message to stderr and one `{ ok: false, error: { exitCode, message, hint? } }` line to stdout, where `hint` names the corrected command, the valid values or the nearest valid id; only the hook `context` stays silent. Task review happens by opening the task's generated `.harnix/tasks/<YYYY-MM>/<id>/review.md`, not by running a command.
 - Bố cục lưu trữ: task và epic mới nằm ở `.harnix/tasks/<YYYY-MM>/<id>/` và `.harnix/epics/<YYYY-MM>/<id>/`; bố cục phẳng legacy vẫn đọc và ghi tại chỗ cho đến khi `harnix update` hay `doctor --fix` chuyển đi; `_archive/` là kho chỉ đọc do lệnh thủ công `harnix archive` điền. Chỉ `src/core/tasks/task-location.ts` và `src/core/epics/epic-location.ts` được dựng đường dẫn đó; evidence và digest giữ đường dẫn logic `.harnix/tasks/<id>/...`. Chi tiết: `docs/MAINTAINER_REFERENCE.md`, Storage layout.
 - Epic (`epicId`, `EpicRecord` schema v1): một yêu cầu của người dùng tạo tối đa một epic; mở epic thứ hai cho cùng yêu cầu phải có người dùng đồng ý. Từ 3 task liên quan trở lên BẮT BUỘC tạo epic và khai báo đủ member ngay lúc tạo (`--init-epic`); 2 task liên quan dùng `--follow-up` (ghi `followUpOf`); task tạo sau dùng `--init --epic <epic-id>`; không gắn epic hồi tố, không tạo cho một task đơn lẻ. Gộp trước khi tách: việc nhỏ là slice trong một task Full nhiều tiêu chí, mặc định 2 đến 4 member; member Lite chỉ khi tách được bằng rủi ro hoặc thứ tự. ID luôn là slug tiếng Anh có tiền tố `YYYYMMDD-HHMMSS-` lấy từ `clock` (`--init` nhận `--slug`); title, goal và tiêu chí là tiếng Việt có dấu. Không sửa tay `epic.json` hay `epic.md`. Chi tiết: `docs/MAINTAINER_REFERENCE.md`, Epics.
 - `harnix skill [name]` is the canonical skill source for any agent, including one on a platform Harnix never configures (`harnix skill --suggest <query>` finds matching skills and packaged tools). Never copy `SKILL.md` into a consumer repository.
@@ -156,6 +156,8 @@ test:integration
 test:migration
 test:platform
 test:workflow
+test:gates
+test:failures
 test:safety
 test:acceptance
 pack:check
@@ -165,6 +167,7 @@ measure:footprint
 measure:tokens
 scan:release
 version:sync
+selfhost:sync
 release:check
 ```
 

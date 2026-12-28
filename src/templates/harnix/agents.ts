@@ -70,7 +70,7 @@ export function renderAgentsBody(profile: AgentsProjectProfile): string {
 - Technologies: ${technologies}.
 - Package paths: ${packagePaths}.
 
-This is a discovery seed, not complete repository truth: verify manifests, source and tests; do not bulk-load the repository. Guides live in \`.harnix/spec/guides/\` (read relevant files only). Stack and verify commands are in the derived \`.harnix/spec/project-facts.md\` (read-only). Custom skills live in \`.harnix/spec/skills/<name>/SKILL.md\` (\`harnix skill --all\`). Review tasks at \`.harnix/tasks/<id>/review.md\`.
+This is a discovery seed, not complete repository truth: verify manifests, source and tests; do not bulk-load the repository. Guides live in \`.harnix/spec/guides/\` (relevant files only). Stack and verify commands: derived \`.harnix/spec/project-facts.md\` (read-only). Custom skills live in \`.harnix/spec/skills/<name>/SKILL.md\` (\`harnix skill --all\`). Review tasks at \`.harnix/tasks/<YYYY-MM>/<id>/review.md\`.
 
 ## Harnix
 

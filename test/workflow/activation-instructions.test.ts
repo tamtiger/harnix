@@ -6,6 +6,7 @@ import { KIRO_GLOBAL_STEERING } from "src/configurators/kiro.js";
 import { claudeGlobalMemoryContent } from "src/configurators/claude.js";
 import { HARNIX_RULES, renderHarnixRules } from "src/templates/harnix/activation.js";
 import { renderAgentsTemplate } from "src/templates/harnix/agents.js";
+import { workflowTemplate } from "src/templates/harnix/workflow.js";
 
 type TargetValidation = "existing-safe" | "missing" | "symlink-escape" | "traversal" | "unsafe-root";
 type HarnixState = "invalid" | "uninitialized" | "valid";
@@ -349,5 +350,23 @@ describe("Harnix target authority instructions", () => {
     const research = HARNIX_RULES.find((rule) => rule.startsWith("Research:")) ?? "";
     expect(research).toContain("first run `harnix skill harnix-research --raw`");
     expect(research).toContain("source links");
+  });
+});
+
+describe("Harnix docs rule and task paths", () => {
+  it("ties documentation changes to a request, the project's instructions or a public contract", () => {
+    const docs = HARNIX_RULES.find((rule) => rule.startsWith("Docs:")) ?? "";
+
+    expect(docs).toContain("the project's instructions");
+    expect(docs).toContain("a public contract changes");
+    expect(docs).not.toContain("frozen");
+  });
+
+  it("points the project bootstrap and workflow sheet at the month bucket of a task", () => {
+    const projectAgents = renderAgentsTemplate({ languages: [], technologies: [], packages: [] });
+
+    expect(projectAgents).toContain("`.harnix/tasks/<YYYY-MM>/<id>/review.md`");
+    expect(workflowTemplate).toContain("`.harnix/tasks/<YYYY-MM>/<id>/task.json`");
+    expect(workflowTemplate).toContain("`.harnix/epics/<YYYY-MM>/<id>/`");
   });
 });

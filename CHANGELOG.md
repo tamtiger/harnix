@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.7] - 2026-12-28
+
+### Fixed
+
+- Luật Docs của agent tính cả chỉ dẫn của project, template chỉ đúng thư mục task theo tháng
+
 ## [3.3.6] - 2026-12-28
 
 ### Added

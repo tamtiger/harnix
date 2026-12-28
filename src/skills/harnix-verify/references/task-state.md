@@ -7,8 +7,8 @@ Detail behind the Task state section of `.harnix/workflow.md`.
   `validationPlan: [{ id, description, command?, scope, required, criterionIds, inputs }]`,
   `evidence: [{ id, checkId?, recordedAt, result, exitCode?, summary, artifactPaths, inputDigest?, findings? }]`, `blocker?`, `cancellation?: { reason, authorizedBy: "user" }`, `cancelledAt?`;
   `harnix workflow --schema` prints the exact fields. v1/v2 are legacy read-only records; an unfinished one accepts one migration (`harnix skill harnix-plan --reference migration`).
-- **Files:** `.harnix/tasks/<id>/task.json` is the record, written only through `harnix workflow`; `prd.md`, `plan.md`, `design.md`, `research/` are task-owned Markdown you edit directly; `review.md`
-  is derived and always overwritten (point the user there for a plain-file review); `.harnix/tasks/.active` is the pointer; `.harnix/epics/<id>/` holds an epic (see the `epic` reference of `harnix-plan`);
+- **Files:** `.harnix/tasks/<YYYY-MM>/<id>/task.json` is the record, written only through `harnix workflow`; `prd.md`, `plan.md`, `design.md`, `research/` are task-owned Markdown you edit directly; `review.md`
+  is derived and always overwritten (point the user there for a plain-file review); `.harnix/tasks/.active` is the pointer; `.harnix/epics/<YYYY-MM>/<id>/` holds an epic (see the `epic` reference of `harnix-plan`);
   `.harnix/workspace/<developer>/journal/` holds the journal. Tasks, research and journals are user-owned data.
 - **Obligations** (criteria text, checks, their mapping and inputs) converge during planning and freeze at the first persisted `ready`. Later changes are one guarded replan with a reason; checks
   with a pass stay immutable, and rewriting a criterion with evidence turns its passes stale.
