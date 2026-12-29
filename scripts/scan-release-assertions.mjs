@@ -86,19 +86,24 @@ export async function assertSingleHooks(home) {
   if (codexCount !== 1) throw new Error(`Expected one Codex Harnix hook, found ${codexCount}.`);
 
   const kiro = JSON.parse(await readFile(join(home, ".kiro", "hooks", "harnix-context.json"), "utf8"));
-  const kiroCount = (Array.isArray(kiro.hooks) ? kiro.hooks.map((hook) => hook?.action?.command) : []).filter(
-    (command) => command === "harnix context --platform kiro",
-  ).length;
-  if (kiroCount !== 1) throw new Error(`Expected one Kiro Harnix hook, found ${kiroCount}.`);
+  for (const trigger of ["UserPromptSubmit", "PostToolUse"]) {
+    const actions = (kiro.hooks ?? []).filter((hook) => hook?.trigger === trigger).map((hook) => hook.action);
+    assertOneHook(actions, "harnix context --platform kiro", `Kiro Harnix ${trigger}`);
+  }
 
   for (const pluginRoot of [".gemini/config/plugins/harnix", ".gemini/antigravity-cli/plugins/harnix"]) {
     const pluginHooks = JSON.parse(await readFile(join(home, ...pluginRoot.split("/"), "hooks.json"), "utf8"));
-    const entries = pluginHooks?.["harnix-context"]?.PreInvocation;
-    const count = (Array.isArray(entries) ? entries : []).filter(
-      (entry) => entry?.command === "harnix context --platform antigravity",
-    ).length;
-    if (count !== 1) throw new Error(`Expected one Antigravity Harnix hook in ${pluginRoot}, found ${count}.`);
+    const events = pluginHooks?.["harnix-context"];
+    const toolHooks = (events?.PostToolUse ?? []).flatMap((group) => group?.hooks ?? []);
+    for (const [event, entries] of Object.entries({ PreInvocation: events?.PreInvocation, PostToolUse: toolHooks })) {
+      assertOneHook(entries, "harnix context --platform antigravity", `Antigravity Harnix ${event} (${pluginRoot})`);
+    }
   }
+}
+
+function assertOneHook(entries, command, label) {
+  const count = (Array.isArray(entries) ? entries : []).filter((entry) => entry?.command === command).length;
+  if (count !== 1) throw new Error(`Expected one ${label} hook, found ${count}.`);
 }
 
 export function measureNonHarnixContextFastPath(cli, workspace, environment) {

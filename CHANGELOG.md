@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.8] - 2026-12-29
+
+### Added
+
+- Kiro và Antigravity nhắc dùng harnix repo-map một lần mỗi phiên sau lần tìm symbol bằng grep, không chặn lệnh; nhận diện git grep qua PowerShell. Chạy harnix update --global để có hook mới.
+
 ## [3.3.7] - 2026-12-28
 
 ### Fixed

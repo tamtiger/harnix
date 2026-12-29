@@ -63,14 +63,7 @@ export function pretoolHintFor(event: unknown): string | undefined {
       hookSpecificOutput: { hookEventName: PRETOOL_EVENT_NAME, additionalContext: RUN_SUMMARY_REMINDER },
     });
   }
-  const symbol =
-    record.tool_name === "Grep"
-      ? grepToolSymbol(input.pattern)
-      : record.tool_name === "Bash"
-        ? bashSymbol(input.command)
-        : record.tool_name === "PowerShell"
-          ? powershellSymbol(input.command)
-          : undefined;
+  const symbol = searchedSymbol(record.tool_name, input);
   if (symbol === undefined) return undefined;
   return JSON.stringify({
     hookSpecificOutput: {
@@ -107,6 +100,13 @@ function skillCutByPipe(command: unknown): boolean {
   return false;
 }
 
+/** The identifier a Grep, Bash or PowerShell call searches for, shared with the `PostToolUse` reminder. */
+export function searchedSymbol(tool: unknown, input: Record<string, unknown>): string | undefined {
+  if (tool === "Grep") return grepToolSymbol(input.pattern);
+  if (tool === "Bash") return bashSymbol(input.command);
+  return tool === "PowerShell" ? powershellSymbol(input.command) : undefined;
+}
+
 function grepToolSymbol(pattern: unknown): string | undefined {
   return typeof pattern === "string" ? symbolOf(pattern) : undefined;
 }
@@ -137,6 +137,9 @@ function powershellSymbol(command: unknown): string | undefined {
   if (typeof command !== "string" || command.length > 4096) return undefined;
   const tokens = tokenize(command);
   if (tokens === undefined) return undefined;
+  // `git grep` and `rg` search the tree from any shell, with no listing in front of them.
+  const shellSearch = bashSymbol(command);
+  if (shellSearch !== undefined) return shellSearch;
   const recursive = tokens.some(
     (token) => POWERSHELL_RECURSE.test(token) || token.includes("*") || /^\(?(?:get-childitem|gci|dir)$/iu.test(token),
   );

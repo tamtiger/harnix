@@ -20,6 +20,12 @@ export const KIRO_FACTS: readonly PlatformFact[] = [
     source: "https://kiro.dev/docs/hooks/types/",
     verifiedOn: "2026-10-01",
   },
+  {
+    claim:
+      "Kiro CLI 3.14.0 --v3 shows the model a PostToolUse hookSpecificOutput.additionalContext without blocking; PreToolUse output with exit 0 never reaches the model, only exit 2 does and it blocks the call. Whether the built-in grep_search tool fires PostToolUse is unverified (observed in real sessions, not documented)",
+    source: "https://kiro.dev/docs/hooks/types/",
+    verifiedOn: "2026-12-28",
+  },
 ];
 
 export const ANTIGRAVITY_FACTS: readonly PlatformFact[] = [
@@ -34,6 +40,12 @@ export const ANTIGRAVITY_FACTS: readonly PlatformFact[] = [
       "The plugin page lists PreToolUse, PostToolUse, SessionStart and Stop as plugin hooks, not PreInvocation, and names ~/.gemini/config/plugins as the only global plugin directory",
     source: "https://antigravity.google/docs/cli/plugins",
     verifiedOn: "2026-12-24",
+  },
+  {
+    claim:
+      "agy 1.6.4 ignores PostToolUse output and an allowing PreToolUse reason, while PreInvocation injectSteps[].ephemeralMessage in the middle of a turn reaches the model without blocking; the plugin PostToolUse hook ran the same way on agy 1.6.5 (2026-12-29); agy 1.6.5 lists no built-in grep_search tool, so searches go through run_command (Desktop and IDE unverified)",
+    source: "https://antigravity.google/docs/hooks",
+    verifiedOn: "2026-12-28",
   },
 ];
 

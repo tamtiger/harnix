@@ -16,6 +16,18 @@ export const KIRO_GLOBAL_CONTEXT_HOOK = {
       timeout: 5,
       enabled: true,
     },
+    // Kiro drops the output of a tool hook that does not block, except PostToolUse additionalContext.
+    {
+      name: "harnix-repo-map-nudge",
+      trigger: "PostToolUse",
+      matcher: "^(execute_bash|execute_pwsh|grep_search)$",
+      action: {
+        type: "command",
+        command: KIRO_GLOBAL_CONTEXT_HOOK_COMMAND,
+      },
+      timeout: 5,
+      enabled: true,
+    },
   ],
 } as const;
 

@@ -63,7 +63,7 @@ describe("release scanner negative fixtures", () => {
     ["machine_path_forward_slash", "C:/Users/release-user/secret.txt", /Machine path found/u],
     ["machine_path_macos", "/Users/release-user/secret.txt", /Machine path found/u],
     ["machine_path_unc", "\\\\server\\private-share\\release-user\\secret.txt", /Machine path found/u],
-    ["secret", 'api_key = "12345678"', /Potential secret found/u],
+    ["secret", 'api_key = "12345678"', /Potential secret found/u], // harnix-ignore-secret: fake value the scanner must reject
     ["unquoted_secret", "token=12345678", /Potential secret found/u],
     ["unquoted_alphabetic_secret", "token=abcdefgh", /Potential secret found/u],
     ["unquoted_colon_secret", "token: abcdefgh", /Potential secret found/u],
@@ -201,7 +201,7 @@ describe("release scanner negative fixtures", () => {
       ["  a@1.0.0:\n    resolution: {tarball: https://x.test/a.tgz}\n", /tarball/u],
       ["  a@1.0.0:\n    resolution: {type: git, repo: ssh://x/a.git, commit: abc}\n", /git/u],
       ["  a@1.0.0:\n    resolution: {integrity: sha512-a, url: http://x.test/a}\n", /http URL/u],
-      ["  a@1.0.0:\n    resolution: {integrity: sha512-a, url: https://user:pw@x.test/a}\n", /credentials/u],
+      ["  a@1.0.0:\n    resolution: {integrity: sha512-a, url: https://user:pw@x.test/a}\n", /credentials/u], // harnix-ignore-secret: fake credential the check must reject
       ["  a@1.0.0:\n    resolution: {directory: ../a, type: directory}\n", /integrity/u],
       ["  a@1.0.0:\n    registry: https://evil.test\n", /not npmjs/u],
     ];
@@ -307,7 +307,10 @@ describe("release scanner negative fixtures", () => {
       home,
       ".kiro/hooks/harnix-context.json",
       JSON.stringify({
-        hooks: [{ action: { command: "harnix context --platform kiro" } }],
+        hooks: ["UserPromptSubmit", "PostToolUse"].map((trigger) => ({
+          trigger,
+          action: { command: "harnix context --platform kiro" },
+        })),
         version: "v1",
       }),
     );
@@ -318,12 +321,28 @@ describe("release scanner negative fixtures", () => {
         JSON.stringify({
           "harnix-context": {
             PreInvocation: [{ command: "harnix context --platform antigravity", type: "command" }],
+            PostToolUse: [{ hooks: [{ command: "harnix context --platform antigravity", type: "command" }] }],
           },
         }),
       );
     }
 
     await expect(assertSingleHooks(home)).resolves.toBeUndefined();
+  });
+
+  it("should_reject_a_missing_search_reminder_hook_when_kiro_only_registers_the_prompt_hook", async () => {
+    const home = await fixture();
+    await writeFixtureFile(home, ".codex/config.toml", 'command = "harnix context --platform codex"\n');
+    await writeFixtureFile(
+      home,
+      ".kiro/hooks/harnix-context.json",
+      JSON.stringify({
+        hooks: [{ trigger: "UserPromptSubmit", action: { command: "harnix context --platform kiro" } }],
+        version: "v1",
+      }),
+    );
+
+    await expect(assertSingleHooks(home)).rejects.toThrow(/one Kiro Harnix PostToolUse hook, found 0/u);
   });
 
   it("should_reject_project_local_platform_surfaces_when_release_fixture_contains_legacy_setup_output", async () => {

@@ -121,7 +121,7 @@ export async function buildEffectiveContext(input: EffectiveContextInput): Promi
  * agent does not discard it: no repo-map query runs and no cache is read to show it.
  */
 export const REPO_MAP_TIP =
-  "Harnix tip: before Grep for a symbol or a 2nd Read/sed -n of one file, run `harnix repo-map --refs <sym>` or `--outline <path> --symbol <name> --body`.";
+  "Harnix tip: MUST run `harnix repo-map --refs <sym>` or `--outline <path> --symbol <name> --body` before Grep for a symbol or a 2nd Read of one file.";
 
 /** The packaged tools by situation: an agent that never opens the catalog still learns they exist. */
 export const TOOL_TIP =

@@ -1,6 +1,8 @@
 import { autoRepairMojibake } from "./text-repair.js";
 
 export const defaultMaximumInputBytes = 65_536;
+/** A `PostToolUse` event carries the tool's whole output, so a hook reads far more than a workflow payload. */
+export const maximumHookInputBytes = 4 * 1_048_576;
 
 const idleTimeout = Symbol("readBoundedInput idle timeout");
 

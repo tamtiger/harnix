@@ -31,7 +31,7 @@ import { doctorExitCode } from "./core/doctor/exit-code.js";
 import { inspectVerifyPlan } from "./commands/verify-plan.js";
 import { registerRepoMapCommand } from "./cli-repo-map-command.js";
 import { parsePlatformId } from "./core/platform/registry.js";
-import { readBoundedInput } from "./utils/bounded-input.js";
+import { maximumHookInputBytes, readBoundedInput } from "./utils/bounded-input.js";
 import { requireReadableProject } from "./core/config/readable-project.js";
 import { requireInitializedProject, requireProject } from "./utils/project-discovery.js";
 import { parseReportLimit, parseTaskLimit, type ProgramOptions, type StatusCliOptions } from "./cli-helpers.js";
@@ -279,7 +279,7 @@ export function registerWorkflowCliCommands(program: Command, programOptions: Pr
         ? await programOptions.hookEventInput()
         : process.stdin.isTTY === true
           ? ""
-          : await readBoundedInput(process.stdin, undefined, contextHookStdinIdleTimeoutMs);
+          : await readBoundedInput(process.stdin, maximumHookInputBytes, contextHookStdinIdleTimeoutMs);
       await runInternalContextCommand({ hookInput, platform });
     });
 }

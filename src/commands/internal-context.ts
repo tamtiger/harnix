@@ -13,7 +13,8 @@ import {
 import { recordHookSeen } from "src/core/context/hook-seen.js";
 import { projectSkillPointer, specPointers } from "src/core/context/spec-pointers.js";
 import { hasKnowledgeEntries } from "src/core/knowledge/presence.js";
-import { forgetSentContext, shouldElideContext } from "src/core/context/session-cache.js";
+import { HINT_DIRECTORY, forgetSentContext, shouldElideContext } from "src/core/context/session-cache.js";
+import { takePendingSearchReminder } from "src/core/context/search-reminder.js";
 import { getPlatform, type PlatformId } from "src/core/platform/registry.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
 import { sha256 } from "src/utils/hashing.js";
@@ -43,6 +44,8 @@ interface NormalizedHookEvent {
   readonly invocationNum?: number;
   readonly workspacePaths: string[];
   readonly sessionId?: string;
+  /** Antigravity's id, kept apart from `sessionId`: it must not make the context block elide. */
+  readonly conversationId?: string;
   /** `SessionStart` starts a session or follows a compaction; the other events carry a prompt. */
   readonly start?: "compacted" | "other";
 }
@@ -146,7 +149,9 @@ export async function renderInternalContextForHook(options: RenderInternalContex
   // but must not inject context. Preserve the platform's schema-valid empty
   // response only after the activation guard has proved that scope.
   if (getPlatform(options.platform).contextFirstInvocationOnly && event.invocationNum !== 0) {
-    return emptyPayload(options.platform);
+    // A later invocation carries only the reminder an earlier search left, and only once.
+    const reminder = await takePendingSearchReminder(project.root, options.platform, event.conversationId);
+    return formatPlatformPayload(options.platform, reminder);
   }
   try {
     if (event.start === "compacted") await forgetSlot(project.root, event.sessionId);
@@ -216,14 +221,14 @@ export async function isRepeatedHint(options: {
   try {
     const tmpDirectory = await resolveSafeProjectPath(await resolveSafeHarnixPath(root), "tmp");
     return await shouldElideContext(tmpDirectory, `${sessionId}:${options.kind}`, options.kind, {
-      directory: "hint-cache",
+      directory: HINT_DIRECTORY,
     });
   } catch {
     return false;
   }
 }
 
-async function hookProjectRoot(options: {
+export async function hookProjectRoot(options: {
   readonly fallbackCwd: string;
   readonly event?: unknown;
 }): Promise<string | undefined> {
@@ -349,7 +354,10 @@ function normalizeHookEvent(value: unknown): NormalizedHookEvent {
       : typeof value.sessionId === "string" && value.sessionId.length > 0
         ? value.sessionId
         : undefined;
+  const conversationId =
+    typeof value.conversationId === "string" && value.conversationId.length > 0 ? value.conversationId : undefined;
   return {
+    ...(conversationId === undefined ? {} : { conversationId }),
     ...(cwd === undefined ? {} : { cwd }),
     ...(invocationNum === undefined ? {} : { invocationNum }),
     ...(sessionId === undefined ? {} : { sessionId }),

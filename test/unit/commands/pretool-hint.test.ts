@@ -114,6 +114,15 @@ describe("pretoolHintFor: PowerShell recursive symbol search", () => {
     expect(out.hookSpecificOutput.additionalContext).toContain(`--refs ${symbol}`);
   });
 
+  it.each([
+    ["git grep -n holds_stock", "holds_stock"],
+    ["cd src; git grep HoldsStock -- .", "HoldsStock"],
+    ["rg -n holds_stock src", "holds_stock"],
+  ])("PowerShell %s is a tree search too and names %s", (command, symbol) => {
+    const out = parsed(pretoolHintFor(powershell(command)));
+    expect(out.hookSpecificOutput.additionalContext).toContain(`--refs ${symbol}`);
+  });
+
   it("skips the value of a value-taking parameter when picking the pattern", () => {
     const out = parsed(pretoolHintFor(powershell("Select-String -Path src -Context 2 HoldsStock -Recurse")));
     expect(out.hookSpecificOutput.additionalContext).toContain("--refs HoldsStock");

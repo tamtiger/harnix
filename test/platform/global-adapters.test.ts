@@ -51,6 +51,14 @@ describe("user-global platform desired-surface renderers", () => {
           timeout: 5,
           enabled: true,
         },
+        {
+          name: "harnix-repo-map-nudge",
+          trigger: "PostToolUse",
+          matcher: "^(execute_bash|execute_pwsh|grep_search)$",
+          action: { type: "command", command: KIRO_GLOBAL_CONTEXT_HOOK_COMMAND },
+          timeout: 5,
+          enabled: true,
+        },
       ],
     });
     expect(JSON.parse(fileContent(byPath.get("hooks/harnix-context.json")))).toEqual(KIRO_GLOBAL_CONTEXT_HOOK);
@@ -153,6 +161,12 @@ describe("user-global platform desired-surface renderers", () => {
             type: "command",
             command: ANTIGRAVITY_GLOBAL_CONTEXT_HOOK_COMMAND,
             timeout: 5,
+          },
+        ],
+        PostToolUse: [
+          {
+            matcher: "^(run_command|grep_search)$",
+            hooks: [{ type: "command", command: ANTIGRAVITY_GLOBAL_CONTEXT_HOOK_COMMAND, timeout: 5 }],
           },
         ],
       },

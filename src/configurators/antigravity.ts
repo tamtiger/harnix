@@ -15,6 +15,13 @@ export const ANTIGRAVITY_GLOBAL_CONTEXT_HOOK = {
         timeout: 5,
       },
     ],
+    // Output is ignored here: the hook only marks a symbol search for the next PreInvocation to mention.
+    PostToolUse: [
+      {
+        matcher: "^(run_command|grep_search)$",
+        hooks: [{ type: "command", command: ANTIGRAVITY_GLOBAL_CONTEXT_HOOK_COMMAND, timeout: 5 }],
+      },
+    ],
   },
 } as const;
 

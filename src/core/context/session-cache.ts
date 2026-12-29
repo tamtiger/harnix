@@ -8,6 +8,7 @@ import { sha256 } from "src/utils/hashing.js";
 export const MAX_SESSION_SLOTS = 16;
 
 const CACHE_DIRECTORY = "context-cache";
+export const HINT_DIRECTORY = "hint-cache";
 const SLOT_NAME = /^[0-9a-f]{32}\.json$/u;
 
 /**
@@ -53,7 +54,7 @@ export async function forgetSentContext(tmpDirectory: string, sessionId: string)
   }
 }
 
-const slotPath = (directory: string, sessionId: string): string =>
+export const slotPath = (directory: string, sessionId: string): string =>
   join(directory, `${sha256(sessionId).slice(0, 32)}.json`);
 
 /** A hit refreshes the slot time so pruning by age drops idle sessions first (LRU); a failure changes nothing. */
@@ -66,7 +67,7 @@ async function touch(slot: string): Promise<void> {
   }
 }
 
-async function pruneSlots(directory: string): Promise<void> {
+export async function pruneSlots(directory: string): Promise<void> {
   const names = (await readdir(directory)).filter((name) => SLOT_NAME.test(name));
   if (names.length <= MAX_SESSION_SLOTS) return;
   const aged = await Promise.all(

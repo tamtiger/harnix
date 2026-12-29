@@ -7,7 +7,7 @@ import { runInternalContextCommand } from "./commands/internal-context-cli.js";
 import type { InternalContextPlatform } from "./commands/internal-context.js";
 import { isPlatformId } from "./core/platform/registry.js";
 import { exitOnBrokenPipe } from "./utils/broken-pipe.js";
-import { readBoundedInput } from "./utils/bounded-input.js";
+import { maximumHookInputBytes, readBoundedInput } from "./utils/bounded-input.js";
 
 /**
  * Returns a platform only for the fixed command shape emitted by Harnix's
@@ -36,7 +36,7 @@ export async function runEntrypoint(argv = process.argv): Promise<number> {
       const hookInput =
         process.stdin.isTTY === true
           ? ""
-          : await readBoundedInput(process.stdin, undefined, contextHookStdinIdleTimeoutMs);
+          : await readBoundedInput(process.stdin, maximumHookInputBytes, contextHookStdinIdleTimeoutMs);
       await runInternalContextCommand({ hookInput, platform, elapsedMs: () => process.uptime() * 1_000 });
     } catch {
       // The fixed command shape is emitted only by global hooks. A broken

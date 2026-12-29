@@ -1,0 +1,387 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261228-171149-repo-map-nudge-kiro-antigravity",
+  "title": "Nhắc dùng repo-map sau lần grep đầu tiên trên Kiro và Antigravity",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Agent trên Kiro và Antigravity nhận lời nhắc harnix repo-map ngay sau khi tìm một symbol bằng grep, mà không lệnh nào bị chặn.",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Trên Kiro, sau khi agent tìm một định danh bằng lệnh shell hoặc grep_search, hook PostToolUse đưa một dòng nhắc repo-map vào context, không chặn lệnh, một lần mỗi phiên.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Trên Antigravity, sau lần tìm như vậy, lần gọi model kế tiếp nhận một dòng nhắc repo-map qua PreInvocation, không chặn lệnh, một lần mỗi hội thoại.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "git grep <định danh> chạy qua PowerShell được nhận diện là tìm symbol, trên cả Claude Code, Kiro và Antigravity.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-hint-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Hook tool im lặng với exit 0 khi tìm chữ thường, ngoài project Harnix, stdin hỏng hoặc lỗi cache, và không lưu nội dung lệnh.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "Tip repo-map trong hook context là câu mệnh lệnh và mọi trần token giữ nguyên.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-2",
+        "ev-chk-hook-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "update --global nâng hook cũ chưa bị sửa lên bản mới, uninstall --global gỡ được, file người dùng đã sửa được giữ nguyên.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-platform-2"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "facts, AGENTS.md, PRD, maintainer reference và CHANGELOG mô tả đúng hook mới, phiên bản là 3.3.8.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-chk-gates-2",
+        "ev-chk-typecheck-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-lint",
+      "description": "Lint của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-hint",
+      "description": "chk-hint",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/commands/pretool-hint.test.ts",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "test/unit/commands/**"
+      ]
+    },
+    {
+      "id": "chk-hook",
+      "description": "chk-hook",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/commands/internal-context-cli.test.ts test/unit/commands/internal-context.test.ts",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-4",
+        "ac-5"
+      ],
+      "inputs": [
+        "src/commands/**",
+        "src/core/context/**",
+        "test/unit/commands/**"
+      ]
+    },
+    {
+      "id": "chk-platform",
+      "description": "chk-platform",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/platform",
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "src/configurators/**",
+        "src/core/**",
+        "test/platform/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-5",
+        "ac-7"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "docs/**",
+        "package.json",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-typecheck",
+      "description": "chk-typecheck",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run typecheck",
+      "criterionIds": [
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**",
+        "tsconfig*.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-29T10:14:53.664+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm lint — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "b087d54fb55260b8703fecbe44f59f57e825eb4da187b1eccd954a11970fa49d",
+      "durationMs": 29695
+    },
+    {
+      "id": "ev-chk-hint-1",
+      "checkId": "chk-hint",
+      "recordedAt": "2026-12-29T10:14:56.337+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/pretool-hint.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d6d3012ccecbbc7cf3b16f883cbaf25d5cb79c549e0871a2f342c5894d76be4d",
+      "durationMs": 1707
+    },
+    {
+      "id": "ev-chk-hook-1",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-29T10:15:02.356+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/internal-context-cli.test.ts test/unit/commands/internal-context.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "46301b083c2131bebfbb0ca7a117f6c7189c166789a0ecf2b2d1c26ba92c10ea",
+      "durationMs": 5089
+    },
+    {
+      "id": "ev-chk-platform-1",
+      "checkId": "chk-platform",
+      "recordedAt": "2026-12-29T10:15:09.386+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/platform — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3e1261b8343014c60109fb9675ca78dc5e0a7523d18c0ca83ae6c8223f810c54",
+      "durationMs": 6138
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-29T10:15:20.431+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bab4e5c41cb862606e1dc172a6e3a8064bd4efbcca40f053afb84f04877b1f94",
+      "durationMs": 9837
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-29T10:17:47.066+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ce17455021d915a6dc69096e8b5a90b39b8562c119af592e971c12d876313b35",
+      "durationMs": 145221
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-29T10:19:18.808+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a957ed00a8756e1b1a1b9550d762cdfbedceb7ba3b0542c214ac6da66a444961",
+      "durationMs": 28720
+    },
+    {
+      "id": "ev-chk-hint-2",
+      "checkId": "chk-hint",
+      "recordedAt": "2026-12-29T10:19:21.068+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/pretool-hint.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d6d3012ccecbbc7cf3b16f883cbaf25d5cb79c549e0871a2f342c5894d76be4d",
+      "durationMs": 1351
+    },
+    {
+      "id": "ev-chk-hook-2",
+      "checkId": "chk-hook",
+      "recordedAt": "2026-12-29T10:19:25.393+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands/internal-context-cli.test.ts test/unit/commands/internal-context.test.ts — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "46301b083c2131bebfbb0ca7a117f6c7189c166789a0ecf2b2d1c26ba92c10ea",
+      "durationMs": 3645
+    },
+    {
+      "id": "ev-chk-platform-2",
+      "checkId": "chk-platform",
+      "recordedAt": "2026-12-29T10:19:31.907+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/platform — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3e1261b8343014c60109fb9675ca78dc5e0a7523d18c0ca83ae6c8223f810c54",
+      "durationMs": 5712
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-29T10:19:42.951+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bab4e5c41cb862606e1dc172a6e3a8064bd4efbcca40f053afb84f04877b1f94",
+      "durationMs": 9938
+    },
+    {
+      "id": "ev-chk-typecheck-1",
+      "checkId": "chk-typecheck",
+      "recordedAt": "2026-12-29T10:19:51.516+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "af246bb903e0858eef431870e883550bab86922e21d0d0b4f664dc68e1999a6e",
+      "durationMs": 7299
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-29T10:22:05.562+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "10e21731d3e06254c08105c1fdfb38665ad29fc72cd0db337a7a8f34402de16f",
+      "durationMs": 132712
+    }
+  ],
+  "relevantPaths": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs",
+    "package.json",
+    "src/commands",
+    "src/configurators",
+    "src/core/context",
+    "src/core/platform",
+    "test"
+  ],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-28T17:11:49.230+07:00",
+  "updatedAt": "2026-12-29T10:27:31.565+07:00",
+  "decisions": [
+    {
+      "id": "no-block",
+      "text": "Không chặn lệnh: Kiro dùng PostToolUse additionalContext, Antigravity dùng marker rồi PreInvocation.",
+      "rationale": "Probe thật ngày 2026-12-28: cả hai kênh đến được model mà không cần deny hay exit 2."
+    },
+    {
+      "id": "scope-platforms",
+      "text": "Codex, OpenCode và Cursor để ngoài task.",
+      "rationale": "Không thử được trên máy; OpenCode và Cursor đang hookless theo ranh giới sản phẩm."
+    }
+  ],
+  "completedAt": "2026-12-29T10:27:31.565+07:00"
+}
