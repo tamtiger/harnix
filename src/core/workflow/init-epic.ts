@@ -103,6 +103,9 @@ function asMember(task: TaskRecord): EpicMember {
   };
 }
 
+const MISSING_GOAL =
+  'The epic goal only copies its title, so epic.md says nothing about why: pass --goal "<what the user gets when the epic is done>".';
+
 /**
  * Creates an epic and all its member tasks in one save: IDs take the clock prefix, one second apart so the members run
  * in the order given, the first member becomes active and the rest stay in planning. A dry run only reports the plan.
@@ -147,6 +150,7 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
     })),
   };
   const advisories = [
+    ...(goal === title ? [MISSING_GOAL] : []),
     ...epicSizeAdvisories(prepared.length),
     ...epicInitAdvisories(prepared.map(({ candidate }) => asMember(candidate))),
     ...unstartedEpicAdvisories(await readLiveEpicMembers(harnixRoot)),

@@ -114,7 +114,7 @@ describe("task store", () => {
       const options = { gitRunner, projectRoot: "/project" };
       const working = buildTaskV3({ checkpoint: "implementing", id: "20260807-120001-impact", status: "in_progress" });
       await saveTask(root, working, options);
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
 
       const verifying = { ...working, checkpoint: "verifying" as const, status: "verifying" as const };
       await saveTask(root, verifying, options);
@@ -140,7 +140,7 @@ describe("task store", () => {
 
       await saveTask(root, done, { gitRunner: () => Promise.reject(new Error("no git")), projectRoot: "/project" });
 
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
       const failing = buildTaskV3({ checkpoint: "implementing", id: "20260807-120004-nogit", status: "in_progress" });
       await saveTask(root, failing, { gitRunner: () => Promise.reject(new Error("no git")), projectRoot: "/project" });
       expect(await review(root, failing.id)).not.toContain("## File đã đổi");
@@ -152,7 +152,7 @@ describe("task store", () => {
       await saveTask(root, working, { gitRunner, projectRoot: "/project" });
 
       await saveTask(root, working, { gitRunner: () => Promise.reject(new Error("slow")), projectRoot: "/project" });
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
 
       const done = buildTaskV3({
         acceptanceCriteria: [buildCriterion({ evidenceIds: ["ev-check"], status: "met" })],
@@ -163,7 +163,7 @@ describe("task store", () => {
         status: "completed",
       });
       await saveTask(root, done);
-      expect(await review(root, working.id)).toContain("| `src/new.ts` | mới | - |");
+      expect(await review(root, working.id)).toContain("| `src/new.ts` | added | - |");
     });
   });
 });

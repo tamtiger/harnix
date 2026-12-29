@@ -19,9 +19,9 @@ describe("changed files of the review page", () => {
     expect(page).toContain("## File đã đổi\n\n| Thư mục | Số file | Dòng |");
     expect(page).toContain("| `src/core/` | 2 | +77 / -10 |");
     expect(page).toContain("<summary>Từng file (7)</summary>\n\n| File | Loại | Dòng |");
-    expect(page).toContain("| `src/core/epic.ts` | sửa | +25 / -10 |");
-    expect(page).toContain("| `src/core/new.ts` | mới | +52 / -0 |");
-    expect(page).toContain("| `logo.png` | xóa | - |");
+    expect(page).toContain("| `src/core/epic.ts` | modified | +25 / -10 |");
+    expect(page).toContain("| `src/core/new.ts` | added | +52 / -0 |");
+    expect(page).toContain("| `logo.png` | deleted | - |");
     expect(page).toMatch(/_\(còn 4 file không liệt kê\)_\n\n<\/details>$/u);
   });
 

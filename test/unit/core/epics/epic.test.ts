@@ -126,7 +126,7 @@ describe("epic page renderer", () => {
       [
         "# Epic: Render epic",
         "",
-        "**Tiến độ:** 1/2 task xong. Tiếp theo: `20260928-100001-open` (đang lên kế hoạch).",
+        "**Tiến độ:** 1/2 task xong. Tiếp theo: Open task (planning).",
         "",
         "Epic goal",
         "",
@@ -139,18 +139,20 @@ describe("epic page renderer", () => {
         "",
         "## Task thành viên (2)",
         "",
-        "| # | Task ID | Cỡ | Trạng thái | Tiêu chí đạt |",
-        "|---|---------|----|------------|--------------|",
-        "| 1 | `20260928-100000-done` | lite | xong | 0/1 |",
-        "| 2 | `20260928-100001-open` | lite | đang lên kế hoạch | 0/1 |",
+        "| # | Task | Loại | Trạng thái | Tiêu chí đạt |",
+        "|---|------|------|------------|--------------|",
+        "| 1 | Done task | Lite | completed | 0/1 |",
+        "| 2 | Open task | Lite | planning | 0/1 |",
         "",
         "### 1. Done task",
         "",
+        "`20260928-100000-done`",
+        "",
         "Goal of Done task",
         "",
-        "- [ ] One",
-        "",
         "### 2. Open task",
+        "",
+        "`20260928-100001-open`",
         "",
         "Goal of Open task",
         "",
@@ -159,6 +161,18 @@ describe("epic page renderer", () => {
       ].join("\n"),
     );
     expect(page).not.toMatch(/[^\n]\n#/u);
+  });
+
+  it("names the task being worked on as current, not next, and keeps a pipe in a title inside its cell", async () => {
+    const root = await project();
+    const running = { ...memberTask("20260928-100001-open", "planning", "A | B"), status: "in_progress" as const };
+    await saveTask(join(root, ".harnix"), { ...running, checkpoint: "implementing" as const });
+
+    await upsertEpic(root, epic);
+
+    const page = await readFile(join(root, ".harnix", "epics", "render-epic", "epic.md"), "utf8");
+    expect(page).toContain("Đang làm: A | B (in_progress).");
+    expect(page).toContain("| 1 | A \\| B | Lite | in_progress | 0/1 |");
   });
 
   it("says so when there are no members or every member is finished, and omits empty non-goals", async () => {
@@ -241,7 +255,8 @@ describe("epic order", () => {
 
     expect(detail.nextTask?.id).toBe(B);
     expect(detail.members.map((item) => item.id)).toEqual([B, A]);
-    expect(page.indexOf(`| \`${B}\` |`)).toBeLessThan(page.indexOf(`| \`${A}\` |`));
+    expect(page.indexOf("| Second task |")).toBeGreaterThan(-1);
+    expect(page.indexOf("| Second task |")).toBeLessThan(page.indexOf("| First task |"));
   });
 });
 

@@ -85,7 +85,7 @@ describe("task review page", () => {
     expect(review).toContain("ac-a");
     expect(review).toContain("đạt 1/2 tiêu chí");
     expect(review).toContain("ac-b");
-    expect(review).toContain("chưa kiểm");
+    expect(review).toContain("pending");
     // No config under this bare root, so the review falls back to the system zone.
     expect(review).toContain(formatDisplay(timestamp, systemTimezone()));
     expect(review).toContain(formatDisplay("2026-09-16T23:50:00.000Z", systemTimezone()));
@@ -93,11 +93,11 @@ describe("task review page", () => {
     expect(review).toContain("`check`");
     expect(review).toContain("`release-gate`");
     expect(review).toContain("GREEN");
-    expect(review).toMatch(/release-gate[^\n]*chưa chạy|release-gate[^\n]*not yet run/u);
-    expect(review).toContain("- [x] `ac-a` (đạt): Lan thu thu 6 bi chan.");
-    expect(review).toContain("- [ ] `ac-b` (chưa kiểm): Reset counter khi thanh cong.");
-    expect(review).toMatch(/- \[x\] `check`[^\n]*đạt/u);
-    expect(review).toMatch(/- \[ \] `release-gate`[^\n]*(?:chưa chạy|not yet run)/u);
+    expect(review).toMatch(/release-gate[^\n]*not run/u);
+    expect(review).toContain("- [x] `ac-a` (met): Lan thu thu 6 bi chan.");
+    expect(review).toContain("- [ ] `ac-b` (pending): Reset counter khi thanh cong.");
+    expect(review).toMatch(/- \[x\] `check`[^\n]*pass/u);
+    expect(review).toMatch(/- \[ \] `release-gate`[^\n]*(?:not run)/u);
     expect(review).toContain("## Phạm vi đã khai");
     expect(review).toContain("`src/auth/rate-limit.ts`");
     // Verify human-friendly readability without emojis or icons.
@@ -293,7 +293,7 @@ describe("task review page", () => {
     expect(evidenceSection).toContain("GREEN");
     expect(evidenceSection).not.toContain("RED-1");
     expect(evidenceSection).not.toContain("RED-2");
-    expect(evidenceSection).toMatch(/đã chạy 2 lần trước đó, 2 lần không đạt/u);
+    expect(evidenceSection).toMatch(/đã chạy 2 lần trước đó, 2 lần fail/u);
 
     const persisted = JSON.parse(
       await readFile(join(root, "tasks", taskMonth(task.id), task.id, "task.json"), "utf8"),
@@ -343,8 +343,8 @@ describe("task review page", () => {
     const verdict = page.slice(0, page.indexOf("- **ID:**"));
     expect(verdict).toContain("Đã xong nhưng còn 1 check bắt buộc chưa đạt, đạt 1/2 tiêu chí (1 được miễn), 1/2 check");
     expect(verdict).toContain("- `suite`: người dùng cho phép bỏ qua lỗi có sẵn (environment). Git trên máy lỗi.");
-    expect(page).toContain("(được miễn): y. Lý do: không cần nữa");
-    expect(page).toMatch(/Ghi nhận khác:\n\n- đạt, [^\n]*: OLD\n- \d[^\n]*: Đổi kế hoạch/u);
+    expect(page).toContain("(waived): y. Lý do: không cần nữa");
+    expect(page).toMatch(/Ghi nhận khác:\n\n- pass, [^\n]*: OLD\n- \d[^\n]*: Đổi kế hoạch/u);
   });
 
   it("names the narrow check that proves a criterion, and the suite only when nothing else does", () => {
@@ -373,7 +373,7 @@ describe("task review page", () => {
     });
     expect(page).toContain("  - Lệnh: `pnpm test` (trong `packages/app`)\n  - Kết quả: exit 0\n");
     expect(page).toContain("  - Lệnh: `echo ok`\n  - Kết quả: all tests pass\n");
-    expect(page).toMatch(/`waiting`[^\n]*chưa chạy\n {2}- Lệnh: `pnpm lint`\n/u);
+    expect(page).toMatch(/`waiting`[^\n]*not run\n {2}- Lệnh: `pnpm lint`\n/u);
   });
 
   it("leaves out a goal that only repeats the title, and puts files after criteria, checks and risks", () => {

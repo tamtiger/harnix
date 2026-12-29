@@ -297,7 +297,7 @@ Hidden `harnix workflow --cancel` là transport duy nhất. Lệnh hỗ trợ tr
   epics/                # Project-local epic tracking (BẮT BUỘC khi sáng kiến có từ 3 task liên quan trở lên)
     <epic-id>/          # Dedicated folder per epic
       epic.json         # EpicRecord schema v1, task-owned via save
-      epic.md           # Derived, always-overwritten, tiến độ, bảng member và tiêu chí của từng member
+      epic.md           # Derived, always-overwritten: tiến độ, bảng member theo tên, tiêu chí của member chưa xong
       research.md       # Conditional, epic-level research and upstream analysis
       spec.md           # Conditional, epic-level architecture and domain contracts
   tasks/

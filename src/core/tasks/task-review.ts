@@ -15,8 +15,6 @@ interface NewerFields {
   residualRisks?: { id: string; text: string; severity: string }[];
 }
 
-const RESULT_LABELS: Record<Evidence["result"], string> = { pass: "đạt", fail: "không đạt", skipped: "bỏ qua" };
-
 const newer = (task: TaskRecord): NewerFields => task;
 const latestOf = (task: TaskRecord, check: Check): Evidence | undefined =>
   selectLatestEvidence(task.evidence, check.id);
@@ -117,8 +115,6 @@ export function sameText(left: string, right: string): boolean {
   return plain(left) === plain(right);
 }
 
-const CRITERION_LABELS: Record<string, string> = { met: "đạt", pending: "chưa kiểm", waived: "được miễn" };
-
 /** The checks that say something about one criterion: whole-suite checks only when nothing narrower covers it. */
 function provedBy(task: TaskRecord, criterionId: string): string {
   const covering = task.validationPlan.filter(
@@ -134,9 +130,7 @@ function renderCriteria(task: TaskRecord): string[] {
   for (const criterion of task.acceptanceCriteria) {
     const box = criterion.status === "met" ? "[x]" : "[ ]";
     const reason = criterion.status === "waived" ? `. Lý do: ${criterion.waiverReason ?? "không ghi"}` : "";
-    lines.push(
-      `- ${box} \`${criterion.id}\` (${CRITERION_LABELS[criterion.status] ?? criterion.status}): ${criterion.text}${reason}`,
-    );
+    lines.push(`- ${box} \`${criterion.id}\` (${criterion.status}): ${criterion.text}${reason}`);
     const checks = provedBy(task, criterion.id);
     if (checks !== "") lines.push(`  - Kiểm bằng: ${checks}`);
   }
@@ -148,10 +142,7 @@ function renderChecks(task: TaskRecord, timezone: string): string[] {
   if (task.validationPlan.length === 0) lines.push("_Chưa có._");
   for (const check of task.validationPlan) {
     const latest = latestOf(task, check);
-    const state =
-      latest === undefined
-        ? "chưa chạy"
-        : `${RESULT_LABELS[latest.result]} (${displayTime(latest.recordedAt, timezone)})`;
+    const state = latest === undefined ? "not run" : `${latest.result} (${displayTime(latest.recordedAt, timezone)})`;
     const optional = check.required ? "" : ", không bắt buộc";
     lines.push(
       `- ${isPassed(task, check) ? "[x]" : "[ ]"} \`${check.id}\`${optional}${check.description === check.id ? "" : `: ${check.description}`} — ${state}`,
@@ -166,7 +157,7 @@ function renderChecks(task: TaskRecord, timezone: string): string[] {
   for (const item of others)
     // An entry without a check and marked skipped is a note (a changed plan), not a check someone skipped.
     lines.push(
-      `- ${item.result === "skipped" ? "" : `${RESULT_LABELS[item.result]}, `}${displayTime(item.recordedAt, timezone)}: ${item.summary}`,
+      `- ${item.result === "skipped" ? "" : `${item.result}, `}${displayTime(item.recordedAt, timezone)}: ${item.summary}`,
     );
   return lines;
 }
@@ -187,7 +178,7 @@ function rerunNote(task: TaskRecord, check: Check): string {
   const earlier = task.evidence.filter((item) => item.checkId === check.id).slice(0, -1);
   if (earlier.length === 0) return "";
   const failed = earlier.filter((item) => item.result === "fail").length;
-  return ` _(đã chạy ${earlier.length} lần trước đó${failed > 0 ? `, ${failed} lần không đạt` : ""})_`;
+  return ` _(đã chạy ${earlier.length} lần trước đó${failed > 0 ? `, ${failed} lần fail` : ""})_`;
 }
 
 function renderNotes(task: TaskRecord): string[] {

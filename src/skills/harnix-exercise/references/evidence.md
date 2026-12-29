@@ -20,6 +20,29 @@
 
 Do not silence a failing scenario with a skip or an expected-fail marker. If it must be set aside, record why in a residual risk with the criterion it leaves unproven, so it stays visible at verify.
 
+## Test case table
+
+When a person will read the results (QC, a reviewer, or the user asks), save this as Markdown beside the tests:
+
+```markdown
+# Test cases: <feature>
+
+| Case | Criterion | Input or state | Expected (source) | Test | Result |
+| --- | --- | --- | --- | --- | --- |
+| TC-01 | ac-1 | 15 minutes | fee 0 (ac-1) | `fee.test.mjs` "TC-01" | pass |
+
+## Defects
+
+| Case | Expected | Actual | Severity |
+| --- | --- | --- | --- |
+
+## Not tested
+
+- <what, and why>
+```
+
+One row per case, its id in the test name; `Result` is `pass`, `fail` or `not run`. An expected value with no source is an open question, not a case.
+
 ## What to report
 
 Mode (`full`, `partial` or `code-only`), the commands run, the scenarios covered per criterion, what was mocked, what was not verified and why. Reuse a current pass when its input digest still matches instead of running it again.

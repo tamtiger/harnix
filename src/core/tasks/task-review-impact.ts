@@ -1,9 +1,8 @@
-import type { CodeImpactItem, ReviewArtifacts } from "./task-review.js";
+import type { ReviewArtifacts } from "./task-review.js";
 
 const HEADING = "## File đã đổi";
 /** The heading before 3.3.3; a finished task keeps the section it already has. */
 const LEGACY_HEADING = "## Code impact";
-const STATUS_LABELS: Record<CodeImpactItem["status"], string> = { added: "mới", modified: "sửa", deleted: "xóa" };
 
 /** The changed-files section of an earlier `review.md`, up to the next `## ` heading. */
 export function extractCodeImpactSection(review: string): string[] | undefined {
@@ -44,8 +43,7 @@ export function renderCodeImpact(artifacts: ReviewArtifacts): string[] {
     lines.push("", "<details>", `<summary>Từng file (${items.length + hidden})</summary>`, "");
   }
   lines.push("| File | Loại | Dòng |", "| --- | --- | --- |");
-  for (const item of items)
-    lines.push(`| ${markdownCode(item.path)} | ${STATUS_LABELS[item.status]} | ${changes(item)} |`);
+  for (const item of items) lines.push(`| ${markdownCode(item.path)} | ${item.status} | ${changes(item)} |`);
   if (hidden > 0) lines.push("", `_(còn ${hidden} file không liệt kê)_`);
   if (folders.length > 0) lines.push("", "</details>");
   return lines;

@@ -4,6 +4,19 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.11] - 2026-12-29
+
+### Changed
+
+- epic.md và review.md giữ nguyên giá trị status tiếng Anh (completed, in_progress, met, pending, pass, fail)
+- reference `harnix-exercise --reference evidence` có mẫu bảng test case Markdown cho người đọc (QC, reviewer)
+
+## [3.3.10] - 2026-12-29
+
+### Changed
+
+- epic.md hiện tên task, chỉ liệt kê tiêu chí của task chưa xong; --init-epic nhắc khi thiếu --goal; thêm quy tắc viết vào ready-review
+
 ## [3.3.9] - 2026-12-29
 
 ### Fixed

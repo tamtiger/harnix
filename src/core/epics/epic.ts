@@ -182,16 +182,11 @@ export async function loadEpicRecord(root: string, epicId: string): Promise<Epic
   }
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  planning: "đang lên kế hoạch",
-  ready: "chờ duyệt",
-  in_progress: "đang làm",
-  verifying: "đang kiểm",
-  blocked: "bị chặn",
-  completed: "xong",
-  cancelled: "đã hủy",
-};
-const statusLabel = (status: string): string => STATUS_LABELS[status] ?? status;
+const STARTED = new Set(["in_progress", "verifying"]);
+/** A finished member's criteria stay in its own review.md; repeating them buries the work still open. */
+const FINISHED = new Set(["completed", "cancelled"]);
+const modeLabel = (mode: string): string => (mode === "full" ? "Full" : "Lite");
+const tableCell = (text: string): string => text.replaceAll("|", "\\|");
 const criteriaOf = (member: EpicMember) => member.criteria ?? [];
 
 /** The epic record itself rarely changes, so the page is as recent as its most recent member. */
@@ -208,16 +203,23 @@ function renderProgress(members: readonly EpicMember[]): string {
   const cancelled = count("cancelled");
   const next = nextEpicMember(members);
   if (members.length === 0) return "**Tiến độ:** chưa có task thành viên.";
-  const done = `**Tiến độ:** ${count("completed")}/${members.length} task xong${cancelled > 0 ? `, ${cancelled} đã hủy` : ""}.`;
-  return next === null ? done : `${done} Tiếp theo: \`${next.id}\` (${statusLabel(next.status)}).`;
+  const done = `**Tiến độ:** ${count("completed")}/${members.length} task xong${cancelled > 0 ? `, ${cancelled} cancelled` : ""}.`;
+  if (next === null) return done;
+  return STARTED.has(next.status)
+    ? `${done} Đang làm: ${next.title} (${next.status}).`
+    : `${done} Tiếp theo: ${next.title} (${next.status}).`;
 }
 
 function renderMember(member: EpicMember, index: number): string {
   return [
     `### ${index + 1}. ${member.title}`,
     "",
+    `\`${member.id}\``,
+    "",
     ...(sameText(member.goal, member.title) ? [] : [member.goal, ""]),
-    ...criteriaOf(member).map((item) => `- ${item.status === "met" ? "[x]" : "[ ]"} ${item.text}`),
+    ...(FINISHED.has(member.status) ? [] : criteriaOf(member)).map(
+      (item) => `- ${item.status === "met" ? "[x]" : "[ ]"} ${item.text}`,
+    ),
   ]
     .join("\n")
     .trimEnd();
@@ -239,14 +241,14 @@ export async function renderEpicMarkdown(root: string, epicId: string, epic?: Ep
   if (members.length > 0) {
     const rows = members.map((member, index) => {
       const met = criteriaOf(member).filter((item) => item.status === "met").length;
-      return `| ${index + 1} | \`${member.id}\` | ${member.mode} | ${statusLabel(member.status)} | ${met}/${member.acceptanceCriteriaCount} |`;
+      return `| ${index + 1} | ${tableCell(member.title)} | ${modeLabel(member.mode)} | ${member.status} | ${met}/${member.acceptanceCriteriaCount} |`;
     });
     sections.push(
       [
         `## Task thành viên (${members.length})`,
         "",
-        "| # | Task ID | Cỡ | Trạng thái | Tiêu chí đạt |",
-        "|---|---------|----|------------|--------------|",
+        "| # | Task | Loại | Trạng thái | Tiêu chí đạt |",
+        "|---|------|------|------------|--------------|",
         ...rows,
       ].join("\n"),
       ...members.map(renderMember),

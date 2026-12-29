@@ -1,0 +1,128 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261229-202058-readable-epic-pages-and-wording",
+  "title": "Trang epic dễ đọc và quy tắc viết tiếng Việt tự nhiên cho task",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Người dùng đọc epic.md và tiêu chí task hiểu ngay: thấy tên task thay vì chỉ ID, không bị ngợp bởi tiêu chí đã xong, và chữ không bị dịch sát từng từ",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "epic.md hiện tên từng task trong bảng và dòng tiến độ, cột chế độ ghi Full hoặc Lite, và chỉ liệt kê tiêu chí của task chưa xong",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-focused-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "workflow --init-epic thiếu --goal in notice rằng mục tiêu đang chép từ tiêu đề; lệnh vẫn thành công",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-focused-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Skill harnix-plan có quy tắc viết: tiếng Việt tự nhiên, giữ thuật ngữ kỹ thuật quen dùng bằng tiếng Anh, mỗi tiêu chí một kết quả quan sát được, không dùng nhãn riêng; không tăng trần token",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-gates-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-focused",
+      "description": "chk-focused",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/epics test/unit/core/workflow test/workflow/internal-workflow-save.test.ts --coverage.enabled=false",
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "src/core/epics/**",
+        "src/core/workflow/**",
+        "test/unit/core/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "chk-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/skills/**",
+        "test/workflow/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-focused-1",
+      "checkId": "chk-focused",
+      "recordedAt": "2026-12-29T20:32:43.105+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/epics test/unit/core/workflow test/workflow/internal-workflow-save.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b84a508b2612a02ac43c6f1225cdcc80f38808d30fec352457f30a6a9c55f423",
+      "durationMs": 156778
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2026-12-29T20:33:15.172+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8e8325d39843a0f500f0d5a69b1c0cc838cbdd8fa5ba8d2aa325e3409fcea0b2",
+      "durationMs": 28228
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-29T20:38:38.257+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7f055358a9a6f420db80b5354749fb75f2c2c2cdfa3b393f9e85f78ac70bc5be",
+      "durationMs": 317007
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-29T20:20:58.184+07:00",
+  "updatedAt": "2026-12-29T20:38:53.983+07:00",
+  "completedAt": "2026-12-29T20:38:53.983+07:00"
+}

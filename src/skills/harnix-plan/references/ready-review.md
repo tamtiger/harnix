@@ -3,6 +3,7 @@
 Run every item before `ready`; if one fails keep the current planning status, use checkpoint `replan` for a previously prepared task, and report the exact gap.
 
 - **Decisions:** no unresolved material decision is disguised as an implementation step.
+- **Wording:** write the user's language as a native would. Keep familiar technical terms in English (asset, UI, cache), keep status and severity values in English (BLOCKER, MAJOR, MINOR, met, pending), translate nothing word for word, use no private label ("Task 3A"), put mechanism in `plan.md`, not in a criterion. Every check has a description and an epic a goal of its own.
 - **Criteria:** every criterion is atomic: one behavior, one result observable from outside the code, a threshold beside every quantitative word ("fast", "large"), no internal name where the user-visible effect can be stated, one actor. Split a criterion that joins two behaviors.
 - **Done means:** each criterion ends in an observable state (what a command or a user sees), cleanup included: temporary files, flags, branches and processes are gone; `implemented` is not a state.
 - **Assumptions:** list each assumption in `prd.md` as `validated` (checked this session), `assumed` (from context or memory, unchecked) or `unknown`, with its impact if wrong. An `unknown` of high impact becomes a decision, a check or a blocker before `ready`.

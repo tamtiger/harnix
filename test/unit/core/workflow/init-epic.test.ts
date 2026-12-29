@@ -96,7 +96,15 @@ describe("initEpicWorkflow", () => {
   it("mentions another epic nobody started, never itself, and survives an unreadable epic", async () => {
     const root = await project();
     const epic = (slug: string, injectedNow: string, dryRun = false) =>
-      initEpicWorkflow(root, { title: "Epic thử", slug, members: MEMBERS, mode: "full", dryRun, injectedNow });
+      initEpicWorkflow(root, {
+        title: "Epic thử",
+        goal: "Mục tiêu",
+        slug,
+        members: MEMBERS,
+        mode: "full",
+        dryRun,
+        injectedNow,
+      });
 
     expect((await epic("first-epic", NOW)).advisories).toEqual([]);
     await mkdir(join(root, ".harnix/epics/2026-11/20261124-030000-broken"), { recursive: true });
@@ -113,6 +121,23 @@ describe("initEpicWorkflow", () => {
     }
   });
 
+  it("says the goal copies the title when --goal is missing or repeats it, and still creates the epic", async () => {
+    for (const goal of [undefined, "  Epic thử "]) {
+      const result = await initEpicWorkflow(await project(), {
+        title: "Epic thử",
+        slug: "no-goal",
+        members: MEMBERS,
+        mode: "full",
+        injectedNow: NOW,
+        ...(goal === undefined ? {} : { goal }),
+      });
+
+      expect(result.dryRun).toBe(false);
+      expect(result.advisories).toHaveLength(1);
+      expect(result.advisories[0]).toContain("--goal");
+    }
+  });
+
   it("returns the advisories for three Lite members and none for Full members", async () => {
     const lite = await initEpicWorkflow(await project(), {
       title: "Epic thử",
@@ -126,6 +151,7 @@ describe("initEpicWorkflow", () => {
     const full = await initEpicWorkflow(await project(), {
       title: "Epic thử",
       slug: "full-epic",
+      goal: "Mục tiêu",
       members: MEMBERS,
       mode: "full",
       dryRun: true,

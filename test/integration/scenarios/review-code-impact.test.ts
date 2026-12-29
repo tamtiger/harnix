@@ -68,9 +68,9 @@ describe("review.md Code impact in a real Git repository", () => {
 
     const review = await reviewOf(root);
     expect(review).toContain("## File đã đổi");
-    expect(review).toContain("| `keep.txt` | sửa | +1 / -0 |");
-    expect(review).toContain("| `fresh.txt` | mới | +1 / -0 |");
-    expect(review).toContain("| `gone.txt` | xóa | +0 / -1 |");
+    expect(review).toContain("| `keep.txt` | modified | +1 / -0 |");
+    expect(review).toContain("| `fresh.txt` | added | +1 / -0 |");
+    expect(review).toContain("| `gone.txt` | deleted | +0 / -1 |");
     expect(review).not.toContain(".harnix/");
     expect(review).not.toContain(root);
   });

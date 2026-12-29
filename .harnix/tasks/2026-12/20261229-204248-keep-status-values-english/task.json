@@ -1,0 +1,81 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261229-204248-keep-status-values-english",
+  "title": "Giữ nguyên giá trị status tiếng Anh trong epic.md và review.md",
+  "mode": "lite",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Đọc trang epic và trang review thấy status đúng như Harnix lưu, không phải bản dịch",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "epic.md và review.md hiện status của task, tiêu chí, check và file bằng tiếng Anh; tiêu đề và câu mô tả vẫn tiếng Việt",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-pages-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-pages",
+      "description": "chk-pages",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/epics test/unit/core/tasks test/workflow --coverage.enabled=false",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-pages-1",
+      "checkId": "chk-pages",
+      "recordedAt": "2026-12-29T20:49:53.120+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/epics test/unit/core/tasks test/workflow --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ed2a64dc3a3c5a1cd8630456682b9cfc7b9a668a78331fca2a7b5f03c05618dc",
+      "durationMs": 74589
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-29T20:55:34.288+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f693e2dfe30d9f6a7f3bc8a5e44d140af591eda38382a94236900be3a50ac7b6",
+      "durationMs": 337969
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-29T20:42:48.572+07:00",
+  "updatedAt": "2026-12-29T20:55:42.781+07:00",
+  "completedAt": "2026-12-29T20:55:42.781+07:00"
+}
