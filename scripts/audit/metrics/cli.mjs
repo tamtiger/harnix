@@ -53,7 +53,10 @@ export function failureKind(text) {
   return CLI_REFUSAL.test(text) ? "cli-other" : text.trim() === "" ? "other" : "chained-tool";
 }
 
-const failed = (result) => result.failed || CLI_REFUSAL.test(result.text);
+/** harnix refuses with `ok:false` then `error`; `ok:false` then anything else is a tool reporting what it found. */
+const REFUSAL_ENVELOPE = /"ok"\s*:\s*false\s*,\s*"error"/u;
+
+const failed = (result) => REFUSAL_ENVELOPE.test(result.text) || (result.failed && !CLI_REFUSAL.test(result.text));
 
 function staleOf(command, { SKILLS, REMOVED_COMMANDS }) {
   const counts = { staleCommands: 0, unknownSkills: 0, unknownReferences: 0 };

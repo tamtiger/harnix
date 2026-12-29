@@ -251,7 +251,7 @@ function refsSymbolHint(symbol: string): string {
   return `Gợi ý: ${runnable}harnix repo-map --query <text> tìm văn bản dạng tự do.`;
 }
 
-function assertRefsOptions(options: RepoMapRefsOptions): void {
+export function assertRefsOptions(options: RepoMapRefsOptions): void {
   const symbol = options.symbol.trim();
   if (!symbolIdentifierPattern.test(symbol)) {
     throw new Error(

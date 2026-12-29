@@ -61,12 +61,12 @@ const CASES: readonly (readonly [string, string, RegExp])[] = [
   [
     "ready without source and test inputs",
     'Workflow ready requires a required check whose inputs cover both source and test (for example inputs ["**"], or a source tree plus a test tree).',
-    /^Gợi ý: .*harnix workflow --set-check <id> --input "src\/\*\*\+test\/\*\*" --reason/u,
+    /^Gợi ý: .*harnix workflow --set-check <id> --input "src\/\*\*" --input "test\/\*\*" --reason/u,
   ],
   [
     "finish without source and test inputs",
     'Workflow finish requires a passing required check whose inputs cover both source and test (for example ["**"]).',
-    /^Gợi ý: .*harnix workflow --set-check <id> --input "src\/\*\*\+test\/\*\*" --reason/u,
+    /^Gợi ý: .*harnix workflow --set-check <id> --input "src\/\*\*" --input "test\/\*\*" --reason/u,
   ],
   [
     "suite command",

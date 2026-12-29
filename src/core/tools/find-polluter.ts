@@ -57,7 +57,11 @@ export const FIND_POLLUTER_TOOL: ToolDefinition = {
   ],
   run: async (context): Promise<ToolOutput> => {
     const [executable, ...args] = context.parsed.rest;
-    if (executable === undefined) throw new ToolUsageError("find-polluter needs a command after --.", USAGE);
+    if (executable === undefined)
+      throw new ToolUsageError(
+        "find-polluter needs a command after --.",
+        `${USAGE} (PowerShell drops a bare --: type it quoted, '--')`,
+      );
     const files = context.parsed.positionals;
     if (files.length === 0) throw new ToolUsageError("find-polluter needs <file...> before --.", USAGE);
     if (files.length > MAX_FILES) {

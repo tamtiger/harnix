@@ -153,9 +153,14 @@ describe("validateRepoMapOptions --format", () => {
   });
 
   it("tells which repo-map actions --workspace works with and where --refs runs instead", () => {
-    expect(() => validateRepoMapOptions({ refs: "run", workspace: true })).toThrow(
-      /--workspace requires repo-map --query, --events, or --refresh\.\nGợi ý: .*--refs.*(project|--path)/su,
+    expect(() => validateRepoMapOptions({ refs: "run", workspace: true })).not.toThrow();
+    expect(() => validateRepoMapOptions({ impact: "a.ts", workspace: true })).toThrow(
+      /--workspace requires repo-map --query, --refs, --events, or --refresh\.\nGợi ý: .*(project|--path)/su,
     );
+    for (const extra of [{ path: "a.ts" }, { offset: "2" }])
+      expect(() => validateRepoMapOptions({ refs: "run", workspace: true, ...extra })).toThrow(
+        /--refs --workspace takes neither --path nor --offset/u,
+      );
   });
 
   it("accepts --offset only with --refs and parses it as an integer up to 10000", () => {

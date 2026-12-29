@@ -154,7 +154,7 @@ async function inspectTarget(target: DoctorTarget, generatorVersion: string): Pr
             true,
           ),
         ),
-        ...findingsFromReconciliation(target, manifest, current),
+        ...collapseEmptyRoot(target, manifest, current),
         ...(await inspectLinkedEntries(target, manifest)),
       ],
     };
@@ -169,6 +169,21 @@ async function inspectTarget(target: DoctorTarget, generatorVersion: string): Pr
 
 function invalidTarget(code: string, path: string | undefined, message: string): TargetInspection {
   return { state: "invalid", findings: [finding(code, "error", path, message, false)] };
+}
+
+/** A root with no manifest and none of its surfaces is one fact, however many files it should hold. */
+function collapseEmptyRoot(
+  target: DoctorTarget,
+  manifest: GlobalManagedManifestV1 | undefined,
+  reconciliation: GlobalManagedReconcileResult,
+): DoctorFinding[] {
+  const findings = findingsFromReconciliation(target, manifest, reconciliation);
+  const empty = manifest === undefined && reconciliation.updated.length + reconciliation.unchanged.length === 0;
+  const absent = findings.filter((item) => item.code === "global-managed-missing");
+  if (!empty || absent.length < 2) return findings;
+  const message = `None of the ${absent.length} Harnix surfaces of this root is present.`;
+  const whole = finding("global-managed-missing", "warning", target.root.logicalPath, message, true);
+  return [whole, ...findings.filter((item) => item.code !== "global-managed-missing")];
 }
 
 const RECONCILIATION_FINDINGS = [

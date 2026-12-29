@@ -176,3 +176,22 @@ describe("review findings of 2.41.8", () => {
     expect((kinds.other ?? 0) / Object.values(kinds).reduce((sum, value) => sum + value, 0)).toBeLessThan(0.15);
   });
 });
+
+describe("a tool that reports a problem is not a refusal by harnix", () => {
+  const failures = (text: string, failed = true) =>
+    count(
+      [
+        { kind: "command", command: "harnix tool run-summary -- npm test", callId: "c" },
+        { kind: "result", callId: "c", text, failed, length: text.length },
+      ],
+      "harnixFailures",
+    );
+
+  it("skips red tests, precommit and doctor findings but keeps the refusal envelope and a broken shell", () => {
+    expect(failures('{"ok":false,"exitCode":1,"problemLines":[],"tool":"run-summary"}')).toBe(0);
+    expect(failures('{"ok":false,"files":4,"steps":[],"tool":"precommit"}')).toBe(0);
+    expect(failures('{"ok":false,"project":{"status":"ready","findings":[]}}', false)).toBe(0);
+    expect(failures('{"generator":"harnix","ok":false,"error":{"exitCode":2,"message":"x"}}', false)).toBe(1);
+    expect(failures("bash: fatal error")).toBe(1);
+  });
+});

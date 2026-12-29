@@ -40,3 +40,31 @@ describe("parseToolArgs", () => {
     expect(parseToolArgs([], [spec], "t").lists).toBeUndefined();
   });
 });
+
+describe("parseToolArgs without the '--' a PowerShell shim dropped", () => {
+  const command = [
+    { name: "--tail", type: "string", description: "Tail." },
+    { name: "--force", type: "boolean", description: "Force." },
+    { name: "-- <exe> [args...]", type: "positional", description: "Command." },
+  ] as const;
+  const files = [{ name: "<file...>", type: "positional", description: "Files." }, command[2]] as const;
+
+  it("gives the command every token from its first one on, its own options included", () => {
+    const parsed = parseToolArgs(["--tail", "5", "--force", "npm", "--tail", "9", "--x"], command, "t");
+    expect(parsed.options).toEqual({ "--tail": "5", "--force": true });
+    expect(parsed.rest).toEqual(["npm", "--tail", "9", "--x"]);
+    expect(parsed.positionals).toEqual([]);
+  });
+
+  it("still refuses a bad harnix option before the command", () => {
+    expect(() => parseToolArgs(["--nope", "npm"], command, "t")).toThrow(/Unknown option --nope/u);
+    expect(() => parseToolArgs(["--tail"], command, "t")).toThrow(/needs a value/u);
+    expect(parseToolArgs(["--force"], command, "t").rest).toEqual([]);
+  });
+
+  it("guesses no boundary when files come before the command, and says to quote '--'", () => {
+    expect(parseToolArgs(["a.test.ts", "npm"], files, "t").rest).toEqual([]);
+    expect(() => parseToolArgs(["a.test.ts", "npm", "--coverage"], files, "t")).toThrow(/type it quoted, '--'/u);
+    expect(parseToolArgs(["a.test.ts", "--", "npm"], files, "t").rest).toEqual(["npm"]);
+  });
+});

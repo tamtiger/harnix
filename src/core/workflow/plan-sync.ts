@@ -142,6 +142,17 @@ export interface WorkflowTickResult {
   items?: string[];
 }
 
+async function hasPlan(harnixRoot: string, taskId: string): Promise<boolean> {
+  const directory = await resolveTaskDirectory(harnixRoot, taskId);
+  return (await readPlan(await resolveSafeProjectPath(directory, "plan.md"))).kind !== "missing";
+}
+
+/** A Lite task has no checklist: a `--tick` chained before verifying is a no-op, not a failure that stops the chain. */
+function noLitePlan(): TickPlanResult {
+  process.stderr.write("notice: a Lite task has no plan.md, so there is nothing to tick.\n");
+  return { updated: 0, remaining: 0, total: 0, items: [] };
+}
+
 export async function tickWorkflow(
   root: string,
   selector: string,
@@ -150,7 +161,10 @@ export async function tickWorkflow(
   const harnixRoot = await resolveSafeHarnixPath(root);
   const task = await resolveActiveTask(harnixRoot);
   if (!task) throw noActiveTaskError("Workflow --tick");
-  const { items, ...counts } = await tickPlanChecklist(harnixRoot, task.id, selector);
+  const { items, ...counts } =
+    task.mode === "lite" && !(await hasPlan(harnixRoot, task.id))
+      ? noLitePlan()
+      : await tickPlanChecklist(harnixRoot, task.id, selector);
   return {
     generator: "harnix",
     schemaVersion: 1,

@@ -96,12 +96,12 @@ describe("two actions and waiving", () => {
     expect(errorOf(result.out).hint).not.toContain("reset-breaker");
   });
 
-  it.each(["--waive", "--waived"])("points %s at a --batch waiver instead of --save", async (flag) => {
+  it("points --waived at --waive instead of --save", async () => {
     await project();
 
-    const result = await run(["workflow", "--criterion", "ac", flag]);
+    const result = await run(["workflow", "--criterion", "ac", "--waived"]);
 
-    expect(errorOf(result.out).hint).toMatch(/"waived".*waiverReason.*--batch --file/su);
+    expect(errorOf(result.out).hint).toMatch(/--waive/u);
     expect(errorOf(result.out).hint).not.toContain("--save");
   });
 });

@@ -103,7 +103,9 @@ export async function transitionWorkflow(
   const saved = await saveWorkflow(root, {
     task: { ...base, status, checkpoint, updatedAt: laterTimestamp(task.updatedAt, now) } as TaskRecord,
   });
-  if (entersReady && task.mode === "full") process.stderr.write(`notice: ${riskNotice()}\n`);
+  // A replan returns to a plan the user has already been shown with these answers.
+  if (entersReady && task.mode === "full" && task.checkpoint !== "replan")
+    process.stderr.write(`notice: ${riskNotice()}\n`);
   return saved;
 }
 

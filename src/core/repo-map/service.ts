@@ -53,7 +53,7 @@ export interface QueryRepoMapOptions {
 
 export type QueryRepoMapResult =
   | { status: "ready"; map: RepoMapV1; results: RepoMapQueryResult[]; fallback?: "references" }
-  | { status: "missing" | "invalid"; results: []; fallback?: undefined };
+  | { status: "missing" | "invalid"; results: []; fallback?: undefined; hint?: string };
 export type RepoMapHealth = "ready" | "missing" | "invalid" | "stale";
 
 export async function refreshRepoMap(options: RefreshRepoMapOptions): Promise<{ map: RepoMapV1; skipped: string[] }> {
@@ -77,12 +77,19 @@ export async function refreshRepoMap(options: RefreshRepoMapOptions): Promise<{ 
   return { map, skipped: inventory.skipped };
 }
 
+/** Why a cache cannot be read: written by an older extractor, or not a repo map at all. */
+async function invalidCacheHint(root: string): Promise<string> {
+  const cause = (await isOlderExtractorCache(root)) ? "was written by an older extractor" : "is unreadable or damaged";
+  return `the cache ${cause}; run harnix repo-map --refresh`;
+}
+
 export async function queryRepoMap(options: QueryRepoMapOptions): Promise<QueryRepoMapResult> {
   let map: RepoMapV1;
   try {
     map = await readRepoMap(options.root);
   } catch (error: unknown) {
-    return isMissingPathError(error) ? { results: [], status: "missing" } : { results: [], status: "invalid" };
+    if (isMissingPathError(error)) return { results: [], status: "missing" };
+    return { hint: await invalidCacheHint(options.root), results: [], status: "invalid" };
   }
   const limit = options.limit ?? 20;
   const results = await withMatchedSymbols(
@@ -142,7 +149,8 @@ export async function impactRepoMap(
   try {
     map = await readRepoMap(options.root);
   } catch (error: unknown) {
-    return createUnavailableRepoMapImpact(isMissingPathError(error) ? "missing" : "invalid", options);
+    if (isMissingPathError(error)) return createUnavailableRepoMapImpact("missing", options);
+    return { ...createUnavailableRepoMapImpact("invalid", options), hint: await invalidCacheHint(options.root) };
   }
   return suggestedFor(createRepoMapImpact(map, options), map, options.target);
 }
@@ -154,7 +162,8 @@ export async function impactRepoMapTests(
   try {
     map = await readRepoMap(options.root);
   } catch (error: unknown) {
-    return createUnavailableRepoMapTests(isMissingPathError(error) ? "missing" : "invalid", options);
+    if (isMissingPathError(error)) return createUnavailableRepoMapTests("missing", options);
+    return { ...createUnavailableRepoMapTests("invalid", options), hint: await invalidCacheHint(options.root) };
   }
   const contentMatches = await findContentTests(map, options.root, options.target);
   return suggestedFor(findAffectedTests(map, { ...options, contentMatches }), map, options.target);
@@ -204,7 +213,8 @@ export async function refsRepoMap(
   try {
     map = await readRepoMap(options.root);
   } catch (error: unknown) {
-    return createUnavailableRepoMapRefs(isMissingPathError(error) ? "missing" : "invalid", options);
+    if (isMissingPathError(error)) return createUnavailableRepoMapRefs("missing", options);
+    return { ...createUnavailableRepoMapRefs("invalid", options), hint: await invalidCacheHint(options.root) };
   }
   return findRepoMapReferences(map, options);
 }

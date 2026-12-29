@@ -89,6 +89,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
       joinList,
     )
     .option("--met", "Mark the --criterion IDs met from fresh passing evidence")
+    .option("--waive", "Waive the --criterion IDs (requires --reason)")
     .option(
       "--evidence-ids <ids>",
       "Explicit passing evidence IDs for --criterion (separated by comma, plus or space, or repeated)",

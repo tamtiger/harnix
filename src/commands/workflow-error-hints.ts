@@ -11,7 +11,7 @@ interface HintRule {
   readonly hint: string;
 }
 
-const SET_INPUT = 'harnix workflow --set-check <id> --input "src/**+test/**" --reason "<lý do>" --brief';
+const SET_INPUT = 'harnix workflow --set-check <id> --input "src/**" --input "test/**" --reason "<lý do>" --brief';
 
 /**
  * The one table of runnable corrections for workflow errors. The core keeps its messages unchanged; this layer adds the

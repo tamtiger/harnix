@@ -94,6 +94,7 @@ export const FLAG_OWNERS: readonly FlagOwner[] = [
   { name: "--artifact", isSet: (f) => listed(f.artifact), actions: ["evidence"] },
   { name: "--digest", isSet: (f) => f.digest !== undefined, actions: ["evidence"] },
   { name: "--met", isSet: (f) => f.met === true, actions: ["criterion", "evidence"] },
+  { name: "--waive", isSet: (f) => f.waive === true, actions: ["criterion"] },
   {
     name: "--evidence-ids",
     isSet: (f) => f.evidenceIds !== undefined,

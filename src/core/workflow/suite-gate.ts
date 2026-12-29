@@ -170,13 +170,17 @@ export async function suiteGateProblem(
   projectRoot: string,
   task: TaskRecord,
   requirePass: boolean,
+  action: "ready" | "finish" = "finish",
 ): Promise<string | undefined> {
   try {
     const plan = await buildVerifyPlan(projectRoot);
     if (!plan.hasTests) return undefined;
-    const check = await selectSuiteCheck(projectRoot, task, plan, "finish");
+    const check = await selectSuiteCheck(projectRoot, task, plan, action);
     if (check === undefined)
-      return 'no required check covers source and tests with the project test command (for example inputs ["src/**","test/**"]; a lone "*" or single files do not count); finish will refuse.';
+      return (
+        'no required check covers source and tests with the project test command (for example inputs ["src/**","test/**"]; a lone "*" or single files do not count); ' +
+        `${action} will refuse.`
+      );
     if (!requirePass || authorizedRedBaseline(task, check)) return undefined;
     const latest = selectLatestEvidence(task.evidence, check.id);
     if (latest?.result !== "pass")

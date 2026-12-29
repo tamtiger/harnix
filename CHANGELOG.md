@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.3.9] - 2026-12-29
+
+### Fixed
+
+- harnix tool chạy đúng lệnh con trên PowerShell, repo-map --workspace --refs, workflow --criterion --waive, cùng các sửa lỗi và gợi ý từ audit hai tuần session
+
 ## [3.3.8] - 2026-12-29
 
 ### Added

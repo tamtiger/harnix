@@ -50,8 +50,9 @@ describe("repo-map cache written by extractor version 1", () => {
     const tests = await impactRepoMapTests({ limit: 5, root, target: "a.ts" });
     const refs = await refsRepoMap({ limit: 5, root, symbol: "fresh" });
 
-    expect(query).toMatchObject({ hint: HINT, results: [], status: "invalid" });
-    for (const result of [impact, tests, refs]) expect(result).toMatchObject({ hint: HINT, status: "invalid" });
+    const hint = expect.stringContaining(HINT) as string;
+    expect(query).toMatchObject({ hint, results: [], status: "invalid" });
+    for (const result of [impact, tests, refs]) expect(result).toMatchObject({ hint, status: "invalid" });
   });
 
   it("is left untouched by every read", async () => {

@@ -1,7 +1,7 @@
 import { WORKFLOW_ACTIONS, actionFlagName } from "./actions.js";
 
 /** How `--reason` applies to an action; an action not listed does not accept it. */
-export type ReasonRule = "required" | "after-planning" | "optional";
+export type ReasonRule = "required" | "after-planning" | "optional" | "with-waive";
 
 export const REASON_RULES: Readonly<Record<string, ReasonRule>> = {
   setCheck: "after-planning",
@@ -11,6 +11,7 @@ export const REASON_RULES: Readonly<Record<string, ReasonRule>> = {
   replaceCheck: "required",
   resetBreaker: "required",
   cancel: "required",
+  criterion: "with-waive",
   transition: "optional",
   setTitle: "optional",
   setGoal: "optional",
@@ -27,6 +28,7 @@ const TEXT: Record<ReasonRule, string> = {
   required: "required (10-1000 characters)",
   "after-planning": "optional in planning, required (10-1000 characters) after planning",
   optional: "optional (10-1000 characters when given)",
+  "with-waive": "required with --waive (10-1000 characters), not accepted with --met",
 };
 
 /** Actions whose reason travels inside the stdin or file envelope instead of the `--reason` flag. */

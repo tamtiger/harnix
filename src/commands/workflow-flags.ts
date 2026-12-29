@@ -30,6 +30,7 @@ export interface WorkflowFlags {
   required?: boolean;
   transition?: string;
   criterion?: string;
+  waive?: boolean;
   runCheck?: string;
   setCheck?: string;
   setBaseline?: string;
@@ -122,7 +123,8 @@ export function selectActions(flags: WorkflowFlags): string[] {
   }
 
   if (selected.includes("evidence")) {
-    if (selected.length === 2 && selected.includes("criterion") && flags.met === true) return ["evidence"];
+    if (selected.length === 2 && selected.includes("criterion") && flags.met === true && flags.waive !== true)
+      return ["evidence"];
     throw new Error(
       "workflow --evidence combines only with --criterion <ids> --met (one command records the pass and marks the criteria).",
     );
@@ -133,8 +135,10 @@ export function selectActions(flags: WorkflowFlags): string[] {
     throw new Error(`${EXACTLY_ONE_ACTION_MESSAGE}\n${conflictHint(selected)}`);
   }
 
-  if (selected.includes("criterion") && flags.met !== true) {
-    throw new Error("workflow --criterion requires --met.");
+  if (selected.includes("criterion") && (flags.met !== true || flags.waive === true)) {
+    throw new Error(
+      flags.waive === true ? "workflow --criterion --waive runs on its own." : "workflow --criterion requires --met.",
+    );
   }
 
   if (selected.includes("runChecks")) assertChecksBatch(flags, selected);
@@ -222,8 +226,23 @@ export function assertCommandShape(action: string, flags: WorkflowFlags, operand
     throw new Error("--check requires workflow --snapshot, --evidence or --add-criterion.");
 }
 
+/** `--criterion` marks `--met` from evidence, or `--waive` with the reason that is stored on the criterion. */
+function assertCriterionMark(flags: WorkflowFlags): void {
+  if (flags.met === true && flags.waive === true)
+    throw new Error("workflow --criterion takes --met or --waive, not both.");
+  if (flags.waive !== true) {
+    if (flags.met !== true) throw new Error("workflow --criterion requires --met.");
+    if (flags.reason !== undefined) throw new Error("--reason goes with --criterion --waive only, not --met.");
+    return;
+  }
+  if (flags.evidenceIds !== undefined) throw new Error("--evidence-ids goes with --criterion --met only, not --waive.");
+  const length = flags.reason?.trim().length ?? 0;
+  if (length < 10 || length > 1000)
+    throw new Error("workflow --criterion --waive requires --reason (10-1000 characters).");
+}
+
 function assertActionRequirements(action: string, flags: WorkflowFlags): void {
-  if (action === "criterion" && flags.met !== true) throw new Error("workflow --criterion requires --met.");
+  if (action === "criterion") assertCriterionMark(flags);
   if (action === "addCriterion") assertAddCriterion(flags);
   if (action === "replaceCheck" && flags.reason === undefined)
     throw new Error("workflow --replace-check requires --reason.");

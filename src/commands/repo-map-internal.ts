@@ -12,6 +12,7 @@ import {
   refsRepoMap,
 } from "src/core/repo-map/service.js";
 import { queryWorkspaceRepoMap } from "src/core/repo-map/workspace.js";
+import { findWorkspaceReferences } from "src/core/repo-map/workspace-refs.js";
 import {
   eventsRepoMapInternal,
   eventsWorkspaceRepoMapInternal,
@@ -30,6 +31,7 @@ import {
   compactImpact,
   compactOutline,
   compactRefs,
+  compactWorkspaceRefs,
   compactTests,
   formatQueryResults,
   parseRepoMapFormat,
@@ -95,6 +97,7 @@ async function runReadAction(cwd: string, options: RepoMapCliOptions): Promise<u
   const diff = await runDiffAction(cwd, options);
   if (diff !== undefined) return diff;
   const limit = parseRepoMapLimit(options.limit ?? "20");
+  if (options.refs !== undefined && options.workspace !== undefined) return workspaceRefs(cwd, options, limit);
   if (options.refs !== undefined) {
     const target = options.path === undefined ? undefined : parseRepoMapPath(options.path, "--path");
     return refsRepoMapInternal(
@@ -131,6 +134,14 @@ async function runReadAction(cwd: string, options: RepoMapCliOptions): Promise<u
   return dispatchQueryOrStatus(cwd, options, limit);
 }
 
+async function workspaceRefs(cwd: string, options: RepoMapCliOptions, limit: number): Promise<unknown> {
+  const workspacePath = typeof options.workspace === "string" ? options.workspace : undefined;
+  const root = await resolveWorkspaceRoot(cwd, workspacePath);
+  const symbol = parseRepoMapSymbol(options.refs!, "--refs");
+  const result = await findWorkspaceReferences({ limit, root, symbol });
+  return parseRepoMapListFormat(options.format) === "compact" ? compactWorkspaceRefs(result) : result;
+}
+
 export async function queryWorkspaceRepoMapInternal(
   cwd: string,
   query: string,
@@ -147,6 +158,14 @@ export async function queryWorkspaceRepoMapInternal(
     results: formatted,
     scope: "workspace",
   };
+}
+
+const UNINDEXED_TEXT =
+  "repo-map indexes paths and symbol names, not string literals or comments: search that text with grep.";
+
+function queryHint(status: string, results: number, cause: string | undefined): { hint?: string } {
+  if (status !== "ready") return { hint: cause ?? repoMapRefreshHint };
+  return results === 0 ? { hint: UNINDEXED_TEXT } : {};
 }
 
 export async function queryRepoMapInternal(
@@ -176,7 +195,7 @@ export async function queryRepoMapInternal(
   const formatted = formatQueryResults(result.results, format);
   return {
     ...(format === "json" ? {} : { format }),
-    ...(result.status === "ready" ? {} : { hint: repoMapRefreshHint }),
+    ...queryHint(result.status, formatted.length, result.status === "ready" ? undefined : result.hint),
     ...(result.status === "ready" && result.fallback !== undefined ? { fallback: result.fallback } : {}),
     results: formatted,
     scope: "project",

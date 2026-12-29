@@ -212,17 +212,26 @@ async function readMemberCache(
   return slice === undefined ? { status: "missing" } : { map: slice, source: "workspace", status: "ready" };
 }
 
-export async function queryWorkspaceRepoMap(options: WorkspaceQueryOptions): Promise<WorkspaceQueryResult> {
-  const members = await discoverWorkspaceMembers(options.root);
-  const memberSummaries: WorkspaceMemberResultSummary[] = [];
-  const allResults: RepoMapQueryResult[] = [];
-  let cachedRoot: Promise<WorkspaceRootCache> | undefined;
-  const rootCache = (): Promise<WorkspaceRootCache> => (cachedRoot ??= readWorkspaceRootCache(options.root));
+export interface ReadyWorkspaceMember {
+  member: WorkspaceMember;
+  map: RepoMapV1;
+  /** `workspace`: a slice of the root cache, whose paths already start with the member name. */
+  source: "member" | "workspace";
+}
 
-  for (const member of members) {
+/** Every member of the workspace with the cache that serves it, and the summary that names those without one. */
+export async function readWorkspaceMembers(
+  root: string,
+): Promise<{ summaries: WorkspaceMemberResultSummary[]; ready: ReadyWorkspaceMember[] }> {
+  const summaries: WorkspaceMemberResultSummary[] = [];
+  const ready: ReadyWorkspaceMember[] = [];
+  let cachedRoot: Promise<WorkspaceRootCache> | undefined;
+  const rootCache = (): Promise<WorkspaceRootCache> => (cachedRoot ??= readWorkspaceRootCache(root));
+
+  for (const member of await discoverWorkspaceMembers(root)) {
     const cache = await readMemberCache(member, rootCache);
     if (cache.status !== "ready") {
-      memberSummaries.push({
+      summaries.push({
         ...(cache.status === "missing" ? { hint: MISSING_CACHE_HINT } : {}),
         name: member.name,
         records: 0,
@@ -230,19 +239,23 @@ export async function queryWorkspaceRepoMap(options: WorkspaceQueryOptions): Pro
       });
       continue;
     }
-    memberSummaries.push({
-      name: member.name,
-      records: cache.map.records.length,
-      source: cache.source,
-      status: "ready",
-    });
-    for (const res of searchRepoMap(cache.map, options.query, options.limit ?? 20, options.signals)) {
-      allResults.push(cache.source === "member" ? { ...res, path: `${member.name}/${res.path}` } : res);
+    summaries.push({ name: member.name, records: cache.map.records.length, source: cache.source, status: "ready" });
+    ready.push({ map: cache.map, member, source: cache.source });
+  }
+  return { ready, summaries };
+}
+
+export async function queryWorkspaceRepoMap(options: WorkspaceQueryOptions): Promise<WorkspaceQueryResult> {
+  const { ready, summaries } = await readWorkspaceMembers(options.root);
+  const allResults: RepoMapQueryResult[] = [];
+  for (const { map, member, source } of ready) {
+    for (const res of searchRepoMap(map, options.query, options.limit ?? 20, options.signals)) {
+      allResults.push(source === "member" ? { ...res, path: `${member.name}/${res.path}` } : res);
     }
   }
 
   allResults.sort((a, b) => b.score - a.score || compareCodeUnits(a.path, b.path));
-  return { members: memberSummaries, results: allResults.slice(0, options.limit ?? 20), scope: "workspace" };
+  return { members: summaries, results: allResults.slice(0, options.limit ?? 20), scope: "workspace" };
 }
 
 export interface WorkspaceStatusResult {

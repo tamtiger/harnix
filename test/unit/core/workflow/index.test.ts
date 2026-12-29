@@ -70,6 +70,7 @@ describe("workflow index", () => {
       "validateWorkflowBatchEnvelope",
       "verificationRetryDisposition",
       "verificationStages",
+      "waiveCriteriaWorkflow",
       "withTargetTask",
       "workflowEnvelopeSchema",
     ]);

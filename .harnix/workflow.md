@@ -60,7 +60,7 @@ harnix workflow --scaffold-docs [--prd-file <p>] [--plan-file <p>] [--force] --b
 harnix workflow --transition ready/ready [--reviewed] [--dry-run] --brief
 harnix workflow --run-checks --criterion <ids> --met --transition verifying/finishing --finish --brief   # end the task once the diff meets each criterion: runs the pending checks, stops at a failure
 harnix workflow --run-check <check-id> --brief   # runs the declared command (or repeat it after --); a failure exits 1, output at logPath
-harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--finish] --brief
+harnix workflow --criterion <ids> --met [--transition verifying/finishing] [--finish] --brief   # or --waive --reason
 harnix workflow --reset-breaker <check-id> --reason "<why>" --brief   # only when the user explicitly says reset
 harnix workflow --replace-check <old> <new> --reason "<why>" [--command --input --criteria --cwd] --brief   # only when the user allows it
 harnix workflow --set-check <id> --description "<t>" --scope focused --command "<cmd>" [--cwd <p>] --criteria <ids> --input "src/**" --reason "<why>" --brief

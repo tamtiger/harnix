@@ -1,5 +1,6 @@
+import type { WorkspaceRefsResult } from "./workspace-refs.js";
 import type { RepoMapImpactResultV1 } from "./impact.js";
-import type { RepoMapRefsResultV1 } from "./refs.js";
+import type { RepoMapRefsResultV1, RepoMapSymbolReferenceV1 } from "./refs.js";
 import type { RepoMapTestsResultV1 } from "./tests.js";
 import type { RepoMapFileKind, RepoMapOutlineResultV1, RepoMapQueryResult } from "./types.js";
 
@@ -71,8 +72,16 @@ export function compactRefs(result: RepoMapRefsResultV1): Record<string, unknown
   return {
     ...result,
     format: "compact",
-    references: result.references.map((ref) => `${ref.path}:${ref.line} ${ref.kind} ${ref.preview.slice(0, 80)}`),
+    references: result.references.map(compactReference),
   };
+}
+
+const compactReference = (ref: RepoMapSymbolReferenceV1): string =>
+  `${ref.path}:${ref.line} ${ref.kind} ${ref.preview.slice(0, 80)}`;
+
+/** The path of a workspace reference starts with its project, so the string needs no extra field. */
+export function compactWorkspaceRefs(result: WorkspaceRefsResult): Record<string, unknown> {
+  return { ...result, format: "compact", results: result.results.map(compactReference) };
 }
 
 /** `path@distance` per dependent. */

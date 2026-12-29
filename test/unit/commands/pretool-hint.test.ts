@@ -361,3 +361,26 @@ describe("oncePerSessionKind", () => {
     expect(text.length).toBeLessThan(260);
   });
 });
+
+describe("pretoolHintFor on a word that names no symbol", () => {
+  const grep = (pattern: string) =>
+    pretoolHintFor({ hook_event_name: "PreToolUse", tool_name: "Grep", tool_input: { pattern } });
+
+  it("stays quiet for language keywords and upper-case note tags", () => {
+    for (const word of [
+      "namespace",
+      "public",
+      "return",
+      "import",
+      "class",
+      "impl",
+      "trait",
+      "match",
+      "NOTE",
+      "FIXME",
+      "WARNING",
+    ])
+      expect(grep(word)).toBeUndefined();
+    for (const symbol of ["Namespace", "publicKey", "MAX_FILES", "OrderService"]) expect(grep(symbol)).toBeDefined();
+  });
+});

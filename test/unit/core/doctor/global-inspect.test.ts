@@ -1,4 +1,4 @@
-import { mkdir, symlink, writeFile } from "node:fs/promises";
+import { mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -135,5 +135,35 @@ describe("global integration inspection", () => {
     expect(result.findings).toContainEqual(
       expect.objectContaining({ code: "codex-agents-override-shadowed", severity: "warning" }),
     );
+  });
+});
+
+describe("a platform root with nothing left in it", () => {
+  it("is one missing-surface finding for the root, not one per file", async () => {
+    const home = await temporaryUserHome();
+    const homeResolver = () => Promise.resolve(home);
+    const two = [
+      ...desired("x"),
+      { path: "skills/harnix-debug/SKILL.md", sourceId: "d", kind: "file" as const, content: "y" },
+    ];
+    await setupGlobal({
+      platforms: ["antigravity"],
+      plans: { desired: () => two, memberMatchers: () => undefined },
+      generatorVersion: "2.0.0",
+      commandLookup: () => Promise.resolve(true),
+      lockAcquirer: acquireHarnixFileLock,
+      homeResolver,
+      environment: {},
+    });
+    await rm(join(home, ".gemini", "config"), { force: true, recursive: true });
+    const roots = await resolveUserPlatformRoots({ homeResolver, environment: {} });
+    const targets = globalTargets(["antigravity"], roots).map((target): DoctorTarget => ({ ...target, desired: two }));
+
+    const result = await inspectPlatform("antigravity", targets, roots, "2.0.0");
+
+    expect(result.state).toBe("drifted");
+    const missing = result.findings.filter((item) => item.code === "global-managed-missing");
+    expect(missing).toEqual([expect.objectContaining({ severity: "warning", fixable: true })]);
+    expect(missing[0]?.message).toMatch(/None of the 2 Harnix surfaces/u);
   });
 });

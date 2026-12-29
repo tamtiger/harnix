@@ -140,6 +140,7 @@ describe("CLI command contract", () => {
       "--evidence",
       "--criterion",
       "--met",
+      "--waive",
       "--evidence-ids",
       "--migrate",
       "--run-check",

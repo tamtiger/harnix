@@ -22,6 +22,7 @@ import {
   saveWorkflow,
   setCheckWorkflow,
   setCriterionWorkflow,
+  waiveCriteriaWorkflow,
   setGoalWorkflow,
   setPathsWorkflow,
   setTitleWorkflow,
@@ -121,10 +122,11 @@ export const WORKFLOW_HANDLERS: Record<string, Handler> = {
   },
   criterion: async (context) => {
     const { flags, root } = context;
-    const task = await markCriteriaMetWorkflow(root, {
-      criterionIds: splitList(flags.criterion as string),
-      evidenceIds: flags.evidenceIds === undefined ? undefined : splitList(flags.evidenceIds),
-    });
+    const criterionIds = splitList(flags.criterion as string);
+    const evidenceIds = flags.evidenceIds === undefined ? undefined : splitList(flags.evidenceIds);
+    const task = flags.waive
+      ? await waiveCriteriaWorkflow(root, { criterionIds, reason: flags.reason as string })
+      : await markCriteriaMetWorkflow(root, { criterionIds, evidenceIds });
     return presentTask(context, task);
   },
   setCheck: async (context) => {

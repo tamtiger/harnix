@@ -15,6 +15,15 @@ const SUBAGENT_TOOLS = new Set(["Task", "Agent"]);
 
 /** One identifier of at least three characters; anything with spaces, regex syntax or accents is a text search. */
 const SYMBOL = /^[A-Za-z_][A-Za-z0-9_]{2,79}$/u;
+/** Keywords and note tags that look like identifiers but name nothing `--refs` could follow. */
+const NOT_A_SYMBOL: ReadonlySet<string> = new Set(
+  (
+    "abstract async await break case catch class const continue default delete else enum export extends false " +
+    "finally for from func function implements import interface let namespace new null override package private " +
+    "protected public readonly record return sealed static struct super switch this throw true try type typeof " +
+    "undefined using var virtual void while yield def elif fn impl lambda match mod pub trait use BUG DEBUG ERROR FIXME HACK INFO NOTE TODO WARNING XXX"
+  ).split(" "),
+);
 const RECURSIVE_GREP_FLAG = /^-[A-Za-z]*[rR][A-Za-z]*$/u;
 
 export function isPreToolUseEvent(value: unknown): boolean {
@@ -194,7 +203,7 @@ function gitGrepSymbol(rest: readonly string[]): string | undefined {
 
 function symbolOf(pattern: string): string | undefined {
   const bare = pattern.replace(/^\\b/u, "").replace(/\\b$/u, "");
-  return SYMBOL.test(bare) ? bare : undefined;
+  return SYMBOL.test(bare) && !NOT_A_SYMBOL.has(bare) ? bare : undefined;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

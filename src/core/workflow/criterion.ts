@@ -12,6 +12,7 @@ import { laterTimestamp } from "src/core/tasks/workflow-helpers.js";
 import { computeInputDigest, digestMatches } from "src/core/verification/input-digest.js";
 import { compareCodeUnits } from "src/utils/order.js";
 import { resolveSafeHarnixPath } from "src/utils/paths.js";
+import { batchWorkflow } from "./batch.js";
 import { saveWorkflow } from "./save.js";
 import { authorizedRedBaseline } from "./suite-gate.js";
 import { currentInstant } from "./support.js";
@@ -69,6 +70,23 @@ export async function freshEvidence(root: string, task: TaskRecordV3, criterionI
     );
   }
   return ids;
+}
+
+/** Waives criteria with one reason, by the rules of `--batch`: free in planning, one guarded replan save afterwards. */
+export async function waiveCriteriaWorkflow(
+  root: string,
+  input: { criterionIds: readonly string[]; reason: string },
+  injectedNow?: string,
+): Promise<TaskRecord> {
+  const task = await resolveActiveTask(await resolveSafeHarnixPath(root));
+  if (!task) throw noActiveTaskError("Workflow criterion update");
+  const known = task.acceptanceCriteria.map((criterion) => criterion.id);
+  const ids = [...new Set(input.criterionIds)];
+  for (const id of ids)
+    if (!known.includes(id)) throw unknownIdError(`Workflow criterion ${id} is not declared.`, "criterion", id, known);
+  const reason = input.reason.trim();
+  const criteria = ids.map((id) => ({ id, status: "waived", waiverReason: reason }));
+  return batchWorkflow(root, { reason, criteria }, injectedNow);
 }
 
 /** Marks criteria `met` from evidence already recorded; the ordinary save guards still validate the result. */

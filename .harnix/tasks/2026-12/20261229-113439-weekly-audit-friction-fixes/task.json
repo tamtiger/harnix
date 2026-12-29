@@ -1,0 +1,745 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261229-113439-weekly-audit-friction-fixes",
+  "title": "Sửa harnix tool trên PowerShell và ma sát từ audit tuần",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Sửa lỗi và chức năng còn thiếu đã tái hiện được từ audit session 7 ngày (22 đến 29/12/2026)",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool run-summary, with-server và prove-test chạy đúng lệnh con, kể cả cờ của lệnh con, khi shim PowerShell đã bỏ dấu --; find-polluter không đoán được ranh giới nên báo lỗi kèm cách gõ '--'",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-args-3",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Từ task thứ ba nối bằng --follow-up mà không có epic, --init in notice nêu ngưỡng 3 task liên quan và lệnh --init-epic hoặc --epic",
+      "status": "waived",
+      "evidenceIds": [],
+      "waiverReason": "Người dùng yêu cầu bỏ ac-2: task cũ không gom vào epic được nên notice không có tác dụng"
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix repo-map --workspace --refs <symbol> trả khai báo và tham chiếu của mọi project con, mỗi kết quả ghi project chứa nó; --refs không có --workspace giữ nguyên đầu ra",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-refs-3",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "--init báo notice khi check suite vừa khai sẽ bị gate ready từ chối (inputs không phủ cả source và test, hoặc command không phải lệnh test của dự án); không chặn lệnh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-flags-2",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "harnix workflow --criterion <ids> --waive --reason <lý do> đánh dấu miễn tiêu chí mà không phải viết JSON; thiếu --reason thì bị từ chối",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-flags-2",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "harnix workflow --tick trên task Lite không có plan.md thoát 0 kèm notice không có gì để tick; task Full thiếu plan.md vẫn báo lỗi",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-flags-2",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "Chuyển lại ready/ready từ checkpoint replan không in lại notice Undo, Conditions, Premortem; lần ready đầu vẫn in",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-flags-2",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "Script audit không đếm test đỏ của run-summary, finding của precommit hay doctor là lỗi lệnh Harnix; phong bì ok false có error vẫn được đếm",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-audit-2",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-9",
+      "text": "Gợi ý sửa input của gate ready và finish đưa ra lệnh chạy được (lặp --input cho từng glob) thay cho --input src/**+test/** không khớp file nào",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-hint-2",
+        "ev-check-suite-2"
+      ]
+    },
+    {
+      "id": "ac-10",
+      "text": "repo-map --cached trả invalid thì hint nói rõ cache do phiên bản extractor cũ tạo hay bị hỏng, kèm lệnh refresh",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-repomap-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-11",
+      "text": "repo-map --query không có kết quả thì hint nói repo-map chỉ index đường dẫn và tên symbol, không index chuỗi hay comment, nên dùng tìm chữ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-repomap-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-12",
+      "text": "Lời nhắc PreToolUse và PostToolUse không đề xuất --refs cho từ khoá ngôn ngữ hay nhãn ghi chú viết hoa, ví dụ namespace, public, NOTE",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-nudge-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    },
+    {
+      "id": "ac-13",
+      "text": "doctor gộp các global-managed-missing của một root không còn file nào thành một finding cho root đó, vẫn là warning và vẫn chỉ cách sửa",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-doctor-2",
+        "ev-check-gates-2",
+        "ev-check-lint-2",
+        "ev-check-suite-2",
+        "ev-check-types-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-args",
+      "description": "check-args",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/core/tools --coverage.enabled=false",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ]
+    },
+    {
+      "id": "check-refs",
+      "description": "check-refs",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/integration/scenarios/repo-map-workspace.test.ts test/unit/cli-helpers.test.ts --coverage.enabled=false",
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "src/cli-helpers.ts",
+        "src/commands/**",
+        "src/core/repo-map/**",
+        "test/integration/scenarios/repo-map-workspace.test.ts",
+        "test/unit/cli-helpers.test.ts"
+      ]
+    },
+    {
+      "id": "check-gates",
+      "description": "check-gates",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm run test:gates",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "docs/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-lint",
+      "description": "check-lint",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run lint",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-types",
+      "description": "check-types",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run typecheck",
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-12",
+        "ac-13",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-flags",
+      "description": "Ca --init notice, --waive, --tick và notice ready",
+      "command": "pnpm exec vitest run test/integration/commands/workflow-flags.test.ts test/integration/scenarios/workflow-friction.test.ts --coverage.enabled=false",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-audit",
+      "description": "Bộ đếm lỗi của script audit",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-8"
+      ],
+      "inputs": [
+        "scripts/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/workflow/audit --coverage.enabled=false"
+    },
+    {
+      "id": "check-hint",
+      "description": "check-hint",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm exec vitest run test/unit/commands --coverage.enabled=false",
+      "criterionIds": [
+        "ac-9"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-repomap",
+      "description": "Hint của repo-map",
+      "command": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios/repo-map-hints.test.ts test/migration/repo-map-extractor-v2.test.ts --coverage.enabled=false",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-10",
+        "ac-11"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-nudge",
+      "description": "Lời nhắc tìm symbol",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-12"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/commands --coverage.enabled=false"
+    },
+    {
+      "id": "check-doctor",
+      "description": "Gộp finding global",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-13"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm exec vitest run test/unit/core/doctor --coverage.enabled=false"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-29T13:22:00.066+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng yêu cầu bỏ ac-2: task cũ không gom vào epic được nên notice không có tác dụng",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2026-12-29T13:25:06.001+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng yêu cầu đào tiếp lỗi trong audit và sửa hai chỗ khó chịu khi bỏ ac-2",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2026-12-29T13:36:19.510+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Lỗi tìm thấy khi đọc thêm session và đã tái hiện",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-04",
+      "recordedAt": "2026-12-29T13:59:12.807+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Người dùng yêu cầu tái hiện bốn mục mới nghe báo và đưa vào plan",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-05",
+      "recordedAt": "2026-12-29T13:59:21.458+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Bỏ từ bị gate coi là placeholder",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "ev-check-args-1",
+      "checkId": "check-args",
+      "recordedAt": "2026-12-29T14:12:22.742+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "30085054d3c2d66222101fbc9d8296ee460ae6eacdbc1a73920f3ea8706bd823",
+      "durationMs": 11939
+    },
+    {
+      "id": "ev-check-args-2",
+      "checkId": "check-args",
+      "recordedAt": "2026-12-29T14:13:49.049+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "30085054d3c2d66222101fbc9d8296ee460ae6eacdbc1a73920f3ea8706bd823",
+      "durationMs": 11534
+    },
+    {
+      "id": "ev-check-refs-1",
+      "checkId": "check-refs",
+      "recordedAt": "2026-12-29T14:13:52.431+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/scenarios/repo-map-workspace.test.ts test/unit/cli-helpers.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8a8ed0c0b3e4926eba01d7906935f2ed664d2fbcc0877c937090a6fc5329dd49",
+      "durationMs": 2692
+    },
+    {
+      "id": "task-contract-revision-06",
+      "recordedAt": "2026-12-29T14:19:45.518+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Test mới nằm ở workflow-friction.test.ts vì workflow-flags.test.ts đã quá 400 dòng",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-07",
+      "recordedAt": "2026-12-29T14:30:43.256+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Test mới chuyển sang test/integration/scenarios theo luật vị trí test",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-08",
+      "recordedAt": "2026-12-29T14:30:43.956+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Test hint của repo-map nằm ở integration/scenarios và migration",
+      "artifactPaths": [
+        ".harnix/tasks/20261229-113439-weekly-audit-friction-fixes/task.json"
+      ]
+    },
+    {
+      "id": "ev-check-args-3",
+      "checkId": "check-args",
+      "recordedAt": "2026-12-29T14:31:01.993+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "fcb70dd5e2d817002949de72eac723a3dfdbf5c1020bf27ad0de4449ec01fc48",
+      "durationMs": 12356
+    },
+    {
+      "id": "ev-check-refs-2",
+      "checkId": "check-refs",
+      "recordedAt": "2026-12-29T14:31:05.139+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/scenarios/repo-map-workspace.test.ts test/unit/cli-helpers.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2f99232bb9f7a1a155e556b01cd6f0f1abc783058ea41ea7a34f01f2bdf3f924",
+      "durationMs": 2862
+    },
+    {
+      "id": "ev-check-gates-1",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-29T14:31:15.422+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2f1e8cdd8dc6e3ffb847a0bb2fbc6d79f0e1a298674691c145c99ca45b4f8949",
+      "durationMs": 9696
+    },
+    {
+      "id": "ev-check-flags-1",
+      "checkId": "check-flags",
+      "recordedAt": "2026-12-29T14:31:22.969+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/workflow-flags.test.ts test/integration/scenarios/workflow-friction.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d2f12476473a579547f3b09154de2a5012cd2e7f68dd42761e62cdaed49a90ee",
+      "durationMs": 6822
+    },
+    {
+      "id": "ev-check-audit-1",
+      "checkId": "check-audit",
+      "recordedAt": "2026-12-29T14:31:25.402+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a44272d0bfc8ab2f955d3f29dd681eed1420481f6b4c8a640237d0f2378be0ca",
+      "durationMs": 1865
+    },
+    {
+      "id": "ev-check-hint-1",
+      "checkId": "check-hint",
+      "recordedAt": "2026-12-29T14:31:35.956+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "d42408ae79da4b3dbaa2c0128122b4ecd8a116bc4201dc699d03cd4770cc6f96",
+      "durationMs": 9927
+    },
+    {
+      "id": "ev-check-repomap-1",
+      "checkId": "check-repomap",
+      "recordedAt": "2026-12-29T14:31:42.074+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios/repo-map-hints.test.ts test/migration/repo-map-extractor-v2.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "3b804bb60ed4eb06483bad958cf7d4568530167ea23f42768894b5e5f5f2e6ed",
+      "durationMs": 5398
+    },
+    {
+      "id": "ev-check-nudge-1",
+      "checkId": "check-nudge",
+      "recordedAt": "2026-12-29T14:31:53.168+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a2f35230924a51ece2966b61461c053b9f8d1435c78f94e7ff08f1aa34c0c267",
+      "durationMs": 10402
+    },
+    {
+      "id": "ev-check-doctor-1",
+      "checkId": "check-doctor",
+      "recordedAt": "2026-12-29T14:32:01.654+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/doctor --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f9ffe0b84689e0a19ac58ca85df81f7ff820c5616f541960adad367fbcaad29b",
+      "durationMs": 7766
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-29T14:34:15.269+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7d9519d95db3dd14da6b904c4bf4099e7cc3badc97054d4db3ebcb5058f11067",
+      "durationMs": 132911
+    },
+    {
+      "id": "ev-check-lint-1",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-29T14:34:46.386+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "a505f5a6af225c715fe43b3e2779c2879a689c7d0f748dcead9398b2dd5ae03f",
+      "durationMs": 30391
+    },
+    {
+      "id": "ev-check-types-1",
+      "checkId": "check-types",
+      "recordedAt": "2026-12-29T14:34:54.288+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "98a80be7d27d1ac3eb204319e3d18007f22b2f1112627f17cf973be121cb5ba7",
+      "durationMs": 7188
+    },
+    {
+      "id": "ev-check-audit-2",
+      "checkId": "check-audit",
+      "recordedAt": "2026-12-29T14:45:05.323+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/workflow/audit --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "656826d7ca74f2e7508aac5f3f4803a24b09b2402d49cf036cd5493090581717",
+      "durationMs": 2452
+    },
+    {
+      "id": "ev-check-refs-3",
+      "checkId": "check-refs",
+      "recordedAt": "2026-12-29T14:45:08.968+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/scenarios/repo-map-workspace.test.ts test/unit/cli-helpers.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1557523414b239ff2e7423e81aeed8dab2126d322fac27eec7f4986a67d03252",
+      "durationMs": 3259
+    },
+    {
+      "id": "ev-check-repomap-2",
+      "checkId": "check-repomap",
+      "recordedAt": "2026-12-29T14:45:16.537+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/repo-map test/integration/scenarios/repo-map-hints.test.ts test/migration/repo-map-extractor-v2.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "79cbac250952038d1f120d940a7cfe8fc20eee723bd354dd17488b63d10cfcda",
+      "durationMs": 6999
+    },
+    {
+      "id": "ev-check-flags-2",
+      "checkId": "check-flags",
+      "recordedAt": "2026-12-29T14:45:25.280+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/integration/commands/workflow-flags.test.ts test/integration/scenarios/workflow-friction.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8484eeb22fa967d8a67165a6b87670afc2a440f37d070c52ed5787578a112865",
+      "durationMs": 7954
+    },
+    {
+      "id": "ev-check-doctor-2",
+      "checkId": "check-doctor",
+      "recordedAt": "2026-12-29T14:45:34.750+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/doctor --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "87878fd106e76efdf9f8b3695ac2c821cbde560c812cf805e6192a1911e71a72",
+      "durationMs": 8814
+    },
+    {
+      "id": "ev-check-gates-2",
+      "checkId": "check-gates",
+      "recordedAt": "2026-12-29T14:45:45.008+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "74372298c17e4b6cab772f23c8158c72e88e3618528ac85e3afc4e569d026727",
+      "durationMs": 9574
+    },
+    {
+      "id": "ev-check-hint-2",
+      "checkId": "check-hint",
+      "recordedAt": "2026-12-29T14:45:55.604+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ffbe732a515efe7a072f5cd2167c942c963bfdae2b536ab752862726e1f1fc4c",
+      "durationMs": 9935
+    },
+    {
+      "id": "ev-check-nudge-2",
+      "checkId": "check-nudge",
+      "recordedAt": "2026-12-29T14:46:06.333+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/commands --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "20eae164fcc9af31633a30015d6da70fded2c74621ed1a87b311442798fd8f60",
+      "durationMs": 10075
+    },
+    {
+      "id": "ev-check-types-2",
+      "checkId": "check-types",
+      "recordedAt": "2026-12-29T14:46:14.064+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b6e40fa297071675df974570e5da760a44bca92a619a360421509b9f8c4c1ba2",
+      "durationMs": 7030
+    },
+    {
+      "id": "ev-check-lint-2",
+      "checkId": "check-lint",
+      "recordedAt": "2026-12-29T14:46:45.160+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "551d0a952d62ffe57982a4a5af15f2ec339408d7ba48777b9a31ab1d56b5c743",
+      "durationMs": 30435
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-29T14:48:57.229+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e7733cbfff1c8032fdbdb50e6174a1bde0f4a53de242389252fa3fb49e5477ae",
+      "durationMs": 131368
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-29T11:34:39.458+07:00",
+  "updatedAt": "2026-12-29T14:49:07.468+07:00",
+  "completedAt": "2026-12-29T14:49:07.468+07:00"
+}

@@ -166,7 +166,7 @@ export function workflowEnvelopeSchema(): WorkflowEnvelopeSchemaV1 {
       "--evidence":
         "Append exactly one evidence item from a stdin envelope, or from --check, --result, --summary and optional --exit-code, --artifact, --digest flags; add --criterion <ids> --met (with --result pass) to mark those criteria met in the same save by the rule of --criterion --met (every required check covering a criterion needs a fresh pass, the one just recorded counts), and nothing is written when that is refused.",
       "--criterion":
-        "Mark criteria met from fresh passing evidence: --criterion <ids> --met [--evidence-ids <ids>]; schema v3 only.",
+        "Mark criteria met from fresh passing evidence: --criterion <ids> --met [--evidence-ids <ids>]; or waive them with --criterion <ids> --waive --reason <why>, a guarded replan save after planning; schema v3 only.",
       "--migrate":
         "Migrate the active unfinished legacy v1/v2 task to schema v3; optional stdin { checks } supplies criterionIds and inputs.",
       "--run-check":

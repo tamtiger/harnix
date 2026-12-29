@@ -1,3 +1,4 @@
+import { suiteGateProblem } from "src/core/workflow/suite-gate.js";
 import {
   initEpicWorkflow,
   initTaskWorkflow,
@@ -89,6 +90,8 @@ export const LIFECYCLE_HANDLERS: Record<string, Handler> = {
       process.stderr.write(
         `notice: follow-up of ${task.followUpOf ?? context.flags.followUp} has no epic, so ${task.id} belongs to none; pass --epic <epic-id> to attach it.\n`,
       );
+    const problem = await suiteGateProblem(context.root, task, false, "ready");
+    if (problem !== undefined) process.stderr.write(`notice: ready will refuse this task: ${problem}\n`);
     const taskDir = relative(
       context.root,
       await resolveTaskDirectory(await resolveSafeHarnixPath(context.root), task.id),

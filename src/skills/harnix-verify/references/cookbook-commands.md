@@ -24,6 +24,7 @@ harnix workflow --reset-breaker <check-id> --reason "<why, 10-1000 characters>" 
 - `--criterion <ids> --met --transition verifying/finishing --finish` marks criteria, advances and finishes in one call;
   start it with `--run-checks` to run the pending checks first (an implementing task moves to verifying itself, the first
   failing check stops the batch and the result lists `skipped`; it never replaces ready, the start of work or review).
+- `--criterion <ids> --waive --reason "<why>"` waives criteria the user dropped.
 - `--batch` is atomic and order does not matter: references between items resolve after all are applied. An unknown item
   field is refused by name; a check takes `cwd` like `--set-check`.
 - `--input` takes one glob, so repeat the flag; only `--with-check` joins globs with `+`. A `command` runs without a shell:

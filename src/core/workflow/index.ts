@@ -5,7 +5,7 @@ export { batchWorkflow, validateWorkflowBatchEnvelope } from "./batch.js";
 export type { WorkflowBatchEnvelope } from "./batch.js";
 export { briefPreflight, briefTask } from "./brief.js";
 export type { BriefTask } from "./brief.js";
-export { markCriteriaMetWorkflow } from "./criterion.js";
+export { markCriteriaMetWorkflow, waiveCriteriaWorkflow } from "./criterion.js";
 export type { MarkCriteriaInput } from "./criterion.js";
 export { setEpicOrderWorkflow } from "./epic-order.js";
 export { setBaselineWorkflow } from "./baseline.js";
