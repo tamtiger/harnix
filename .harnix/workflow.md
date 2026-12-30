@@ -54,7 +54,7 @@ Run from the repository root; read `harnix workflow --schema` once per session. 
 harnix status --summary | --criteria | --checks | --explain [--task <id>]   # no positional argument; --task reads another task
 harnix workflow --preflight
 harnix workflow --init --title "<title>" [--mode lite|full] [--goal "<g>"] [--text "<criterion>"]... [--with-check "id=<id>;command=<cmd>;criteria=<ac-1+ac-2>;input=<glob+glob>"] [--command "<cmd>"] [--input "src/**"] [--epic <id>] [--follow-up <id>] [--cwd <dir>] [--no-activate] [--with-lint] --brief
-harnix workflow --init-epic --title "<t>" --slug <s> --member "<title>|<slug>"... [--mode full] [--dry-run] --brief   # epic + every member, no JSON; Lite unless --mode full
+harnix workflow --init-epic --title "<t>" --slug <s> --member "<title>|<slug>[|cwd=<dir>][|command=<cmd>]"... [--mode full] [--dry-run] --brief   # epic + every member, no JSON; Lite unless --mode full
 harnix workflow --set-mode full [--task <id>] --brief   # planning Lite task to Full (never back)
 harnix workflow --scaffold-docs [--prd-file <p>] [--plan-file <p>] [--force] --brief   # Full task in planning: write prd.md/plan.md from the criteria and checks
 harnix workflow --transition ready/ready [--reviewed] [--dry-run] --brief

@@ -16,7 +16,7 @@ export interface InitEpicOptions {
   title: string | undefined;
   slug?: string | undefined;
   goal?: string | undefined;
-  /** One `<title>|<english-slug>` per member task, in run order. */
+  /** One `<title>|<english-slug>[|cwd=<dir>][|command=<cmd>]` per member task, in run order. */
   members: string[] | undefined;
   /** `lite` (default) or `full`, for every member. */
   mode?: string | undefined;
@@ -39,6 +39,23 @@ export interface InitEpicResult {
 interface MemberSpec {
   title: string;
   slug: string;
+  cwd?: string;
+  command?: string;
+}
+
+const MEMBER_OPTIONS = /\|(?=(?:cwd|command)=)/u;
+
+/** `[|cwd=<dir>][|command=<cmd>]` after the slug; the command comes last and keeps every later `|`. */
+function memberOptions(spec: string): { head: string; cwd?: string; command?: string; issue?: string } {
+  const start = spec.search(MEMBER_OPTIONS);
+  if (start < 0) return { head: spec };
+  const tail = spec.slice(start + 1);
+  const match = /^(?:cwd=([^|]*)(?:\||$))?(?:command=(.*))?$/su.exec(tail);
+  const head = spec.slice(0, start);
+  if (match === null) return { head, issue: `--member "${spec}": options are cwd=<dir> then command=<cmd>.` };
+  const cwd = match[1]?.trim();
+  const command = match[2]?.trim();
+  return { head, ...(cwd ? { cwd } : {}), ...(command ? { command } : {}) };
 }
 
 const EXAMPLE =
@@ -49,16 +66,21 @@ function parseMembers(raw: readonly string[]): { members: MemberSpec[]; issues: 
   const issues: string[] = [];
   const members: MemberSpec[] = [];
   for (const spec of raw) {
-    const cut = spec.lastIndexOf("|");
-    const title = (cut < 0 ? spec : spec.slice(0, cut)).trim();
-    const slug = cut < 0 ? undefined : spec.slice(cut + 1).trim();
+    const { head, issue, ...own } = memberOptions(spec);
+    if (issue !== undefined) {
+      issues.push(issue);
+      continue;
+    }
+    const cut = head.lastIndexOf("|");
+    const title = (cut < 0 ? head : head.slice(0, cut)).trim();
+    const slug = cut < 0 ? undefined : head.slice(cut + 1).trim();
     if (title === "" || slug === undefined || slug === "") {
       issues.push(`--member "${spec}" must be "<title>|<english-slug>" with both parts.`);
       continue;
     }
     const resolved = slugOrIssue(title, slug);
     if (resolved.slug === undefined) issues.push(`--member "${title}": ${resolved.issue ?? "invalid slug."}`);
-    else members.push({ title, slug: resolved.slug });
+    else members.push({ title, slug: resolved.slug, ...own });
   }
   const seen = new Set<string>();
   for (const { slug } of members) {
@@ -125,7 +147,8 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
         title: member.title,
         slug: member.slug,
         ...(options.mode === undefined ? {} : { mode: options.mode as TaskMode }),
-        command: options.command,
+        command: member.command ?? options.command,
+        ...(member.cwd === undefined ? {} : { cwd: member.cwd }),
         input: options.input,
         epicPending: epicId,
         injectedNow: formatInstant(baseMs + (index + 1) * 1000, timezone),

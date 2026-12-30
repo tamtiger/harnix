@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { createUnavailableRepoMapRefs, findRepoMapReferences } from "src/core/repo-map/refs.js";
+import { assertRefsOptions, createUnavailableRepoMapRefs, findRepoMapReferences } from "src/core/repo-map/refs.js";
 import { refreshRepoMap } from "src/core/repo-map/service.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
 
@@ -309,5 +309,13 @@ describe("repository map symbol references: declarations and paging", () => {
       "Svc/DepositService.Sync.cs",
       "Svc/DepositService.cs",
     ]);
+  });
+});
+
+describe("repository map symbol references given as file:symbol", () => {
+  it("answers with the command that takes both", () => {
+    expect(() => assertRefsOptions({ symbol: "src/core/a.ts:loadTask", limit: 20 })).toThrow(
+      "harnix repo-map --refs loadTask --path src/core/a.ts",
+    );
   });
 });

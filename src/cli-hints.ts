@@ -75,6 +75,13 @@ function argumentHints(program: Command, message: string, invoked: string | unde
   return [`harnix ${surplus[1]} ${accepts}; chạy harnix ${surplus[1]} --help để xem cờ.`];
 }
 
+function nearestOption(program: Command, invoked: string | undefined, flag: string): string[] {
+  const command = program.commands.find((candidate) => candidate.name() === invoked);
+  const flags = command?.options.flatMap((option) => (option.long === undefined ? [] : [option.long])) ?? [];
+  const nearest = closestMatch(flag, flags);
+  return nearest === undefined ? [] : [`Có phải ý bạn là ${nearest}?`];
+}
+
 /**
  * Hints Commander cannot give: an option that exists, but on another command, and a `--run-check` whose command was
  * not put after `--`, so its own options were read as harnix options.
@@ -99,6 +106,7 @@ export function commandHints(program: Command, argv: readonly string[], message:
         );
       }
     }
+    if (!ownerFound && !message.includes("Did you mean")) hints.push(...nearestOption(program, invoked, unknown[1]!));
     if (invoked === "workflow" && argv.includes("--run-check") && !argv.includes("--"))
       hints.push("Đặt lệnh cần chạy sau dấu --: harnix workflow --run-check <check-id> -- <exe> [args...].");
   }

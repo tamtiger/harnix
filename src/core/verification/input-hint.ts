@@ -29,7 +29,13 @@ export async function missingInputHint(projectRoot: string, input: string): Prom
   while (segments.length > 0 && !(await isDirectory(projectRoot, segments.join("/")))) segments.pop();
   const directory = segments.join("/");
   const replacement = directory === "" ? "**" : `${directory}/**`;
+  const globs = input.split("+").filter((glob) => glob !== "");
+  const joined =
+    globs.length > 1
+      ? ` A + does not join globs here; repeat the flag: ${globs.map((glob) => `--input ${glob}`).join(" ")}.`
+      : "";
   return (
+    joined +
     ` Nearest existing directory: ${directory === "" ? "the repository root" : `"${directory}"`}; ` +
     `use the input "${replacement}" (for example --input "${replacement}") so the digest covers files that still exist.`
   );

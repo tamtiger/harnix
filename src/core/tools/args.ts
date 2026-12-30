@@ -32,6 +32,13 @@ function separatorUse(specs: readonly ToolArgSpec[], argv: readonly string[]): "
   return positionals.length === 1 ? "command" : "ambiguous";
 }
 
+/** An unknown option of a tool that runs a command is most likely a flag of that command, written before `--`. */
+function separatorHint(specs: readonly ToolArgSpec[], use: string, tool: string, name: string): string {
+  if (!specs.some((spec) => spec.type === "positional" && spec.name.startsWith("--"))) return "";
+  const move = ` A flag of the command being run goes after --: harnix tool ${tool} -- <cmd> ${name}.`;
+  return use === "ambiguous" ? `${move} ${QUOTE_SEPARATOR}` : move;
+}
+
 /** Splits a tool's arguments by its declared options; an unknown option or a missing value is a usage error. */
 export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSpec[], tool: string): ParsedToolArgs {
   const separator = argv.indexOf("--");
@@ -58,7 +65,7 @@ export function parseToolArgs(argv: readonly string[], specs: readonly ToolArgSp
     if (spec === undefined) {
       throw new ToolUsageError(
         `Unknown option ${name} for tool ${tool}.`,
-        `harnix tool ${tool} --help lists the options.${use === "ambiguous" ? ` ${QUOTE_SEPARATOR}` : ""}`,
+        `harnix tool ${tool} --help lists the options.${separatorHint(specs, use, tool, name)}`,
       );
     }
     if (spec.type === "boolean") {

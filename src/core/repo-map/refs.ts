@@ -245,7 +245,11 @@ function emptyRefsResult(
 const WRAPPED_SYMBOL =
   /^(?:(?:class|interface|enum|struct|record|type|function)\s+)?(?:[\w$]+\.)*([\w$]+)\s*(?:\(\)?)?$/u;
 
+const FILE_AND_SYMBOL = /^([\w./-]+\.[A-Za-z0-9]+):([A-Za-z_$][\w$]*)$/u;
+
 function refsSymbolHint(symbol: string): string {
+  const pair = FILE_AND_SYMBOL.exec(symbol);
+  if (pair !== null) return `Gợi ý: harnix repo-map --refs ${pair[2]!} --path ${pair[1]!}`;
   const identifier = WRAPPED_SYMBOL.exec(symbol)?.[1];
   const runnable = identifier === undefined ? "" : `harnix repo-map --refs ${identifier} (tên định danh đã tách); `;
   return `Gợi ý: ${runnable}harnix repo-map --query <text> tìm văn bản dạng tự do.`;

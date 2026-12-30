@@ -123,3 +123,15 @@ describe("a value flag with no value", () => {
     expect(answer.hint).toMatch(/--set-check cần một giá trị ngay sau cờ \(--set-check <id>\)/u);
   });
 });
+
+describe("a mistyped option", () => {
+  it("names the nearest option of the same command", () => {
+    const hinted = commandHints(
+      createProgram(),
+      ["node", "harnix", "workflow", "--prefligth"],
+      "error: unknown option '--prefligth'",
+    );
+
+    expect(hinted).toContain("--preflight");
+  });
+});

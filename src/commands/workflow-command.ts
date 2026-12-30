@@ -54,7 +54,7 @@ export function registerWorkflowCommand(program: Command, options: WorkflowComma
     )
     .option(
       "--member <title|slug>",
-      "Member task of --init-epic as '<title>|<english-slug>' (repeat, in run order)",
+      "Member of --init-epic: '<title>|<english-slug>[|cwd=<dir>][|command=<cmd>]' (repeat, in run order)",
       collect,
       [],
     )

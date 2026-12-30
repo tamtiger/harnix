@@ -1,0 +1,9 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 1,
+  "id": "20261230-145121-cut-agent-errors-and-noise",
+  "title": "Giảm lỗi agent và nhiễu context theo audit 15-30/12",
+  "goal": "Agent sửa được lệnh sai ngay lượt sau, số đo session phản ánh đúng, context bớt nhiễu và repo-map đọc được nhánh khác.",
+  "createdAt": "2026-12-30T14:51:21.829+07:00",
+  "updatedAt": "2026-12-30T14:51:21.829+07:00"
+}

@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { detailPublicEpic } from "src/commands/epic.js";
 import { loadEpicRecord } from "src/core/epics/epic.js";
-import { resolveActiveTask } from "src/core/tasks/task.js";
+import { loadTask, resolveActiveTask } from "src/core/tasks/task.js";
 import { epicSizeAdvisories } from "src/core/workflow/epic-size-advisory.js";
+import { taskFilePath } from "src/core/tasks/task-location.js";
 import { initEpicWorkflow } from "src/core/workflow/init-epic.js";
 import { initializeUtcProject } from "test/support/workflow-fixtures.js";
 import { useTemporaryRepositories } from "test/support/temporary-repository.js";
@@ -20,6 +21,9 @@ async function project(): Promise<string> {
   await writeFile(join(root, "test", "sample.test.ts"), "");
   return root;
 }
+
+const loadTaskRecord = async (root: string, id: string) =>
+  loadTask(await taskFilePath(join(root, ".harnix"), id, "task.json"));
 
 const MEMBERS = ["Thêm cổng kiểm|add-gate", "Đồng bộ tài liệu|sync-docs", "Phát hành|release"];
 
@@ -216,5 +220,36 @@ describe("initEpicWorkflow", () => {
     await expect(
       initEpicWorkflow(root, { title: "Epic", slug: "bad", members: ["A|Bad Slug", "B|good-slug"] }),
     ).rejects.toThrow(/english-kebab-case/u);
+  });
+});
+
+describe("initEpicWorkflow members with their own directory and command", () => {
+  it("writes them into the check of that member only", async () => {
+    const root = await project();
+    await mkdir(join(root, "api"), { recursive: true });
+    await writeFile(join(root, "api", "package.json"), JSON.stringify({ scripts: { test: "vitest run" } }));
+    await writeFile(join(root, "api", "a.test.ts"), "");
+
+    const result = await initEpicWorkflow(root, {
+      title: "Epic thử",
+      slug: "trial-epic",
+      members: ["Một|first|cwd=api|command=node --test a|b", "Hai|second"],
+      injectedNow: NOW,
+    });
+
+    const checks = async (id: string) => (await loadTaskRecord(root, id)).validationPlan;
+    expect(await checks(result.members[0]!.id)).toEqual([
+      expect.objectContaining({ cwd: "api", command: "node --test a|b" }),
+    ]);
+    expect((await checks(result.members[1]!.id))[0]).not.toHaveProperty("cwd");
+  });
+
+  it("names --init-epic in the example when no test command is found", async () => {
+    const root = await temporaryRepository();
+    await initializeUtcProject(root);
+
+    await expect(
+      initEpicWorkflow(root, { title: "Epic", slug: "e", members: ["Một|first", "Hai|second"], injectedNow: NOW }),
+    ).rejects.toThrow(/harnix workflow --init-epic [^\n]*--command/u);
   });
 });

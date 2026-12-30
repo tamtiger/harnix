@@ -68,3 +68,15 @@ describe("parseToolArgs without the '--' a PowerShell shim dropped", () => {
     expect(parseToolArgs(["a.test.ts", "--", "npm"], files, "t").rest).toEqual(["npm"]);
   });
 });
+
+describe("an unknown option of a tool that runs a command", () => {
+  const runner = [{ name: "--command", type: "positional" as const, description: "Command" }];
+
+  it("says where the flags of the child command go", () => {
+    for (const argv of [
+      ["--filter", "x", "--", "dotnet", "test"],
+      ["--no-build", "dotnet", "test"],
+    ])
+      expect(() => parseToolArgs(argv, runner, "run-summary")).toThrow("harnix tool run-summary -- <cmd>");
+  });
+});

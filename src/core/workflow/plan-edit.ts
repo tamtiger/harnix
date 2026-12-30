@@ -208,7 +208,13 @@ export async function addCriterionWorkflow(
   if (input.checks.length > 0 && (input.newChecks ?? []).length > 0)
     throw new Error("workflow --add-criterion takes --check or --with-check, not both; nothing was saved.");
   const declared = declareCriterionChecks(task, input.id, input.newChecks ?? []);
-  if (input.checks.length === 0 && declared.length === 0) throw new Error(uncoveredCriterionMessage(input.id));
+  if (input.checks.length === 0 && declared.length === 0)
+    throw new Error(
+      uncoveredCriterionMessage(
+        input.id,
+        task.validationPlan.map(({ id }) => id),
+      ),
+    );
   for (const checkId of input.checks)
     if (!task.validationPlan.some((check) => check.id === checkId))
       throw unknownIdError(

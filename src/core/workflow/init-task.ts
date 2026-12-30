@@ -148,15 +148,23 @@ async function resolveCheckTarget(
 }
 
 /** The task slug, or one error carrying every `--init` problem (slug and missing test command) at once. */
-function resolveSlug(title: string, slug: string | undefined, targetIssue: string | undefined): string {
+function resolveSlug(
+  title: string,
+  slug: string | undefined,
+  targetIssue: string | undefined,
+  forEpic: boolean,
+): string {
   const resolved = slugOrIssue(title, slug);
-  const issues = [resolved.issue, targetIssue].filter((issue): issue is string => issue !== undefined);
-  if (issues.length === 0 && resolved.slug !== undefined) return resolved.slug;
-  throw flagIssueError(
-    "workflow --init",
-    issues,
-    `harnix workflow --init --title "${title}" --slug ${resolved.slug ?? asciiFold(title)} --command "<cmd>"`,
+  const action = forEpic ? "workflow --init-epic" : "workflow --init";
+  const issues = [resolved.issue, targetIssue?.replace("workflow --init", action)].filter(
+    (issue): issue is string => issue !== undefined,
   );
+  if (issues.length === 0 && resolved.slug !== undefined) return resolved.slug;
+  const slugged = resolved.slug ?? asciiFold(title);
+  const example = forEpic
+    ? `--title "<epic title>" --slug <english-slug> --member "${title}|${slugged}" --member "<title B>|<slug-b>"`
+    : `--title "${title}" --slug ${slugged}`;
+  throw flagIssueError(action, issues, `harnix ${action} ${example} --command "<cmd>"`);
 }
 
 export interface PreparedInitTask {
@@ -182,7 +190,7 @@ export async function prepareInitTask(root: string, options: InitTaskOptions): P
   const criteria = buildCriteria(options.criteria, title);
   const target = await resolveCheckTarget(root, options);
   const { cwd, projectTest, command, inputs } = target;
-  const slug = resolveSlug(title, options.slug, target.issue);
+  const slug = resolveSlug(title, options.slug, target.issue, options.epicPending !== undefined);
   const id = `${prefix}-${slug}`;
 
   const lineage = await resolveLineage(

@@ -1,0 +1,308 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261230-145122-actionable-cli-errors",
+  "title": "Gợi ý lỗi CLI và khai cwd, command cho từng member",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Khi gõ sai lệnh, agent thấy ngay lệnh đúng trong lỗi và sửa được ở lượt kế tiếp.",
+  "nonGoals": [],
+  "epicId": "20261230-145121-cut-agent-errors-and-noise",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "Cờ lạ của harnix tool run-summary đứng trước dấu -- cho lỗi kèm gợi ý đặt cờ đó sau --.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-tool-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "Cờ không tồn tại của harnix workflow cho lỗi kèm tên cờ gần giống nhất, nếu có.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-hints-3"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Glob --input chứa dấu + mà không khớp file nào cho lỗi nêu cách lặp --input; đường dẫn có dấu + khớp file vẫn được chấp nhận.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-hints-3"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Lỗi --add-criterion thiếu check liệt kê id các check đang có của task.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-hints-3"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "harnix repo-map --refs nhận chuỗi dạng file:symbol cho lỗi kèm lệnh --refs symbol --path file đã điền sẵn.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-refs-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "Lỗi của --init-epic đưa lệnh mẫu --init-epic, không phải --init.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-epic-3"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "--member của --init-epic nhận cwd và command riêng, được ghi vào required check của đúng member đó; cú pháp title|slug cũ không đổi kết quả.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-3",
+        "ev-chk-epic-3"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-tool",
+      "description": "Gợi ý của parser tool",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "package.json",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/tools/args.test.ts --coverage.enabled=false"
+    },
+    {
+      "id": "chk-hints",
+      "description": "Gợi ý lỗi của CLI và workflow",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm vitest run test/unit/cli-hints.test.ts test/unit/core/workflow test/unit/core/verification test/workflow/cli-contract.test.ts --coverage.enabled=false"
+    },
+    {
+      "id": "chk-refs",
+      "description": "Gợi ý của repo-map --refs",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "package.json",
+        "src/core/repo-map/**",
+        "test/unit/core/repo-map/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/repo-map/refs.test.ts --coverage.enabled=false"
+    },
+    {
+      "id": "chk-epic",
+      "description": "Tạo epic từ cờ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6",
+        "ac-7"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/init-task.test.ts test/workflow/cli-contract.test.ts --coverage.enabled=false"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-tool-1",
+      "checkId": "chk-tool",
+      "recordedAt": "2026-12-30T15:41:35.844+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/tools/args.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "b58205ce3e262d53528e9166bf7f1c4aa033284fc5ee05b357836089c1203529",
+      "durationMs": 1434
+    },
+    {
+      "id": "ev-chk-hints-1",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-30T15:42:22.826+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/cli-hints.test.ts test/unit/core/workflow test/unit/core/verification test/workflow/cli-contract.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ab3eed7c09a2d4dbecaf3639df4616db49b0a6da41d87ca61d0bf28135a85a45",
+      "durationMs": 46404
+    },
+    {
+      "id": "ev-chk-refs-1",
+      "checkId": "chk-refs",
+      "recordedAt": "2026-12-30T15:42:24.866+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map/refs.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "073b6881ff0715507ded74b43a2726482d499390993f896b95ea89386d3a5350",
+      "durationMs": 1598
+    },
+    {
+      "id": "ev-chk-epic-1",
+      "checkId": "chk-epic",
+      "recordedAt": "2026-12-30T15:42:34.799+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/init-task.test.ts test/workflow/cli-contract.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "579c2a0ef04d24fba396affe817575277bba1ee669ee0980c8563ad17b96ad75",
+      "durationMs": 9354
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T15:44:52.661+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "373934b69acb8af6a49bca0cb464dea46da3b78da67b7ad243dc5cd2c3885463",
+      "durationMs": 137031
+    },
+    {
+      "id": "ev-chk-refs-2",
+      "checkId": "chk-refs",
+      "recordedAt": "2026-12-30T15:45:20.446+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map/refs.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "2a5a68b5a5387a80237354d3cf0f7618378ab6710bad6fb36272f01c8b5adca9",
+      "durationMs": 1489
+    },
+    {
+      "id": "ev-chk-epic-2",
+      "checkId": "chk-epic",
+      "recordedAt": "2026-12-30T15:45:29.500+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/init-task.test.ts test/workflow/cli-contract.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "59425a10185d593c0674af312879638b5b7d1ef579248d4b6b286d89cb45210a",
+      "durationMs": 8474
+    },
+    {
+      "id": "ev-chk-hints-2",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-30T15:46:12.378+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/cli-hints.test.ts test/unit/core/workflow test/unit/core/verification test/workflow/cli-contract.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1bc6548d6669aee6ff1b19058c8ad78f60d5e51567ab87f01ee5547bb089c8a0",
+      "durationMs": 42127
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T15:48:30.256+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "cdda3276f957cf7abdf4cf7157dc300745d29ed485544b90a98b8604d89ad48c",
+      "durationMs": 137024
+    },
+    {
+      "id": "ev-chk-epic-3",
+      "checkId": "chk-epic",
+      "recordedAt": "2026-12-30T15:49:20.794+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/init-epic.test.ts test/unit/core/workflow/init-task.test.ts test/workflow/cli-contract.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "1508ddf750485325c7cca0b155dfbe20beea720243cb2362748ae35f1ccee917",
+      "durationMs": 9185
+    },
+    {
+      "id": "ev-chk-hints-3",
+      "checkId": "chk-hints",
+      "recordedAt": "2026-12-30T15:50:02.586+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/cli-hints.test.ts test/unit/core/workflow test/unit/core/verification test/workflow/cli-contract.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "eb0ae9563f7546eb67076827808de279f9efe1e52253a275d06ad0390f226aa5",
+      "durationMs": 41060
+    },
+    {
+      "id": "ev-check-suite-3",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T15:52:14.994+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "205c656c5ae93216138c671f356ea73dd45281f49773e457e7c526410772c0cf",
+      "durationMs": 131593
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-30T14:51:22.829+07:00",
+  "updatedAt": "2026-12-30T15:52:19.018+07:00",
+  "completedAt": "2026-12-30T15:52:19.018+07:00"
+}

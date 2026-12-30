@@ -55,3 +55,12 @@ describe("computeInputDigest with a missing input", () => {
     expect(digest.entries.map((entry) => entry.path)).toEqual(["src/kept.txt"]);
   });
 });
+
+describe("missingInputHint for globs joined with +", () => {
+  it("says to repeat --input", async () => {
+    await expect(missingInputHint(process.cwd(), "src/**+test/**")).resolves.toContain(
+      "--input src/** --input test/**",
+    );
+    await expect(missingInputHint(process.cwd(), "nothing/**")).resolves.not.toContain("--input src/**");
+  });
+});

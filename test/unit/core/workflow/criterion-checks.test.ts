@@ -39,3 +39,9 @@ describe("uncoveredCriterionMessage", () => {
     expect(message).toContain('--with-check "id=<id>;command=<cmd>;input=<glob>"');
   });
 });
+
+describe("uncoveredCriterionMessage with existing checks", () => {
+  it("lists their ids", () => {
+    expect(uncoveredCriterionMessage("ac-2", ["check-suite", "chk-1"])).toContain("check-suite, chk-1");
+  });
+});
