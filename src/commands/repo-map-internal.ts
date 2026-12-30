@@ -2,6 +2,7 @@ import { readConfig } from "src/core/config/config.js";
 import { prepareSymbolsForAction, type GrammarDeps } from "src/core/repo-map/tree-sitter/grammar-loader.js";
 import { configuredRoot, initializedRoot } from "src/commands/repo-map-root.js";
 import { readsProjectMap, runDiffAction } from "src/commands/repo-map-diff.js";
+import { atRefRepoMapInternal } from "src/commands/repo-map-ref.js";
 import { repoMapRefreshHint } from "src/core/repo-map/types.js";
 import { resolveActiveTask } from "src/core/tasks/task.js";
 import {
@@ -68,6 +69,7 @@ async function dispatchQueryOrStatus(cwd: string, options: RepoMapCliOptions, li
 export async function runRepoMapCommand(cwd: string, options: RepoMapCliOptions, deps?: GrammarDeps): Promise<unknown> {
   validateRepoMapOptions(options);
   await prepareSymbolsForAction(options, deps);
+  if (options.ref !== undefined) return atRefRepoMapInternal(cwd, options);
   if (options.refresh) {
     if (options.limit !== undefined) throw new Error("--limit is not valid with repo-map --refresh.");
     const wsPath = typeof options.workspace === "string" ? options.workspace : undefined;

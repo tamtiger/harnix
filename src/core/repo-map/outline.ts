@@ -49,8 +49,7 @@ export async function createRepoMapOutline(
   options: RepoMapOutlineOptions & { readonly root: string },
 ): Promise<RepoMapOutlineResultV1> {
   assertOutlineOptions(options);
-  if (options.target.split("/").some((part) => ignoredDirs.has(part)) || secretPath.test(options.target))
-    return makeResult("not-found", options);
+  if (isHiddenPath(options.target)) return makeResult("not-found", options);
   const resolvedRoot = resolve(options.root);
   const candidate = join(resolvedRoot, options.target);
   try {
@@ -61,20 +60,29 @@ export async function createRepoMapOutline(
     if (rel !== "" && (isAbsolute(rel) || rel === ".." || rel.startsWith(`..${sep}`)))
       return makeResult("not-found", options);
     if (metadata.size > defaultRepoMapLimits.maxBytesPerFile) return makeResult("skipped", options);
-    const raw = await readFile(candidate);
-    if (raw.subarray(0, 8_192).includes(0)) return makeResult("skipped", options);
-    const ext = extname(options.target).slice(1).toLowerCase();
-    const text = raw.toString("utf8");
-    const all = filterSymbols(extractFileSymbols(text, ext), options.symbol);
-    const { listed, truncated, nextOffset } = pageSymbols(all, options.offset ?? 0, options.limit);
-    const symbols = options.body === true ? attachSymbolBodies(text, listed) : listed;
-    const result = makeResult("ready", options, symbols, truncated, languageByExtension[ext], nextOffset);
-    if (options.symbol === undefined || all.length > 0) return result;
-    return { ...result, hint: undeclaredHint(options.symbol.trim()) };
+    return outlineContent(await readFile(candidate), options);
   } catch (error: unknown) {
     const isMissing = isMissingPathError(error);
     return makeResult(isMissing ? "not-found" : "skipped", options);
   }
+}
+
+/** Generated, vendored and secret-bearing paths are never outlined. */
+export function isHiddenPath(path: string): boolean {
+  return path.split("/").some((part) => ignoredDirs.has(part)) || secretPath.test(path);
+}
+
+/** The outline of one file from its bytes, wherever they came from. */
+export function outlineContent(raw: Buffer, options: RepoMapOutlineOptions): RepoMapOutlineResultV1 {
+  if (raw.subarray(0, 8_192).includes(0)) return makeResult("skipped", options);
+  const ext = extname(options.target).slice(1).toLowerCase();
+  const text = raw.toString("utf8");
+  const all = filterSymbols(extractFileSymbols(text, ext), options.symbol);
+  const { listed, truncated, nextOffset } = pageSymbols(all, options.offset ?? 0, options.limit);
+  const symbols = options.body === true ? attachSymbolBodies(text, listed) : listed;
+  const result = makeResult("ready", options, symbols, truncated, languageByExtension[ext], nextOffset);
+  if (options.symbol === undefined || all.length > 0) return result;
+  return { ...result, hint: undeclaredHint(options.symbol.trim()) };
 }
 
 export function extractFileSymbols(content: string, extension: string): RepoMapSymbolOutlineV1[] {

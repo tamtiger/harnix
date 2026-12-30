@@ -1,0 +1,180 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261230-145124-repo-map-git-ref",
+  "title": "repo-map đọc được một git ref khác",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Agent tìm được symbol chỉ có trên nhánh khác, ví dụ origin/ci, mà không phải checkout.",
+  "nonGoals": [],
+  "epicId": "20261230-145121-cut-agent-errors-and-noise",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix repo-map --refs <symbol> --ref <git-ref> trả nơi khai báo và dùng symbol theo nội dung tại ref đó.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-2",
+        "ev-chk-ref-2"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix repo-map --outline <path> --ref <git-ref> đọc được file chỉ tồn tại ở ref đó.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-2",
+        "ev-chk-ref-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Dùng --ref không đổi working tree, index, nhánh hiện tại và cache repo-map của working tree.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-2",
+        "ev-chk-ref-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Ref không tồn tại cho lỗi nêu cần git fetch trước; Harnix không tự fetch.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-2",
+        "ev-chk-ref-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-ref",
+      "description": "repo-map đọc theo git ref",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/repo-map test/unit/cli-repo-map-command.test.ts test/unit/cli-repo-map-options.test.ts --coverage.enabled=false"
+    },
+    {
+      "id": "check-static",
+      "description": "Lint và format sạch",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-ref-1",
+      "checkId": "chk-ref",
+      "recordedAt": "2026-12-30T16:05:55.617+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map test/unit/cli-repo-map-command.test.ts test/unit/cli-repo-map-options.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8d52ea78fb53c69be64e3a5497a6bbdedac1d767a90eeab318a909baa4288f42",
+      "durationMs": 8538
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T16:08:18.188+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "93438d2868deb2be700372f3c5f9f4e2e722d6a173e0dbc0140f11b3a5641ea4",
+      "durationMs": 141704
+    },
+    {
+      "id": "ev-chk-ref-2",
+      "checkId": "chk-ref",
+      "recordedAt": "2026-12-30T16:08:46.052+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/repo-map test/unit/cli-repo-map-command.test.ts test/unit/cli-repo-map-options.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "753ed0be745e7e5746f5a325d3fc71b2d1e691a4ba7bad70380b56fb11c6c38f",
+      "durationMs": 8513
+    },
+    {
+      "id": "ev-check-suite-2",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T16:11:07.596+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e8fdf9d9407d933de6e0b2ba92fa2042f64586d3f7c4619978e15599af34224f",
+      "durationMs": 140698
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-30T16:11:38.352+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "8b7e3379d12cec20021ec4c6f04f6cdc97b2e7ede6a2bc9dd622744e6dac755e",
+      "durationMs": 29908
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-30T14:51:24.829+07:00",
+  "updatedAt": "2026-12-30T16:11:42.035+07:00",
+  "completedAt": "2026-12-30T16:11:42.035+07:00"
+}

@@ -22,6 +22,7 @@ export function registerRepoMapCommand(program: Command): void {
     .option("--outline <path>", "Show structural symbol outline and line spans for an exact path")
     .option("--refs <symbol>", "Find bounded symbol references across the repository map")
     .option("--symbol <name>", "Filter symbols by name when using --outline")
+    .option("--ref <git-ref>", "Read --refs or --outline at another Git ref, such as origin/main, without a checkout")
     .option("--body", "Include the source lines of the matched symbol (with --outline and --symbol)")
     .option("--path <path>", "Scope symbol reference lookup to a file and its dependents when using --refs")
     .option("--limit <count>", "Maximum results (1-20, default 20; 1-50 for --outline)")

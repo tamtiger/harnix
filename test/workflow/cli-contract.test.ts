@@ -74,6 +74,7 @@ describe("CLI command contract", () => {
       "--outline",
       "--refs",
       "--symbol",
+      "--ref",
       "--body",
       "--path",
       "--limit",

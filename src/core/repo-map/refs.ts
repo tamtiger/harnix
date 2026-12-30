@@ -64,20 +64,16 @@ export async function findRepoMapReferences(
     return emptyRefsResult("not-found", options);
   }
 
-  const wordPattern = new RegExp(`\\b${escapeRegExp(symbol)}\\b`, "u");
-  const declPattern = new RegExp(
-    `\\b(?:class|interface|function|type|enum|const|let|var|struct|record|namespace|def|func)\\s+(?:\\([^)]*\\)\\s*)?\\*?${escapeRegExp(symbol)}\\b`,
-    "u",
-  );
+  const match = lineMatcher(symbol);
   const collected: RepoMapSymbolReferenceV1[] = [];
   const offset = options.offset ?? 0;
   // One more than the page is read, which is how a following page is known to exist.
   const wanted = offset + options.limit + 1;
 
   for (const path of candidatePaths) {
-    const matches = await scanFileForSymbol(resolvedRoot, realRoot, path, wordPattern, declPattern, symbol);
-    for (const match of matches) {
-      collected.push(match);
+    const matches = await scanFileForSymbol(resolvedRoot, realRoot, path, match);
+    for (const found of matches) {
+      collected.push(found);
       if (collected.length >= wanted) break;
     }
     if (collected.length >= wanted) break;
@@ -155,9 +151,7 @@ async function scanFileForSymbol(
   resolvedRoot: string,
   realRoot: string,
   path: string,
-  wordPattern: RegExp,
-  declPattern: RegExp,
-  symbol: string,
+  match: LineMatcher,
 ): Promise<RepoMapSymbolReferenceV1[]> {
   const candidate = join(resolvedRoot, path);
   try {
@@ -167,7 +161,22 @@ async function scanFileForSymbol(
     }
     const realFile = await realpath(candidate);
     if (!isContained(realRoot, realFile)) return [];
-    const content = await readFile(candidate, "utf8");
+    return match(await readFile(candidate, "utf8"), path);
+  } catch {
+    return [];
+  }
+}
+
+export type LineMatcher = (content: string, path: string) => RepoMapSymbolReferenceV1[];
+
+/** The references to `symbol` in the text of one file, wherever that text came from. */
+export function lineMatcher(symbol: string): LineMatcher {
+  const wordPattern = new RegExp(`\\b${escapeRegExp(symbol)}\\b`, "u");
+  const declPattern = new RegExp(
+    `\\b(?:class|interface|function|type|enum|const|let|var|struct|record|namespace|def|func)\\s+(?:\\([^)]*\\)\\s*)?\\*?${escapeRegExp(symbol)}\\b`,
+    "u",
+  );
+  return (content, path) => {
     if (content.includes("\0")) return [];
     const lines = content.replaceAll("\r\n", "\n").split("\n");
     const results: RepoMapSymbolReferenceV1[] = [];
@@ -186,9 +195,7 @@ async function scanFileForSymbol(
       });
     }
     return results;
-  } catch {
-    return [];
-  }
+  };
 }
 
 /** The lines on which the outline extractor sees `symbol` declared: methods and classes of every language it reads. */

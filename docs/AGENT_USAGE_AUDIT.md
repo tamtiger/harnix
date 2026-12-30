@@ -152,6 +152,7 @@ Mốc đợt gần nhất: 30/12/2026.
 |---|---|
 | `harnix tool` không chạy được lệnh con khi PowerShell bỏ `--`; `repo-map --workspace --refs`; `--criterion --waive` | 3.3.9 |
 | Lỗi CLI không nêu cách sửa (cờ lệnh con trước `--`, cờ gõ sai, `--input` có dấu `+`, `--add-criterion`, `--refs file:symbol`, ví dụ của `--init-epic`); `--member` thiếu `cwd`, `command` | 3.4.0 |
+| Không tra được symbol chỉ có trên ref khác (`repo-map --ref`) | 3.4.0 |
 | `session-report` không đếm skill nạp qua CLI và không tách lỗi harnix; learning của vùng khác vẫn được chèn; advisory nêu epic cũ | 3.4.0 |
 
 ### Đã hoãn

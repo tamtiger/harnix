@@ -7,6 +7,7 @@ export type RepoMapCliOptions = Partial<
     | "refs"
     | "context"
     | "changed"
+    | "ref"
     | "symbol"
     | "path"
     | "limit"
@@ -71,6 +72,19 @@ function validateScopedFlags(options: RepoMapCliOptions): void {
     throw new Error("--depth requires repo-map --impact or --context.");
 }
 
+function validateRefFlag(options: RepoMapCliOptions): void {
+  if (options.ref === undefined) return;
+  const mapBound =
+    options.workspace !== undefined ||
+    options.cached === true ||
+    options.path !== undefined ||
+    options.refresh === true;
+  if ((options.refs === undefined && options.outline === undefined) || mapBound)
+    throw new Error(
+      "--ref reads another Git ref with repo-map --refs or --outline only, without --path, --cached or --workspace.\nGợi ý: harnix repo-map --refs <symbol> --ref origin/main.",
+    );
+}
+
 function validateSourceOnlyFlag(options: RepoMapCliOptions): void {
   if (options.sourceOnly === true && (options.query === undefined || options.workspace !== undefined))
     throw new Error(
@@ -113,6 +127,7 @@ export function validateRepoMapOptions(options: RepoMapCliOptions): void {
       "repo-map requires at most one of --query, --impact, --tests, --outline, --refs, --context, --changed, --events, or --refresh.\nGợi ý: chỉ một thao tác mỗi lần: harnix repo-map --query <text> | --impact <path> | --tests <path> | --outline <path> | --refs <symbol> | --context <path> | --changed <base>[..<head>] | --events.",
     );
   validateOutlineFlags(options);
+  validateRefFlag(options);
   if (
     options.cached === true &&
     (actions.length === 0 || options.refresh === true || options.events === true || options.workspace !== undefined)

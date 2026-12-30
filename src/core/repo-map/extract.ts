@@ -105,7 +105,7 @@ function nearestPackage(path: string, roots: readonly string[]): string {
   );
 }
 
-function fileKind(path: string, extension: string): RepoMapFileKind {
+export function fileKind(path: string, extension: string): RepoMapFileKind {
   const normalized = path.replaceAll("\\", "/");
   const name = basename(normalized).toLowerCase();
   if (isTestPath(normalized, name)) return "test";

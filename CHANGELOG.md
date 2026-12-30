@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.4.0-dev.3] - 2026-12-30
+
+### Added
+
+- repo-map --refs và --outline đọc được một git ref khác bằng --ref, không checkout và không ghi cache
+
 ## [3.4.0-dev.2] - 2026-12-30
 
 ### Changed

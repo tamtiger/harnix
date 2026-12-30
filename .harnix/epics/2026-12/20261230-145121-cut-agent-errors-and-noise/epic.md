@@ -1,10 +1,10 @@
 # Epic: Giảm lỗi agent và nhiễu context theo audit 15-30/12
 
-**Tiến độ:** 2/4 task xong. Tiếp theo: repo-map đọc được một git ref khác (planning).
+**Tiến độ:** 3/4 task xong. Tiếp theo: harnix tool office-text đọc được PDF (planning).
 
 Agent sửa được lệnh sai ngay lượt sau, số đo session phản ánh đúng, context bớt nhiễu và repo-map đọc được nhánh khác.
 
-- **Cập nhật:** 2026-12-30 16:00:03 +07:00
+- **Cập nhật:** 2026-12-30 16:11:42 +07:00
 
 ## Task thành viên (4)
 
@@ -12,7 +12,7 @@ Agent sửa được lệnh sai ngay lượt sau, số đo session phản ánh �
 |---|------|------|------------|--------------|
 | 1 | Gợi ý lỗi CLI và khai cwd, command cho từng member | Full | completed | 7/7 |
 | 2 | Đo session đúng và bớt nhiễu context | Full | completed | 5/5 |
-| 3 | repo-map đọc được một git ref khác | Full | planning | 0/4 |
+| 3 | repo-map đọc được một git ref khác | Full | completed | 4/4 |
 | 4 | harnix tool office-text đọc được PDF | Full | planning | 0/3 |
 
 ### 1. Gợi ý lỗi CLI và khai cwd, command cho từng member
@@ -32,11 +32,6 @@ Số đo session phản ánh đúng việc nạp skill và lỗi harnix, context
 `20261230-145124-repo-map-git-ref`
 
 Agent tìm được symbol chỉ có trên nhánh khác, ví dụ origin/ci, mà không phải checkout.
-
-- [ ] harnix repo-map --refs <symbol> --ref <git-ref> trả nơi khai báo và dùng symbol theo nội dung tại ref đó.
-- [ ] harnix repo-map --outline <path> --ref <git-ref> đọc được file chỉ tồn tại ở ref đó.
-- [ ] Dùng --ref không đổi working tree, index, nhánh hiện tại và cache repo-map của working tree.
-- [ ] Ref không tồn tại cho lỗi nêu cần git fetch trước; Harnix không tự fetch.
 
 ### 4. harnix tool office-text đọc được PDF
 
