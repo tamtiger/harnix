@@ -55,7 +55,7 @@ core -X-> Commander/Inquirer/platform templates
 - Use Node path/realpath APIs and executable-plus-argument arrays. Never concatenate untrusted shell input.
 - Normalize project paths to repository-relative POSIX form and global paths to a verified platform root; reject traversal, unsafe roots, and symlink/junction escape. Only a root the user relocated (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `XDG_CONFIG_HOME`) may hold child links, and only when their real target stays inside the verified real home; `uninstall --global` never removes such a link. Details: `docs/MAINTAINER_REFERENCE.md`, Paths and links.
 - Use permission-preserving atomic replacement for config, manifests, task state, and shared global integration files.
-- Preserve unrelated and user-modified content. Tasks, research, and journals are always user-owned.
+- Preserve unrelated and user-modified content. Tasks, research, and journals are always user-owned; only when the user asks, the folder of a `cancelled` task may be deleted by hand.
 - Do not expose machine-specific absolute paths, credentials, prompts, or secret values in generated output or diagnostics.
 
 ## Implementation workflow

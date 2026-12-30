@@ -362,6 +362,12 @@ describe("Harnix docs rule and task paths", () => {
     expect(docs).not.toContain("frozen");
   });
 
+  it("lets a cancelled task folder be deleted only when the user asks for it", () => {
+    const preserve = HARNIX_RULES.find((rule) => rule.startsWith("Preserve:")) ?? "";
+
+    expect(preserve).toContain("Only if the user asks: delete a `cancelled` task folder");
+  });
+
   it("points the project bootstrap and workflow sheet at the month bucket of a task", () => {
     const projectAgents = renderAgentsTemplate({ languages: [], technologies: [], packages: [] });
 
