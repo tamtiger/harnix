@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as mupdf from "mupdf";
 import { describe, expect, it } from "vitest";
@@ -68,5 +68,35 @@ describe("harnix tool office-text on a PDF", () => {
     for (const list of ["0", "21", "2-1", "a", "", "1-11"]) expect(() => pageList(list, 20)).toThrow(/--render/u);
     const ws = place(buildPdf(["x"]));
     await expect(ws.run(["office-text", "a.pdf", "--render", "2"])).rejects.toThrow(/--render/u);
+  });
+});
+
+describe("the folder of rendered pages", () => {
+  it("stays below office-text and differs for files of the same name in other folders", async () => {
+    const ws = workspace();
+    mkdirSync(join(ws.cwd, "b"));
+    for (const name of ["...pdf", "report.pdf", "b/report.pdf"]) writeFileSync(join(ws.cwd, name), buildPdf(["x"]));
+    const images = async (name: string) => (await ws.run(["office-text", name, "--render", "1"])).output.images;
+
+    expect(await images("...pdf")).toEqual([".harnix/tmp/office-text/pdf/page-1.png"]);
+    expect(await images("report.pdf")).toEqual([".harnix/tmp/office-text/report/page-1.png"]);
+    expect(await images(join(ws.cwd, "b", "report.pdf"))).toEqual([".harnix/tmp/office-text/b-report/page-1.png"]);
+  });
+});
+
+describe("a PDF that MuPDF can only partly read", () => {
+  it("names damage instead of a raw MuPDF error or a scan, wherever the file is cut or broken", async () => {
+    const whole = buildPdf([TEXT, "hai", "ba"]).toString("latin1");
+    const broken = [0.2, 0.35, 0.5, 0.65, 0.8].map((share) => whole.slice(0, Math.floor(whole.length * share)));
+    broken.push(
+      whole.replace("/Type /Page /Parent", "/Type /Page /Parent ]] <<"),
+      whole.replace(/5 0 obj\n<<.*>>/u, "5 0 obj\n42"),
+    );
+
+    for (const data of broken) {
+      const { output } = await place(Buffer.from(data, "latin1")).run(["office-text", "a.pdf"]);
+
+      if (output.ok !== true) expect(output.reason).toMatch(/damaged/u);
+    }
   });
 });

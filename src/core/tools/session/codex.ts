@@ -20,7 +20,9 @@ function shellText(raw: unknown): unknown {
   try {
     const { cmd, command } = obj(JSON.parse(raw) as unknown);
     const value = cmd ?? command;
-    return Array.isArray(value) ? value.at(-1) : value;
+    if (!Array.isArray(value)) return value;
+    // `bash -lc <script>` carries the command in its last item; any other argument list is the command itself.
+    return /^-l?c$|^-command$/iu.test(String(value.at(-2))) ? value.at(-1) : value.join(" ");
   } catch {
     return raw;
   }

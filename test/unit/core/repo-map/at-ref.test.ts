@@ -122,3 +122,24 @@ describe("repo-map at a git ref", () => {
     await expect(runRepoMapCommand(root, { refs: "here", ref: "main" })).rejects.toThrow(/Git repository/u);
   });
 });
+
+describe("repo-map at a git ref from a project below the repository root", () => {
+  it("lists and reads files by their project-relative paths", async () => {
+    const root = await temporaryRepository();
+    const project = join(root, "app");
+    git(root, "init", "-b", "main");
+    await write(root, "app/src/a.ts", "export function inside(): void {}\n");
+    await write(root, "outside.ts", "inside();\n");
+    await initializeProject({ developer: "t", root: project, yes: true });
+    git(root, "add", "app/src", "outside.ts");
+    git(root, "commit", "-m", "base");
+
+    const found = (await runRepoMapCommand(project, { refs: "inside", ref: "main" })) as Refs;
+
+    expect(found.references.map(({ path }) => path)).toEqual(["src/a.ts"]);
+    await expect(runRepoMapCommand(project, { outline: "src/a.ts", ref: "main" })).resolves.toMatchObject({
+      status: "ready",
+      symbols: [{ name: "inside" }],
+    });
+  });
+});

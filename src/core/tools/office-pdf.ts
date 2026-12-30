@@ -3,7 +3,7 @@
  * here, so no other command or hook pays for it.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { basename, extname } from "node:path";
+import { relative, resolve } from "node:path";
 
 import type * as MuPdfModule from "mupdf";
 
@@ -38,8 +38,14 @@ export function pageList(value: string, pages: number): number[] {
 type MuPdf = typeof MuPdfModule;
 type Document = InstanceType<MuPdf["Document"]>;
 
+/** One folder name from the path below the working directory: no dots or separators, so it cannot climb. */
+function folderName(cwd: string, name: string): string {
+  const path = relative(cwd, resolve(cwd, name)).replace(/\.pdf$/iu, "");
+  return path.replace(/[^\p{L}\p{M}\p{N}_]+/gu, "-").replace(/^-+|-+$/gu, "") || "pdf";
+}
+
 function renderPages(mupdf: MuPdf, document: Document, pages: number[], cwd: string, name: string): string[] {
-  const folder = `${OUTPUT_ROOT}/${basename(name, extname(name)).replace(/[^\p{L}\p{N}._-]+/gu, "-")}`;
+  const folder = `${OUTPUT_ROOT}/${folderName(cwd, name)}`;
   const target = resolveInsideCwd(cwd, folder);
   mkdirSync(target, { recursive: true });
   return pages.map((number) => {
@@ -53,8 +59,10 @@ function renderPages(mupdf: MuPdf, document: Document, pages: number[], cwd: str
   });
 }
 
+const DAMAGED = "The file is not a readable PDF; it may be damaged or cut short.";
+
 function open(mupdf: MuPdf, data: Buffer): { document: Document; pages: number } | { reason: string } {
-  const damaged = { reason: "The file is not a readable PDF; it may be damaged or cut short." };
+  const damaged = { reason: DAMAGED };
   try {
     const document = mupdf.Document.openDocument(data, "application/pdf");
     if (document.needsPassword()) return { reason: "The PDF needs a password; save a copy without one first." };
@@ -63,6 +71,22 @@ function open(mupdf: MuPdf, data: Buffer): { document: Document; pages: number }
   } catch {
     return damaged;
   }
+}
+
+/** Page texts until the output is full; undefined when a page of a half-repaired file cannot be read. */
+function pageTexts(document: Document, pages: number, limit: number): string[] | undefined {
+  const texts: string[] = [];
+  let length = 0;
+  try {
+    for (let index = 0; index < pages && length <= limit; index += 1) {
+      const text = document.loadPage(index).toStructuredText("preserve-whitespace").asText().trim();
+      texts.push(text);
+      length += text.length;
+    }
+  } catch {
+    return undefined;
+  }
+  return texts;
 }
 
 export async function readPdf(
@@ -74,15 +98,13 @@ export async function readPdf(
   if ("reason" in opened) return { ok: false, format: "pdf", reason: opened.reason };
   const { document, pages } = opened;
   const chosen = options.render === undefined ? [] : pageList(options.render, pages);
-  const texts: string[] = [];
-  let length = 0;
-  for (let index = 0; index < pages && length <= options.limit; index += 1) {
-    const text = document.loadPage(index).toStructuredText("preserve-whitespace").asText().trim();
-    texts.push(text);
-    length += text.length;
-  }
+  const texts = pageTexts(document, pages, options.limit);
+  if (texts === undefined) return { ok: false, format: "pdf", reason: DAMAGED };
   const images = chosen.length === 0 ? {} : { images: renderPages(mupdf, document, chosen, options.cwd, options.name) };
   if (texts.every((text) => text === "")) {
+    // MuPDF repairs a broken file silently, and what it lost then looks like a page without text.
+    if (document.asPDF()?.wasRepaired() === true)
+      return { ok: false, format: "pdf", pages, reason: DAMAGED, ...images };
     const reason =
       "The PDF has no text layer (scanned or pictures only); --render <pages> saves pages as images to read.";
     return { ok: chosen.length > 0, format: "pdf", pages, reason, ...images };

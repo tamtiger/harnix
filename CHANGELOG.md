@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.4.1] - 2026-12-30
+
+### Fixed
+
+- sửa sau review: lệnh harnix dạng argv của Codex được đếm, ảnh PDF vào thư mục riêng theo đường dẫn, git grep quá giờ nêu đúng lý do, PDF hỏng một phần báo là hỏng, --refs --ref tìm theo nguyên từ nên nhanh hơn
+
 ## [3.4.0] - 2026-12-30
 
 ### Changed

@@ -72,11 +72,14 @@ const readBlob = (root: string, at: AtRef, path: string): Promise<string> =>
 async function candidatePaths(root: string, at: AtRef, symbol: string): Promise<string[]> {
   let output: string;
   try {
-    output = await git(root, ["grep", "-l", "-z", "-I", "-F", "-e", symbol, at.commit, "--", "."]);
+    // Whole words only, so a short symbol does not select every file that merely contains it; `$` has no boundary.
+    const word = symbol.includes("$") ? [] : ["-w"];
+    output = await git(root, ["grep", "-l", "-z", "-I", "-F", ...word, "-e", symbol, at.commit, "--", "."]);
   } catch (error: unknown) {
     // Exit code 1 is how git grep says that nothing matched.
     if ((error as { code?: unknown }).code === 1) return [];
-    throw new Error("git could not search that ref.\nGợi ý: try a longer symbol name.");
+    const cause = gitSkipReason(error) === "git-timeout" ? "took longer than 10 seconds to search" : "could not search";
+    throw new Error(`git ${cause} that ref.\nGợi ý: try a rarer symbol, or outline one file with --outline <path>.`);
   }
   const ignore = await loadHarnixIgnore(root);
   return output

@@ -38,3 +38,19 @@ describe("Codex rollouts", () => {
     expect(report).toMatchObject({ platform: "codex", supported: true, sessions: 1, userTurns: 1, toolErrors: null });
   });
 });
+
+describe("Codex argv shell calls", () => {
+  it("reads a harnix command given as an argument list or wrapped by a shell", () => {
+    const call = (command: string[]) => ({
+      type: "response_item",
+      payload: { type: "function_call", name: "shell", arguments: JSON.stringify({ command }) },
+    });
+
+    expect(
+      codexStats([
+        call(["harnix", "skill", "harnix-plan", "--raw"]),
+        call(["bash", "-lc", "harnix skill harnix-verify --raw"]),
+      ]),
+    ).toMatchObject({ commands: 2, cliSkillLoads: 2 });
+  });
+});
