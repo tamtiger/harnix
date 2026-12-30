@@ -1,10 +1,10 @@
 # Epic: Giảm lỗi agent và nhiễu context theo audit 15-30/12
 
-**Tiến độ:** 3/4 task xong. Tiếp theo: harnix tool office-text đọc được PDF (planning).
+**Tiến độ:** 4/4 task xong.
 
 Agent sửa được lệnh sai ngay lượt sau, số đo session phản ánh đúng, context bớt nhiễu và repo-map đọc được nhánh khác.
 
-- **Cập nhật:** 2026-12-30 16:11:42 +07:00
+- **Cập nhật:** 2026-12-30 16:20:55 +07:00
 
 ## Task thành viên (4)
 
@@ -13,7 +13,7 @@ Agent sửa được lệnh sai ngay lượt sau, số đo session phản ánh �
 | 1 | Gợi ý lỗi CLI và khai cwd, command cho từng member | Full | completed | 7/7 |
 | 2 | Đo session đúng và bớt nhiễu context | Full | completed | 5/5 |
 | 3 | repo-map đọc được một git ref khác | Full | completed | 4/4 |
-| 4 | harnix tool office-text đọc được PDF | Full | planning | 0/3 |
+| 4 | harnix tool office-text đọc được PDF | Full | completed | 3/3 |
 
 ### 1. Gợi ý lỗi CLI và khai cwd, command cho từng member
 
@@ -38,10 +38,6 @@ Agent tìm được symbol chỉ có trên nhánh khác, ví dụ origin/ci, mà
 `20261230-152026-office-text-pdf`
 
 Agent không tự mở được PDF, ví dụ Kiro CLI, vẫn lấy được chữ bằng một lệnh harnix.
-
-- [ ] harnix tool office-text <file.pdf> trả chữ của từng trang, giữ đúng dấu tiếng Việt.
-- [ ] PDF chỉ có ảnh quét, PDF có mật khẩu và file hỏng cho kết quả nêu rõ lý do, không trả chữ rỗng như thể đọc thành công.
-- [ ] harnix tool office-text có tuỳ chọn dựng các trang PDF được chọn thành ảnh PNG dưới .harnix/tmp và in đường dẫn tương đối.
 
 ## Tài liệu kèm theo
 

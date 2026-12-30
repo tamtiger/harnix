@@ -10,7 +10,7 @@ Run a tool as `harnix tool <name> [arguments...]`; `harnix tool` alone lists eve
 | Implement | `port-who` | a port is busy: stop the stale owner it names instead of picking another port | process id and name; it never ends a process |
 | Implement | `env-check` | a `.env` may have drifted from `.env.example` | missing, extra and empty keys, never their values |
 | Implement | `peek` | a JSON, NDJSON, CSV or log file is too large to read whole, or you need one field of a JSON (`--select checks[].id`; `-` reads a pipe) | shape, keys or columns and samples from its first megabyte; `value` with `--select` |
-| Implement | `office-text` | the input is a `.docx` or `.xlsx` | the text as Markdown; macros and links are never read |
+| Implement | `office-text` | the input is a `.docx`, `.xlsx` or `.pdf` | the text as Markdown; `--render` saves PDF pages as images |
 | Implement | `prove-test` | a new test passed only after the fix and you never saw it fail, or you want to know a guard is tested: never revert or break the working tree by hand | `caught` for each fault, then `tail`: a compile error is not a caught behavior |
 | Exercise | `browser` | you changed a page: `browser check <url> --out <dir>` before you report it done; its other commands serve a page behind a login | errors, failed responses, broken images and sideways scrolling per window size, then the screenshots themselves; http and https only |
 | Exercise | `e2e-all` | every e2e script of a folder must run in a real browser | pass and fail per script |

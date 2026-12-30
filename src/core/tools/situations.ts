@@ -12,7 +12,7 @@ const SITUATIONS: Readonly<Record<string, readonly RegExp[]>> = {
     /\btests? (?:nao|which|that).{0,20}\b(?:do|fail\w*|hong)\b|\bwhich tests? fail|\b(?:run|chay)\b.{0,20}\btests?\b.{0,30}\b(?:nhieu lan|repeat\w*|times|lan)\b|\bsummar\w+ .{0,20}\b(?:test|build)\b|\btom tat .{0,20}\b(?:test|build|log)\b/u,
   ],
   "office-text": [
-    /\b(?:xlsx|docx|excel|spreadsheets?|file word|tep word|word (?:documents?|files?)|ms word|bang tinh)\b/u,
+    /\b(?:xlsx|docx|pdf|excel|spreadsheets?|file word|tep word|word (?:documents?|files?)|ms word|bang tinh)\b/u,
   ],
   browser: [
     /\b(?:screen ?shots?|chup (?:lai )?(?:man hinh|trang|giao dien|anh trang))\b/u,
@@ -120,7 +120,7 @@ const ALIASES: Readonly<Record<string, readonly string[]>> = {
   "env-check": ["env", "dotenv"],
   "find-polluter": ["polluter", "bisect"],
   guard: ["danger", "destructive"],
-  "office-text": ["excel", "xlsx", "docx", "word", "spreadsheet"],
+  "office-text": ["excel", "xlsx", "docx", "word", "spreadsheet", "pdf"],
   peek: ["json", "jsonl", "jq", "csv", "tsv", "head", "log"],
   "port-who": ["port", "netstat", "lsof"],
   precommit: ["commit", "staged", "secrets"],

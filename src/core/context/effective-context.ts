@@ -125,7 +125,7 @@ export const REPO_MAP_TIP =
 
 /** The packaged tools by situation: an agent that never opens the catalog still learns they exist. */
 export const TOOL_TIP =
-  "Harnix tip: ready tools, nothing to install: `harnix tool run-summary -- <cmd>` (long test or build output), `office-text` (.docx, .xlsx), `peek` (big JSON, CSV or log), `browser check <url>` (page at 3 screen sizes), `with-server`, `port-who`; `harnix tool <name> --help` first.";
+  "Harnix tip: ready tools, nothing to install: `harnix tool run-summary -- <cmd>` (long test or build output), `office-text` (.docx, .xlsx, .pdf), `peek` (big JSON, CSV or log), `browser check <url>` (page at 3 screen sizes), `with-server`, `port-who`; `harnix tool <name> --help` first.";
 
 /** Without it an agent compares libraries from memory or stops at search snippets, and never loads the skill. */
 export const RESEARCH_TIP =

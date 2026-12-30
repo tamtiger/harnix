@@ -4,23 +4,17 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
-## [3.4.0-dev.3] - 2026-12-30
-
-### Added
-
-- repo-map --refs và --outline đọc được một git ref khác bằng --ref, không checkout và không ghi cache
-
-## [3.4.0-dev.2] - 2026-12-30
-
-### Changed
-
-- session-report đếm skill nạp qua CLI và lỗi harnix riêng; learning của vùng khác và advisory epic cũ hơn 30 ngày không còn chèn; sổ vấn đề audit
-
-## [3.4.0-dev.1] - 2026-12-30
+## [3.4.0] - 2026-12-30
 
 ### Changed
 
 - lỗi CLI nêu cách sửa (run-summary, cờ gõ sai, --input có dấu +, --add-criterion, --refs file:symbol, --init-epic) và --member nhận cwd, command riêng
+- session-report đếm skill nạp qua CLI và lỗi harnix riêng; learning của vùng khác và advisory epic cũ hơn 30 ngày không còn chèn; sổ vấn đề audit
+
+### Added
+
+- repo-map --refs và --outline đọc được một git ref khác bằng --ref, không checkout và không ghi cache
+- office-text đọc PDF bằng mupdf: chữ theo trang, lý do rõ cho bản quét, có mật khẩu hoặc hỏng, --render lưu trang thành ảnh
 
 ## [3.3.12] - 2026-12-30
 

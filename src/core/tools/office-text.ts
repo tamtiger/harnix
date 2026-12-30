@@ -1,8 +1,9 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname } from "node:path";
 
+import { readPdf } from "src/core/tools/office-pdf.js";
 import { resolveInsideCwd } from "src/core/tools/safety.js";
-import { ToolUsageError, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
+import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
 import { ZipArchive, ZipError } from "src/core/tools/zip-reader.js";
 
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
@@ -156,10 +157,37 @@ function xlsxToMarkdown(zip: ZipArchive, maxRows: number): { markdown: string; s
   return { markdown: parts.join("\n\n"), sheets: names, truncated };
 }
 
+const READABLE = new Set([".docx", ".xlsx", ".pdf"]);
+
+/** The arguments of one call, refused before any file is read. */
+function readRequest(context: ToolContext): {
+  name: string;
+  extension: string;
+  maxRows: number;
+  render: string | undefined;
+} {
+  const name = context.parsed.positionals[0] ?? "";
+  const extension = extname(name).toLowerCase();
+  const rowsOption = context.parsed.options["--rows"];
+  const maxRows = rowsOption === undefined ? 200 : Number(rowsOption);
+  if (!Number.isInteger(maxRows) || maxRows < 1 || maxRows > 5000) {
+    throw new ToolUsageError("--rows must be an integer from 1 to 5000.", "--rows 200");
+  }
+  if (!READABLE.has(extension)) {
+    throw new ToolUsageError(
+      "Only .docx, .xlsx and .pdf files are read.",
+      "harnix tool office-text <file.docx|file.xlsx|file.pdf>",
+    );
+  }
+  const render = context.parsed.options["--render"];
+  if (render !== undefined && extension !== ".pdf") throw new ToolUsageError("--render is for a .pdf file only.");
+  return { name, extension, maxRows, render: render === undefined ? undefined : String(render) };
+}
+
 export const OFFICE_TEXT_TOOL: ToolDefinition = {
   name: "office-text",
   kind: "builtin",
-  summary: "Reads a .docx or .xlsx file as Markdown with node:zlib only; macros and external links are never read.",
+  summary: "Reads a .docx, .xlsx or .pdf file as Markdown; macros, scripts and external links are never run or read.",
   details: { example: "harnix tool office-text report.xlsx --rows 50" },
   requires: [],
   args: [
@@ -167,33 +195,30 @@ export const OFFICE_TEXT_TOOL: ToolDefinition = {
       name: "<file>",
       type: "positional",
       required: true,
-      description: ".docx or .xlsx file inside the working directory.",
+      description: ".docx, .xlsx or .pdf file inside the working directory.",
     },
     { name: "--rows", type: "string", description: "xlsx: most rows read per sheet (default 200, at most 5000)." },
+    {
+      name: "--render",
+      type: "string",
+      description: "pdf: also save these pages (1,3-4; at most 10) as PNG below .harnix/tmp/office-text/.",
+    },
   ],
   run: (context): Promise<ToolOutput> => {
-    const [name] = context.parsed.positionals;
-    const extension = extname(name ?? "").toLowerCase();
-    const rowsOption = context.parsed.options["--rows"];
-    const maxRows = rowsOption === undefined ? 200 : Number(rowsOption);
-    if (!Number.isInteger(maxRows) || maxRows < 1 || maxRows > 5000) {
-      throw new ToolUsageError("--rows must be an integer from 1 to 5000.", "--rows 200");
-    }
-    if (extension === ".pdf") {
-      return Promise.resolve({
-        ok: false,
-        supported: false,
-        reason: "PDF is not supported yet; convert it to text or docx first.",
-      });
-    }
-    if (extension !== ".docx" && extension !== ".xlsx") {
-      throw new ToolUsageError("Only .docx and .xlsx files are read.", "harnix tool office-text <file.docx|file.xlsx>");
-    }
-    const path = resolveInsideCwd(context.cwd, name ?? "");
+    const { name, extension, maxRows, render } = readRequest(context);
+    const path = resolveInsideCwd(context.cwd, name);
     if (!existsSync(path))
-      throw new ToolUsageError(`File not found: ${name ?? ""}`, "Pass a file below the working directory.");
+      throw new ToolUsageError(`File not found: ${name}`, "Pass a file below the working directory.");
     if (statSync(path).size > MAX_FILE_BYTES)
       throw new ToolUsageError("The file is larger than 30 MiB.", "Open a smaller file.");
+    if (extension === ".pdf") {
+      return readPdf(readFileSync(path), {
+        cwd: context.cwd,
+        name,
+        render,
+        limit: MAX_MARKDOWN,
+      });
+    }
     let markdown: string;
     let sheets: string[] | undefined;
     let truncated = false;

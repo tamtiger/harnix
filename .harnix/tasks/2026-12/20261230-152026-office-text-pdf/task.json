@@ -1,0 +1,115 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261230-152026-office-text-pdf",
+  "title": "harnix tool office-text đọc được PDF",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Agent không tự mở được PDF, ví dụ Kiro CLI, vẫn lấy được chữ bằng một lệnh harnix.",
+  "nonGoals": [],
+  "epicId": "20261230-145121-cut-agent-errors-and-noise",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "harnix tool office-text <file.pdf> trả chữ của từng trang, giữ đúng dấu tiếng Việt.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-suite-1",
+        "ev-chk-pdf-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "PDF chỉ có ảnh quét, PDF có mật khẩu và file hỏng cho kết quả nêu rõ lý do, không trả chữ rỗng như thể đọc thành công.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-pdf-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix tool office-text có tuỳ chọn dựng các trang PDF được chọn thành ảnh PNG dưới .harnix/tmp và in đường dẫn tương đối.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-pdf-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-pdf",
+      "description": "chk-pdf",
+      "scope": "focused",
+      "required": true,
+      "command": "pnpm vitest run test/unit/core/tools --coverage.enabled=false",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3"
+      ],
+      "inputs": [
+        "package.json",
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-chk-pdf-1",
+      "checkId": "chk-pdf",
+      "recordedAt": "2026-12-30T16:18:29.999+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/tools --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "238ff1b28876b3115a514e4b0582695fa7c13555530736e0eb2ad030e8397322",
+      "durationMs": 12543
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T16:20:53.106+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "85033a1309454812e75d391d5eeca189a37c71a3589ac7a0a95e6bf07c918edd",
+      "durationMs": 142262
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-30T15:20:26.885+07:00",
+  "updatedAt": "2026-12-30T16:20:55.071+07:00",
+  "decisions": [
+    {
+      "id": "pdf-mupdf",
+      "text": "Dùng mupdf 1.28.6 cho cả lấy chữ PDF và dựng trang thành ảnh PNG trong harnix tool office-text.",
+      "rationale": "Người dùng chốt ngày 30/12/2026. Thử một PDF tiếng Việt 12 trang trên Windows: lấy chữ 66 ms, khớp 2717/2717 từ với pdftotext; dựng trang 3 52 ms, hiển thị đúng. Một gói khoảng 14 MB, AGPL-3.0-or-later cùng giấy phép Harnix, không cần Poppler."
+    }
+  ],
+  "completedAt": "2026-12-30T16:20:55.071+07:00"
+}

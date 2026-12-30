@@ -80,12 +80,11 @@ describe("harnix tool office-text", () => {
     expect(sheetRows(xml, [], 1)).toEqual({ rows: [["1"]], truncated: true });
   });
 
-  it("answers pdf as unsupported, rejects other types, an invalid archive and a path outside", async () => {
+  it("rejects other types, an invalid archive and a path outside", async () => {
     const ws = workspace();
     ws.write("x.pdf", "%PDF");
     ws.write("bad.docx", "not a zip");
-    expect((await ws.run(["office-text", "x.pdf"])).output).toMatchObject({ ok: false, supported: false });
-    await expect(ws.run(["office-text", "x.txt"])).rejects.toThrow(/Only \.docx and \.xlsx/u);
+    await expect(ws.run(["office-text", "x.txt"])).rejects.toThrow(/Only \.docx, \.xlsx and \.pdf/u);
     await expect(ws.run(["office-text", "bad.docx"])).rejects.toThrow(/not a zip/u);
     await expect(ws.run(["office-text", "../a.docx"])).rejects.toThrow(/outside the working directory/u);
     await expect(ws.run(["office-text", "x.pdf", "--rows", "0"])).rejects.toThrow(/--rows/u);
