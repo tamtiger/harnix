@@ -1,3 +1,4 @@
+import { harnixCounter } from "src/core/tools/session/harnix-command.js";
 import { join } from "node:path";
 
 import {
@@ -21,6 +22,7 @@ export function claudeStats(entries: Record<string, unknown>[]): SessionStats {
   let commands = 0;
   let toolErrors = 0;
   let skillLoads = 0;
+  const harnix = harnixCounter();
   const usageByMessage = new Map<string, Tokens>();
   for (const entry of entries) {
     if (entry.isSidechain === true) continue;
@@ -29,13 +31,20 @@ export function claudeStats(entries: Record<string, unknown>[]): SessionStats {
     if (entry.type === "user" && entry.isMeta !== true) {
       const parts = list(content);
       if (typeof content === "string" || parts.some((part) => obj(part).type === "text")) userTurns += 1;
-      for (const part of parts) if (obj(part).type === "tool_result" && obj(part).is_error === true) toolErrors += 1;
+      for (const part of parts) {
+        if (obj(part).type !== "tool_result" || obj(part).is_error !== true) continue;
+        toolErrors += 1;
+        harnix.failed(String(obj(part).tool_use_id));
+      }
     }
     if (entry.type !== "assistant") continue;
     for (const part of list(content)) {
       const block = obj(part);
       if (block.type !== "tool_use") continue;
-      if (SHELL_TOOLS.has(String(block.name))) commands += 1;
+      if (SHELL_TOOLS.has(String(block.name))) {
+        commands += 1;
+        harnix.call(String(block.id), obj(block.input).command);
+      }
       if (block.name === "Skill") skillLoads += 1;
     }
     const usage = obj(message.usage);
@@ -57,7 +66,7 @@ export function claudeStats(entries: Record<string, unknown>[]): SessionStats {
     }),
     EMPTY_TOKENS,
   );
-  return { userTurns, commands, toolErrors, skillLoads, tokens };
+  return { userTurns, commands, toolErrors, skillLoads, ...harnix.counts(), tokens };
 }
 
 export function readClaude({ home, env, since }: ReaderInput): PlatformReport {

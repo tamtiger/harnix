@@ -1,3 +1,4 @@
+import { harnixCounter } from "src/core/tools/session/harnix-command.js";
 import { join } from "node:path";
 
 import {
@@ -13,10 +14,23 @@ import {
 
 const SHELL_CALLS = new Set(["shell", "exec_command", "container.exec", "exec"]);
 
+/** The command of a shell call: JSON arguments with `cmd` or `command` (a string or argv), or plain input. */
+function shellText(raw: unknown): unknown {
+  if (typeof raw !== "string" || !raw.startsWith("{")) return raw;
+  try {
+    const { cmd, command } = obj(JSON.parse(raw) as unknown);
+    const value = cmd ?? command;
+    return Array.isArray(value) ? value.at(-1) : value;
+  } catch {
+    return raw;
+  }
+}
+
 /** One Codex rollout (`~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`). Tokens are the last running total of the file. */
 export function codexStats(entries: Record<string, unknown>[]): SessionStats {
   let userTurns = 0;
   let commands = 0;
+  const harnix = harnixCounter();
   let tokens: Tokens | null = null;
   for (const entry of entries) {
     const payload = obj(entry.payload);
@@ -27,6 +41,7 @@ export function codexStats(entries: Record<string, unknown>[]): SessionStats {
       SHELL_CALLS.has(String(payload.name))
     ) {
       commands += 1;
+      harnix.call(String(payload.call_id), shellText(payload.arguments ?? payload.input));
     }
     if (entry.type === "event_msg" && payload.type === "token_count") {
       const total = obj(obj(payload.info).total_token_usage);
@@ -40,7 +55,8 @@ export function codexStats(entries: Record<string, unknown>[]): SessionStats {
       }
     }
   }
-  return { userTurns, commands, toolErrors: null, skillLoads: null, tokens };
+  const { cliSkillLoads } = harnix.counts();
+  return { userTurns, commands, toolErrors: null, skillLoads: null, cliSkillLoads, harnixErrors: null, tokens };
 }
 
 export function readCodex({ home, env, since }: ReaderInput): PlatformReport {

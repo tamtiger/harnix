@@ -1,0 +1,250 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20261230-145123-accurate-session-metrics",
+  "title": "Đo session đúng và bớt nhiễu context",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Số đo session phản ánh đúng việc nạp skill và lỗi harnix, context tự chèn bớt nội dung không liên quan.",
+  "nonGoals": [],
+  "epicId": "20261230-145121-cut-agent-errors-and-noise",
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "session-report có trường mới đếm lệnh harnix skill <name> --raw chạy qua shell trên mỗi nền tảng đọc được; skillLoads giữ nguyên nghĩa.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-report-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "session-report có trường mới đếm riêng lỗi của lệnh harnix; toolErrors giữ nguyên nghĩa.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-report-1"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "Khi task đang planning có relevantPaths, learning candidate không chung vùng đường dẫn nào không được chèn; task chưa có relevantPaths giữ hành vi cũ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-learning-1"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "Advisory của --init-epic không nêu epic chưa bắt đầu đã quá 30 ngày.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-suite-1",
+        "ev-chk-epic-advice-1"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "docs/AGENT_USAGE_AUDIT.md có sổ liệt kê vấn đề đã sửa (kèm phiên bản), đã hoãn, đã bác, và quy trình audit sau chỉ đọc session từ mốc đợt trước, gồm cả repo khác, đối chiếu với sổ.",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-ledger-1"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "check-suite",
+      "description": "Toàn bộ test của dự án phải xanh",
+      "scope": "full",
+      "required": true,
+      "command": "pnpm run test",
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        ".prettierrc.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/**",
+        "test/**",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "chk-report",
+      "description": "Số đếm session-report",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2"
+      ],
+      "inputs": [
+        "package.json",
+        "src/core/tools/**",
+        "test/unit/core/tools/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/tools/session-report.test.ts test/unit/core/tools/session --coverage.enabled=false"
+    },
+    {
+      "id": "chk-learning",
+      "description": "Chọn learning candidate",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-3"
+      ],
+      "inputs": [
+        "package.json",
+        "src/core/**",
+        "test/unit/core/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/journal --coverage.enabled=false"
+    },
+    {
+      "id": "chk-epic-advice",
+      "description": "Lọc advisory epic cũ",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-4"
+      ],
+      "inputs": [
+        "package.json",
+        "src/core/workflow/**",
+        "test/unit/core/workflow/**"
+      ],
+      "command": "pnpm vitest run test/unit/core/workflow/epic-init-advisory.test.ts --coverage.enabled=false"
+    },
+    {
+      "id": "check-static",
+      "description": "Lint và format sạch",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-2",
+        "ac-3",
+        "ac-4"
+      ],
+      "inputs": [
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/**",
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "chk-ledger",
+      "description": "chk-ledger",
+      "command": "pnpm vitest run test/workflow/audit-ledger.test.ts --coverage.enabled=false",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-5"
+      ],
+      "inputs": [
+        "docs/AGENT_USAGE_AUDIT.md",
+        "test/workflow/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2026-12-30T15:56:35.493+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: test/unit phải phản chiếu src, nên test của sổ nằm ở test/workflow",
+      "artifactPaths": [
+        ".harnix/tasks/20261230-145123-accurate-session-metrics/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-report-1",
+      "checkId": "chk-report",
+      "recordedAt": "2026-12-30T15:56:59.232+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/tools/session-report.test.ts test/unit/core/tools/session --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ef5ef9ad2bfd8e8eb1790a5a3b448c6a7d0bc46e9078176522f7f39df0236d63",
+      "durationMs": 1749
+    },
+    {
+      "id": "ev-chk-learning-1",
+      "checkId": "chk-learning",
+      "recordedAt": "2026-12-30T15:57:02.778+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/journal --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "97e9f2fab042b2d0abde9122ce059b0e69cf52dc6df322a621e1b48d26f040cb",
+      "durationMs": 3071
+    },
+    {
+      "id": "ev-chk-epic-advice-1",
+      "checkId": "chk-epic-advice",
+      "recordedAt": "2026-12-30T15:57:04.569+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/unit/core/workflow/epic-init-advisory.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "733be03a1e41afab5fa81927ff313284d2b6e24299c5ff5d7a09f6027946dd2a",
+      "durationMs": 1377
+    },
+    {
+      "id": "ev-chk-ledger-1",
+      "checkId": "chk-ledger",
+      "recordedAt": "2026-12-30T15:57:06.231+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm vitest run test/workflow/audit-ledger.test.ts --coverage.enabled=false — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "83262bf09c89c0825f5e96b9da50c4f12318bf20f15027d1c8258b4409b136a4",
+      "durationMs": 1362
+    },
+    {
+      "id": "ev-check-suite-1",
+      "checkId": "check-suite",
+      "recordedAt": "2026-12-30T15:59:27.125+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "f9fb7f8d9f327290f0020620c12095286d672d554fd7c4da9bc69758a222e8d5",
+      "durationMs": 140208
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2026-12-30T15:59:59.918+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "81a3f48bd76431e2fedd79803c0f2bdb035c55068f6706b503707a2029e6ebf2",
+      "durationMs": 31942
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2026-12-30T14:51:23.829+07:00",
+  "updatedAt": "2026-12-30T16:00:03.095+07:00",
+  "completedAt": "2026-12-30T16:00:03.095+07:00"
+}

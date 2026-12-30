@@ -27,6 +27,8 @@ describe("Antigravity CLI transcripts", () => {
       commands: 1,
       toolErrors: 2,
       skillLoads: 1,
+      cliSkillLoads: 0,
+      harnixErrors: 0,
       tokens: { input: 11, output: 4, cacheRead: 5, cacheWrite: 0 },
     });
   });
@@ -39,5 +41,23 @@ describe("Antigravity CLI transcripts", () => {
       sessions: 1,
       userTurns: 1,
     });
+  });
+});
+
+describe("Antigravity harnix calls", () => {
+  it("pairs each result with its call in order", () => {
+    const run = (CommandLine: string) => ({ name: "run_command", args: { CommandLine } });
+
+    expect(
+      antigravityStats([
+        {
+          type: "PLANNER_RESPONSE",
+          source: "MODEL",
+          tool_calls: [run('"harnix skill harnix-plan --raw"'), run("harnix workflow --nope")],
+        },
+        { type: "GENERIC", source: "MODEL", status: "DONE" },
+        { type: "GENERIC", source: "MODEL", status: "ERROR" },
+      ]),
+    ).toMatchObject({ toolErrors: 1, cliSkillLoads: 1, harnixErrors: 1 });
   });
 });

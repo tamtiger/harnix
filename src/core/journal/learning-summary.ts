@@ -40,7 +40,8 @@ type Collected = LearningSummaryItem & {
  * Bounded, redacted view of what earlier tasks learned. Only candidates are shown: a draft was seen in one task and is
  * mostly about that task, a promoted note already lives in the spec. Left out too is any statement that trips a risk
  * check (credential, instruction override, command), so it is safe to hand to an agent. With `activePaths` and `sourcePaths` a lesson whose source tasks touched
- * the same paths ranks first; otherwise the newest comes first.
+ * the same paths ranks first and one about other areas only is
+ * left out; otherwise the newest comes first.
  */
 export async function summarizeLearning(
   journalRoot: string,
@@ -64,9 +65,9 @@ export async function summarizeLearning(
       specific: isTaskSpecific(candidate.statement),
     });
   }
-  await scoreRelevance(items, options);
+  const related = await scoreRelevance(items, options);
   const limit = Math.max(0, Math.min(options.maxItems ?? MAX_SUMMARY_ITEMS, MAX_SUMMARY_ITEMS));
-  const ordered = items.sort(
+  const ordered = related.sort(
     (left, right) =>
       right.relevance - left.relevance ||
       Number(left.specific) - Number(right.specific) ||
@@ -93,14 +94,22 @@ function withoutNearDuplicates(ranked: readonly Collected[], limit: number): Col
   return kept.map(({ item }) => item);
 }
 
-async function scoreRelevance(items: Collected[], options: SummarizeOptions): Promise<void> {
+/** Scores each note and leaves out one whose source tasks touched only other areas; unknown paths keep it. */
+async function scoreRelevance(items: Collected[], options: SummarizeOptions): Promise<Collected[]> {
   const active = options.activePaths ?? [];
-  if (active.length === 0 || options.sourcePaths === undefined) return;
+  if (active.length === 0 || options.sourcePaths === undefined) return items;
+  const related: Collected[] = [];
   try {
-    for (const item of items) item.relevance = relevanceScore(active, await options.sourcePaths(item.sourceTaskIds));
+    for (const item of items) {
+      const sources = await options.sourcePaths(item.sourceTaskIds);
+      item.relevance = relevanceScore(active, sources);
+      if (item.relevance > 0 || sources.length === 0) related.push(item);
+    }
   } catch {
     for (const item of items) item.relevance = 0;
+    return items;
   }
+  return related;
 }
 
 /** Prompt-ready lines; every statement goes through JSON.stringify so it cannot break out of its line or the frame. */

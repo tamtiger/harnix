@@ -1,17 +1,17 @@
 # Epic: Giảm lỗi agent và nhiễu context theo audit 15-30/12
 
-**Tiến độ:** 1/4 task xong. Tiếp theo: Đo session đúng và bớt nhiễu context (planning).
+**Tiến độ:** 2/4 task xong. Tiếp theo: repo-map đọc được một git ref khác (planning).
 
 Agent sửa được lệnh sai ngay lượt sau, số đo session phản ánh đúng, context bớt nhiễu và repo-map đọc được nhánh khác.
 
-- **Cập nhật:** 2026-12-30 15:52:19 +07:00
+- **Cập nhật:** 2026-12-30 16:00:03 +07:00
 
 ## Task thành viên (4)
 
 | # | Task | Loại | Trạng thái | Tiêu chí đạt |
 |---|------|------|------------|--------------|
 | 1 | Gợi ý lỗi CLI và khai cwd, command cho từng member | Full | completed | 7/7 |
-| 2 | Đo session đúng và bớt nhiễu context | Full | planning | 0/5 |
+| 2 | Đo session đúng và bớt nhiễu context | Full | completed | 5/5 |
 | 3 | repo-map đọc được một git ref khác | Full | planning | 0/4 |
 | 4 | harnix tool office-text đọc được PDF | Full | planning | 0/3 |
 
@@ -26,12 +26,6 @@ Khi gõ sai lệnh, agent thấy ngay lệnh đúng trong lỗi và sửa đư�
 `20261230-145123-accurate-session-metrics`
 
 Số đo session phản ánh đúng việc nạp skill và lỗi harnix, context tự chèn bớt nội dung không liên quan.
-
-- [ ] session-report có trường mới đếm lệnh harnix skill <name> --raw chạy qua shell trên mỗi nền tảng đọc được; skillLoads giữ nguyên nghĩa.
-- [ ] session-report có trường mới đếm riêng lỗi của lệnh harnix; toolErrors giữ nguyên nghĩa.
-- [ ] Khi task đang planning có relevantPaths, learning candidate không chung vùng đường dẫn nào không được chèn; task chưa có relevantPaths giữ hành vi cũ.
-- [ ] Advisory của --init-epic không nêu epic chưa bắt đầu đã quá 30 ngày.
-- [ ] docs/AGENT_USAGE_AUDIT.md có sổ liệt kê vấn đề đã sửa (kèm phiên bản), đã hoãn, đã bác, và quy trình audit sau chỉ đọc session từ mốc đợt trước, gồm cả repo khác, đối chiếu với sổ.
 
 ### 3. repo-map đọc được một git ref khác
 

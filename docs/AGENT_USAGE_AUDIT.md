@@ -139,3 +139,33 @@ Task `repo-map-agent-adoption`. Bộ đo thêm `symbolSearchShare`, `wholeSource
 | `hookReminders` | `UserPromptSubmit` 2, `PreToolUse` 0 | hook được cài giữa session; Claude Code nạp hook khi session bắt đầu nên chưa session nào có `PreToolUse` |
 
 Đọc kết quả: (1) cỡ mẫu sau khi cài hook là 6 session Harnix, một phần lớn là session đã dùng `repo-map` có chủ ý, nên 8,5% không chứng minh hook có tác dụng; cần ít nhất 10 session mới bắt đầu sau khi cài (`PreToolUse` lớn hơn 0) rồi chạy lại cùng lệnh. (2) Chỉ khoảng một phần năm các tìm kiếm là định danh mà `--refs` trả lời được; ba phần tư còn lại là văn bản tự do mà `repo-map` không tìm theo. Mở rộng `pretoolHintFor` sang văn bản tự do sẽ nhắc sai chỗ, nên chưa có cơ sở mở rộng hook; khoảng trống nằm ở chỗ hook chưa chạy, không ở hình dạng mẫu.
+
+## Sổ vấn đề
+
+Audit sau chỉ đọc session ghi từ mốc đợt trước (`--since <ngày mốc>`), gồm cả repo khác (không dùng `--repo-only` cho phần đọc định tính), rồi đối chiếu từng phát hiện với sổ này trước khi lên task. Một mục đã có trong sổ chỉ mở lại khi log ghi sau bản sửa vẫn còn lỗi, hoặc có bằng chứng mới làm đổi quyết định. Cuối đợt, cập nhật mốc và sổ. Sổ chỉ ghi số đếm, bí danh và nhận xét; không chép prompt, mã hay đường dẫn của repo khác.
+
+Mốc đợt gần nhất: 30/12/2026.
+
+### Đã sửa
+
+| Vấn đề | Phiên bản |
+|---|---|
+| `harnix tool` không chạy được lệnh con khi PowerShell bỏ `--`; `repo-map --workspace --refs`; `--criterion --waive` | 3.3.9 |
+| Lỗi CLI không nêu cách sửa (cờ lệnh con trước `--`, cờ gõ sai, `--input` có dấu `+`, `--add-criterion`, `--refs file:symbol`, ví dụ của `--init-epic`); `--member` thiếu `cwd`, `command` | 3.4.0 |
+| `session-report` không đếm skill nạp qua CLI và không tách lỗi harnix; learning của vùng khác vẫn được chèn; advisory nêu epic cũ | 3.4.0 |
+
+### Đã hoãn
+
+| Vấn đề | Lý do |
+|---|---|
+| Đọc SQLite | chưa đủ repo cần (26/12) |
+| Gắn epic cho task đã tạo (`--promote-to-epic`) | trái luật không gắn epic hồi tố; chờ người dùng |
+| `repo-map` chậm 12 đến 15 giây | không tái hiện ở repo này (0,5 đến 2 giây); cần số đo trên repo lớn |
+
+### Đã bác
+
+| Vấn đề | Lý do |
+|---|---|
+| Tự sinh slug từ tiêu đề có dấu | ID là tiếng Anh, chữ bỏ dấu không phải slug |
+| Lệnh `--purge-cancelled` | đã có `harnix archive --task`; xóa tay được khi người dùng yêu cầu (3.3.12) |
+| Sửa file bằng script, đặt biến môi trường trước lệnh, chờ subagent bằng `sleep` | thói quen của model hoặc máy, không thuộc Harnix (26/12) |

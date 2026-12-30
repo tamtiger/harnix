@@ -17,6 +17,10 @@ export interface SessionStats {
   commands: number;
   toolErrors: number | null;
   skillLoads: number | null;
+  /** `harnix skill <name> --raw` run in a shell, which `skillLoads` (the platform's own skill tool) never counts. */
+  cliSkillLoads: number | null;
+  /** Failed shell calls that ran a harnix command; a part of `toolErrors` where the platform counts those. */
+  harnixErrors: number | null;
   tokens: Tokens | null;
 }
 
@@ -120,6 +124,8 @@ export function sumStats(parts: readonly SessionStats[]): SessionStats {
     commands: parts.reduce((sum, part) => sum + part.commands, 0),
     toolErrors: total((part) => part.toolErrors),
     skillLoads: total((part) => part.skillLoads),
+    cliSkillLoads: total((part) => part.cliSkillLoads),
+    harnixErrors: total((part) => part.harnixErrors),
     tokens:
       withTokens.length === 0
         ? null

@@ -1,3 +1,4 @@
+import { harnixCounter } from "src/core/tools/session/harnix-command.js";
 import { join } from "node:path";
 
 import {
@@ -15,16 +16,23 @@ export function kiroStats(entries: Record<string, unknown>[]): SessionStats {
   let commands = 0;
   let toolErrors = 0;
   let skillLoads = 0;
+  const harnix = harnixCounter();
   for (const entry of entries) {
     const payload = obj(entry.payload);
     if (payload.type === "user") userTurns += 1;
-    if (payload.type === "tool_result" && payload.success === false) toolErrors += 1;
+    if (payload.type === "tool_result" && payload.success === false) {
+      toolErrors += 1;
+      harnix.failed(String(payload.toolCallId));
+    }
     if (payload.type !== "tool_call") continue;
     const name = String((payload.toolName as string | undefined) ?? "");
-    if (name.startsWith("execute_")) commands += 1;
+    if (name.startsWith("execute_")) {
+      commands += 1;
+      harnix.call(String(payload.toolCallId), obj(payload.args).command);
+    }
     if (name === "disclose_context") skillLoads += 1;
   }
-  return { userTurns, commands, toolErrors, skillLoads, tokens: null };
+  return { userTurns, commands, toolErrors, skillLoads, ...harnix.counts(), tokens: null };
 }
 
 export function readKiro({ home, since }: ReaderInput): PlatformReport {

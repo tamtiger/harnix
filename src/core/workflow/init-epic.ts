@@ -176,7 +176,7 @@ export async function initEpicWorkflow(root: string, options: InitEpicOptions): 
     ...(goal === title ? [MISSING_GOAL] : []),
     ...epicSizeAdvisories(prepared.length),
     ...epicInitAdvisories(prepared.map(({ candidate }) => asMember(candidate))),
-    ...unstartedEpicAdvisories(await readLiveEpicMembers(harnixRoot)),
+    ...unstartedEpicAdvisories(await readLiveEpicMembers(harnixRoot), baseMs),
   ];
   if (options.dryRun === true) return { dryRun: true, ...summary, advisories };
   const [first, ...rest] = prepared as [PreparedInitTask, ...PreparedInitTask[]];

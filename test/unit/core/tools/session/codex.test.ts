@@ -24,6 +24,8 @@ describe("Codex rollouts", () => {
       commands: 2,
       toolErrors: null,
       skillLoads: null,
+      cliSkillLoads: 0,
+      harnixErrors: null,
       tokens: { input: 30, output: 8, cacheRead: 20, cacheWrite: 4 },
     });
   });

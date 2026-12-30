@@ -38,8 +38,21 @@ describe("epicInitAdvisories", () => {
 });
 
 describe("unstartedEpicAdvisories", () => {
+  const NOW = Date.parse("2026-12-10T00:00:00Z");
+
+  it("leaves out an epic nobody started for more than 30 days", () => {
+    const epics = new Map([
+      ["20261021-090000-old", [member()]],
+      ["20261201-090000-recent", [member()]],
+    ]);
+
+    const [line] = unstartedEpicAdvisories(epics, NOW);
+
+    expect(line).toContain("20261201-090000-recent");
+    expect(line).not.toContain("20261021-090000-old");
+  });
   const advise = (...statuses: string[]) =>
-    unstartedEpicAdvisories(new Map([["20261201-090000-other", statuses.map((status) => member({ status }))]]));
+    unstartedEpicAdvisories(new Map([["20261201-090000-other", statuses.map((status) => member({ status }))]]), NOW);
 
   it("names an epic nobody started and asks for the user's agreement before a second one", () => {
     const [line, ...rest] = advise("planning", "planning", "cancelled");
@@ -66,7 +79,7 @@ describe("unstartedEpicAdvisories", () => {
       [1, 2, 3, 4, 5].map((day) => [`2026120${String(day)}-090000-epic`, [member()]] as [string, EpicMember[]]),
     );
 
-    const [line] = unstartedEpicAdvisories(epics);
+    const [line] = unstartedEpicAdvisories(epics, NOW);
 
     expect(line).toContain("20261205-090000-epic, 20261204-090000-epic, 20261203-090000-epic and 2 more");
     expect(line).not.toContain("20261202-090000-epic");

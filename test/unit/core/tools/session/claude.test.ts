@@ -37,6 +37,8 @@ describe("Claude Code transcripts", () => {
       commands: 2,
       toolErrors: 1,
       skillLoads: 1,
+      cliSkillLoads: 0,
+      harnixErrors: 0,
       tokens: { input: 5, output: 9, cacheRead: 100, cacheWrite: 7 },
     });
   });
@@ -50,5 +52,22 @@ describe("Claude Code transcripts", () => {
     expect(readClaude({ home, env: { CLAUDE_CONFIG_DIR: `${home}/elsewhere` }, since: undefined })).toMatchObject({
       sessions: 0,
     });
+  });
+});
+
+describe("Claude harnix calls", () => {
+  it("counts a CLI skill load and a failed harnix command", () => {
+    const use = (id: string, command: string) => ({
+      type: "assistant",
+      message: { id, content: [{ type: "tool_use", id, name: "Bash", input: { command } }] },
+    });
+    const failed = (id: string) => ({
+      type: "user",
+      message: { content: [{ type: "tool_result", tool_use_id: id, is_error: true }] },
+    });
+
+    expect(
+      claudeStats([use("a", "harnix skill harnix-plan --raw"), use("b", "harnix epic nope"), failed("b")]),
+    ).toMatchObject({ skillLoads: 0, cliSkillLoads: 1, harnixErrors: 1 });
   });
 });

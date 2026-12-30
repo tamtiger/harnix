@@ -11,6 +11,8 @@ const stats = (over: Partial<SessionStats>): SessionStats => ({
   commands: 2,
   toolErrors: 0,
   skillLoads: 0,
+  cliSkillLoads: 0,
+  harnixErrors: 0,
   tokens: null,
   ...over,
 });

@@ -1,3 +1,4 @@
+import { harnixCounter } from "src/core/tools/session/harnix-command.js";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -47,6 +48,8 @@ interface Totals {
   commands: number;
   toolErrors: number;
   skillLoads: number;
+  cliSkillLoads: number;
+  harnixErrors: number;
   tokens: Tokens;
 }
 
@@ -99,14 +102,24 @@ function addLayout(db: Database, layout: Layout, cutoff: number, exclude: string
       cacheWrite: num(cache.write),
     });
   }
-  for (const row of rows(part)) {
+  const harnix = harnixCounter();
+  for (const [index, row] of rows(part).entries()) {
     const data = parse(row.data);
     if ((row.type ?? data.type) !== "tool") continue;
     const name = layout.toolName(data);
-    if (name === layout.shell) totals.commands += 1;
+    if (name === layout.shell) {
+      totals.commands += 1;
+      harnix.call(String(index), obj(obj(data.state).input ?? data.input).command);
+    }
     if (name === "skill") totals.skillLoads += 1;
-    if (obj(data.state).status === "error") totals.toolErrors += 1;
+    if (obj(data.state).status === "error") {
+      totals.toolErrors += 1;
+      harnix.failed(String(index));
+    }
   }
+  const counted = harnix.counts();
+  totals.cliSkillLoads += counted.cliSkillLoads;
+  totals.harnixErrors += counted.harnixErrors;
 }
 
 /** Totals over the layouts the database has; undefined when it has neither. */
@@ -125,6 +138,8 @@ function readTotals(db: Database, cutoff: number): Totals | undefined {
     commands: 0,
     toolErrors: 0,
     skillLoads: 0,
+    cliSkillLoads: 0,
+    harnixErrors: 0,
     tokens: EMPTY_TOKENS,
   };
   if (has(NEW)) addLayout(db, NEW, cutoff, "", totals);

@@ -15,7 +15,15 @@ describe("Kiro sessions", () => {
       { payload: { type: "tool_result", success: false } },
       { payload: { type: "tool_result", success: true } },
     ]);
-    expect(stats).toEqual({ userTurns: 1, commands: 1, toolErrors: 1, skillLoads: 1, tokens: null });
+    expect(stats).toEqual({
+      userTurns: 1,
+      commands: 1,
+      toolErrors: 1,
+      skillLoads: 1,
+      cliSkillLoads: 0,
+      harnixErrors: 0,
+      tokens: null,
+    });
   });
 
   it("reads messages.jsonl and says tokens are credits", () => {
@@ -27,5 +35,24 @@ describe("Kiro sessions", () => {
       tokens: null,
       tokensReason: "Kiro records credits, not tokens.",
     });
+  });
+});
+
+describe("Kiro harnix calls", () => {
+  it("counts a CLI skill load and a failed harnix command apart from other failures", () => {
+    const call = (toolCallId: string, command: string) => ({
+      payload: { type: "tool_call", toolName: "execute_bash", toolCallId, args: { command } },
+    });
+    const failed = (toolCallId: string) => ({ payload: { type: "tool_result", toolCallId, success: false } });
+
+    expect(
+      kiroStats([
+        call("1", "harnix skill harnix-plan --raw"),
+        call("2", "harnix workflow --read-workflow"),
+        failed("2"),
+        call("3", "dotnet test"),
+        failed("3"),
+      ]),
+    ).toMatchObject({ toolErrors: 2, skillLoads: 0, cliSkillLoads: 1, harnixErrors: 1 });
   });
 });

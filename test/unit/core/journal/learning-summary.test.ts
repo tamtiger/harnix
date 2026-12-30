@@ -167,10 +167,10 @@ describe("learning summary relevance", () => {
     ),
   ];
 
-  it("puts a lesson whose source paths overlap the task before a newer unrelated one", async () => {
+  it("ranks an overlapping lesson first and drops one whose source paths are all elsewhere", async () => {
     const items = await summarize(entries, now, options(["src/core/workflow/save.ts"]));
 
-    expect(items.map((item) => item.id)).toEqual(["obs-core", "obs-none", "obs-docs"]);
+    expect(items.map((item) => item.id)).toEqual(["obs-core", "obs-none"]);
   });
 
   it("keeps the old order when no active paths or source paths are given", async () => {
