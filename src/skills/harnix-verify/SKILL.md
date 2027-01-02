@@ -2,7 +2,7 @@
 name: harnix-verify
 description: Use when a Harnix task needs fresh compliance, correctness and security verification, evidence, and a safe finish or explicit cancellation.
 metadata:
-  version: "3.4.1"
+  version: "3.4.2"
 ---
 
 # Verify and finish Harnix work
@@ -33,6 +33,8 @@ Read the request, goal and non-goals, PRD/plan, guides and the diff. A Full `pla
 Inspect check state once. Reuse a required pass whose `inputDigest` still matches; run affected tests first (discover via `harnix repo-map --tests <path>` or `harnix verify-plan --impact [path]`), then pending, failed, stale or affected checks, and the package suite; never run the same check twice for one digest in one request. Run every check that still needs it with the one command under Finish (focused first, suite last, stops at the first failure), or one check with `harnix workflow --run-check <id> -- <exe> [args...]` (for a manual or compound form you MUST load `harnix skill harnix-verify --reference evidence`). Read the full output and exit code. Recognize rationalizations that bypass real tests: `harnix skill harnix-verify --reference rationalizations`. Review correctness and regression coverage, meaningful tests, type/lint/build output, dependency direction, input/path/command/credential boundaries, atomicity and permissions, and cross-layer error flow. A focused pass never replaces a required full gate.
 
 Only acceptance violations, required-gate failures and material correctness, security, data-loss or compatibility defects block completion; batch them, allow one remediation round, rerun only affected evidence. A second failure with the same check, digest and exit code stops automatic work. Low findings become `harnix workflow --add-risk`. If a failed check must be replaced with a focused or corrected check, use `harnix workflow --replace-check <old> <new> --reason "..."` to atomically retire the old failed check and activate the replacement with full criterion coverage.
+
+A speed, memory or size claim: measure it with `harnix skill harnix-verify --reference performance`.
 
 ## Record
 

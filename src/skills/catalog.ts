@@ -34,9 +34,11 @@ import antiSlopReference from "./harnix-review/references/anti-slop.md";
 import disclosureReference from "./harnix-review/references/disclosure.md";
 import findingTriageReference from "./harnix-review/references/finding-triage.md";
 import multiLensReference from "./harnix-review/references/multi-lens.md";
+import blastRadiusReference from "./harnix-review/references/blast-radius.md";
 import reviewSource from "./harnix-review/SKILL.md";
 import evidenceReference from "./harnix-verify/references/evidence.md";
 import finishCancelReference from "./harnix-verify/references/finish-cancel.md";
+import performanceReference from "./harnix-verify/references/performance.md";
 import rationalizationsReference from "./harnix-verify/references/rationalizations.md";
 import soWhatReference from "./harnix-verify/references/so-what.md";
 import technicalRecapReference from "./harnix-verify/references/technical-recap.md";
@@ -85,6 +87,7 @@ const canonicalSources: readonly [string, Record<string, string>][] = [
       "so-what": soWhatReference,
       "technical-recap": technicalRecapReference,
       tools: toolsReference,
+      performance: performanceReference,
       "workflow-routing": workflowRoutingRef,
       "task-state": taskStateRef,
       gates: gatesRef,
@@ -97,6 +100,7 @@ const canonicalSources: readonly [string, Record<string, string>][] = [
     reviewSource,
     {
       "multi-lens": multiLensReference,
+      "blast-radius": blastRadiusReference,
       "finding-triage": findingTriageReference,
       disclosure: disclosureReference,
       "anti-slop": antiSlopReference,

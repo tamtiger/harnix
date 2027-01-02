@@ -409,6 +409,20 @@ Commit `19edd061dae1c4d792928177b7b8a16f0de8e7b6`, Apache-2.0. Chỉ lấy ý t�
 | Reference `broad-survey` của `harnix-research` | Skill `deep-research` | Không có pha tự động; người dùng yêu cầu mới ghi file |
 | Guide `ui-ux`: chữ chính thấy được trước hiệu ứng, trang công cụ mở thẳng vào nội dung, `transition` nêu thuộc tính | Skill dựng trang demo | Chỉ giữ quy tắc kiểm được, bỏ quy tắc theo gu |
 
+### gstack và cursor/plugins, 2027-01-02 (3.4.2)
+
+gstack `7b999e9e` (MIT, Garry Tan) và cursor/plugins `a5edb84a` (MIT theo từng plugin). Chỉ lấy ý tưởng, viết lại, không chép mã hay văn bản.
+
+| Harnix | Nguồn | Giới hạn |
+| --- | --- | --- |
+| `hiddenCharacters` của `office-text`, `browser` | gstack `browse/src/content-security.ts` (ý nội dung ẩn trong trang không tin cậy) | Cơ chế là bộ phát hiện sẵn có của Harnix; không bao DOM hay định dạng ẩn |
+| `harnix-verify --reference performance` | pstack `benchmark-checklist`, `hillclimb`, `figure-it-out` | Prose, không công cụ đo |
+| `harnix-verification-gap --reference test-audit`, ba dạng hạ chuẩn | gstack `test-audit`, `review/gate-integrity.md`; pstack `test-behavior-not-implementation` | Không tự xoá test |
+| `harnix-review --reference blast-radius` | pstack `blast-radius`; gstack `review` | Review vẫn chỉ đọc |
+| Tiền đề chung, trạng thái hợp lệ (`harnix-debug`) | pstack `attack-the-premise`, `fix-root-causes` | Prose |
+| `plan-critique`: tìm theo hành vi, mọi loại dữ liệu, so từng phần | gstack `right-thing.ts`, `plan-eng-review` | Prose |
+| Câu tài liệu dễ sót, lỗi lặp thành rule | gstack `document-release`; pstack `correct` | Không lệnh mới |
+
 ### Khảo sát 2026-12-28 (3.3.6)
 
 Chỉ đọc README và changelog, chỉ lấy ý tưởng, viết lại, không chép mã hay văn bản.

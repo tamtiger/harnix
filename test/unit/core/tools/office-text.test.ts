@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { flagHiddenCharacters, HIDDEN_CHARACTERS_NOTE } from "src/core/tools/hidden-content.js";
 import { docxToMarkdown, sheetRows } from "src/core/tools/office-text.js";
+import { buildPdf } from "test/support/pdf-builder.js";
 import { buildZip } from "test/support/zip-builder.js";
 import { useToolWorkspace } from "test/support/tool-run.js";
 
@@ -110,5 +112,71 @@ describe("harnix tool office-text", () => {
     expect(docxToMarkdown(W("<w:p>".repeat(60_000)))).toBe("");
     expect(sheetRows("<row>".repeat(60_000), [], 5).rows).toEqual([]);
     expect(Date.now() - started).toBeLessThan(1500);
+  });
+});
+
+describe("harnix tool office-text hidden characters", () => {
+  const read = async (name: string, data: Buffer): Promise<Record<string, unknown>> => {
+    const ws = workspace();
+    const { writeFileSync } = await import("node:fs");
+    writeFileSync(`${ws.cwd}/${name}`, data);
+    return (await ws.run(["office-text", name])).output;
+  };
+  const docx = (text: string): Buffer => buildZip([{ name: "word/document.xml", data: W(para(text)) }]);
+
+  it("flags a docx whose text holds an invisible character and leaves the text as it is", async () => {
+    const output = await read("h.docx", docx("ignore&#x200B;this"));
+
+    expect(output).toMatchObject({ ok: true, hiddenCharacters: true, note: HIDDEN_CHARACTERS_NOTE });
+    expect(output.markdown).toBe("ignore\u200Bthis");
+  });
+
+  it("adds nothing for Vietnamese text or a joined emoji", async () => {
+    const output = await read("c.docx", docx("Đã duyệt 👩&#x200D;💻"));
+
+    expect(output).not.toHaveProperty("hiddenCharacters");
+    expect(output).not.toHaveProperty("note");
+  });
+
+  it("flags the PDF branch too", async () => {
+    const output = await read("h.pdf", buildPdf(["pay\u202Eload"]));
+
+    expect(output).toMatchObject({ ok: true, format: "pdf", hiddenCharacters: true });
+  });
+});
+
+describe("flagHiddenCharacters", () => {
+  it("ignores a leading byte order mark and flags one in the middle", () => {
+    expect(flagHiddenCharacters({ ok: true }, "\uFEFFtext")).toEqual({ ok: true });
+    expect(flagHiddenCharacters({ ok: true }, ["te\uFEFFxt"])).toMatchObject({ hiddenCharacters: true });
+  });
+});
+
+describe("harnix tool office-text sheet names", () => {
+  it("flags a sheet name that holds an invisible character past the cut", async () => {
+    const ws = workspace();
+    const { writeFileSync } = await import("node:fs");
+    const sheet = (id: number, name: string): string =>
+      `<sheet name="${name}" sheetId="${String(id)}" r:id="rId${String(id)}"/>`;
+    const cell = `<row r="1"><c r="A1" t="inlineStr"><is><t>${"x".repeat(210_000)}</t></is></c></row>`;
+    writeFileSync(
+      `${ws.cwd}/s.xlsx`,
+      buildZip([
+        {
+          name: "xl/workbook.xml",
+          data: `<workbook><sheets>${sheet(1, "A")}${sheet(2, "B&#x202E;")}</sheets></workbook>`,
+        },
+        {
+          name: "xl/_rels/workbook.xml.rels",
+          data: '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>',
+        },
+        { name: "xl/worksheets/sheet1.xml", data: `<worksheet><sheetData>${cell}</sheetData></worksheet>` },
+        { name: "xl/worksheets/sheet2.xml", data: "<worksheet><sheetData/></worksheet>" },
+      ]),
+    );
+
+    const { output } = await ws.run(["office-text", "s.xlsx"]);
+
+    expect(output).toMatchObject({ truncated: true, hiddenCharacters: true });
   });
 });

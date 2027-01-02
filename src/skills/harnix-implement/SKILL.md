@@ -2,7 +2,7 @@
 name: harnix-implement
 description: Use when an authorized Harnix task is ready or in progress, or a small direct change needs test-first implementation, refactoring, release preparation or technical-feedback handling.
 metadata:
-  version: "3.4.1"
+  version: "3.4.2"
 ---
 
 # Implement with evidence
@@ -49,6 +49,7 @@ Release-visible changes follow the version policy: a standalone task bumps the p
 ## Documentation synchronization
 
 - **Project documentation:** after implementation and before `verifying`, synchronize the documentation the change affects (README, agent instructions, templates, skills, specs) when the project's instructions or the task require it; a project may keep its own checklist in a project skill (`harnix skill --all`).
+- Recheck sentences that share no word with the diff: counts and lists, "only" and "always", defaults, limits, example commands.
 - **Otherwise:** documentation updates follow the task's explicit scope and requirements (e.g. updating docs only when asked or when modifying public interfaces).
 
 ## Feedback and stop conditions

@@ -4,7 +4,7 @@ An optional pass on a Full task (or an epic member that needs it) after the plan
 
 ## Lenses
 
-- **Coverage:** every requirement maps to a criterion, a slice and a required check; no slice lacks a requirement.
+- **Coverage:** every requirement maps to a criterion, a slice and a required check; no slice lacks a requirement. Look for the feature by behaviour, not by name, before adding it; list every kind of input from the types and branches; for "like X", compare with X piece by piece.
 - **Evidence:** each claim about existing code, commands or paths rests on something you read in this session.
 - **Executability:** every slice names its files, interfaces and a RED then GREEN command that exists; the order hides no dependency.
 - **Risk:** failure, rollback, security and compatibility of what changes.

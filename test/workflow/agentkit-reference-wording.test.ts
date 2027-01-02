@@ -181,3 +181,70 @@ describe("plan and implement reference additions", () => {
     ]);
   });
 });
+
+describe("measurement, test audit and blast radius references", () => {
+  const body = (skill: string): string => skillByName.get(skill)?.content ?? "";
+
+  it("registers each one behind exactly one pointer line", () => {
+    expectOnePointer("harnix-verify", "performance");
+    expectOnePointer("harnix-verification-gap", "test-audit");
+    expectOnePointer("harnix-review", "blast-radius");
+  });
+
+  it("measures with a sensitive harness, a baseline, alternated runs, a limiter and a closed verdict", () => {
+    expectPhrases(reference("harnix-verify", "performance"), "performance", [
+      "baseline",
+      "sensitive",
+      "alternat",
+      "limiter",
+      "errors",
+      "durationMs",
+      "no measurable difference",
+      "inconclusive",
+    ]);
+  });
+
+  it("audits tests by two imagined edits, proves with prove-test and asks before removing", () => {
+    expectPhrases(reference("harnix-verification-gap", "test-audit"), "test-audit", [
+      "break the behavior",
+      "change the internals",
+      "positive",
+      "code under test",
+      "prove-test",
+      "until the user says so",
+    ]);
+  });
+
+  it("names the one safety fact, how far it was proven and what the repair broke", () => {
+    expectPhrases(reference("harnix-review", "blast-radius"), "blast-radius", [
+      "one fact",
+      "file:line",
+      "you ran it",
+      "before the fix",
+      "unproven",
+    ]);
+  });
+
+  it("adds the debug, plan, implement and floor guard rules", () => {
+    expectPhrases(body("harnix-debug"), "harnix-debug", ["share one premise"]);
+    expectPhrases(reference("harnix-debug", "root-cause-gate"), "root-cause-gate", ["allowed to exist", "retry"]);
+    expectPhrases(reference("harnix-plan", "plan-critique"), "plan-critique", [
+      "by behaviour",
+      "every kind",
+      "piece by piece",
+    ]);
+    expectPhrases(body("harnix-implement"), "harnix-implement", ["counts", '"only"', "defaults", "limits"]);
+    expectPhrases(reference("harnix-implement", "feedback"), "feedback", ["second time", "rules.yaml", "before prose"]);
+    expectPhrases(body("harnix-verification-gap"), "verification-gap", ["timeout", "snapshot", "test environment"]);
+  });
+});
+
+describe("packaged tool guide and floor guard wording", () => {
+  it("tells what to do with flagged content, excuses an intended change and takes a late baseline safely", () => {
+    expectPhrases(reference("harnix-verify", "tools"), "tools", ["hiddenCharacters"]);
+    expectPhrases(skillByName.get("harnix-verification-gap")?.content ?? "", "verification-gap", [
+      "no intended change explains",
+    ]);
+    expectPhrases(reference("harnix-verify", "performance"), "performance", ["temporary copy"]);
+  });
+});

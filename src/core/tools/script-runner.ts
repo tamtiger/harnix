@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
+import { flagHiddenCharacters } from "src/core/tools/hidden-content.js";
 import { redactText } from "src/core/tools/redact.js";
 import { MAX_TOOL_OUTPUT } from "src/utils/tool-process.js";
 import {
@@ -76,12 +77,17 @@ export async function runScriptTool(
     ...(tool.timeoutMs === undefined ? {} : { timeoutMs: tool.timeoutMs }),
   });
   const parsed = lastJsonLine(result.output);
-  if (parsed !== undefined) return { ...parsed, tool: tool.name };
-  return {
+  const flagged = (output: ToolOutput, content: unknown): ToolOutput =>
+    tool.flagHiddenCharacters === true ? flagHiddenCharacters(output, content) : output;
+  if (parsed !== undefined) {
+    return flagged({ ...parsed, tool: tool.name }, [parsed.result, parsed.error]);
+  }
+  const failure: ToolOutput = {
     ok: false,
     tool: tool.name,
     exitCode: result.exitCode,
     timedOut: result.timedOut,
     output: redactText(result.output.slice(-2000)).text,
   };
+  return flagged(failure, failure.output);
 }

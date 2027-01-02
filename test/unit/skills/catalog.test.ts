@@ -24,6 +24,7 @@ const expectedReferences: Record<string, string[]> = {
     "evidence",
     "finish-cancel",
     "gates",
+    "performance",
     "rationalizations",
     "so-what",
     "task-state",
@@ -31,7 +32,7 @@ const expectedReferences: Record<string, string[]> = {
     "tools",
     "workflow-routing",
   ],
-  "harnix-review": ["anti-slop", "disclosure", "finding-triage", "multi-lens"],
+  "harnix-review": ["anti-slop", "blast-radius", "disclosure", "finding-triage", "multi-lens"],
   "harnix-research": ["broad-survey", "scouting-isolation", "source-verification"],
   "harnix-debug": ["feedback-loop", "rival-hypotheses", "root-cause-gate"],
 };

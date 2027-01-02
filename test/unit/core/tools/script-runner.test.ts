@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { HIDDEN_CHARACTERS_NOTE } from "src/core/tools/hidden-content.js";
 import { missingRequirements, runScriptTool } from "src/core/tools/script-runner.js";
 import type { ToolContext, ToolDefinition } from "src/core/tools/types.js";
 import { runToolProcess } from "src/utils/tool-process.js";
@@ -91,5 +92,46 @@ describe("script tools", () => {
   it("names a script that is absent from the install", async () => {
     const { tool, context } = fixture(undefined);
     await expect(runScriptTool(tool, [], context)).rejects.toThrow(/missing from this install/u);
+  });
+});
+
+describe("script tools that read untrusted content", () => {
+  const line = (result: string): string => `console.log(JSON.stringify({ ok: true, result: ${result} }));`;
+
+  it("flags an invisible character anywhere in the result of a tool that asks for it", async () => {
+    const { tool, context } = fixture(line('{ text: "a", items: ["b\\u200Bc"] }'));
+
+    expect(await runScriptTool({ ...tool, flagHiddenCharacters: true }, [], context)).toMatchObject({
+      ok: true,
+      hiddenCharacters: true,
+      note: HIDDEN_CHARACTERS_NOTE,
+    });
+  });
+
+  it("adds nothing for clean content or for a tool that does not ask", async () => {
+    const clean = fixture(line('{ text: "Đã duyệt" }'));
+    const dirty = fixture(line('"a\\u200Bb"'));
+
+    expect(await runScriptTool({ ...clean.tool, flagHiddenCharacters: true }, [], clean.context)).not.toHaveProperty(
+      "hiddenCharacters",
+    );
+    expect(await runScriptTool(dirty.tool, [], dirty.context)).not.toHaveProperty("hiddenCharacters");
+  });
+});
+
+describe("script tools, every path that carries page content", () => {
+  const flagged = async (script: string): Promise<Record<string, unknown>> => {
+    const { tool, context } = fixture(script);
+    return runScriptTool({ ...tool, flagHiddenCharacters: true }, [], context);
+  };
+
+  it("flags a failure message, an object key and output that holds no result line", async () => {
+    const outputs = [
+      await flagged("console.log(JSON.stringify({ ok: false, error: 'a\\u200Bb' }));"),
+      await flagged("console.log(JSON.stringify({ ok: true, result: { 'a\\u200Bb': 1 } }));"),
+      await flagged("console.log('a\\u200Bb'); process.exit(1);"),
+    ];
+
+    for (const output of outputs) expect(output).toMatchObject({ hiddenCharacters: true });
   });
 });

@@ -2,7 +2,7 @@
 name: harnix-verification-gap
 description: Use when evaluating whether a test suite, verification plan or review scope has hidden gaps, false-success blind spots or unverified requirements.
 metadata:
-  version: "3.4.1"
+  version: "3.4.2"
 ---
 
 # Verification gap analysis
@@ -46,6 +46,7 @@ Automated tests and agent self-evaluations frequently exhibit false success when
 6. **Floor guard and anti-moving goalposts**:
    - Verify that test assertions, criteria, or constraints are never weakened, relaxed, or skipped to make a failing suite pass.
    - Check git diff for removed assertions, widened regexes, softened error checks, or deleted test files.
+   - Also a floor drop: a longer timeout, more retries or a lower threshold; a regenerated snapshot that no intended change explains; product code that branches on the test environment.
    - Guard the baseline floor: any change that lowers the verification bar must be flagged and rejected immediately.
 
 7. **What a check does not prove**:
@@ -60,4 +61,4 @@ Automated tests and agent self-evaluations frequently exhibit false success when
 3. Formulate one gap hypothesis: "If bug X occurred, would this test catch it or pass silently?"
 4. If it would pass silently, document the verification gap and propose the exact assertion or test case needed.
 
-Detail on demand: `harnix skill harnix-verification-gap --reference verification-blindspots` (value-level boundaries); scenarios no check names (roles, timing, state, failure cascades): `--reference scenario-dimensions`.
+Detail on demand: `harnix skill harnix-verification-gap --reference verification-blindspots` (value-level boundaries); scenarios no check names (roles, timing, state, failure cascades): `--reference scenario-dimensions`. Auditing a suite for tests that prove nothing: `harnix skill harnix-verification-gap --reference test-audit`.

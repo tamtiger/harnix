@@ -58,6 +58,12 @@ const cookie = (over: Partial<Cookie> = {}): Cookie => ({
   ...over,
 });
 
+describe("browser definition", () => {
+  it("flags invisible characters in what it reads from a page", () => {
+    expect(BROWSER_TOOL.flagHiddenCharacters).toBe(true);
+  });
+});
+
 describe("browser tool script", () => {
   it("parses both --k=v and --k v and rejects an unknown option", () => {
     expect(browser.parseArgs(["text", "https://x.test", "--sel=h1", "--rows", "3", "--raw"])).toMatchObject({

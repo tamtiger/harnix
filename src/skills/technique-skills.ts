@@ -25,6 +25,7 @@ import injectionTraversalReference from "./harnix-security-lens/references/injec
 import multiStepTreeSearchReference from "./harnix-sequential-thinking/references/multi-step-tree-search.md";
 import verificationBlindspotsReference from "./harnix-verification-gap/references/verification-blindspots.md";
 import scenarioDimensionsReference from "./harnix-verification-gap/references/scenario-dimensions.md";
+import testAuditReference from "./harnix-verification-gap/references/test-audit.md";
 
 import type { SkillTemplate } from "src/core/spec/project-skills.js";
 
@@ -87,6 +88,7 @@ const canonicalTechniqueSources: readonly [string, Record<string, string>][] = [
     {
       "verification-blindspots": verificationBlindspotsReference,
       "scenario-dimensions": scenarioDimensionsReference,
+      "test-audit": testAuditReference,
     },
   ],
   [

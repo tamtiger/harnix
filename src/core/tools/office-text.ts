@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname } from "node:path";
 
+import { flagHiddenCharacters } from "src/core/tools/hidden-content.js";
 import { readPdf } from "src/core/tools/office-pdf.js";
 import { resolveInsideCwd } from "src/core/tools/safety.js";
 import { ToolUsageError, type ToolContext, type ToolDefinition, type ToolOutput } from "src/core/tools/types.js";
@@ -184,6 +185,49 @@ function readRequest(context: ToolContext): {
   return { name, extension, maxRows, render: render === undefined ? undefined : String(render) };
 }
 
+function readDocument(context: ToolContext): Promise<ToolOutput> {
+  const { name, extension, maxRows, render } = readRequest(context);
+  const path = resolveInsideCwd(context.cwd, name);
+  if (!existsSync(path))
+    throw new ToolUsageError(`File not found: ${name}`, "Pass a file below the working directory.");
+  if (statSync(path).size > MAX_FILE_BYTES)
+    throw new ToolUsageError("The file is larger than 30 MiB.", "Open a smaller file.");
+  if (extension === ".pdf") {
+    return readPdf(readFileSync(path), {
+      cwd: context.cwd,
+      name,
+      render,
+      limit: MAX_MARKDOWN,
+    });
+  }
+  let markdown: string;
+  let sheets: string[] | undefined;
+  let truncated = false;
+  try {
+    const zip = new ZipArchive(readFileSync(path));
+    if (extension === ".docx") {
+      markdown = docxToMarkdown(zip.read("word/document.xml").toString("utf8"));
+    } else {
+      const result = xlsxToMarkdown(zip, maxRows);
+      ({ markdown, sheets, truncated } = result);
+    }
+  } catch (error) {
+    if (error instanceof ZipError) throw new ToolUsageError(error.message, "Pass a valid, not oversized Office file.");
+    throw error;
+  }
+  if (markdown.length > MAX_MARKDOWN) {
+    markdown = `${markdown.slice(0, MAX_MARKDOWN)}\n\n[truncated]`;
+    truncated = true;
+  }
+  return Promise.resolve({
+    ok: true,
+    format: extension.slice(1),
+    markdown,
+    truncated,
+    ...(sheets === undefined ? {} : { sheets }),
+  });
+}
+
 export const OFFICE_TEXT_TOOL: ToolDefinition = {
   name: "office-text",
   kind: "builtin",
@@ -204,47 +248,8 @@ export const OFFICE_TEXT_TOOL: ToolDefinition = {
       description: "pdf: also save these pages (1,3-4; at most 10) as PNG below .harnix/tmp/office-text/.",
     },
   ],
-  run: (context): Promise<ToolOutput> => {
-    const { name, extension, maxRows, render } = readRequest(context);
-    const path = resolveInsideCwd(context.cwd, name);
-    if (!existsSync(path))
-      throw new ToolUsageError(`File not found: ${name}`, "Pass a file below the working directory.");
-    if (statSync(path).size > MAX_FILE_BYTES)
-      throw new ToolUsageError("The file is larger than 30 MiB.", "Open a smaller file.");
-    if (extension === ".pdf") {
-      return readPdf(readFileSync(path), {
-        cwd: context.cwd,
-        name,
-        render,
-        limit: MAX_MARKDOWN,
-      });
-    }
-    let markdown: string;
-    let sheets: string[] | undefined;
-    let truncated = false;
-    try {
-      const zip = new ZipArchive(readFileSync(path));
-      if (extension === ".docx") {
-        markdown = docxToMarkdown(zip.read("word/document.xml").toString("utf8"));
-      } else {
-        const result = xlsxToMarkdown(zip, maxRows);
-        ({ markdown, sheets, truncated } = result);
-      }
-    } catch (error) {
-      if (error instanceof ZipError)
-        throw new ToolUsageError(error.message, "Pass a valid, not oversized Office file.");
-      throw error;
-    }
-    if (markdown.length > MAX_MARKDOWN) {
-      markdown = `${markdown.slice(0, MAX_MARKDOWN)}\n\n[truncated]`;
-      truncated = true;
-    }
-    return Promise.resolve({
-      ok: true,
-      format: extension.slice(1),
-      markdown,
-      truncated,
-      ...(sheets === undefined ? {} : { sheets }),
-    });
+  run: async (context): Promise<ToolOutput> => {
+    const output = await readDocument(context);
+    return flagHiddenCharacters(output, [output.markdown, output.sheets]);
   },
 };

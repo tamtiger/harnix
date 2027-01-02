@@ -54,6 +54,7 @@ describe("harnix skill", () => {
       "so-what",
       "technical-recap",
       "tools",
+      "performance",
       "workflow-routing",
       "task-state",
       "gates",
@@ -61,7 +62,13 @@ describe("harnix skill", () => {
       "cookbook-notes",
       "cookbook-commands",
     ]);
-    expect(skills.get("harnix-review")).toEqual(["multi-lens", "finding-triage", "disclosure", "anti-slop"]);
+    expect(skills.get("harnix-review")).toEqual([
+      "multi-lens",
+      "blast-radius",
+      "finding-triage",
+      "disclosure",
+      "anti-slop",
+    ]);
     expect(skills.get("harnix-research")).toEqual(["broad-survey", "scouting-isolation", "source-verification"]);
     expect(skills.get("harnix-debug")).toEqual(["feedback-loop", "rival-hypotheses", "root-cause-gate"]);
   });
@@ -118,7 +125,7 @@ describe("harnix skill", () => {
       /Available: replan, migration, epic, epic-git, multi-repo, ready-review, grilling/u,
     );
     expect(() => reportSkillReference("harnix-review", "anything")).toThrow(
-      /Available: multi-lens, finding-triage, disclosure/u,
+      /Available: multi-lens, blast-radius, finding-triage, disclosure/u,
     );
     expect(() => reportSkillReference("harnix-plan", "__proto__")).toThrow(/Unknown reference/u);
     expect(() => reportSkillReference("harnix-unknown", "replan")).toThrow(/Unknown Harnix skill/u);

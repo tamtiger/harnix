@@ -408,3 +408,13 @@ Tarball cài bằng Node hiện tại, rồi 15 lệnh chạy bằng Node 18.20.
 - **Bớt đi:** `pre-ready-risk` không còn bắt buộc (được nạp 7/31 lần); ba câu hỏi của nó nằm trong cổng ready.
 - **Không nhận:** hook tự cắt output (trần khoảng 2,6% context), vòng lặp tự chạy (nền tảng đã có), hook chặn lệnh hoặc chặn dừng, bộ nhớ mở rộng, preset, đồng bộ GitHub, swarm.
 - **Chưa kết luận:** [HarnessTax](https://arxiv.org/abs/2612.05657) thấy subagent tốn gấp 3 mà không tăng thành công, nhưng không thử subagent rẻ chỉ đọc; luật giao việc gom giữ nguyên. So hai cấu hình cần khoảng 39 đến 113 lần chạy mỗi bên ([2609.33812](https://arxiv.org/abs/2609.33812)).
+
+## 15. gstack và cursor/plugins, 2027-01-02 (3.4.2)
+
+Đọc toàn văn skill của pstack và 21 skill gstack (riêng `ship` chỉ phần review và test) về lập kế hoạch, review, debug, kiểm chứng; các plugin khác của cursor chỉ kiểm kê. Script, hook và phần lớn `bin/` chưa đọc. Không nguồn nào đưa ra số đo rằng quy tắc của họ cải thiện kết quả agent.
+
+- **Nhận, viết lại:** cảnh báo ký tự vô hình ở `office-text` và `browser`; ba reference nạp theo nhu cầu (đo hiệu năng, soát test, blast radius); vài dòng cho debug, plan-critique, implement, verification-gap.
+- **Không nhận:** Stop hook và hook chặn ghi, vòng lặp tự chạy, swarm, arena và multi-model, ship hoặc mở PR, khai thác transcript và bộ nhớ, browser daemon, iOS và design, ablation prose, formal verification.
+- **Hoãn, chờ người dùng quyết:** quét bẫy cấu hình agent trong repo lạ (`gstack-repo-trap-scan`); guide thiết kế CLI cho agent.
+
+Bảng đầy đủ: `.harnix/tasks/2027-01/20270102-221812-adopt-gstack-pstack-lessons/research/gstack-pstack-plugins.md`; ghi công ở `docs/UPSTREAM_MAPPING.md`.

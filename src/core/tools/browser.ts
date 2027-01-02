@@ -7,6 +7,7 @@ export const BROWSER_TOOL: ToolDefinition = {
   summary:
     "Drives Chrome or Edge with Playwright: check a page at desktop and phone sizes, or login, text, shot and eval (http and https only).",
   requires: ["playwright"],
+  flagHiddenCharacters: true,
   details: {
     example: "harnix tool browser check http://localhost:4173/ --out .harnix/tmp/shots",
     format:

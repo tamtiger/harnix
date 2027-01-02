@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý của Harnix được ghi tại đây.
 
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Harnix chưa có bản phát hành npm; mỗi mục dưới đây ghi thay đổi của một phiên bản package đã được kiểm chứng.
 
+## [3.4.2] - 2027-01-02
+
+### Added
+
+- office-text và browser cảnh báo ký tự vô hình; reference đo hiệu năng, soát test và blast radius; bổ sung quy tắc debug, plan, implement và review từ gstack và cursor/plugins
+
 ## [3.4.1] - 2026-12-30
 
 ### Fixed

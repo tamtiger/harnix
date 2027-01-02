@@ -1,0 +1,463 @@
+{
+  "generator": "harnix",
+  "schemaVersion": 3,
+  "id": "20270102-221812-adopt-gstack-pstack-lessons",
+  "title": "Tiếp thu chọn lọc từ gstack và cursor/plugins",
+  "mode": "full",
+  "status": "completed",
+  "checkpoint": "finishing",
+  "goal": "Áp dụng các cơ chế còn thiếu từ gstack, pstack và cursor/plugins vào Harnix mà không phá ranh giới sản phẩm",
+  "nonGoals": [],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "text": "office-text và browser text/eval báo hiddenCharacters khi nội dung đọc được chứa ký tự ẩn (zero-width, bidi, Unicode tag); nội dung sạch giữ nguyên output cũ",
+      "status": "met",
+      "evidenceIds": [
+        "ev-check-static-1",
+        "ev-check-types-1",
+        "ev-chk-suite-2",
+        "ev-chk-tools-1"
+      ]
+    },
+    {
+      "id": "ac-2",
+      "text": "harnix-verify có reference đo hiệu năng: chứng minh phép đo nhạy với vấn đề, lấy baseline trước khi sửa, chạy xen kẽ nhiều lần, nêu nhiễu và yếu tố giới hạn, kết luận faster, slower, no difference hoặc inconclusive",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-3",
+      "text": "harnix-verification-gap có reference soát test vô nghĩa: hai phép sửa tưởng tượng, khẳng định phủ định có cặp dương, giá trị mong đợi không tính bằng code đang test, chứng minh bằng prove-test, không xoá test khi chưa được đồng ý",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-4",
+      "text": "harnix-review có reference blast radius: một sự thật làm thay đổi an toàn, mức chứng minh đã đạt, cùng test chạy ở bản trước và sau khi sửa, ghi unproven khi chưa chạy được",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-5",
+      "text": "harnix-debug yêu cầu viết ra và kiểm tiền đề chung khi hai fix cùng dựa trên một tiền đề đều trượt cùng một check",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-6",
+      "text": "HARNESS_RESEARCH và UPSTREAM_MAPPING ghi nguồn, commit, license, mục nhận và loại; phiên bản 3.4.2 có CHANGELOG",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-gates-2",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-7",
+      "text": "harnix-implement nêu các loại câu tài liệu dễ bị làm sai mà không trùng từ với diff (số đếm, chỉ hoặc luôn, mặc định, giới hạn, ví dụ lệnh)",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-8",
+      "text": "harnix-implement reference feedback yêu cầu mã hoá lỗi lặp lần thứ hai thành rule, type, lint hoặc test trước khi viết văn xuôi",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-9",
+      "text": "harnix-debug root-cause gate yêu cầu xác định trạng thái gây lỗi có hợp lệ không trước khi thêm guard hoặc retry",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-10",
+      "text": "harnix-plan plan-critique yêu cầu tìm hành vi đã có theo hành vi chứ không theo tên, liệt kê mọi loại dữ liệu đi qua và so từng phần khi làm giống thứ đã có",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    },
+    {
+      "id": "ac-11",
+      "text": "harnix-verification-gap nêu ba dạng hạ chuẩn còn thiếu: nới timeout hoặc retry hoặc ngưỡng, snapshot sinh lại mà test sở hữu không đổi, code sản phẩm rẽ nhánh theo môi trường test",
+      "status": "met",
+      "evidenceIds": [
+        "ev-chk-skills-1",
+        "ev-chk-suite-2"
+      ]
+    }
+  ],
+  "validationPlan": [
+    {
+      "id": "chk-tools",
+      "description": "office-text, PDF, browser, script runner và hướng dẫn tool",
+      "command": "pnpm exec vitest run test/unit/core/tools/office-text.test.ts test/unit/core/tools/office-pdf.test.ts test/unit/core/tools/browser.test.ts test/unit/core/tools/script-runner.test.ts test/workflow/tool-guide.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/core/tools/**",
+        "src/skills/harnix-verify/references/tools.md",
+        "test/unit/core/tools/**",
+        "test/workflow/tool-guide.test.ts"
+      ]
+    },
+    {
+      "id": "chk-skills",
+      "description": "reference nạp được, đã đăng ký và trong trần token",
+      "command": "pnpm exec vitest run test/unit/skills test/integration/commands/skills.test.ts test/workflow/instruction-budget.test.ts test/workflow/skill-routing.test.ts test/workflow/agentkit-reference-wording.test.ts",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-10",
+        "ac-11",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "scripts/audit/catalog.mjs",
+        "src/skills/**",
+        "src/templates/harnix/token-budgets.json",
+        "test/integration/commands/skills.test.ts",
+        "test/unit/skills/**",
+        "test/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-gates",
+      "description": "contract tests cho tài liệu và phiên bản",
+      "command": "pnpm run test:gates",
+      "scope": "focused",
+      "required": true,
+      "criterionIds": [
+        "ac-6"
+      ],
+      "inputs": [
+        "CHANGELOG.md",
+        "docs/**",
+        "package.json",
+        "scripts/audit/**",
+        "test/workflow/**"
+      ]
+    },
+    {
+      "id": "chk-suite",
+      "description": "toàn bộ test",
+      "command": "pnpm run test",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1",
+        "ac-10",
+        "ac-11",
+        "ac-2",
+        "ac-3",
+        "ac-4",
+        "ac-5",
+        "ac-6",
+        "ac-7",
+        "ac-8",
+        "ac-9"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-static",
+      "description": "lint",
+      "command": "pnpm run lint",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    },
+    {
+      "id": "check-types",
+      "description": "typecheck",
+      "command": "pnpm run typecheck",
+      "scope": "full",
+      "required": true,
+      "criterionIds": [
+        "ac-1"
+      ],
+      "inputs": [
+        "src/**",
+        "test/**"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "task-contract-revision-01",
+      "recordedAt": "2027-01-02T22:19:05.162+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Sửa glob inputs khai sai dấu +",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-02",
+      "recordedAt": "2027-01-02T22:19:05.956+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Sửa glob inputs khai sai dấu +",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-03",
+      "recordedAt": "2027-01-02T22:20:43.134+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Bổ sung inputs còn thiếu cho test ngân sách và routing",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-04",
+      "recordedAt": "2027-01-02T22:50:05.726+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-05",
+      "recordedAt": "2027-01-02T22:50:06.456+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-06",
+      "recordedAt": "2027-01-02T22:50:07.122+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-07",
+      "recordedAt": "2027-01-02T22:50:09.802+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-08",
+      "recordedAt": "2027-01-02T22:50:11.768+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-09",
+      "recordedAt": "2027-01-02T22:50:25.904+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-10",
+      "recordedAt": "2027-01-02T22:50:26.473+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-11",
+      "recordedAt": "2027-01-02T22:50:27.094+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-12",
+      "recordedAt": "2027-01-02T22:50:27.797+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "task-contract-revision-13",
+      "recordedAt": "2027-01-02T22:50:28.769+07:00",
+      "result": "skipped",
+      "summary": "Task contract revised at persisted replan: Review sâu gstack và pstack theo yêu cầu người dùng",
+      "artifactPaths": [
+        ".harnix/tasks/20270102-221812-adopt-gstack-pstack-lessons/task.json"
+      ]
+    },
+    {
+      "id": "ev-chk-tools-1",
+      "checkId": "chk-tools",
+      "recordedAt": "2027-01-03T00:02:18.262+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/core/tools/office-text.test.ts test/unit/core/tools/office-pdf.test.ts test/unit/core/tools/browser.test.ts test/unit/core/tools/script-runner.test.ts test/workflow/t... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ea2809bb33d809e5d77337c0452ef439f089e21b607d011d98a714966d3d2e60",
+      "durationMs": 4256
+    },
+    {
+      "id": "ev-chk-skills-1",
+      "checkId": "chk-skills",
+      "recordedAt": "2027-01-03T00:02:23.507+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm exec vitest run test/unit/skills test/integration/commands/skills.test.ts test/workflow/instruction-budget.test.ts test/workflow/skill-routing.test.ts test/workflow/agentkit-reference-wording.... — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "ab4cc93054ad87de673a9fdfa55e959b78cbbb8ffa3b29bd8a0943ff243d5d54",
+      "durationMs": 4416
+    },
+    {
+      "id": "ev-chk-gates-1",
+      "checkId": "chk-gates",
+      "recordedAt": "2027-01-03T00:02:40.364+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e567232ec15bcda747e30df818f1f446e457f12029daf26a4ee5758bf8749cc1",
+      "durationMs": 15986
+    },
+    {
+      "id": "ev-chk-suite-1",
+      "checkId": "chk-suite",
+      "recordedAt": "2027-01-03T00:07:27.206+07:00",
+      "result": "fail",
+      "exitCode": 1,
+      "summary": "pnpm test — exit 1",
+      "artifactPaths": [],
+      "inputDigest": "e8839a3bc31861ea091299dba071febcf70b2c6f7251441a99ca0befdcce8111",
+      "durationMs": 285159
+    },
+    {
+      "id": "ev-chk-suite-2",
+      "checkId": "chk-suite",
+      "recordedAt": "2027-01-03T00:12:35.246+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "e8839a3bc31861ea091299dba071febcf70b2c6f7251441a99ca0befdcce8111",
+      "durationMs": 268612
+    },
+    {
+      "id": "ev-check-static-1",
+      "checkId": "check-static",
+      "recordedAt": "2027-01-03T00:13:54.965+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm lint — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "7a4a652076f43a277ba9a0df593dea840157dcffe24fedfcfdbef43678de45b7",
+      "durationMs": 63657
+    },
+    {
+      "id": "ev-check-types-1",
+      "checkId": "check-types",
+      "recordedAt": "2027-01-03T00:14:05.301+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm typecheck — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "13c741748b60ac4e8d97cce51b08d3f090b5ec08cdcb79304eb0805b3f120f12",
+      "durationMs": 9115
+    },
+    {
+      "id": "ev-chk-gates-2",
+      "checkId": "chk-gates",
+      "recordedAt": "2027-01-03T00:17:07.609+07:00",
+      "result": "pass",
+      "exitCode": 0,
+      "summary": "pnpm test:gates — exit 0",
+      "artifactPaths": [],
+      "inputDigest": "bf9c40c738353ed7eaf5815f34ffffe91794a2184188983100775615b729b2b4",
+      "durationMs": 12709
+    }
+  ],
+  "relevantPaths": [],
+  "relevantSpecs": [],
+  "createdAt": "2027-01-02T22:18:12.632+07:00",
+  "updatedAt": "2027-01-03T00:17:14.333+07:00",
+  "residualRisks": [
+    {
+      "id": "r-suite-timeouts",
+      "text": "Suite đầy đủ timeout 20 giây ở test cài đặt global, mỗi lần một test khác, đều pass khi chạy riêng; nghi do tải máy nhưng chưa chạy ở commit gốc. release:check chưa xanh trọn một lượt, từng bước pass khi chạy rời.",
+      "severity": "medium"
+    },
+    {
+      "id": "r-hidden-false-positive",
+      "text": "hiddenCharacters có thể báo dấu điều khiển hợp lệ của tiếng Ba Tư, Ả Rập, Do Thái và cờ emoji dạng tag; không phát hiện chữ ẩn bằng định dạng hay CSS.",
+      "severity": "low"
+    },
+    {
+      "id": "r-unmeasured-prose",
+      "text": "Lợi ích của các reference và quy tắc mới chưa được đo bằng eval.",
+      "severity": "low"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-no-provenance",
+      "text": "Không thêm mục vào HARNESS_FEATURE_PROVENANCE.json; ghi công ở UPSTREAM_MAPPING.md",
+      "rationale": "Các mục nhận là prose và một cờ output, cùng cách xử lý với Spec Kit và demolab; không đổi nguồn của feature-ID đã ghim"
+    }
+  ],
+  "completedAt": "2027-01-03T00:17:14.333+07:00"
+}

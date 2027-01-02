@@ -63,6 +63,8 @@ export interface ToolDefinition {
   timeoutMs?: number;
   /** The exit code of the process is the exit code of the tool: the output carries a numeric `exitCode`. */
   exitFromOutput?: boolean;
+  /** A script tool whose `result` holds content Harnix did not write: invisible characters in it are flagged. */
+  flagHiddenCharacters?: boolean;
   /** A builtin tool runs here; a script tool runs `<toolsDir>/<name>.mjs` instead. */
   run?: (context: ToolContext) => Promise<ToolOutput>;
 }

@@ -1,6 +1,6 @@
 # Harnix
 
-**Version:** `3.4.1`
+**Version:** `3.4.2`
 
 Harnix là một coding-agent harness chạy **cục bộ** trong repository của bạn. Nói đơn giản: bạn gõ yêu cầu bằng ngôn ngữ tự nhiên cho agent (Kiro, Antigravity, Codex, Claude Code, OpenCode hoặc Cursor), Harnix sẽ tự động biến yêu cầu đó thành một **task có phạm vi rõ ràng**, chọn đúng phần context cần thiết, dẫn dắt agent triển khai + kiểm chứng theo quy trình chuẩn, rồi lưu lại bằng chứng để lần sau có thể xem lại hoặc tiếp tục.
 
@@ -152,7 +152,7 @@ Agent chỉ nạp đúng một skill quy trình mỗi lần, theo `nextStage` m�
 
 Ngoài 6 skill quy trình trên, Harnix đóng gói sẵn **8 technique-skills độc lập** (không qua stage routing, agent tự kích hoạt theo mô tả ngữ cảnh hoặc tìm qua `harnix skill --suggest <query>`, lệnh này cũng gợi ý tool đóng gói hợp với câu hỏi):
 
-- `harnix-verification-gap`: Đánh giá khoảng trống kiểm chứng, phát hiện điểm mù false-success (`--reference verification-blindspots`).
+- `harnix-verification-gap`: Đánh giá khoảng trống kiểm chứng, phát hiện điểm mù false-success (`--reference verification-blindspots`, `test-audit` để soát test vô nghĩa). Thêm `harnix-review --reference blast-radius` và `harnix-verify --reference performance` (đo hiệu năng).
 - `harnix-bugfix-preserve`: Định hình bất biến ("must remain working") khi sửa bug để chống regression (`--reference invariant-debugging`).
 - `harnix-flaky-test`: Chẩn đoán và cô lập test chập chờn, bất định hoặc phụ thuộc thời gian (`--reference concurrency-isolation`).
 - `harnix-migration-safety`: Rà soát an toàn di chuyển dữ liệu, schema và breaking changes (`--reference zero-downtime-evolution`).
@@ -245,7 +245,7 @@ Công cụ nằm trong package, không có thư mục global. Quy ước chung:
 | Tool                                                                   | Công dụng                                                                                                                                                                                                                                                                                                                                                                                              |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `peek <file\|-> [--rows] [--select <đường dẫn>]`                       | json, ndjson, csv, tsv, log: số bản ghi, khóa hoặc cột kèm kiểu, mẫu đã che secret; đọc tối đa 1 MiB đầu. `--select checks[].id` in đúng một giá trị JSON, `-` đọc stdin.                                                                                                                                                                                                                              |
-| `office-text <file.docx \| .xlsx \| .pdf> [--rows] [--render <trang>]` | Ra Markdown, không macro, không liên kết ngoài. PDF (từ 3.4.0, MuPDF) ra chữ theo trang; bản quét, có mật khẩu hoặc hỏng thì nêu lý do; `--render 1,3-4` lưu trang thành PNG dưới `.harnix/tmp/office-text/`.                                                                                                                                                                                          |
+| `office-text <file.docx \| .xlsx \| .pdf> [--rows] [--render <trang>]` | Ra Markdown, không macro, không liên kết ngoài. Nội dung có ký tự vô hình thì kết quả thêm `hiddenCharacters: true` (`browser` cũng vậy). PDF (từ 3.4.0, MuPDF) ra chữ theo trang; bản quét, có mật khẩu hoặc hỏng thì nêu lý do; `--render 1,3-4` lưu trang thành PNG dưới `.harnix/tmp/office-text/`.                                                                                                |
 | `knowledge <save \| list \| remove> [module]`                          | Từ 2.46.2. `save` nhận một báo cáo scout JSON qua stdin, kiểm hợp lệ, che secret rồi ghi `.harnix/cache/knowledge/<module>.json` kèm sha256 của từng file nguồn; `list` báo từng mục `fresh`, `stale` hoặc `invalid` bằng cách so băm, không cần Git; `remove <module>` xoá đúng một mục. `harnix workflow --preflight` nêu tên các mục trong trường `knowledge`.                                      |
 | `session-report [--platform] [--since YYYY-MM-DD]`                     | Đếm session, lượt, lệnh shell, lỗi tool (lỗi lệnh harnix đếm riêng ở `harnixErrors`), lần nạp skill (tool native ở `skillLoads`, `harnix skill --raw` ở `cliSkillLoads`) và token từ transcript cục bộ. Claude Code, Codex, Kiro, Antigravity và OpenCode đọc được; Cursor trả `supported: false` kèm lý do; chỉ số một nền tảng không ghi thì là `null`. Không in prompt, nội dung hay đường dẫn máy. |
 
